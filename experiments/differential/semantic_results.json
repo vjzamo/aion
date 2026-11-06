@@ -1,0 +1,10 @@
+{
+  "experiment": "differential-semantic-python-rust",
+  "n_modules": 31,
+  "duration_s": 0.1,
+  "n_mismatches": 0,
+  "verdict": "PASS",
+  "mismatches": [],
+  "date": "2026-11-06T21:24:41",
+  "note": "conformance semántica: esquemas por hash + resultados de tests meta, dos implementaciones independientes (subconjunto anotado en el checker Rust v0.4)"
+}

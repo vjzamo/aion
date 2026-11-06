@@ -1,5 +1,17 @@
 # AION_CHANGELOG
 
+## 2026-11-06 — Sesión 10 — ciclo 9: conformance semántica plena Python↔Rust
+### Añadido
+- **Puerto Rust completo**: typechecker HM (unificación, schemes, efectos≡capacidades, recursión, instanciación) + intérprete (closures Rc, presupuestos, gates de capacidad, `agent_eval` con evaluador hijo, 30 builtins) — `src/check.rs` + `src/interp.rs`.
+- **Verificación diferencial SEMÁNTICA** (`experiments/differential/semantic.py`): **PASS sobre 31 módulos** — hash del esquema de cada definición + resultados de todos los tests meta renderizados canónicamente, idénticos entre implementaciones. Con el PASS sintáctico previo (2.032/2.032), el puerto Rust está conforme en sintaxis, hashes y SEMÁNTICA.
+- Subcomando `proto-rs check <fichero> <dir-fuentes>`: carga recursiva multi-módulo, typecheck, ejecución de tests meta.
+
+### Corregido
+- 12 iteraciones: visibility Rust, aridades de patrones, binders del caso app, VHasTy.vclo con dominio empujado, `$c` en metas, resolución def→builtin→ctor, lambda como valor.
+
+### Estado
+FASE 1–4 ✅ · FASE 3 ✅ · FASE 5 🟡 (solo E1–E5 con modelos) · G4 "≥1 implementación independiente" demostrado en sintaxis, hashes Y semántica.
+
 ## 2026-11-06 — Sesión 9 — ciclo 8: segunda implementación (Rust) + verificación diferencial PASS
 ### Añadido
 - **`prototype-rs/`**: segunda implementación independiente del núcleo en Rust (CBOR canónico, lexer, parser completo T v0.4, impresor canónico, SHA-256 de defs/módulos; crate `sha2`; toolchain Rust instalada).

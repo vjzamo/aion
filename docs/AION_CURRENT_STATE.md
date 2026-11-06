@@ -1,12 +1,12 @@
 # AION_CURRENT_STATE
 
-> Última actualización: **2026-11-06, sesión 9** (ciclo 8: segunda implementación en Rust + verificación diferencial PASS).
+> Última actualización: **2026-11-06, sesión 10** (ciclo 9: conformance semántica plena Python↔Rust — PASS 31/31).
 
 ## Dónde estamos
 - FASE 1–2: ✅ · **FASE 3: ✅ COMPLETA** (P1 y P3 mecánicas en Lean, P2 evidencia 700k, P4/P5 argumentadas) · FASE 4: ✅ · FASE 5: 🟡 (E1–E5 bloqueados por acceso a modelos).
 - Gramática T **v0.4** (ADR-011/012/013). Suite: **132 passed + 1 skipped** (tests de tokens requieren venv).
 - **Formalización**: `prototype/formal/` — CoreSoundness.lean (P1, [propext]) + DeltaCommutativity.lean (P3, [propext, Quot.sound]).
-- **Segunda implementación**: `prototype-rs/` (Rust) — verificación diferencial PASS sobre 2.032 módulos (T canónico + hashes byte-idénticos); toolchain Rust y Lean instaladas.
+- **Segunda implementación**: `prototype-rs/` (Rust) — conformance SINTÁCTICA (2.032/2.032: T canónico + hashes) y **SEMÁNTICA (31/31: esquemas + resultados de tests)** con Python; toolchain Rust y Lean instaladas.
 
 ## Resultado acumulado de compactitud (medido, cl100k)
 | Perfil | main (4) | S1 (17) | S2 (4) |

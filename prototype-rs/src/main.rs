@@ -7,8 +7,36 @@
 // independientes que acuerdan sin compartir código).
 
 use sha2::{Digest, Sha256};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fmt::Write as _;
+use std::path::Path;
+use std::rc::Rc;
+
+mod check;
+mod interp;
+use check::Checker;
+use interp::{Evaluator, Program, RValue};
+
+impl Ty {
+    pub fn fun_params(&self) -> &[Ty] {
+        match self {
+            Ty::Fun(ps, _, _) => ps,
+            _ => panic!("no es función"),
+        }
+    }
+    pub fn fun_ret(&self) -> &Ty {
+        match self {
+            Ty::Fun(_, r, _) => r,
+            _ => panic!("no es función"),
+        }
+    }
+    pub fn fun_effs(&self) -> &[String] {
+        match self {
+            Ty::Fun(_, _, e) => e,
+            _ => panic!("no es función"),
+        }
+    }
+}
 
 // ============================================================ CBOR canónico
 
@@ -981,7 +1009,7 @@ fn parse_module(src: &str) -> Result<Module, String> {
 
 // ============================================================ Impresor canónico
 
-fn esc(s: &str) -> String {
+pub fn esc(s: &str) -> String {
     let mut out = String::new();
     out.push('"');
     for c in s.chars() {
@@ -997,7 +1025,7 @@ fn esc(s: &str) -> String {
     out
 }
 
-fn frepr(f: f64) -> String {
+pub fn frepr(f: f64) -> String {
     // Python repr para los casos del corpus (sin exponente); falla ruidosamente si hay 'e'
     let s = format!("{:?}", f);
     if s.contains('e') {
@@ -1256,7 +1284,7 @@ fn module_text(m: &Module) -> String {
 
 // ============================================================ Serialización B + hashes
 
-fn ty_b(t: &Ty, ren: &mut BTreeMap<String, String>) -> Cbor {
+pub fn ty_b(t: &Ty, ren: &mut BTreeMap<String, String>) -> Cbor {
     match t {
         Ty::Int => Cbor::Array(vec![Cbor::Int(0)]),
         Ty::Float => Cbor::Array(vec![Cbor::Int(1)]),
@@ -1289,7 +1317,7 @@ fn ty_b(t: &Ty, ren: &mut BTreeMap<String, String>) -> Cbor {
     }
 }
 
-fn term_b(t: &Term) -> Cbor {
+pub fn term_b(t: &Term) -> Cbor {
     match t {
         Term::Int(v) => Cbor::Array(vec![Cbor::Int(0), Cbor::Int(*v)]),
         Term::Float(v) => Cbor::Array(vec![Cbor::Int(1), Cbor::Float(*v)]),
@@ -1351,7 +1379,7 @@ fn term_b(t: &Term) -> Cbor {
     }
 }
 
-fn pat_b(p: &Pat) -> Cbor {
+pub fn pat_b(p: &Pat) -> Cbor {
     match p {
         Pat::Int(v) => Cbor::Array(vec![Cbor::Int(0), Cbor::Int(*v)]),
         Pat::Float(v) => Cbor::Array(vec![Cbor::Int(1), Cbor::Float(*v)]),
@@ -1370,7 +1398,7 @@ fn pat_b(p: &Pat) -> Cbor {
     }
 }
 
-fn sha_hex(b: &[u8]) -> String {
+pub fn sha_hex(b: &[u8]) -> String {
     let mut h = Sha256::new();
     h.update(b);
     h.finalize()
@@ -1496,6 +1524,51 @@ fn module_hash(m: &Module) -> String {
 
 // ============================================================ CLI
 
+fn mval_to_rvalue(v: &MetaVal) -> RValue {
+    match v {
+        MetaVal::Null => RValue::Unit,
+        MetaVal::Bool(b) => RValue::Bool(*b),
+        MetaVal::Int(k) => RValue::Int(*k),
+        MetaVal::Float(k) => RValue::Float(*k),
+        MetaVal::Str(s) => RValue::Str(s.clone()),
+        MetaVal::List(xs) => RValue::List(xs.iter().map(mval_to_rvalue).collect()),
+        MetaVal::Dict(pairs) => {
+            // {"$c": [Tag, [campos]]} → constructor de ADT
+            if let Some((_, MetaVal::List(sig))) = pairs.iter().find(|(k, _)| k == "$c") {
+                if let (Some(MetaVal::Str(tag)), Some(MetaVal::List(fields))) =
+                    (sig.first(), sig.get(1))
+                {
+                    return RValue::Adt(
+                        tag.clone(),
+                        fields.iter().map(mval_to_rvalue).collect(),
+                    );
+                }
+            }
+            RValue::Unit
+        }
+    }
+}
+
+fn render_value(v: &RValue) -> String {
+    match v {
+        RValue::Int(k) => k.to_string(),
+        RValue::Float(k) => frepr(*k),
+        RValue::Str(s) => esc(s),
+        RValue::Bool(b) => if *b { "true".into() } else { "false".into() },
+        RValue::Unit => "\"()\"".into(),
+        RValue::Tuple(xs) | RValue::List(xs) => format!(
+            "[{}]",
+            xs.iter().map(render_value).collect::<Vec<_>>().join(",")
+        ),
+        RValue::Adt(tag, fs) => format!(
+            "{{\"$c\": [\"{}\", [{}]]}}",
+            tag,
+            fs.iter().map(render_value).collect::<Vec<_>>().join(",")
+        ),
+        _ => "\"<fn>\"".into(),
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 3 {
@@ -1514,6 +1587,114 @@ fn main() {
         }
     };
     match args[1].as_str() {
+        "check" => {
+            let dir = Path::new(&args[3]);
+            let mut sources = HashMap::new();
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let p = entry.unwrap().path();
+                if p.extension().map(|e| e == "aion").unwrap_or(false) {
+                    let txt = std::fs::read_to_string(&p).unwrap();
+                    if let Ok(mm) = parse_module(&txt) {
+                        sources.insert(mm.name.clone(), txt);
+                    }
+                }
+            }
+            let txt = std::fs::read_to_string(&args[2]).unwrap();
+            sources.insert(parse_module(&txt).unwrap().name.clone(), txt.clone());
+            let mut prog = Program {
+                stores: HashMap::new(),
+                sources,
+                builtins: interp::builtin_schemes(),
+            };
+            let m = parse_module(&txt).unwrap();
+            if let Err(e) = prog.load(&m.name) {
+                let esc_err = e.replace('\\', "\\\\").replace('"', "\\\"");
+                println!("{{\"ok\": false, \"error\": \"{}\"}}", esc_err);
+                return;
+            }
+            let store_name = m.name.clone();
+            let hash = prog.stores[&store_name].hash.clone();
+            let mut schemas = BTreeMap::new();
+            for d in &m.defs {
+                let sch = &prog.stores[&store_name].def_types[&d.name];
+                let mut ren = BTreeMap::new();
+                let payload = Cbor::Array(vec![check::ty_b(&sch.ty, &mut ren)]);
+                schemas.insert(d.name.clone(), sha_hex(&encode(&payload)));
+            }
+            let store_rc = Rc::new(std::cell::RefCell::new(prog));
+            let mut tests = Vec::new();
+            let metas: Vec<MetaVal> = store_rc.borrow().stores[&store_name].module.meta.clone();
+            for meta in &metas {
+                if let MetaVal::Dict(pairs) = meta {
+                    for (k, v) in pairs {
+                        if k != "tests" {
+                            continue;
+                        }
+                        if let MetaVal::List(tcs) = v {
+                            for tc in tcs {
+                                if let MetaVal::Dict(tp) = tc {
+                                    let mut call = String::new();
+                                    let mut args = Vec::new();
+                                    let mut expect = None;
+                                    for (kk, vv) in tp {
+                                        match kk.as_str() {
+                                            "call" => {
+                                                if let MetaVal::Str(s) = vv {
+                                                    call = s.clone();
+                                                }
+                                            }
+                                            "args" => {
+                                                if let MetaVal::List(xs) = vv {
+                                                    args = xs.iter().map(mval_to_rvalue).collect();
+                                                }
+                                            }
+                                            "expect" => expect = Some(mval_to_rvalue(vv)),
+                                            _ => {}
+                                        }
+                                    }
+                                    let mut ev = Evaluator {
+                                        program: store_rc.clone(),
+                                        store_name: store_name.clone(),
+                                        steps: 0,
+                                        limit: 1_000_000,
+                                        caps: store_rc.borrow().stores[&store_name].caps.clone(),
+                                        output: Vec::new(),
+                                    };
+                                    match ev.run_def(&store_name, &call, args) {
+                                        Ok(res) => {
+                                            let pass = expect
+                                                .as_ref()
+                                                .map(|x| ev.values_eq(&res, x))
+                                                .unwrap_or(true);
+                                            tests.push(format!(
+                                                "{{\"call\": \"{}\", \"pass\": {}, \"result\": {}}}",
+                                                call,
+                                                pass,
+                                                render_value(&res)
+                                            ));
+                                        }
+                                        Err(e) => tests.push(format!(
+                                            "{{\"call\": \"{}\", \"pass\": false, \"trap\": \"{}\"}}",
+                                            call, e.0
+                                        )),
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            let schemas_json: Vec<String> = schemas
+                .iter()
+                .map(|(k, v)| format!("\"{}\": \"{}\"", k, v))
+                .collect();
+            println!(
+                "{{\"ok\": true, \"module_hash\": \"{}\", \"schemas\": {{{}}}, \"tests\": [{}]}}",
+                hash,
+                schemas_json.join(", "),
+                tests.join(", ")
+            );
+        }
         "canon" => print!("{}", module_text(&m)),
         "hash" => {
             println!("{{\"module_hash\": \"{}\", \"defs\": [", module_hash(&m));
