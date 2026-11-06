@@ -241,7 +241,7 @@ class TypeDecl:
 @dataclass(frozen=True)
 class Def:
     name: str
-    ttype: TFun
+    ttype: TFun | None  # None = sin anotación (v0.3, ADR-012): se infiere y verifica por hash
     body: Term
 
 
@@ -371,11 +371,48 @@ def type_(t: Type, paren: bool = False) -> str:
     raise ValueError(t)
 
 
-def fn_decl(d: Def) -> str:
-    return f"fn {d.name} : {type_(d.ttype)} = {expr(d.body)}"
+def fn_decl(d: Def, schema: bool = True) -> str:
+    if d.ttype is None:
+        return f"fn {d.name} = {expr(d.body)}"
+    # ADR-012: en el perfil sin esquema solo las RECURSIVAS mantienen anotación
+    return f"fn {d.name}" + (f" : {type_(d.ttype)}" if schema else "") + f" = {expr(d.body)}"
 
 
-def module(m: Module) -> str:
+def is_recursive(d: Def, m: Module) -> bool:
+    """¿d alcanza a sí misma (directa o mutuamente) a través de las llamadas?"""
+    names = {x.name for x in m.defs}
+    seen, work = set(), [c for c in _calls(d.body) if c in names]
+    while work:
+        n = work.pop()
+        if n == d.name:
+            return True
+        if n in seen:
+            continue
+        seen.add(n)
+        dd = next((x for x in m.defs if x.name == n), None)
+        if dd is not None:
+            work.extend(c for c in _calls(dd.body) if c in names)
+    return False
+
+
+def _calls(t: Term):
+    if isinstance(t, ECall) and isinstance(t.fn, EVar):
+        yield t.fn.name
+    if isinstance(t, ECall):
+        for x in t.args:
+            yield from _calls(x)
+        return
+    for c in (t.items if isinstance(t, (ETuple, EList)) else
+              (t.body,) if isinstance(t, ELambda) else
+              (t.init, t.body) if isinstance(t, ELet) else
+              (t.c, t.t, t.e) if isinstance(t, EIf) else
+              (t.scrut, *[e for _, e in t.cases]) if isinstance(t, EMatch) else
+              (t.l, t.r) if isinstance(t, EBin) else
+              (t.e,) if isinstance(t, EUn) else ()):
+        yield from _calls(c)
+
+
+def module(m: Module, schema: bool = True) -> str:
     parts = [f"#aion {m.lang}", f"@mod {m.name}"]
     if m.ver is not None:
         parts[-1] += f"@{m.ver}"
@@ -397,7 +434,8 @@ def module(m: Module) -> str:
         vs = " | ".join(c + ("(" + ", ".join(type_(a) for a in args) + ")" if args else "") for c, args in td.variants)
         parts.append(f"typ {td.name}{tps} = {vs}")
     for d in m.defs:
-        parts.append(fn_decl(d))
+        needs_schema = schema or d.ttype is None or is_recursive(d, m)
+        parts.append(fn_decl(d, schema=needs_schema))
     return "\n".join(parts) + "\n"
 
 

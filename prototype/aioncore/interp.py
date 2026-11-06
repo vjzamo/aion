@@ -7,7 +7,7 @@ es lógico: evaluadores hijos con presupuesto propio); memoria no medida.
 from . import ast as A
 from . import serial
 from .parser import parse
-from .typesys import CheckError, check_module, I64_MIN, I64_MAX
+from .typesys import CheckError, check_module, check_module_resolve, I64_MIN, I64_MAX
 from .builtins import (IMPLS, BUILTIN_TYPES, BUILTIN_EFFECTS, STD_MODULE, STD_VER, STD_TYPES)
 
 DEFAULT_STEPS = 1_000_000
@@ -116,23 +116,23 @@ class Program:
             raise CheckError("module_name_mismatch", f"@mod {mod.name} != clave {name!r}", name)
         for im in mod.imports:
             self.load(im.mod)
-        def_types = check_module(mod, self)
+        def_types, resolved = check_module_resolve(mod, self)
         store = ModuleStore()
-        store.name, store.ver, store.module = mod.name, mod.ver, mod
+        store.name, store.ver, store.module = mod.name, mod.ver, resolved
         store.caps = frozenset(mod.caps)
         store.def_types = def_types
-        store.def_bodies = {d.name: d.body for d in mod.defs}
+        store.def_bodies = {d.name: d.body for d in resolved.defs}
         store.ctors = {}
-        store.adts = {td.name: len(td.tparams) for td in mod.types}
-        for td in mod.types:
+        store.adts = {td.name: len(td.tparams) for td in resolved.types}
+        for td in resolved.types:
             tp = set(td.tparams)
             from .typesys import _resolve_tp
             for cname, argts in td.variants:
                 store.ctors[cname] = (frozenset(td.tparams),
                                       tuple(_resolve_tp(a, tp) for a in argts),
                                       A.TAdt(td.name, tuple(A.TVar(p) for p in td.tparams)))
-        store.def_hashes = {serial.def_hash(d): d.name for d in mod.defs}
-        store.hash = serial.module_hash(mod)
+        store.def_hashes = {serial.def_hash(d): d.name for d in resolved.defs}
+        store.hash = serial.module_hash(resolved)
         store.is_std = False
         for h, dn in store.def_hashes.items():
             self.defhash_index[h] = (store.name, dn)

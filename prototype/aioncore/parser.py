@@ -176,8 +176,10 @@ class Parser:
         name = self.expect("NAME").val
         if "/" in name or "@" in name:
             raise ParseError(f"nombre de definición inválido: {name!r}")
-        self.expect_op(":")
-        ttype = self.fn_type()
+        ttype = None
+        if self.peek().kind == "OP" and self.peek().val == ":":
+            self.next()
+            ttype = self.fn_type()
         self.expect_op("=")
         body = self.expr()
         return A.Def(name, ttype, body)

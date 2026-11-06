@@ -60,5 +60,11 @@
 - **Justificación (medida)**: en las mismas 21 tareas de E0, tokens cl100k 2632→2466 (**−6,3%**) sin perder verificabilidad; suite 103/103 PASS. Defaults seguros y coherentes con ADR-007 (puro por defecto, sin capacidades por defecto).
 - **Estado**: adoptado 2026-11-06 (sesión 3).
 
+## ADR-012 — Anotaciones opcionales con verificación diferida (T v0.3)
+- **Decisión**: la anotación de esquema en `fn` es OPCIONAL en T. Sin anotación, el typechecker infiere el esquema en orden topológico de dependencias con reglas estrictas: (1) una def sin anotación que participe en un ciclo → `recursive_needs_annotation`; (2) un esquema inferido con variables libres → `polymorphic_needs_annotation` (defs monomórficas en v0.3); (3) la aridad inferida = máximo `$n` usado (un parámetro declarado sin usar se elimina). El **perfil de generación sin esquema** (`A.module(m, schema=False)`) solo elimina la anotación de las defs no recursivas. La verificación cierra por hash: el receptor resuelve y el hash B del S resuelto debe coincidir con el fijado.
+- **Alternativas**: (a) canónico sin anotaciones (rompe parse(print(S))==S; rechazado); (b) defs polimórficas por generalización (nueva semántica mayor; aplazado — requiere decisión de value-restriction); (c) mantener obligatorias (coste fijo medido).
+- **Justificación (medida, E0 v3)**: perfil sin esquema = 0,91× del canónico en 25 tareas (clamp 0,76×; módulos puramente recursivos 1,0×). Combinado con ADR-011, el perfil de generación del grupo main ≈ **0,92× vs Python** — por debajo de paridad, con esquema verificable por hash.
+- **Estado**: adoptado 2026-11-06 (sesión 5). Suite 131/131 PASS. E6 sin cambios (los módulos del fuzz llevan anotación).
+
 ## Decisiones pendientes (→ FASE 5/6)
 Perfiles de presentación (dial de redundancia ADR-006 sin implementar) · sandbox WASM real (ADR-003 pendiente de activar) · telemetría mínima · formato de snapshots · licencias definitivas · ruta semántica fina en errores (hash+nodo).

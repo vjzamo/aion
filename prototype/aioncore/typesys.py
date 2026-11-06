@@ -470,27 +470,132 @@ def build_ctx(mod: A.Module, program) -> Ctx:
     return ctx
 
 
-def check_module(mod: A.Module, program) -> dict:
-    """Comprueba el módulo; devuelve {defname: TFun} resueltos."""
+def _module_callees(mod: A.Module) -> dict:
+    """Mapa nombre → conjunto de nombres de defs del módulo que llama."""
+    from . import ast as AA
+
+    names = {d.name for d in mod.defs}
+    out = {}
+    for d in mod.defs:
+        cs = set()
+        for c in AA._calls(d.body):
+            if c in names:
+                cs.add(c)
+        out[d.name] = cs
+    return out
+
+
+def check_module_resolve(mod: A.Module, program) -> tuple[dict, A.Module]:
+    """Comprueba el módulo y devuelve (tipos resueltos, S resuelto).
+
+    ADR-012: las defs SIN anotación se infieren en orden topológico de
+    dependencias; si una def sin anotación participa en un ciclo (recursión
+    directa o mutua), se exige anotación (recursive_needs_annotation).
+    """
+    from . import ast as AA
+
     ctx = build_ctx(mod, program)
     def_types = {}
+    unann = []
     for d in mod.defs:
-        tf = d.ttype
-        def_types[d.name] = A.TFun(tuple(ctx.resolve_named(p) for p in tf.params),
-                                   ctx.resolve_named(tf.ret), tf.effs)
+        if d.ttype is not None:
+            def_types[d.name] = A.TFun(tuple(ctx.resolve_named(p) for p in d.ttype.params),
+                                       ctx.resolve_named(d.ttype.ret), d.ttype.effs)
+        else:
+            unann.append(d.name)
+    # las anotadas entran en el contexto ANTES de inferir las no anotadas
+    for n, tf in def_types.items():
+        ctx.def_types[n] = tf
+    # regla de recursión: toda def sin anotación en un ciclo → exigir anotación
+    callees = _module_callees(mod)
+    for name in unann:
+        d = next(x for x in mod.defs if x.name == name)
+        if AA.is_recursive(d, mod):
+            raise CheckError("recursive_needs_annotation",
+                             f"{name} es recursiva y no tiene anotación", f"{mod.name}/{name}",
+                             repairs=[f"declara su esquema: fn {name} : (…) -> … &{{…}}"])
+    # orden topológico entre las no anotadas (las dependencias anotadas ya están)
+    order, done = [], set()
+    pending = set(unann)
+
+    def visit(n, stack):
+        if n in done or n not in pending:
+            return
+        if n in stack:
+            raise CheckError("recursive_needs_annotation", f"ciclo en {n}", mod.name)
+        stack.add(n)
+        for c in callees[n]:
+            if c in pending:
+                visit(c, stack)
+        stack.discard(n)
+        done.add(n)
+        order.append(n)
+
+    for n in unann:
+        visit(n, set())
+
+    bodies = {d.name: d.body for d in mod.defs}
+    for name in order:
+        body = bodies[name]
+        s = {}
+        env = Env()
+        # aridad = máximo $n del cuerpo (determinista; el llamador unifica)
+        maxpos = 0
+
+        def scan(t):
+            nonlocal maxpos
+            if isinstance(t, A.EPos):
+                maxpos = max(maxpos, t.n)
+            for k in _walk(t):
+                scan(k)
+
+        def _walk(t):
+            if isinstance(t, A.ECall):
+                return [t.fn, *t.args]
+            if isinstance(t, (A.ETuple, A.EList)):
+                return list(t.items)
+            if isinstance(t, A.ELambda):
+                return [t.body]
+            if isinstance(t, A.ELet):
+                return [t.init, t.body]
+            if isinstance(t, A.EIf):
+                return [t.c, t.t, t.e]
+            if isinstance(t, A.EMatch):
+                return [t.scrut, *[e for _, e in t.cases]]
+            if isinstance(t, A.EBin):
+                return [t.l, t.r]
+            if isinstance(t, A.EUn):
+                return [t.e]
+            return []
+
+        scan(body)
+        env.pos = {i + 1: _fresh() for i in range(maxpos)}
+        bt, be = infer(body, s, env, ctx)
+        tf = A.TFun(tuple(prune(s, env.pos[i + 1]) for i in range(maxpos)), prune(s, bt), frozenset(be))
+        free = free_tvars(tf)
+        if free:
+            # defs monomórficas en v0.3: un esquema abierto exige anotación
+            raise CheckError("polymorphic_needs_annotation",
+                             f"{name} infiere un esquema abierto con variables libres {sorted(free)}",
+                             f"{mod.name}/{name}", repairs=[f"declara su esquema: fn {name} : (…) -> … &{{…}}"])
+        def_types[name] = tf
+        ctx.def_types[name] = tf  # disponible para las siguientes
     # las defs propias entran en el contexto (recursión y llamadas entre hermanas)
     for n, tf in def_types.items():
         ctx.def_types[n] = tf
-    # capacidades estáticas: todo efecto declarado debe estar en @cap (ADR-001)
+    # capacidades estáticas: todo efecto debe estar en @cap (ADR-001)
     used = set()
-    for d in mod.defs:
-        used |= d.ttype.effs
+    for tf in def_types.values():
+        used |= tf.effs
     missing = used - set(mod.caps)
     if missing:
         raise CheckError("missing_capability", "efectos sin capacidad declarada", mod.name,
                          f"{sorted(missing)} ⊄ @cap",
                          [f"añade '{e}' a @cap {{...}}" for e in sorted(missing)])
+    # comprobación de cuerpos anotados (los inferidos ya quedaron comprobados)
     for d in mod.defs:
+        if d.ttype is None:
+            continue
         path = f"{mod.name}/{d.name}"
         s = {}
         env = Env()
@@ -508,4 +613,12 @@ def check_module(mod: A.Module, program) -> dict:
             raise CheckError("effect_unused", f"efectos declarados sin uso: {sorted(unused_e)}",
                              path, f"cuerpo {sorted(be)} vs declarado {sorted(d.ttype.effs)}",
                              [f"declara &{{{', '.join(sorted(be))}}}"])
-    return def_types
+    # S resuelto: todas las defs con su esquema
+    resolved = A.Module(mod.lang, mod.name, mod.ver, mod.imports, mod.caps, mod.meta, mod.types,
+                        tuple(A.Def(d.name, def_types[d.name], d.body) for d in mod.defs))
+    return def_types, resolved
+
+
+def check_module(mod: A.Module, program) -> dict:
+    """Compat: comprueba y devuelve los tipos resueltos."""
+    return check_module_resolve(mod, program)[0]

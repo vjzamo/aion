@@ -50,8 +50,11 @@ def main():
     rows = []
     for aion_name, py_name in PAIRS:
         raw = (AION / aion_name).read_text(encoding="utf-8")
-        canonical = A.module(parse(raw))  # artefacto canónico v0.2 (ADR-011: sin &{} / @cap{} vacíos)
+        m_ast = parse(raw)
+        canonical = A.module(m_ast)  # artefacto canónico v0.2 (ADR-011)
+        lite = A.module(m_ast, schema=False)  # perfil sin esquema (ADR-012)
         a = measure(canonical)
+        a_lite = measure(lite)
         # coste fijo: cabecera (#aion..@use/@cap) antes de la primera definición
         head = canonical.split("\nfn ", 1)[0]
         a["header_tok_cl100k_base"] = len(ENCODERS["cl100k_base"].encode(head))
@@ -66,6 +69,8 @@ def main():
             "aion_bytes_vs_python": round(a["bytes"] / p["bytes"], 3),
             "aion_tokens_cl100k_vs_python": round(a["tokens_cl100k_base"] / p["tokens_cl100k_base"], 3),
             "aion_tokens_o200k_vs_python": round(a["tokens_o200k_base"] / p["tokens_o200k_base"], 3),
+            "lite_tokens_cl100k_vs_python": round(a_lite["tokens_cl100k_base"] / p["tokens_cl100k_base"], 3),
+            "lite_vs_canonical": round(a_lite["tokens_cl100k_base"] / a["tokens_cl100k_base"], 3),
         })
     def tots(rs):
         return {
@@ -73,6 +78,10 @@ def main():
             "tokens_cl100k": {"aion": sum(r["aion"]["tokens_cl100k_base"] for r in rs), "python": sum(r["python"]["tokens_cl100k_base"] for r in rs)},
             "tokens_o200k": {"aion": sum(r["aion"]["tokens_o200k_base"] for r in rs), "python": sum(r["python"]["tokens_o200k_base"] for r in rs)},
         }
+
+    def lite_total(rs):
+        # estimación honesta: tokens del perfil sin esquema = canonical × ratio por tarea
+        return round(sum(r["aion"]["tokens_cl100k_base"] * r["lite_vs_canonical"] for r in rs), 1)
     def with_ratio(t):
         return {k: {**v, "ratio": round(v["aion"] / v["python"], 3)} for k, v in t.items()}
     results = {
@@ -83,7 +92,9 @@ def main():
         "rows": rows,
         "totals_main": with_ratio(tots([r for r in rows if r["group"] == "main"])),
         "totals_s1": with_ratio(tots([r for r in rows if r["group"] == "s1"])),
+        "totals_s2": with_ratio(tots([r for r in rows if r["group"] == "s2"])),
         "totals_all": with_ratio(tots(rows)),
+        "totals_all_lite_cl100k": lite_total(rows),
         "limitations": [
             "artefactos estáticos; no mide generación ni fiabilidad (E1/E2/E3)",
             "25 tareas (4 main + 17 s1 + 4 s2); sin generación por modelos todavía",

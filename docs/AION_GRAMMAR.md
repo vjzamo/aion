@@ -1,6 +1,6 @@
 # AION_GRAMMAR
 
-> **AION-T v0.1 — EBNF implementada** (prototipo `prototype/aioncore/`). Estado: M1 completado 2026-11-06. Esta gramática es la fuente de verdad del prototipo; la semántica normativa completa llega en M2+ (`AION_FORMAL_SEMANTICS.md`).
+> **AION-T v0.3 — EBNF implementada** (prototipo `prototype/aioncore/`). Cambios v0.2: ADR-011 (canónico omite `&{}`/`@cap{}` vacíos). Cambios v0.3: ADR-012 (anotación de `fn` opcional). Fuente de verdad del prototipo; semántica normativa: `AION_FORMAL_SEMANTICS.md`.
 
 ## 1. Objetivos de diseño (de FASE 1)
 
@@ -37,7 +37,7 @@ MetaLit    = [ "-" ] ( INT | FLOAT ) | STR | "true" | "false" | "null"
            | "{" [ STR ":" MetaLit { "," STR ":" MetaLit } ] "}" ;
 TypeDecl   = "typ" NAME [ "<" NAME { "," NAME } ">" ] "=" Variant { "|" Variant } ;
 Variant    = NAME [ "(" Type { "," Type } ")" ] ;
-FnDecl     = "fn" NAME ":" FnType "=" Expr ;
+FnDecl     = "fn" NAME [ ":" FnType ] "=" Expr ;              (* v0.3: anotación opcional (ADR-012) *)
 FnType     = FnSig ;                                          (* ver Type, rama de función *)
 
 Type       = "(" ")"                                          (* unit *)
