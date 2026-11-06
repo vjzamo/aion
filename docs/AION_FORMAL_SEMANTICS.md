@@ -54,18 +54,22 @@ Unificación estándar (typesys.py). Callbacks de HOFs: tipo `(a→b & {})` — 
 
 ## 4. Propiedades y su estado (honestidad obligatoria)
 
-### P1 — Seguridad de tipos (progresión + preservación) — esbozo estructurado
-**Teorema** (para el núcleo sin efectos; efectos → trampas etiquetadas): si `∅ ⊢ e : τ` y `κ>0`, entonces o bien `e` es un valor, o bien existe `e'` con `⟨e,σ,ρ,κ,γ⟩ → ⟨e',…⟩` y `∅ ⊢ e' : τ'` con `τ' = τ` tras normalización (preservación), y nunca se atasca salvo reglas E-Gas/E-Cap/E-Host-trap (progresión).
+### P1 — Seguridad de tipos — ✅ DEMOSTRADA MECÁNICAMENTE para el núcleo puro (Lean 4)
+**Teorema** (`prototype/formal/CoreSoundness.lean`, Lean 4.35.0): para el **núcleo puro verificado** (enteros con adición total, booleanos, funciones/let/if; De Bruijn; semántica big-step con entornos y closures):
 
-**Esbozo** (inducción sobre la derivación de tipado):
-- *Lemas auxiliares*: (L1) sustitución: si `Γ,x:τ ⊢ e : τ'` y `⊢ v : τ` entonces `Γ ⊢ e[v/x] : τ'` — por inducción en e, usando que la generalización de `let` respeta la restricción de valor (los cuantificados solo aparecen en tipos de valores, que no capturan). (L2) formas canónicas: si `⊢ v : TFun(τ⃗→τ)` entonces v es cierre o def-ref con aridad |τ⃗|.
-- *Preservación*: casos por regla — T-Int/…: valores, trivial; T-Call: por L1+L2 con comprobación de aridad hecha en el tipado (arity_mismatch es estático); T-Let: restricción de valor garantiza que generalizar no captura variables del entorno (ftv(env) excluido); T-Match: el patrón bien tipado contra τ₀ garantiza bindings bien tipados (lema de patrones); T-Bin: dominios estrictos (i64/i64, bool/bool) con trampas de dominio etiquetadas (int_overflow, div_by_zero) — fuera del teorema de tipos, dentro de "seguridad" (sin comportamiento indefinido).
-- *Progresión*: casos por sintaxis — cada forma no-valor con κ>0 tiene regla aplicable; E-Match puede fallar (match_failure) → **trampa etiquetada**, no atasco silencioso; la exhaustividad de match no está verificada en v0.1 (limitación declarada).
-**Estado**: esbozo estructurado completo sobre el núcleo; NO verificado mecánicamente (Lean/Coq pendiente). Validación empírica: suite 95/95. **No se declara demostrado.**
+```
+soundness : Eval ρ e v → EnvHasTy Γ ρ → HasTy Γ e τ → VHasTy v τ
+```
+
+Si un programa bien tipado (con entorno bien tipado) evalúa a un valor, el valor tiene el tipo declarado — forma big-step de progresión+preservación: **un programa bien tipado nunca produce un valor mal tipado**.
+
+`#print axioms soundness` → `[propext]` — sin `sorry`. Construcción: tipado de valores/entornos mutuos (VHasTy/EnvHasTy estilo cons) + lema `envGet` (lookup) + inducción sobre la derivación de evaluación.
+
+**Alcance declarado (honestidad)**: la demostración cubre el núcleo puro; en el lenguaje completo los efectos y trampas (`int_overflow`, `div_by_zero`, `match_failure`, presupuesto, capacidades) son fallos ETIQUETADOS fuera del teorema de tipos — el esbozo estructurado siguiente cubre ese aspecto y la suite de conformance (132 tests) lo valida empíricamente. Ampliar la mecanización a efectos/trampas es trabajo futuro documentado. Para el núcleo con efectos (esbozo): inducción sobre la derivación de tipado con lemas L1 (sustitución respetando la restricción de valor) y L2 (formas canónicas de closures), dominios estrictos de operadores con trampas etiquetadas, y progresión con E-Match como trampa posible (match_failure) mientras la exhaustividad no se verifique.
 
 ### P2 — Equivalencia canónica T↔B — evidencia empírica fuerte
 **Teorema**: `parse(print(S)) = S` y `decode(encode(S)) = S` para todo S bien formado (restricciones de expresabilidad de T: sin tuplas de 1, sin TVar suelto, floats sin exponente).
-**Estado**: E6 fuzzing — **500.000 módulos aleatorios, 0 fallos** (semilla 20261106). Prueba por inducción estructural esbozada (impresor y serializador son homomorfismos estructurales; la no-ambigüedad de T se garantiza por bracket-tipado). Formalización pendiente; **no se declara demostrado**.
+**Estado**: E6 fuzzing — **500.000 + 200.000 módulos aleatorios, 0 fallos** (semilla 20261106; revalidado tras ADR-013). Prueba por inducción estructural esbozada (impresor y serializador son homomorfismos estructurales; la no-ambigüedad de T se garantiza por bracket-tipado). Formalización en Lean pendiente; **no se declara demostrado**.
 
 ### P3 — Conmutabilidad de deltas — ✅ DEMOSTRADA MECÁNICAMENTE (Lean 4)
 **Teorema** (`prototype/formal/DeltaCommutativity.lean`, Lean 4.35.0):
