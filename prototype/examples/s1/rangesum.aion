@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/rangesum
+@use std/core@1 (add, fold, range)
+@cap {}
+
+fn rangesum : (i64, i64) -> i64 &{} = fold(range($1, $2), 0, (a, x) -> add(a, x))
+
+@meta {"tests":[{"call":"rangesum","args":[1,5],"expect":10},{"call":"rangesum","args":[5,5],"expect":0}]}

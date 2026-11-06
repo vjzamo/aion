@@ -284,9 +284,14 @@ class Parser:
         l = self.expr_unary()
         while True:
             t = self.peek()
-            if t.kind != "OP" or t.val not in A.PREC or A.PREC[t.val] < minp:
+            op = None
+            if t.kind == "OP" and t.val in A.PREC:
+                op = t.val
+            elif t.kind == "KW" and t.val in ("and", "or"):  # perfil "kw" (ADR-006)
+                op = {"and": "&&", "or": "||"}[t.val]
+            if op is None or A.PREC[op] < minp:
                 return l
-            op = self.next().val
+            self.next()
             r = self.expr_bin(A.PREC[op] + 1)
             l = A.EBin(op, l, r)
 

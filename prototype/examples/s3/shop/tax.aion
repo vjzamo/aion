@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/shop/tax
+@use std/core@1 (add, mul, div)
+@cap {}
+
+fn withTax : (i64) -> i64 &{} = div(add(mul($1, 121), 50), 100)

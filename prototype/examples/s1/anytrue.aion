@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/anytrue
+@use std/core@1 (b_or, fold)
+@cap {}
+
+fn anytrue : ([bool]) -> bool &{} = fold($1, false, (a, x) -> b_or(a, x))
+
+@meta {"tests":[{"call":"anytrue","args":[[false,false]],"expect":false},{"call":"anytrue","args":[[false,true]],"expect":true}]}

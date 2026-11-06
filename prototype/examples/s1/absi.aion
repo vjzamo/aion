@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/absi
+@use std/core@1 (neg)
+@cap {}
+
+fn absi : (i64) -> i64 &{} = if $1 < 0 { neg($1) } else { $1 }
+
+@meta {"tests":[{"call":"absi","args":[-7],"expect":7},{"call":"absi","args":[7],"expect":7}]}

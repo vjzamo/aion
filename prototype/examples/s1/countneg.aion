@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/countneg
+@use std/core@1 (add, fold)
+@cap {}
+
+fn countneg : ([i64]) -> i64 &{} =
+  fold($1, 0, (a, x) -> if x < 0 { add(a, 1) } else { a })
+
+@meta {"tests":[{"call":"countneg","args":[[-1,2,-3]],"expect":2},{"call":"countneg","args":[[1,2]],"expect":0}]}

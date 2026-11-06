@@ -1,0 +1,93 @@
+{
+  "experiment": "E4-parcial-offline",
+  "date": "2026-11-06T18:55:01",
+  "tokenizers": [
+    "cl100k_base",
+    "o200k_base"
+  ],
+  "n_cases": 4,
+  "rows": [
+    {
+      "case": "deep_scalar",
+      "python_diff": {
+        "bytes": 144,
+        "chars": 144,
+        "tok_cl100k_base": 57,
+        "tok_o200k_base": 58
+      },
+      "aion_delta_bytes_raw": 185,
+      "aion_delta_b64": {
+        "bytes": 248,
+        "chars": 248,
+        "tok_cl100k_base": 187,
+        "tok_o200k_base": 166,
+        "raw_bytes": 185
+      },
+      "aion_full_module_B_bytes": 419,
+      "defs_unchanged": 1
+    },
+    {
+      "case": "root_change",
+      "python_diff": {
+        "bytes": 105,
+        "chars": 105,
+        "tok_cl100k_base": 41,
+        "tok_o200k_base": 42
+      },
+      "aion_delta_bytes_raw": 298,
+      "aion_delta_b64": {
+        "bytes": 400,
+        "chars": 400,
+        "tok_cl100k_base": 303,
+        "tok_o200k_base": 260,
+        "raw_bytes": 298
+      },
+      "aion_full_module_B_bytes": 431,
+      "defs_unchanged": 1
+    },
+    {
+      "case": "add_fn",
+      "python_diff": {
+        "bytes": 127,
+        "chars": 127,
+        "tok_cl100k_base": 46,
+        "tok_o200k_base": 46
+      },
+      "aion_delta_bytes_raw": 211,
+      "aion_delta_b64": {
+        "bytes": 284,
+        "chars": 284,
+        "tok_cl100k_base": 217,
+        "tok_o200k_base": 189,
+        "raw_bytes": 211
+      },
+      "aion_full_module_B_bytes": 516,
+      "defs_unchanged": 2
+    },
+    {
+      "case": "remove_fn",
+      "python_diff": {
+        "bytes": 126,
+        "chars": 126,
+        "tok_cl100k_base": 46,
+        "tok_o200k_base": 46
+      },
+      "aion_delta_bytes_raw": 98,
+      "aion_delta_b64": {
+        "bytes": 132,
+        "chars": 132,
+        "tok_cl100k_base": 103,
+        "tok_o200k_base": 83,
+        "raw_bytes": 98
+      },
+      "aion_full_module_B_bytes": 322,
+      "defs_unchanged": 1
+    }
+  ],
+  "limitations": [
+    "sin modelo en el bucle: mide payload de transferencia, no fiabilidad (E4 completo con modelos)",
+    "diff Python con contexto n=3 (estándar de parches); deltas AION en CBOR binario",
+    "los tokens de CBOR binario son un PROXY (el binario viaja como bytes, no como texto de modelo); se registran por completitud"
+  ],
+  "verdict": "MEASURED"
+}

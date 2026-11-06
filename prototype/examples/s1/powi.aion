@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/powi
+@use std/core@1 (mul, sub, eq)
+@cap {}
+
+fn powi : (i64, i64) -> i64 &{} = if eq($2, 0) { 1 } else { mul($1, powi($1, sub($2, 1))) }
+
+@meta {"tests":[{"call":"powi","args":[2,10],"expect":1024},{"call":"powi","args":[5,0],"expect":1}]}

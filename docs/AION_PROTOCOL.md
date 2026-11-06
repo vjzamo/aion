@@ -1,22 +1,22 @@
 # AION_PROTOCOL
 
-> M1 — protocolo D (deltas) y P (capa agentiva) v0.1, implementados en `prototype/aioncore/delta.py` e `interp.py`. Transporte delegado (MCP/A2A/HTTP/ficheros); AION define la **carga útil**.
+> **v0.2** (2026-11-06) — protocolo D (deltas con dos granularidades + firmas) y P (capa agentiva local). Implementación: `prototype/aioncore/delta.py` e `interp.py`. Transporte delegado (MCP/A2A/HTTP/ficheros); AION define la **carga útil**.
 
-## 1. D — deltas semánticos v0.1
-
-Valor serializable (CBOR) con operaciones sobre definiciones referenciadas por hash:
+## 1. D — deltas semánticos v0.2 (dos granularidades + firmas)
 
 ```
 delta := {"op":"add",      "name":N, "to":H₂, "def":def_b}
-       | {"op":"replace",  "name":N, "from":H₁, "to":H₂, "def":def_b}
+       | {"op":"replace",  "name":N, "from":H₁, "to":H₂,
+            ("def":def_b | "edits":[[path, ("t"|«p»|"s"), valor]…])}
        | {"op":"deprecate","name":N, "from":H₁}
 ```
 
-- **Emisión**: `diff_modules(v1, v2)` compara hashes por definición → solo cambia lo que cambió (`defs_unchanged` viaja como 0 bytes).
-- **Recepción verificable**: el receptor aplica y **re-comprueba localmente** (typecheck + tests meta) antes de aceptar; `from` debe coincidir con su estado (anti-desincronización).
-- Evidencia (demo `tools/delta_demo.py`): v1→v2 de ex/arith = 298 bytes de delta vs 431 del módulo completo; `sumsq` conserva hash exacto (no se retransmite).
-- Conmutabilidad sobre defs disjuntas: conjetura P3 (formal-semantics §4).
-- v0.1 cubre defs; metadatos de módulo e importaciones viajan por aparte (declarado).
+- **Granularidad fina (nueva en v0.2)**: si solo cambia parte del cuerpo (y el tipo es igual), el emisor envía un *edit script* con paths mixtos (índices de hijos + claves escalares etiquetadas por tipo, p. ej. `[["v","EInt"]] → 1`). El receptor **reconstruye y verifica contra el hash destino** — si los edits no reconstruyen exactamente H₂, el delta se rechaza (seguridad por contenido, no por fe). Evidencia: cambiar el IVA 121→122 en ex/shop/tax = **1 edit escalar**; cambiar la raíz de `square` = def completa (fallback correcto).
+- **Emisión**: `diff_modules(v1, v2)` compara hashes por definición; `defs_unchanged` viaja como 0 bytes.
+- **Recepción verificable**: typecheck + meta-tests locales antes de aceptar; `from` debe coincidir con el estado del receptor.
+- **Conmutabilidad (P3)**: una op por nombre ⇒ cualquier orden produce el mismo módulo — argumento inductivo + test de permutaciones (ver `AION_FORMAL_SEMANTICS.md` §P3).
+- **Firmas ed25519** (dependencia opcional `cryptography`): `sign(payload, priv) → {alg, payload, sig}` sobre el CBOR canónico del payload; `verify(signed, pub)`. Testeado: verificar OK; payload manipulado → rechazo. Integra el requisito de integridad de cadena de suministro (prompt §9).
+- v0.2 cubre defs; metadatos de módulo e importaciones viajan por aparte (declarado).
 
 ## 2. P — capa agentiva v0.1 (local)
 

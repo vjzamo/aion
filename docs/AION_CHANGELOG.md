@@ -1,5 +1,24 @@
 # AION_CHANGELOG
 
+## 2026-11-06 — Sesión 3 — ciclo 2 offline (suites, perfiles, D v0.2, S3, P1/P3)
+### Añadido
+- **Suite S1 ampliada**: 17 tareas nuevas de funciones puras (absi, max2/min2, clamp, gcd, fib, powi, sumlist, revl, counttrue, anytrue, sumevens, rangesum, cat3, dup, axpy, countneg) con referencias Python y metas → conformance descubierta automáticamente.
+- **Sistema multi-módulo S3 `ex/shop`** (6 módulos + std/core): ADTs cross-módulo, imports encadenados, checkout con metas; tests de carga recursiva y de estabilidad de hashes entre módulos.
+- **Perfiles de presentación (ADR-006) v0**: `ast.transcode` con perfiles `c`/`kw`/`r`; alias léxicos `and`/`or`; testeado que los 3 perfiles parsean a la misma S en toda la suite.
+- **D v0.2**: diff de subárboles con paths mixtos (índices + escalares etiquetados por tipo), reconstrucción verificada por hash del receptor, fallback correcto a def completa; test de conmutabilidad por permutaciones (P3); **firmas ed25519** de payloads (verify/tamper).
+- **E0 ampliado a 21 tareas**: total 1,42× tokens cl100k (S1 1,68×; main 1,08×; agents 0,83×) — hallazgo de estructura fija registrado; consecuencia: dial de redundancia y amortización de canonicidad suben a prioridad FASE 6.
+- **E4-parcial offline** (`experiments/E4_offline/`): payload de parche Python-diff vs AION-D en 4 casos — Python gana 3/4 en módulos pequeños con receptor templado (overhead de hashes); AION gana en bytes crudos al eliminar. Implicaciones de diseño (hashes truncados, delta binario sin b64) registradas.
+- **Herramientas**: `tools/emit_grammar.py` (Lark EBNF para decodificación restringida), `delta_demo.py` con casos A (raíz) y B (profundo, 1 edit escalar, ratio 0,44).
+- **Formalización**: P1 (progresión+preservación) con esbozo estructurado completo (lemas L1/L2, casos por regla, trampas etiquetadas); P3 con argumento inductivo + evidencia de tests; todo etiquetado honestamente como no-demostrado mecánicamente.
+
+### Corregido
+- Importación de nombres de TIPO ADT entre módulos (build_ctx).
+- `factor` en pricing con tipo erróneo (llamada con Item); expectativa de checkout 503 (aritmética con factor 2).
+- Diff de subárboles: guardia de tipo entre nodos, claves escalares etiquetadas, comparación de op (k[0]).
+
+### Estado
+Suite **95/95 PASS** · E6 500k PASS · E0 medido en 21 tareas (negativo en tokens, registrado). Bloqueante intacto: acceso a modelos para E1–E5 (decisión G1).
+
 ## 2026-11-06 — Sesión 2 — M0–M3 completados, M4 parcial
 ### Añadido
 - **Prototipo `prototype/aion-core` v0.1** (Python): CBOR canónico (RFC 8949, floats f64 estrictos), AST S + impresor canónico T, lexer/parser (descenso recursivo, retroceso ≤1), typechecker HM con efectos≡capacidades e igualdad estricta de efectos, intérprete con gas y gates de capacidad, serialización B + SHA-256 de definiciones/módulos, motor de deltas D (diff/apply/verificación), capa agentiva P local (`agent_eval` con presupuesto), registro minteado por tooling (`mint_registry.py` → `registry.json`).

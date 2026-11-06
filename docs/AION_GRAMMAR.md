@@ -94,6 +94,12 @@ fn sumsq : (i64) -> i64 &{} =
   fold(range(1, add($1, 1)), 0, (acc, i) -> add(acc, square(i)))
 ```
 
-## 6. Test-vectors y conformance
+## 6. Perfiles, alias y herramientas
 
-Suite: `prototype/tests/test_conformance.py` (30 tests, verde 2026-11-06). Fuzzing E6: `prototype/tests/fuzz_e6.py` → `experiments/E6/results.json`.
+- **Alias del perfil `kw`** (ADR-006): `and` ≡ `&&`, `or` ≡ `||` (solo en expresiones; el canónico imprime sigilos).
+- **Perfiles de presentación**: `ast.transcode(text, profile)` — `c` (canónico), `kw` (operadores verbales), `r` (espaciado). Todos parsean a la misma S (testeado).
+- **Gramática para decodificación restringida**: `tools/emit_grammar.py` → Lark EBNF (`aion_t_v01.lark`) como referencia para E1 (llguidance/Outlines/XGrammar).
+
+## 7. Test-vectors y conformance
+
+Suite: `prototype/tests/` — **95 tests, verde 2026-11-06** (round-trips, perfiles, ejemplos+S1+S3 multi-módulo, capacidades, pins, deltas v0.2 con edits+firmas, conmutabilidad). Fuzzing E6: `tests/fuzz_e6.py` → `experiments/E6/results.json` (500k PASS).

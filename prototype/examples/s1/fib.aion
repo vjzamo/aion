@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fib
+@use std/core@1 (add, sub)
+@cap {}
+
+fn fib : (i64) -> i64 &{} = if $1 < 2 { $1 } else { add(fib(sub($1, 1)), fib(sub($1, 2))) }
+
+@meta {"tests":[{"call":"fib","args":[10],"expect":55},{"call":"fib","args":[0],"expect":0},{"call":"fib","args":[1],"expect":1}]}

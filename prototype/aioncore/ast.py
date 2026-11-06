@@ -403,3 +403,26 @@ def _meta_lit(v) -> str:
     import json
 
     return json.dumps(v, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def transcode(text: str, profile: str) -> str:
+    """ADR-006 — perfiles de presentación v0: re-serialización a nivel de TOKEN
+    que parsea a la MISMA S. 'c' = canónico (identidad); 'kw' = operadores
+    verbales (and/or), preservando separadores; 'r' = formato espaciado para
+    lectura. El dial fino de redundancia (perfiles por modelo) queda para FASE 6."""
+    from .lexer import tokenize
+
+    if profile == "c":
+        return text
+    if profile == "r":
+        return " ".join(t.raw for t in tokenize(text)[:-1]) + "\n"
+    out, prev_end = [], 0
+    for t in tokenize(text)[:-1]:
+        out.append(text[prev_end:t.pos])  # separadores originales
+        if t.kind == "OP" and t.val in ("&&", "||"):
+            out.append("and" if t.val == "&&" else "or")
+        else:
+            out.append(t.raw)
+        prev_end = t.pos + len(t.raw)
+    out.append(text[prev_end:])
+    return "".join(out)

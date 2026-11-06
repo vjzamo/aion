@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/counttrue
+@use std/core@1 (add, fold)
+@cap {}
+
+fn counttrue : ([bool]) -> i64 &{} =
+  fold($1, 0, (a, x) -> if x { add(a, 1) } else { a })
+
+@meta {"tests":[{"call":"counttrue","args":[[true,false,true,true]],"expect":3},{"call":"counttrue","args":[[false]],"expect":0}]}

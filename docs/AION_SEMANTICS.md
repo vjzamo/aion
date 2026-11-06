@@ -36,6 +36,15 @@ Hashes: `def_hash = SHA-256(CBOR([tipo_b, término_b]))` — **excluye nombre** 
 
 Teorema objetivo (P2): `parse(print(S)) = S` y `decode(encode(S)) = S`. Evidencia actual: E6 fuzzing — **100.000 módulos aleatorios, 0 fallos** (semilla 20261106; PASS; ver `experiments/E6/results.json`). Prueba formal: esbozo, pendiente (honestidad: no declarada demostrada).
 
-## 4. Restricciones v0.1 declaradas (no silenciosas)
+## 4. Perfiles de presentación (ADR-006) — implementados v0
+
+`ast.transcode(text, profile)`: re-serialización a nivel de TOKEN que parsea a la MISMA S. Perfiles v0:
+- **`c`** — canónico (identidad; el que fija hashes y conformance).
+- **`kw`** — operadores verbales (`&&`→`and`, `||`→`or`), separadores originales preservados.
+- **`r`** — formato espaciado para lectura (humano/modelos verbosos).
+
+Testeado: los 3 perfiles parsean a la misma S en las 21+5 tareas de la suite. El dial fino por modelo (elegir perfil según tokenizador del consumidor) queda para FASE 6 — ahora medible con la infraestructura lista.
+
+## 5. Restricciones v0.1 declaradas (no silenciosas)
 
 Sin registros por filas · sin tipos dependientes/SMT · defs monomórficas con anotación completa obligatoria · HOFs de stdlib exigen callbacks puros · fns no primeras-clases (vía hash sí) · sin tuplas de 1 · floats sin exponente en T · delegación agentiva local (arg tipo [i64], retorno i64).

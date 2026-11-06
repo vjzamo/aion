@@ -1,0 +1,16 @@
+#aion 1
+@mod ex/shop/main
+@use std/core@1 (add)
+@use ex/shop/base@1 (Item, Widget, Gadget)
+@use ex/shop/pricing@1 (price)
+@use ex/shop/cart@1 (cartTotal)
+@use ex/shop/tax@1 (withTax)
+@use ex/shop/inventory@1 (bumpIds)
+@cap {}
+
+fn checkout : (Item, Item) -> i64 &{} =
+  let total = cartTotal([$1, $2]) in withTax(total)
+
+@meta {"tests":[
+  {"call":"checkout","args":[{"$c":["Widget",[1,50]]},{"$c":["Gadget",[7]]}],"expect":503}
+]}

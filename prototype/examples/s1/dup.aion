@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/dup
+@use std/core@1 (cat, fold, range)
+@cap {}
+
+fn dup : (str, i64) -> str &{} =
+  let s = $1 in fold(range(0, $2), "", (a, x) -> cat(a, s))
+
+@meta {"tests":[{"call":"dup","args":["ab",3],"expect":"ababab"},{"call":"dup","args":["x",0],"expect":""}]}

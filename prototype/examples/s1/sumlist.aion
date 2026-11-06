@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/sumlist
+@use std/core@1 (add, fold)
+@cap {}
+
+fn sumlist : ([i64]) -> i64 &{} = fold($1, 0, (a, x) -> add(a, x))
+
+@meta {"tests":[{"call":"sumlist","args":[[1,2,3,4,5]],"expect":15},{"call":"sumlist","args":[[]],"expect":0}]}

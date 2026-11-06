@@ -8,7 +8,7 @@
 | **M1** | 2 Arquitectura | EBNF completa T v0.1, esquema CBOR B v0.1, D/P v0.1, ADRs 002a/008/009/010 | docs AION_GRAMMAR/SEMANTICS/PROTOCOL con la implementación como fuente | ✅ 2026-11-06 |
 | **M2** | 3 Formalización | Semántica operacional + reglas de tipado; propiedades P1–P5 enunciadas | `AION_FORMAL_SEMANTICS.md`; P2 con evidencia E6; **pruebas formales P1/P3 pendientes** (declarado) | ✅ parcial (con honor) |
 | **M3** | 4 Prototipo | Python: parser→S→typechecker→B→intérprete→deltas→agentes; 5 ejemplos; conformance | **30/30 tests verde**; 5 programas ejecutan con metas correctas; E6 500k PASS | ✅ 2026-11-06 |
-| **M4** | 5 Validación | E0 parcial ✅ (línea base estática) · E6 ✅ · E1–E5 pendientes | acceso a modelos; decisión G1 con datos | 🟡 parcial — bloqueado por acceso a modelos |
+| **M4** | 5 Validación | E0 ✅ (21 tareas) · E4-parcial offline ✅ · E6 ✅ (500k) · E1–E3/E5 pendientes | acceso a modelos; decisión G1 con datos | 🟡 parcial — bloqueado por acceso a modelos |
 | **M5** | 6 Optimización | e-graphs + validación de traducción; bench computacional; perfiles ADR-006 | mejoras sin violar equivalencia | ⬜ |
 | **M6** | 7 Ecosistema | stdlib ampliada, registro, perfiles MCP/A2A, sandbox WASM, contratos por def | 2 pipelines externos solo con spec+conformance | ⬜ |
 | **M7** | 8 Estandarización | spec pública, REPs, licencias, conformance certificable | reimplenación por terceros | ⬜ |

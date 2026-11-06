@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/shop/inventory
+@use std/core@1 (add, map)
+@use ex/shop/base@1 (Item, Gadget, itemId)
+@cap {}
+
+fn bumpIds : ([Item]) -> [Item] &{} = map($1, (it) -> Gadget(add(itemId(it), 1000)))

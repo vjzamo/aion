@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/revl
+@use std/core@1 (concat, fold)
+@cap {}
+
+fn revl : ([i64]) -> [i64] &{} = fold($1, [], (a, x) -> concat([x], a))
+
+@meta {"tests":[{"call":"revl","args":[[1,2,3]],"expect":[3,2,1]},{"call":"revl","args":[[]],"expect":[]}]}

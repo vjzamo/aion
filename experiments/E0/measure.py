@@ -22,6 +22,11 @@ PAIRS = [
     ("ex_collections.aion", "lists_ref.py"),
     ("ex_agents.aion", "agents.py"),
 ]
+# S1 ampliada: examples/s1/<t>.aion ↔ python_refs/s1/<t>.py
+S1_DIR_AION = ROOT / "prototype" / "examples" / "s1"
+S1_DIR_PY = REFS / "s1"
+S1_PAIRS = [(f"s1/{p.stem}.aion", f"{p.stem}.py") for p in sorted(S1_DIR_AION.glob("*.aion"))]
+PAIRS += S1_PAIRS
 
 ENCODERS = {name: tiktoken.get_encoding(name) for name in ("cl100k_base", "o200k_base")}
 
@@ -38,35 +43,37 @@ def main():
     rows = []
     for aion_name, py_name in PAIRS:
         a = measure((AION / aion_name).read_text(encoding="utf-8"))
-        p = measure((REFS / py_name).read_text(encoding="utf-8"))
+        py_path = (S1_DIR_PY / py_name) if aion_name.startswith("s1/") else (REFS / py_name)
+        p = measure(py_path.read_text(encoding="utf-8"))
         rows.append({
             "task": aion_name.replace(".aion", "").replace("ex_", ""),
+            "group": "main" if not aion_name.startswith("s1/") else "s1",
             "aion": a,
             "python": p,
             "aion_bytes_vs_python": round(a["bytes"] / p["bytes"], 3),
             "aion_tokens_cl100k_vs_python": round(a["tokens_cl100k_base"] / p["tokens_cl100k_base"], 3),
             "aion_tokens_o200k_vs_python": round(a["tokens_o200k_base"] / p["tokens_o200k_base"], 3),
         })
-    tot_a_b = sum(r["aion"]["bytes"] for r in rows)
-    tot_p_b = sum(r["python"]["bytes"] for r in rows)
-    tot_a_cl = sum(r["aion"]["tokens_cl100k_base"] for r in rows)
-    tot_p_cl = sum(r["python"]["tokens_cl100k_base"] for r in rows)
-    tot_a_o2 = sum(r["aion"]["tokens_o200k_base"] for r in rows)
-    tot_p_o2 = sum(r["python"]["tokens_o200k_base"] for r in rows)
+    def tots(rs):
+        return {
+            "bytes": {"aion": sum(r["aion"]["bytes"] for r in rs), "python": sum(r["python"]["bytes"] for r in rs)},
+            "tokens_cl100k": {"aion": sum(r["aion"]["tokens_cl100k_base"] for r in rs), "python": sum(r["python"]["tokens_cl100k_base"] for r in rs)},
+            "tokens_o200k": {"aion": sum(r["aion"]["tokens_o200k_base"] for r in rs), "python": sum(r["python"]["tokens_o200k_base"] for r in rs)},
+        }
+    def with_ratio(t):
+        return {k: {**v, "ratio": round(v["aion"] / v["python"], 3)} for k, v in t.items()}
     results = {
         "experiment": "E0-parcial",
         "date": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "tokenizers": list(ENCODERS),
         "n_tasks": len(rows),
         "rows": rows,
-        "totals": {
-            "bytes": {"aion": tot_a_b, "python": tot_p_b, "ratio": round(tot_a_b / tot_p_b, 3)},
-            "tokens_cl100k": {"aion": tot_a_cl, "python": tot_p_cl, "ratio": round(tot_a_cl / tot_p_cl, 3)},
-            "tokens_o200k": {"aion": tot_a_o2, "python": tot_p_o2, "ratio": round(tot_a_o2 / tot_p_o2, 3)},
-        },
+        "totals_main": with_ratio(tots([r for r in rows if r["group"] == "main"])),
+        "totals_s1": with_ratio(tots([r for r in rows if r["group"] == "s1"])),
+        "totals_all": with_ratio(tots(rows)),
         "limitations": [
             "artefactos estáticos escritos a mano; no mide generación ni fiabilidad (E1/E2/E3)",
-            "4 tareas pequeñas (suite S1-like); sin S2/S3 multi-módulo todavía",
+            "21 tareas pequeñas (4 main + 17 s1); sin generación por modelos todavía",
             "los tests/meta de AION están incluidos en su conteo; los asserts de Python también",
             "solo tokenizadores OpenAI en esta corrida parcial",
         ],
@@ -74,9 +81,11 @@ def main():
     }
     out = Path(__file__).parent / "results.json"
     out.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps(results["totals"], indent=2))
+    print(json.dumps(results["totals_all"], indent=2))
+    print("main:", json.dumps(results["totals_main"]["tokens_cl100k"]))
+    print("s1:  ", json.dumps(results["totals_s1"]["tokens_cl100k"]))
     for r in rows:
-        print(f"{r['task']:12s} bytes {r['aion_bytes_vs_python']:>6}  tok(cl) {r['aion_tokens_cl100k_vs_python']:>6}  tok(o2k) {r['aion_tokens_o200k_vs_python']:>6}")
+        print(f"{r['task']:16s} bytes {r['aion_bytes_vs_python']:>6}  tok(cl) {r['aion_tokens_cl100k_vs_python']:>6}  tok(o2k) {r['aion_tokens_o200k_vs_python']:>6}")
 
 
 if __name__ == "__main__":

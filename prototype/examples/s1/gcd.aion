@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/gcd
+@use std/core@1 (rem, eq)
+@cap {}
+
+fn gcd : (i64, i64) -> i64 &{} = if eq($2, 0) { $1 } else { gcd($2, rem($1, $2)) }
+
+@meta {"tests":[{"call":"gcd","args":[48,18],"expect":6},{"call":"gcd","args":[17,5],"expect":1}]}

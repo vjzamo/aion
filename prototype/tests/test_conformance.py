@@ -19,6 +19,17 @@ def src(name: str) -> str:
 
 
 EXAMPLES = ["ex_arith.aion", "ex_arith_v2.aion", "ex_adts.aion", "ex_collections.aion", "ex_agents.aion"]
+S1 = sorted(str(p.relative_to(EX)) for p in (EX / "s1").glob("*.aion"))
+ALL = EXAMPLES + S1
+
+
+def src_rel(rel: str) -> str:
+    return (EX / rel).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("name", S1)
+def test_s1_task_parses_typechecks_and_meta_passes(name):
+    assert run_meta_tests(src_rel(name)) >= 2
 
 
 def j2v(j):
@@ -67,11 +78,26 @@ def test_roundtrip_B(name):
     assert serial.roundtrip_check(m)
 
 
+@pytest.mark.parametrize("name", S1)
+def test_roundtrip_B_s1(name):
+    assert serial.roundtrip_check(parse(src_rel(name)))
+
+
 @pytest.mark.parametrize("name", EXAMPLES)
 def test_roundtrip_T(name):
     m1 = parse(src(name))
     m2 = parse(A.module(m1))
     assert m1 == m2
+
+
+@pytest.mark.parametrize("name", ALL)
+def test_profiles_roundtrip(name):
+    """ADR-006: los perfiles 'kw' y 'r' re-serializan a la misma S."""
+    m = parse(src_rel(name))
+    base = A.module(m)
+    for prof in ("c", "kw", "r"):
+        t = base if prof == "c" else A.transcode(base, prof)
+        assert parse(t) == m, f"perfil {prof} rompió {name}"
 
 
 def test_module_B_is_deterministic():

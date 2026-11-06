@@ -443,8 +443,10 @@ def build_ctx(mod: A.Module, program) -> Ctx:
             elif n in store.ctors:
                 qv, argts, ret = store.ctors[n]
                 ctx.ctors[n] = (qv, argts, ret)
+            elif n in store.adts:
+                ctx.adts[n] = store.adts[n]  # nombre de TIPO ADT importado
             else:
-                avail = sorted(set(store.def_types) | set(store.ctors))
+                avail = sorted(set(store.def_types) | set(store.ctors) | set(store.adts))
                 raise CheckError("unknown_import_name", f"{im.mod} no exporta {n!r}", mod.name, repairs=[
                     f"nombres disponibles: {avail[:12]}"])
         for adt, ar in store.adts.items():

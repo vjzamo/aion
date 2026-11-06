@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/shop/pricing
+@use std/core@1 (mul)
+@use ex/shop/base@1 (Item, Widget, Gadget, itemId, basePrice)
+@cap {}
+
+fn factor : (Item) -> i64 &{} = 2
+
+fn price : (Item) -> i64 &{} = mul(factor($1), basePrice($1))

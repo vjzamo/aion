@@ -1,0 +1,18 @@
+#aion 1
+@mod ex/shop/base
+@use std/core@1 (add, mul)
+@cap {}
+
+typ Item = Widget(i64, i64) | Gadget(i64)
+
+fn itemId : (Item) -> i64 &{} =
+  match $1 {
+    case Widget(id, w) -> id,
+    case Gadget(id) -> id
+  }
+
+fn basePrice : (Item) -> i64 &{} =
+  match $1 {
+    case Widget(id, w) -> add(mul(w, 2), id),
+    case Gadget(id) -> add(id, 100)
+  }

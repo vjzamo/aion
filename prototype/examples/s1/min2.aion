@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/min2
+@cap {}
+
+fn min2 : (i64, i64) -> i64 &{} = if $2 < $1 { $2 } else { $1 }
+
+@meta {"tests":[{"call":"min2","args":[3,9],"expect":3},{"call":"min2","args":[9,3],"expect":3}]}

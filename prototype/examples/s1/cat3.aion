@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/cat3
+@use std/core@1 (cat)
+@cap {}
+
+fn cat3 : (str, str, str) -> str &{} = cat(cat($1, $2), $3)
+
+@meta {"tests":[{"call":"cat3","args":["a","b","c"],"expect":"abc"},{"call":"cat3","args":["","","x"],"expect":"x"}]}

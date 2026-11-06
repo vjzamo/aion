@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/shop/cart
+@use std/core@1 (add, fold)
+@use ex/shop/base@1 (Item, Widget, Gadget)
+@use ex/shop/pricing@1 (price)
+@cap {}
+
+fn cartTotal : ([Item]) -> i64 &{} = fold($1, 0, (a, it) -> add(a, price(it)))

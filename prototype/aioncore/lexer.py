@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import re
 
 KEYWORDS = {"fn", "typ", "let", "in", "if", "then", "else", "match", "case", "true", "false"}
+KW_ALIASES = {"and": "&&", "or": "||"}  # perfil "kw" (ADR-006): mismos op, otra grafía
 
 _OPS = ["->", "&&", "||", "==", "!=", "<=", ">=", "<", ">", "+", "-", "*", "/", "&", "|", "=", ",", ":", "(", ")", "[", "]", "{", "}"]
 
@@ -30,6 +31,7 @@ class Tok:
     kind: str  # HEADER INT FLOAT STR NAME AT HASHREF POSREF DEDUP OP KW EOF
     val: object
     pos: int
+    raw: str = ""
 
 
 class LexError(Exception):
@@ -45,21 +47,21 @@ def tokenize(src: str) -> list[Tok]:
         kind, text = m.lastgroup, m.group()
         if kind != "WS":
             if kind == "INT":
-                toks.append(Tok("INT", int(text), i))
+                toks.append(Tok("INT", int(text), i, text))
             elif kind == "FLOAT":
-                toks.append(Tok("FLOAT", float(text), i))
+                toks.append(Tok("FLOAT", float(text), i, text))
             elif kind == "STR":
                 raw = text[1:-1]
                 val = _UNESCAPE.sub(lambda m: {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}[m.group(1)], raw)
-                toks.append(Tok("STR", val, i))
+                toks.append(Tok("STR", val, i, text))
             elif kind == "NAME" and text in KEYWORDS:
-                toks.append(Tok("KW", text, i))
+                toks.append(Tok("KW", text, i, text))
             elif kind == "AT":
-                toks.append(Tok("AT", text[1:], i))
+                toks.append(Tok("AT", text[1:], i, text))
             elif kind == "HEADER":
-                toks.append(Tok("HEADER", "aion", i))
+                toks.append(Tok("HEADER", "aion", i, text))
             else:
-                toks.append(Tok(kind, text, i))
+                toks.append(Tok(kind, text, i, text))
         i = m.end()
-    toks.append(Tok("EOF", None, n))
+    toks.append(Tok("EOF", None, n, ""))
     return toks
