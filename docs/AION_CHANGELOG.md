@@ -1,5 +1,16 @@
 # AION_CHANGELOG
 
+## 2026-11-06 — Sesión 8 — ciclo 7: P1 soundness demostrada en Lean — FASE 3 COMPLETA
+### Añadido
+- **P1 DEMOSTRADA MECÁNICAMENTE**: `prototype/formal/CoreSoundness.lean` (Lean 4.35.0) — soundness big-step del núcleo puro (enteros/bools/funciones/let/if; De Bruijn; closures; EnvHasTy/VHasTy mutuas estilo cons; lema envGet por inducción en el índice). `#print axioms soundness` = **[propext]**, sin `sorry`. Alcance declarado: núcleo puro; efectos/trampas siguen cubiertos por esbozo + conformance (documentado).
+- **FASE 3 (M2) COMPLETA**: P1 ✅ mecánica (núcleo puro) · P2 ✅ evidencia E6 700k · P3 ✅ mecánica · P4/P5 ✅ argumentadas con alcance declarado.
+
+### Corregido
+- 10 iteraciones de compilación: List.get?→getElem? notación, docstrings antes de `mutual`, aridades de patrones en familias indexadas, binder alignment del caso app, VHasTy.vclo con dominio empujado (HasTy (a::Γ) b r).
+
+### Estado
+Suite **132+1skip**. FASE 1–4 ✅, FASE 3 ✅ completa, FASE 5 🟡 (E1–E5 con modelos = único bloqueante), FASES 6–9 según gates.
+
 ## 2026-11-06 — Sesión 7 — ciclo 6: E0 multi-fabricante + P3 demostrada en Lean
 ### Añadido
 - **E0 v5 multi-fabricante (prompt §4)**: 5 tokenizadores REALES — cl100k/o200k (tiktoken) + Qwen2.5-7B, DeepSeek-V3, Phi-3-mini (ficheros públicos tokenizer.json vía lib `tokenizers`). **Hallazgo nuevo**: el ratio AION/Python es estable entre fabricantes (1,328–1,370) → independencia de tokenizador del diseño confirmada empíricamente. ATU: 147,5 vs 109,0. Ficheros de tokenizadores en `experiments/E0/tokenizers/`.
