@@ -11,21 +11,23 @@
 - El fuzzing encontró y permitió corregir 6 clases reales de fallo de canonicidad antes del PASS — registro en CHANGELOG.
 - Estado formal: evidencia empírica; la prueba matemática sigue pendiente (P2 en `AION_FORMAL_SEMANTICS.md`).
 
-### E0 (parcial, ampliado v2) — línea base estática AION-T vs Python — ⚠️ negativo en micro-tareas; amortización confirmada
-- Script: `experiments/E0/measure.py` · crudo: `experiments/E0/results.json` · tokenizadores: cl100k_base, o200k_base (tiktoken)
-- **25 tareas** (4 main + 17 S1 + 4 S2 medianas). AION medido sobre el **artefacto canónico impreso v0.2** (ADR-011).
+### E0 (v5, multi-fabricante) — línea base estática AION-T vs Python — ⚠️ negativo en micro-tareas; amortización confirmada; ratio INDEPENDIENTE del tokenizador
+- Script: `experiments/E0/measure.py` · crudo: `experiments/E0/results.json` · **5 tokenizadores reales**: cl100k_base, o200k_base (tiktoken) + Qwen2.5-7B, DeepSeek-V3, Phi-3-mini (ficheros tokenizer.json públicos, lib `tokenizers`)
+- **25 tareas** (4 main + 17 S1 + 4 S2). AION sobre el artefacto canónico v0.2 (ADR-011).
 
-| Grupo | tokens cl100k (AION/Python) | Lectura |
-|---|---|---|
-| main (4, con primitivas agentivas) | **1,011×** | casi paridad con Python |
-| S1 (17 micro-tareas puras) | **1,576×** | estructura fija domina |
-| S2 (4 utilidades medianas) | **1,27–1,46×** (roman 1,27×) | **amortización confirmada** |
-| Total 25 | **1,344×** | mejora desde 1,42× pre-ADR-011 |
+| Tokenizador | ratio total (AION/Python) |
+|---|---|
+| cl100k_base | 1,344 |
+| o200k_base | 1,370 |
+| Qwen2.5-7B | 1,369 |
+| DeepSeek-V3 | 1,359 |
+| Phi-3-mini | 1,328 |
+| **ATU** (media §4) | 147,5 vs 109,0 tokens |
 
-**Hallazgos**:
-1. **ADR-011 medido**: en las mismas 21 tareas del ciclo anterior, tokens 2632→2466 (**−6,3%**) solo omitiendo `&{}`/`@cap{}` vacíos; main pasa de 1,082× a **1,011×**.
-2. **Participación de la cabecera** (coste fijo): 62% de los tokens en S1 · 46% en main · 34% en S2 → el ratio mejora monótonamente con el tamaño del módulo. **Consecuencia de uso**: los micro-módulos no son el régimen objetivo de AION; los módulos medianos/grandes sí (se documenta como guía, no como excusa).
-3. H1 sigue fallando en estático; la hipótesis de valor permanece en H3 (relevos/deltas) — pendiente de modelos (E1–E5). G1.1 no se superaría hoy; G1.3 decide.
+**Hallazgos acumulados**:
+1. **Independencia de tokenizador del ratio (nuevo, §4)**: el ratio AION/Python se mantiene en 1,33–1,37 en los 5 tokenizadores de fabricantes distintos — el diseño NO favorece a un fabricante; el diferencial de coste es estructural (cabecera+esquemas), no de tokenización.
+2. **Amortización** (62% cabecera en S1 → 34% en S2; main 1,011×; roman 1,27×) y **ADR-011/012** (−6,3% y −9% adicionales con perfiles) — ver sesiones 4-5.
+3. H1 falla en estático; la hipótesis de valor permanece en H3 (relevos/deltas) — pendiente de modelos (E1–E5). G1.1 no se superaría hoy; G1.3 decide.
 
 ### E4 (parcial, offline) — transferencia en modificación incremental — ⚠️ Python gana a escala pequeña
 - Script: `experiments/E4_offline/run.py` · crudo: `experiments/E4_offline/results.json` · sin modelo en el bucle (solo payload)

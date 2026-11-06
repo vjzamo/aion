@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 import tiktoken
+from tokenizers import Tokenizer as HFTokenizer
 
 ROOT = Path(__file__).parents[2]
 AION = ROOT / "prototype" / "examples"
@@ -30,7 +31,29 @@ S2_DIR_PY = REFS / "s2"
 PAIRS += [(f"s1/{p.stem}.aion", f"{p.stem}.py") for p in sorted(S1_DIR_AION.glob("*.aion"))]
 PAIRS += [(f"s2/{p.stem}.aion", f"{p.stem}.py") for p in sorted(S2_DIR_AION.glob("*.aion"))]
 
+
+class _HF:
+    """Adaptador tokenizers (HF) a la interfaz .encode(text) → nº tokens."""
+
+    def __init__(self, path: Path):
+        self.t = HFTokenizer.from_file(str(path))
+
+    def encode(self, text: str) -> list:
+        return self.t.encode(text, add_special_tokens=False).ids
+
+
+TOK_DIR = Path(__file__).parent / "tokenizers"
+HF_NAMES = ["Qwen2.5-7B", "DeepSeek-V3", "Phi-3-mini"]
+HF_FILES = {
+    "Qwen2.5-7B": "Qwen_Qwen2.5-7B-Instruct.json",
+    "DeepSeek-V3": "deepseek-ai_DeepSeek-V3.json",
+    "Phi-3-mini": "microsoft_Phi-3-mini-4k-instruct.json",
+}
 ENCODERS = {name: tiktoken.get_encoding(name) for name in ("cl100k_base", "o200k_base")}
+for n in HF_NAMES:
+    p = TOK_DIR / HF_FILES[n]
+    if p.exists():
+        ENCODERS[n] = _HF(p)
 
 
 def measure(text: str) -> dict:
@@ -84,6 +107,12 @@ def main():
         return round(sum(r["aion"]["tokens_cl100k_base"] * r["lite_vs_canonical"] for r in rs), 1)
     def with_ratio(t):
         return {k: {**v, "ratio": round(v["aion"] / v["python"], 3)} for k, v in t.items()}
+
+    def atu(rs, field):
+        """ATU (prompt §4): media sobre TODOS los tokenizadores de referencia + peor caso."""
+        vals = [round(sum(r[field][f"tokens_{n}"] for n in ENCODERS) / len(ENCODERS), 1) for r in rs]
+        worst = [max(r[field][f"tokens_{n}"] for n in ENCODERS) for r in rs]
+        return {"atu": round(sum(vals) / len(vals), 1), "worst_case_sum": sum(worst)}
     results = {
         "experiment": "E0-parcial",
         "date": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -95,12 +124,14 @@ def main():
         "totals_s2": with_ratio(tots([r for r in rows if r["group"] == "s2"])),
         "totals_all": with_ratio(tots(rows)),
         "totals_all_lite_cl100k": lite_total(rows),
+        "atu_all": {"aion": atu(rows, "aion"), "python": atu(rows, "python")},
+        "tokenizers_used": list(ENCODERS),
         "limitations": [
             "artefactos estáticos; no mide generación ni fiabilidad (E1/E2/E3)",
             "25 tareas (4 main + 17 s1 + 4 s2); sin generación por modelos todavía",
             "AION medido sobre el ARTEFACTO CANÓNICO impreso (v0.2, ADR-011: omite &{} y @cap{} vacíos)",
             "los tests/meta de AION están incluidos en su conteo; los asserts de Python también",
-            "solo tokenizadores OpenAI en esta corrida parcial",
+            "tokenizadores multi-fabricante reales: OpenAI (tiktoken) + Qwen/DeepSeek/Phi (tokenizers HF, ficheros tokenizer.json públicos)",
         ],
         "verdict": "MEASURED",
     }

@@ -1,9 +1,12 @@
 {
   "experiment": "E0-parcial",
-  "date": "2026-11-06T20:45:53",
+  "date": "2026-11-06T20:50:09",
   "tokenizers": [
     "cl100k_base",
-    "o200k_base"
+    "o200k_base",
+    "Qwen2.5-7B",
+    "DeepSeek-V3",
+    "Phi-3-mini"
   ],
   "n_tasks": 25,
   "rows": [
@@ -15,13 +18,19 @@
         "chars": 289,
         "tokens_cl100k_base": 114,
         "tokens_o200k_base": 116,
+        "tokens_Qwen2.5-7B": 120,
+        "tokens_DeepSeek-V3": 118,
+        "tokens_Phi-3-mini": 138,
         "header_tok_cl100k_base": 57
       },
       "python": {
         "bytes": 256,
         "chars": 256,
         "tokens_cl100k_base": 86,
-        "tokens_o200k_base": 85
+        "tokens_o200k_base": 85,
+        "tokens_Qwen2.5-7B": 88,
+        "tokens_DeepSeek-V3": 88,
+        "tokens_Phi-3-mini": 107
       },
       "aion_bytes_vs_python": 1.129,
       "aion_tokens_cl100k_vs_python": 1.326,
@@ -37,13 +46,19 @@
         "chars": 419,
         "tokens_cl100k_base": 165,
         "tokens_o200k_base": 168,
+        "tokens_Qwen2.5-7B": 171,
+        "tokens_DeepSeek-V3": 176,
+        "tokens_Phi-3-mini": 206,
         "header_tok_cl100k_base": 105
       },
       "python": {
         "bytes": 523,
         "chars": 523,
         "tokens_cl100k_base": 165,
-        "tokens_o200k_base": 162
+        "tokens_o200k_base": 162,
+        "tokens_Qwen2.5-7B": 166,
+        "tokens_DeepSeek-V3": 169,
+        "tokens_Phi-3-mini": 204
       },
       "aion_bytes_vs_python": 0.801,
       "aion_tokens_cl100k_vs_python": 1.0,
@@ -59,13 +74,19 @@
         "chars": 565,
         "tokens_cl100k_base": 247,
         "tokens_o200k_base": 247,
+        "tokens_Qwen2.5-7B": 257,
+        "tokens_DeepSeek-V3": 252,
+        "tokens_Phi-3-mini": 283,
         "header_tok_cl100k_base": 123
       },
       "python": {
         "bytes": 494,
         "chars": 494,
         "tokens_cl100k_base": 183,
-        "tokens_o200k_base": 182
+        "tokens_o200k_base": 182,
+        "tokens_Qwen2.5-7B": 183,
+        "tokens_DeepSeek-V3": 190,
+        "tokens_Phi-3-mini": 222
       },
       "aion_bytes_vs_python": 1.144,
       "aion_tokens_cl100k_vs_python": 1.35,
@@ -81,13 +102,19 @@
         "chars": 729,
         "tokens_cl100k_base": 274,
         "tokens_o200k_base": 275,
+        "tokens_Qwen2.5-7B": 295,
+        "tokens_DeepSeek-V3": 281,
+        "tokens_Phi-3-mini": 335,
         "header_tok_cl100k_base": 83
       },
       "python": {
         "bytes": 1253,
         "chars": 1246,
         "tokens_cl100k_base": 357,
-        "tokens_o200k_base": 341
+        "tokens_o200k_base": 341,
+        "tokens_Qwen2.5-7B": 366,
+        "tokens_DeepSeek-V3": 375,
+        "tokens_Phi-3-mini": 440
       },
       "aion_bytes_vs_python": 0.582,
       "aion_tokens_cl100k_vs_python": 0.768,
@@ -103,13 +130,19 @@
         "chars": 193,
         "tokens_cl100k_base": 80,
         "tokens_o200k_base": 82,
+        "tokens_Qwen2.5-7B": 82,
+        "tokens_DeepSeek-V3": 83,
+        "tokens_Phi-3-mini": 94,
         "header_tok_cl100k_base": 53
       },
       "python": {
         "bytes": 114,
         "chars": 114,
         "tokens_cl100k_base": 45,
-        "tokens_o200k_base": 45
+        "tokens_o200k_base": 45,
+        "tokens_Qwen2.5-7B": 45,
+        "tokens_DeepSeek-V3": 45,
+        "tokens_Phi-3-mini": 52
       },
       "aion_bytes_vs_python": 1.693,
       "aion_tokens_cl100k_vs_python": 1.778,
@@ -125,13 +158,19 @@
         "chars": 253,
         "tokens_cl100k_base": 90,
         "tokens_o200k_base": 91,
+        "tokens_Qwen2.5-7B": 90,
+        "tokens_DeepSeek-V3": 94,
+        "tokens_Phi-3-mini": 105,
         "header_tok_cl100k_base": 62
       },
       "python": {
         "bytes": 196,
         "chars": 196,
         "tokens_cl100k_base": 57,
-        "tokens_o200k_base": 57
+        "tokens_o200k_base": 57,
+        "tokens_Qwen2.5-7B": 57,
+        "tokens_DeepSeek-V3": 58,
+        "tokens_Phi-3-mini": 65
       },
       "aion_bytes_vs_python": 1.291,
       "aion_tokens_cl100k_vs_python": 1.579,
@@ -147,13 +186,19 @@
         "chars": 207,
         "tokens_cl100k_base": 93,
         "tokens_o200k_base": 94,
+        "tokens_Qwen2.5-7B": 98,
+        "tokens_DeepSeek-V3": 95,
+        "tokens_Phi-3-mini": 110,
         "header_tok_cl100k_base": 63
       },
       "python": {
         "bytes": 123,
         "chars": 123,
         "tokens_cl100k_base": 57,
-        "tokens_o200k_base": 57
+        "tokens_o200k_base": 57,
+        "tokens_Qwen2.5-7B": 58,
+        "tokens_DeepSeek-V3": 57,
+        "tokens_Phi-3-mini": 65
       },
       "aion_bytes_vs_python": 1.683,
       "aion_tokens_cl100k_vs_python": 1.632,
@@ -169,13 +214,19 @@
         "chars": 217,
         "tokens_cl100k_base": 82,
         "tokens_o200k_base": 86,
+        "tokens_Qwen2.5-7B": 82,
+        "tokens_DeepSeek-V3": 93,
+        "tokens_Phi-3-mini": 98,
         "header_tok_cl100k_base": 57
       },
       "python": {
         "bytes": 138,
         "chars": 138,
         "tokens_cl100k_base": 54,
-        "tokens_o200k_base": 54
+        "tokens_o200k_base": 54,
+        "tokens_Qwen2.5-7B": 54,
+        "tokens_DeepSeek-V3": 55,
+        "tokens_Phi-3-mini": 63
       },
       "aion_bytes_vs_python": 1.572,
       "aion_tokens_cl100k_vs_python": 1.519,
@@ -191,13 +242,19 @@
         "chars": 346,
         "tokens_cl100k_base": 151,
         "tokens_o200k_base": 155,
+        "tokens_Qwen2.5-7B": 166,
+        "tokens_DeepSeek-V3": 156,
+        "tokens_Phi-3-mini": 187,
         "header_tok_cl100k_base": 65
       },
       "python": {
         "bytes": 209,
         "chars": 209,
         "tokens_cl100k_base": 86,
-        "tokens_o200k_base": 86
+        "tokens_o200k_base": 86,
+        "tokens_Qwen2.5-7B": 91,
+        "tokens_DeepSeek-V3": 87,
+        "tokens_Phi-3-mini": 104
       },
       "aion_bytes_vs_python": 1.656,
       "aion_tokens_cl100k_vs_python": 1.756,
@@ -213,13 +270,19 @@
         "chars": 251,
         "tokens_cl100k_base": 105,
         "tokens_o200k_base": 106,
+        "tokens_Qwen2.5-7B": 107,
+        "tokens_DeepSeek-V3": 109,
+        "tokens_Phi-3-mini": 120,
         "header_tok_cl100k_base": 64
       },
       "python": {
         "bytes": 194,
         "chars": 194,
         "tokens_cl100k_base": 71,
-        "tokens_o200k_base": 71
+        "tokens_o200k_base": 71,
+        "tokens_Qwen2.5-7B": 71,
+        "tokens_DeepSeek-V3": 73,
+        "tokens_Phi-3-mini": 81
       },
       "aion_bytes_vs_python": 1.294,
       "aion_tokens_cl100k_vs_python": 1.479,
@@ -235,13 +298,19 @@
         "chars": 267,
         "tokens_cl100k_base": 98,
         "tokens_o200k_base": 99,
+        "tokens_Qwen2.5-7B": 99,
+        "tokens_DeepSeek-V3": 104,
+        "tokens_Phi-3-mini": 114,
         "header_tok_cl100k_base": 61
       },
       "python": {
         "bytes": 208,
         "chars": 208,
         "tokens_cl100k_base": 65,
-        "tokens_o200k_base": 65
+        "tokens_o200k_base": 65,
+        "tokens_Qwen2.5-7B": 65,
+        "tokens_DeepSeek-V3": 66,
+        "tokens_Phi-3-mini": 74
       },
       "aion_bytes_vs_python": 1.284,
       "aion_tokens_cl100k_vs_python": 1.508,
@@ -257,13 +326,19 @@
         "chars": 251,
         "tokens_cl100k_base": 97,
         "tokens_o200k_base": 98,
+        "tokens_Qwen2.5-7B": 98,
+        "tokens_DeepSeek-V3": 103,
+        "tokens_Phi-3-mini": 115,
         "header_tok_cl100k_base": 59
       },
       "python": {
         "bytes": 173,
         "chars": 173,
         "tokens_cl100k_base": 62,
-        "tokens_o200k_base": 61
+        "tokens_o200k_base": 61,
+        "tokens_Qwen2.5-7B": 62,
+        "tokens_DeepSeek-V3": 62,
+        "tokens_Phi-3-mini": 72
       },
       "aion_bytes_vs_python": 1.451,
       "aion_tokens_cl100k_vs_python": 1.565,
@@ -279,13 +354,19 @@
         "chars": 262,
         "tokens_cl100k_base": 105,
         "tokens_o200k_base": 106,
+        "tokens_Qwen2.5-7B": 109,
+        "tokens_DeepSeek-V3": 107,
+        "tokens_Phi-3-mini": 131,
         "header_tok_cl100k_base": 64
       },
       "python": {
         "bytes": 149,
         "chars": 149,
         "tokens_cl100k_base": 60,
-        "tokens_o200k_base": 60
+        "tokens_o200k_base": 60,
+        "tokens_Qwen2.5-7B": 62,
+        "tokens_DeepSeek-V3": 60,
+        "tokens_Phi-3-mini": 72
       },
       "aion_bytes_vs_python": 1.758,
       "aion_tokens_cl100k_vs_python": 1.75,
@@ -301,13 +382,19 @@
         "chars": 220,
         "tokens_cl100k_base": 94,
         "tokens_o200k_base": 98,
+        "tokens_Qwen2.5-7B": 100,
+        "tokens_DeepSeek-V3": 97,
+        "tokens_Phi-3-mini": 118,
         "header_tok_cl100k_base": 56
       },
       "python": {
         "bytes": 134,
         "chars": 134,
         "tokens_cl100k_base": 54,
-        "tokens_o200k_base": 54
+        "tokens_o200k_base": 54,
+        "tokens_Qwen2.5-7B": 57,
+        "tokens_DeepSeek-V3": 54,
+        "tokens_Phi-3-mini": 70
       },
       "aion_bytes_vs_python": 1.642,
       "aion_tokens_cl100k_vs_python": 1.741,
@@ -323,13 +410,19 @@
         "chars": 175,
         "tokens_cl100k_base": 75,
         "tokens_o200k_base": 76,
+        "tokens_Qwen2.5-7B": 78,
+        "tokens_DeepSeek-V3": 78,
+        "tokens_Phi-3-mini": 89,
         "header_tok_cl100k_base": 47
       },
       "python": {
         "bytes": 121,
         "chars": 121,
         "tokens_cl100k_base": 51,
-        "tokens_o200k_base": 51
+        "tokens_o200k_base": 51,
+        "tokens_Qwen2.5-7B": 51,
+        "tokens_DeepSeek-V3": 51,
+        "tokens_Phi-3-mini": 58
       },
       "aion_bytes_vs_python": 1.446,
       "aion_tokens_cl100k_vs_python": 1.471,
@@ -345,13 +438,19 @@
         "chars": 175,
         "tokens_cl100k_base": 75,
         "tokens_o200k_base": 76,
+        "tokens_Qwen2.5-7B": 78,
+        "tokens_DeepSeek-V3": 77,
+        "tokens_Phi-3-mini": 89,
         "header_tok_cl100k_base": 47
       },
       "python": {
         "bytes": 121,
         "chars": 121,
         "tokens_cl100k_base": 51,
-        "tokens_o200k_base": 51
+        "tokens_o200k_base": 51,
+        "tokens_Qwen2.5-7B": 51,
+        "tokens_DeepSeek-V3": 51,
+        "tokens_Phi-3-mini": 58
       },
       "aion_bytes_vs_python": 1.446,
       "aion_tokens_cl100k_vs_python": 1.471,
@@ -367,13 +466,19 @@
         "chars": 238,
         "tokens_cl100k_base": 106,
         "tokens_o200k_base": 107,
+        "tokens_Qwen2.5-7B": 112,
+        "tokens_DeepSeek-V3": 108,
+        "tokens_Phi-3-mini": 125,
         "header_tok_cl100k_base": 61
       },
       "python": {
         "bytes": 143,
         "chars": 143,
         "tokens_cl100k_base": 63,
-        "tokens_o200k_base": 63
+        "tokens_o200k_base": 63,
+        "tokens_Qwen2.5-7B": 66,
+        "tokens_DeepSeek-V3": 63,
+        "tokens_Phi-3-mini": 75
       },
       "aion_bytes_vs_python": 1.664,
       "aion_tokens_cl100k_vs_python": 1.683,
@@ -389,13 +494,19 @@
         "chars": 245,
         "tokens_cl100k_base": 98,
         "tokens_o200k_base": 99,
+        "tokens_Qwen2.5-7B": 102,
+        "tokens_DeepSeek-V3": 102,
+        "tokens_Phi-3-mini": 121,
         "header_tok_cl100k_base": 61
       },
       "python": {
         "bytes": 175,
         "chars": 175,
         "tokens_cl100k_base": 65,
-        "tokens_o200k_base": 65
+        "tokens_o200k_base": 65,
+        "tokens_Qwen2.5-7B": 66,
+        "tokens_DeepSeek-V3": 65,
+        "tokens_Phi-3-mini": 75
       },
       "aion_bytes_vs_python": 1.4,
       "aion_tokens_cl100k_vs_python": 1.508,
@@ -411,13 +522,19 @@
         "chars": 228,
         "tokens_cl100k_base": 96,
         "tokens_o200k_base": 96,
+        "tokens_Qwen2.5-7B": 98,
+        "tokens_DeepSeek-V3": 100,
+        "tokens_Phi-3-mini": 113,
         "header_tok_cl100k_base": 65
       },
       "python": {
         "bytes": 171,
         "chars": 171,
         "tokens_cl100k_base": 66,
-        "tokens_o200k_base": 66
+        "tokens_o200k_base": 66,
+        "tokens_Qwen2.5-7B": 66,
+        "tokens_DeepSeek-V3": 67,
+        "tokens_Phi-3-mini": 76
       },
       "aion_bytes_vs_python": 1.333,
       "aion_tokens_cl100k_vs_python": 1.455,
@@ -433,13 +550,19 @@
         "chars": 276,
         "tokens_cl100k_base": 126,
         "tokens_o200k_base": 125,
+        "tokens_Qwen2.5-7B": 129,
+        "tokens_DeepSeek-V3": 127,
+        "tokens_Phi-3-mini": 141,
         "header_tok_cl100k_base": 78
       },
       "python": {
         "bytes": 207,
         "chars": 207,
         "tokens_cl100k_base": 85,
-        "tokens_o200k_base": 85
+        "tokens_o200k_base": 85,
+        "tokens_Qwen2.5-7B": 86,
+        "tokens_DeepSeek-V3": 86,
+        "tokens_Phi-3-mini": 95
       },
       "aion_bytes_vs_python": 1.333,
       "aion_tokens_cl100k_vs_python": 1.482,
@@ -455,13 +578,19 @@
         "chars": 227,
         "tokens_cl100k_base": 95,
         "tokens_o200k_base": 96,
+        "tokens_Qwen2.5-7B": 98,
+        "tokens_DeepSeek-V3": 97,
+        "tokens_Phi-3-mini": 111,
         "header_tok_cl100k_base": 65
       },
       "python": {
         "bytes": 170,
         "chars": 170,
         "tokens_cl100k_base": 65,
-        "tokens_o200k_base": 65
+        "tokens_o200k_base": 65,
+        "tokens_Qwen2.5-7B": 66,
+        "tokens_DeepSeek-V3": 66,
+        "tokens_Phi-3-mini": 74
       },
       "aion_bytes_vs_python": 1.335,
       "aion_tokens_cl100k_vs_python": 1.462,
@@ -477,13 +606,19 @@
         "chars": 560,
         "tokens_cl100k_base": 252,
         "tokens_o200k_base": 255,
+        "tokens_Qwen2.5-7B": 260,
+        "tokens_DeepSeek-V3": 259,
+        "tokens_Phi-3-mini": 285,
         "header_tok_cl100k_base": 96
       },
       "python": {
         "bytes": 411,
         "chars": 411,
         "tokens_cl100k_base": 173,
-        "tokens_o200k_base": 173
+        "tokens_o200k_base": 173,
+        "tokens_Qwen2.5-7B": 173,
+        "tokens_DeepSeek-V3": 180,
+        "tokens_Phi-3-mini": 197
       },
       "aion_bytes_vs_python": 1.363,
       "aion_tokens_cl100k_vs_python": 1.457,
@@ -499,13 +634,19 @@
         "chars": 428,
         "tokens_cl100k_base": 179,
         "tokens_o200k_base": 177,
+        "tokens_Qwen2.5-7B": 183,
+        "tokens_DeepSeek-V3": 192,
+        "tokens_Phi-3-mini": 215,
         "header_tok_cl100k_base": 75
       },
       "python": {
         "bytes": 335,
         "chars": 335,
         "tokens_cl100k_base": 123,
-        "tokens_o200k_base": 123
+        "tokens_o200k_base": 123,
+        "tokens_Qwen2.5-7B": 125,
+        "tokens_DeepSeek-V3": 131,
+        "tokens_Phi-3-mini": 160
       },
       "aion_bytes_vs_python": 1.278,
       "aion_tokens_cl100k_vs_python": 1.455,
@@ -521,13 +662,19 @@
         "chars": 899,
         "tokens_cl100k_base": 386,
         "tokens_o200k_base": 388,
+        "tokens_Qwen2.5-7B": 419,
+        "tokens_DeepSeek-V3": 389,
+        "tokens_Phi-3-mini": 454,
         "header_tok_cl100k_base": 80
       },
       "python": {
         "bytes": 796,
         "chars": 796,
         "tokens_cl100k_base": 305,
-        "tokens_o200k_base": 305
+        "tokens_o200k_base": 305,
+        "tokens_Qwen2.5-7B": 337,
+        "tokens_DeepSeek-V3": 305,
+        "tokens_Phi-3-mini": 387
       },
       "aion_bytes_vs_python": 1.129,
       "aion_tokens_cl100k_vs_python": 1.266,
@@ -543,13 +690,19 @@
         "chars": 505,
         "tokens_cl100k_base": 215,
         "tokens_o200k_base": 213,
+        "tokens_Qwen2.5-7B": 220,
+        "tokens_DeepSeek-V3": 220,
+        "tokens_Phi-3-mini": 243,
         "header_tok_cl100k_base": 103
       },
       "python": {
         "bytes": 378,
         "chars": 378,
         "tokens_cl100k_base": 154,
-        "tokens_o200k_base": 149
+        "tokens_o200k_base": 149,
+        "tokens_Qwen2.5-7B": 154,
+        "tokens_DeepSeek-V3": 157,
+        "tokens_Phi-3-mini": 171
       },
       "aion_bytes_vs_python": 1.336,
       "aion_tokens_cl100k_vs_python": 1.396,
@@ -627,12 +780,29 @@
     }
   },
   "totals_all_lite_cl100k": 3202.2,
+  "atu_all": {
+    "aion": {
+      "atu": 147.5,
+      "worst_case_sum": 4140
+    },
+    "python": {
+      "atu": 109.0,
+      "worst_case_sum": 3117
+    }
+  },
+  "tokenizers_used": [
+    "cl100k_base",
+    "o200k_base",
+    "Qwen2.5-7B",
+    "DeepSeek-V3",
+    "Phi-3-mini"
+  ],
   "limitations": [
     "artefactos estáticos; no mide generación ni fiabilidad (E1/E2/E3)",
     "25 tareas (4 main + 17 s1 + 4 s2); sin generación por modelos todavía",
     "AION medido sobre el ARTEFACTO CANÓNICO impreso (v0.2, ADR-011: omite &{} y @cap{} vacíos)",
     "los tests/meta de AION están incluidos en su conteo; los asserts de Python también",
-    "solo tokenizadores OpenAI en esta corrida parcial"
+    "tokenizadores multi-fabricante reales: OpenAI (tiktoken) + Qwen/DeepSeek/Phi (tokenizers HF, ficheros tokenizer.json públicos)"
   ],
   "verdict": "MEASURED"
 }

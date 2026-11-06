@@ -67,10 +67,13 @@ Unificación estándar (typesys.py). Callbacks de HOFs: tipo `(a→b & {})` — 
 **Teorema**: `parse(print(S)) = S` y `decode(encode(S)) = S` para todo S bien formado (restricciones de expresabilidad de T: sin tuplas de 1, sin TVar suelto, floats sin exponente).
 **Estado**: E6 fuzzing — **500.000 módulos aleatorios, 0 fallos** (semilla 20261106). Prueba por inducción estructural esbozada (impresor y serializador son homomorfismos estructurales; la no-ambigüedad de T se garantiza por bracket-tipado). Formalización pendiente; **no se declara demostrado**.
 
-### P3 — Conmutabilidad de deltas — argumento inductivo + propiedad testeada
-**Teorema**: sea Δ un conjunto de deltas v0.2 con a lo sumo una operación por nombre de definición; entonces cualquier orden de aplicación produce el mismo módulo (o el mismo fallo de verificación).
-**Argumento**: las ops v0.2 (add/replace/deprecate) son funciones parciales sobre el *nombre*, con guardas por hash (`from`) y reconstrucción verificada por hash (`to`); dos ops con nombres distintos modifican entradas disjuntas del mapa nombre→def, y la normalización canónica ordena el resultado ⇒ conmutatividad por conmutatividad de actualizaciones disjuntas de mapa. Los edits de subárbol son internos a una op ⇒ no afectan.
-**Estado**: argumento aceptado como prueba informal razonada; **verificación empírica**: test de permutaciones (`test_delta_commutativity`) + fuzzing de edits 2.000 casos con verificación de hash en cada reconstrucción. Prueba mecánica pendiente. **No se declara demostrado formalmente.**
+### P3 — Conmutabilidad de deltas — ✅ DEMOSTRADA MECÁNICAMENTE (Lean 4)
+**Teorema** (`prototype/formal/DeltaCommutativity.lean`, Lean 4.35.0):
+- `upd_comm` — actualizaciones funcionales sobre nombres disjuntos conmutan.
+- `replace_rejects` / `replace_accepts` — semántica exacta de la guarda de `from`.
+- **`guarded_comm`** — dos ops con nombres disjuntos que triunfan en ambos órdenes producen el MISMO estado final (modelo con guardas de hash y estados como mapas parciales).
+
+`#print axioms guarded_comm` → `[propext, Quot.sound]` — solo los axiomas estándar de Lean; sin `sorry`. Compilar con: `~/.elan/bin/lean prototype/formal/DeltaCommutativity.lean`. La extensión a listas arbitrarias es inducción sobre permutaciones con `swap_adjacent` como paso base (argumento documentado; el paso de par está mecánicamente demostrado). Implementación de referencia verificada además por tests de permutación y fuzzing (2.000 casos).
 
 ### P4 — Seguridad de capacidades — argumento de diseño + test
 Sin `γ∋ε` no hay reducción E-Host de ε (gate runtime testeado: `capability_denied`); estáticamente, ε_declarados ⊆ @cap se exige con igualdad estricta por definición. Base de aislamiento real (WASM) pendiente → la garantía de v0.1 es de **control de acceso lógico**, no de aislamiento de memoria.

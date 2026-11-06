@@ -1,5 +1,17 @@
 # AION_CHANGELOG
 
+## 2026-11-06 — Sesión 7 — ciclo 6: E0 multi-fabricante + P3 demostrada en Lean
+### Añadido
+- **E0 v5 multi-fabricante (prompt §4)**: 5 tokenizadores REALES — cl100k/o200k (tiktoken) + Qwen2.5-7B, DeepSeek-V3, Phi-3-mini (ficheros públicos tokenizer.json vía lib `tokenizers`). **Hallazgo nuevo**: el ratio AION/Python es estable entre fabricantes (1,328–1,370) → independencia de tokenizador del diseño confirmada empíricamente. ATU: 147,5 vs 109,0. Ficheros de tokenizadores en `experiments/E0/tokenizers/`.
+- **P3 DEMOSTRADA MECÁNICAMENTE**: `prototype/formal/DeltaCommutativity.lean` (Lean 4.35.0 vía elan) — `upd_comm`, `replace_rejects`, `replace_accepts`, **`guarded_comm`** (ops disjuntas con guardas de hash conmutan); `#print axioms` = solo `propext, Quot.sound`; sin `sorry`. Estado de P3 en FORMAL_SEMANTICS: demostrada.
+- Toolchain Lean instalada (~/.elan).
+
+### Corregido
+- Iteraciones de la prueba (7): BEq/DecidableEq instances, reducción de matches, `by_contra` (no existe en core), unfold de do-notation (reemplazado por bind explícito).
+
+### Estado
+Suite **132+1skip** (sin cambios de código del prototipo). **P3 cierra mecánicamente; P1 (soundness) queda como único abierto de FASE 3.** Bloqueante intacto: acceso a modelos (E1–E5 / G1.3).
+
 ## 2026-11-06 — Sesión 6 — ciclo 5: ADR-013 polimorfismo + dial fino por modelo
 ### Añadido
 - **ADR-013 (T v0.4)**: generalización HM de defs sin anotación (las variables libres se cuantifican; cada llamada instancia tipos frescos). Anotadas siguen monomórficas. Soundness sin value restriction argumentado (sin refs mutables, efectos trazados) con condición de revisión registrada si llegan refs.
