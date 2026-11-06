@@ -1,6 +1,6 @@
 # AION_GRAMMAR
 
-> **AION-T v0.3 — EBNF implementada** (prototipo `prototype/aioncore/`). Cambios v0.2: ADR-011 (canónico omite `&{}`/`@cap{}` vacíos). Cambios v0.3: ADR-012 (anotación de `fn` opcional). Fuente de verdad del prototipo; semántica normativa: `AION_FORMAL_SEMANTICS.md`.
+> **AION-T v0.4 — EBNF implementada** (prototipo `prototype/aioncore/`). Cambios v0.2: ADR-011 (canónico omite `&{}`/`@cap{}` vacíos). v0.3: ADR-012 (anotación de `fn` opcional). v0.4: ADR-013 (defs sin anotación se GENERALIZAN; renombrado canónico de TVars en hashes). Fuente de verdad del prototipo; semántica normativa: `AION_FORMAL_SEMANTICS.md`.
 
 ## 1. Objetivos de diseño (de FASE 1)
 
@@ -79,7 +79,7 @@ Pat        = "-" ( INT | FLOAT ) | INT | FLOAT | STR | "true" | "false"
 7. **Sin tuplas de 1 elemento** (el paréntesis agrupa); sin `TVar` suelto en anotaciones (solo parámetros de `typ`).
 8. **Tipos función anidados** se imprimen agrupados: `((i64) -> i64) -> i64 &{}`.
 9. **Fns no son valores** en v0.1 (uso como valor → error estructurado `fn_requires_call`); referencia por hash `#hash(...)` produce ref aplicable.
-10. **ADR-012 (v0.3)**: anotación de `fn` opcional; sin ella el esquema se infiere (topológico) con reglas estrictas — recursión sin anotación → `recursive_needs_annotation`; esquema abierto → `polymorphic_needs_annotation`; aridad = máximo `$n` usado. El canónico imprime SIEMPRE las anotaciones de las defs resueltas; el **perfil de generación sin esquema** las elimina salvo en recursivas; verificación por hash del S resuelto.
+10. **ADR-012 (v0.3) + ADR-013 (v0.4)**: anotación de `fn` opcional; sin ella el esquema se infiere (topológico) — recursión sin anotación → `recursive_needs_annotation`; las variables libres se GENERALIZAN (polimorfismo HM de defs; las anotadas siguen monomórficas); aridad = máximo `$n` usado. El canónico imprime SIEMPRE las anotaciones de las defs resueltas; el **perfil de generación sin esquema** las elimina salvo en recursivas; verificación por hash del S resuelto (TVars renombradas canónicamente por primera aparición).
 11. Los efectos del cuerpo deben coincidir EXACTAMENTE con los declarados (`effect_missing`/`effect_unused`) y ⊆ `@cap` del módulo (`missing_capability`).
 10. Los efectos del cuerpo deben coincidir EXACTAMENTE con los declarados (`effect_missing`/`effect_unused`) y ⊆ `@cap` del módulo (`missing_capability`).
 

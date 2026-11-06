@@ -139,8 +139,7 @@ class Program:
         return store
 
     def _build_std(self) -> ModuleStore:
-        from .typesys import Scheme
-        def_types = {n: sch.type for n, sch in BUILTIN_TYPES.items()}
+        def_types = dict(BUILTIN_TYPES)  # Schemes (ADR-013)
         ctors, adts = {}, {}
         for td_name, tparams, variants in STD_TYPES:
             adts[td_name] = len(tparams)
@@ -151,14 +150,14 @@ class Program:
         mod = A.Module(1, STD_MODULE, STD_VER, (), frozenset(), (),
                        tuple(A.TypeDecl(t[0], tuple(t[1]), tuple((v[0], tuple(v[1])) for v in t[2]))
                              for t in STD_TYPES),
-                       tuple(A.Def(n, tf, A.EVar("__host")) for n, tf in sorted(def_types.items())))
+                       tuple(A.Def(n, sch.type, A.EVar("__host")) for n, sch in sorted(def_types.items())))
         store = ModuleStore()
         store.name, store.ver, store.module = STD_MODULE, STD_VER, mod
         store.caps = frozenset()
         store.def_types = def_types
         store.def_bodies = {}
         store.ctors, store.adts = ctors, adts
-        store.def_hashes = {serial.host_def_hash(tf): n for n, tf in def_types.items()}
+        store.def_hashes = {serial.host_def_hash(sch.type): n for n, sch in def_types.items()}
         store.hash = serial.module_hash(mod)
         store.is_std = True
         for h, dn in store.def_hashes.items():
@@ -352,7 +351,7 @@ class Evaluator:
         name, argvals, budget = args[0], list(args[1]), args[2]
         if name not in store.def_bodies:
             raise AionError("unknown_child", name)
-        if store.def_types[name].effs:
+        if store.def_types[name].type.effs:
             raise AionError("child_not_pure", name)
         child = Evaluator(self.program, store, steps_limit=int(budget))
         try:

@@ -25,8 +25,8 @@ TASKS = sorted(EX.glob("s1/*.aion")) + sorted(EX.glob("s2/*.aion")) + \
 def _resolve(m, name):
     prog = Program({})
     prog.load("std/core")
-    _, resolved = check_module_resolve(m, prog)
-    return resolved
+    def_types, resolved = check_module_resolve(m, prog)
+    return resolved, def_types
 
 
 def _maxpos(t):
@@ -50,27 +50,50 @@ def _maxpos(t):
     return m[0]
 
 
+def _instance_of(sch, concrete):
+    """¿concrete es una INSTANCIA del esquema generalizado? (ADR-013)"""
+    from aioncore.typesys import instantiate, prune, unify
+
+    s = {}
+    ft = instantiate(s, sch)
+    unify(s, ft, concrete)
+    return prune(s, ft) == prune(s, concrete)
+
+
 @pytest.mark.parametrize("path", TASKS, ids=lambda p: p.name)
 def test_schemaless_resolves_to_same_s(path):
-    """perfil sin esquema → S resuelto idéntico tras normalizar aridad
-    (ADR-012: la aridad inferida = máximo $n usado; un parámetro declarado
-    sin usar se elimina — diferencia semántica documentada, no bug)."""
+    """perfil sin esquema → S resuelto: el esquema inferido/generalizado
+    (ADR-013) debe tener al anotado+normalizado como INSTANCIA."""
     m = parse(path.read_text(encoding="utf-8"))
     lite_text = A.module(m, schema=False)
     m2 = parse(lite_text)
-    r1 = _resolve(m, m.name)
-    try:
-        r2 = _resolve(m2, m.name)
-    except CheckError as e:
-        assert e.code == "polymorphic_needs_annotation"
-        return  # protocolo de reparación: el consumidor re-emite con esquema
-    # normaliza r1: trunca params declarados no usados
+    r1, schemes1 = _resolve(m, m.name)
+    r2, schemes2 = _resolve(m2, m.name)
+    # normaliza r1: trunca params declarados no usados (ADR-012)
     import dataclasses
     defs1 = tuple(dataclasses.replace(d, ttype=A.TFun(d.ttype.params[:_maxpos(d.body)],
                                                       d.ttype.ret, d.ttype.effs))
                   for d in r1.defs)
-    r1n = dataclasses.replace(r1, defs=defs1)
-    assert r1n == r2
+    for d1 in defs1:
+        sch2 = schemes2[d1.name]
+        if sch2.qvars:
+            assert _instance_of(sch2, d1.ttype), f"{d1.name}: {d1.ttype} no es instancia de {sch2.type}"
+        else:
+            assert d1.ttype == sch2.type, f"{d1.name}: {d1.ttype} != {sch2.type}"
+        assert d1.body == next(d.body for d in r2.defs if d.name == d1.name)
+
+
+def test_polymorphic_id_two_instantiations():
+    """id sin anotación se usa en el mismo módulo con i64 y [i64] (ADR-013)."""
+    src = ('#aion 1\n@mod ex/poly\n@use std/core@1 (add, len)\n@cap {}\n\n'
+           'fn id2 = $1\n\n'
+           'fn main2 = add(id2(1), len(id2([1, 2])))\n')
+    prog = Program({"ex/poly": src})
+    store = prog.load("ex/poly")
+    ev = __import__("aioncore.interp", fromlist=["Evaluator"]).Evaluator(prog, store)
+    assert ev.run_def(store, "main2", []) == 3
+    sch = store.def_types["id2"]
+    assert sch.qvars  # generalizado
 
 
 def test_recursive_without_annotation_rejected():
@@ -100,4 +123,4 @@ def test_nonrecursive_runs_schemaless():
     store = prog.load("ex/nos")
     ev = __import__("aioncore.interp", fromlist=["Evaluator"]).Evaluator(prog, store)
     assert ev.run_def(store, "f", [2, 3]) == 5
-    assert store.def_types["f"].ret == __import__("aioncore.ast", fromlist=["I64"]).I64
+    assert store.def_types["f"].type.ret == __import__("aioncore.ast", fromlist=["I64"]).I64

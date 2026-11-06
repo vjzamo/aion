@@ -6,9 +6,9 @@
 
 ### E6 — Equivalencia canónica T↔B (fuzzing) — ✅ PASS
 - Script: `prototype/tests/fuzz_e6.py` · crudo: `experiments/E6/results.json`
-- **100.000 iteraciones: PASS (31,8 s) · 500.000 iteraciones: PASS (159,9 s) — 0 fallos** (semilla 20261106; Python 3.14.4)
+- **100.000: PASS (31,8 s) · 500.000: PASS (159,9 s) · revalidación post-ADR-013 (renombrado de TVars): 200.000 PASS (63,7 s) — 0 fallos** (semilla 20261106; Python 3.14.4)
 - Propiedad: S → B → S' y S → T → S'' con S=S'=S'' sobre módulos aleatorios (tipos, términos, patrones, meta, imports con pins).
-- El fuzzing encontró y permitió corregir 6 clases reales de fallo de canonicidad antes del PASS (literales negativos, notación exponencial, tuplas de 1, TVars sueltos, anidación de tipos función, patrones nulos) — registro en CHANGELOG.
+- El fuzzing encontró y permitió corregir 6 clases reales de fallo de canonicidad antes del PASS — registro en CHANGELOG.
 - Estado formal: evidencia empírica; la prueba matemática sigue pendiente (P2 en `AION_FORMAL_SEMANTICS.md`).
 
 ### E0 (parcial, ampliado v2) — línea base estática AION-T vs Python — ⚠️ negativo en micro-tareas; amortización confirmada

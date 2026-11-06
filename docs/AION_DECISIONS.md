@@ -66,5 +66,12 @@
 - **Justificación (medida, E0 v3)**: perfil sin esquema = 0,91× del canónico en 25 tareas (clamp 0,76×; módulos puramente recursivos 1,0×). Combinado con ADR-011, el perfil de generación del grupo main ≈ **0,92× vs Python** — por debajo de paridad, con esquema verificable por hash.
 - **Estado**: adoptado 2026-11-06 (sesión 5). Suite 131/131 PASS. E6 sin cambios (los módulos del fuzz llevan anotación).
 
+## ADR-013 — Polimorfismo de definiciones (T v0.4)
+- **Decisión**: las defs SIN anotación se **generalizan** (HM): las variables libres del esquema inferido se cuantifican y cada llamada instancia tipos frescos. Las ANOTADAS siguen siendo monomórficas (lo declarado es lo que hay). El serializador renombra TVars canónicamente por primera aparición (a, b, c…) → el hash de un esquema depende de su estructura, no del nombre interno de la variable.
+- **Justificación de soundness sin value restriction**: la value restriction de ML existe por referencias mutables; en v0.4 no existen refs mutables y los efectos están trazados en el tipo, por lo que generalizar expresiones no-valor es seguro. **Condición registrada**: si v0.5+ añade refs mutables, esta decisión DEBE revisarse (value restriction) — quedará en KNOWN_LIMITATIONS mientras tanto.
+- **Alternativas**: (a) mantener monomórfico con `polymorphic_needs_annotation` (protocolo de reparación del emisor; coste de tokens); (b) clases de tipos (mucho mayor alcance).
+- **Medido**: revl (antes bloqueada) ahora infiere `[a] → [a]` polimórfica; test de doble instanciación (id2 con i64 y [i64] en el mismo módulo) PASS; E6 revalidado 200k PASS con el renombrado; suite 132/132.
+- **Estado**: adoptado 2026-11-06 (sesión 6).
+
 ## Decisiones pendientes (→ FASE 5/6)
 Perfiles de presentación (dial de redundancia ADR-006 sin implementar) · sandbox WASM real (ADR-003 pendiente de activar) · telemetría mínima · formato de snapshots · licencias definitivas · ruta semántica fina en errores (hash+nodo).

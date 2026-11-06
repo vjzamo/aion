@@ -230,8 +230,9 @@ def infer(t: A.Term, s: dict, env: Env, ctx: Ctx) -> tuple[A.Type, frozenset]:
         if t.h not in ctx.hash_defs:
             raise CheckError("hash_unknown", f"#{t.h} no corresponde a ninguna definición importada",
                              ctx.modname, repairs=["verifica el hash contra el registro publicado"])
-        _, _, tf = ctx.hash_defs[t.h]
-        return tf, tf.effs
+        _, _, sch = ctx.hash_defs[t.h]
+        ft = instantiate(s, sch)  # ADR-013
+        return ft, ft.effs
     if isinstance(t, A.ETuple):
         ts, efs = [], set()
         for x in t.items:
@@ -337,7 +338,9 @@ def infer_call(t: A.ECall, s, env, ctx):
             ft = instantiate(s, Scheme(qv, A.TFun(tuple(argts_c), ret, NOEFF)))
             ce = NOEFF
         elif name in ctx.def_types:
-            ft, ce = ctx.def_types[name], ctx.def_types[name].effs
+            sch = ctx.def_types[name]  # ADR-013: instanciación de esquemas de defs
+            ft = instantiate(s, sch)
+            ce = ft.effs
         else:
             raise CheckError("unbound_var", f"función desconocida en llamada: {name}", ctx.modname, repairs=[
                 "¿la definiste con 'fn', la importaste con @use o es un constructor?"])
@@ -495,17 +498,18 @@ def check_module_resolve(mod: A.Module, program) -> tuple[dict, A.Module]:
     from . import ast as AA
 
     ctx = build_ctx(mod, program)
-    def_types = {}
+    def_types = {}   # name -> Scheme (ADR-013: las inferidas se generalizan)
     unann = []
     for d in mod.defs:
         if d.ttype is not None:
-            def_types[d.name] = A.TFun(tuple(ctx.resolve_named(p) for p in d.ttype.params),
-                                       ctx.resolve_named(d.ttype.ret), d.ttype.effs)
+            tf = A.TFun(tuple(ctx.resolve_named(p) for p in d.ttype.params),
+                        ctx.resolve_named(d.ttype.ret), d.ttype.effs)
+            def_types[d.name] = Scheme((), tf)   # anotadas: monomórficas (declaradas)
         else:
             unann.append(d.name)
     # las anotadas entran en el contexto ANTES de inferir las no anotadas
-    for n, tf in def_types.items():
-        ctx.def_types[n] = tf
+    for n, sch in def_types.items():
+        ctx.def_types[n] = sch
     # regla de recursión: toda def sin anotación en un ciclo → exigir anotación
     callees = _module_callees(mod)
     for name in unann:
@@ -572,21 +576,19 @@ def check_module_resolve(mod: A.Module, program) -> tuple[dict, A.Module]:
         env.pos = {i + 1: _fresh() for i in range(maxpos)}
         bt, be = infer(body, s, env, ctx)
         tf = A.TFun(tuple(prune(s, env.pos[i + 1]) for i in range(maxpos)), prune(s, bt), frozenset(be))
-        free = free_tvars(tf)
-        if free:
-            # defs monomórficas en v0.3: un esquema abierto exige anotación
-            raise CheckError("polymorphic_needs_annotation",
-                             f"{name} infiere un esquema abierto con variables libres {sorted(free)}",
-                             f"{mod.name}/{name}", repairs=[f"declara su esquema: fn {name} : (…) -> … &{{…}}"])
-        def_types[name] = tf
-        ctx.def_types[name] = tf  # disponible para las siguientes
+        # ADR-013: generalización HM de defs inferidas — sin value restriction en
+        # v0.3 porque no existen referencias mutables y los efectos van trazados.
+        # Si llegan refs mutables, esta línea exige value restriction (documentado).
+        sch = Scheme(free_tvars(tf), tf)
+        def_types[name] = sch
+        ctx.def_types[name] = sch  # disponible para las siguientes
     # las defs propias entran en el contexto (recursión y llamadas entre hermanas)
     for n, tf in def_types.items():
         ctx.def_types[n] = tf
     # capacidades estáticas: todo efecto debe estar en @cap (ADR-001)
     used = set()
-    for tf in def_types.values():
-        used |= tf.effs
+    for sch in def_types.values():
+        used |= sch.type.effs
     missing = used - set(mod.caps)
     if missing:
         raise CheckError("missing_capability", "efectos sin capacidad declarada", mod.name,
@@ -599,9 +601,9 @@ def check_module_resolve(mod: A.Module, program) -> tuple[dict, A.Module]:
         path = f"{mod.name}/{d.name}"
         s = {}
         env = Env()
-        env.pos = {i + 1: p for i, p in enumerate(def_types[d.name].params)}
+        env.pos = {i + 1: p for i, p in enumerate(def_types[d.name].type.params)}
         bt, be = infer(d.body, s, env, ctx)
-        unify(s, bt, def_types[d.name].ret, path)
+        unify(s, bt, def_types[d.name].type.ret, path)
         bt = prune(s, bt)
         missing_e = be - d.ttype.effs
         unused_e = d.ttype.effs - be
@@ -613,12 +615,12 @@ def check_module_resolve(mod: A.Module, program) -> tuple[dict, A.Module]:
             raise CheckError("effect_unused", f"efectos declarados sin uso: {sorted(unused_e)}",
                              path, f"cuerpo {sorted(be)} vs declarado {sorted(d.ttype.effs)}",
                              [f"declara &{{{', '.join(sorted(be))}}}"])
-    # S resuelto: todas las defs con su esquema
+    # S resuelto: todas las defs con su esquema (TFun del Scheme)
     resolved = A.Module(mod.lang, mod.name, mod.ver, mod.imports, mod.caps, mod.meta, mod.types,
-                        tuple(A.Def(d.name, def_types[d.name], d.body) for d in mod.defs))
+                        tuple(A.Def(d.name, def_types[d.name].type, d.body) for d in mod.defs))
     return def_types, resolved
 
 
 def check_module(mod: A.Module, program) -> dict:
-    """Compat: comprueba y devuelve los tipos resueltos."""
+    """Compat: comprueba y devuelve los esquemas resueltos."""
     return check_module_resolve(mod, program)[0]

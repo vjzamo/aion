@@ -17,7 +17,11 @@ def _sha(b: bytes) -> str:
 
 # ---------------------------------------------------------------- tipos
 
-def type_to_b(t: A.Type):
+def type_to_b(t: A.Type, _ren: dict | None = None):
+    """ADR-013: los nombres de TVar se renombran canónicamente por primera
+    aparición (a, b, c…) → el hash de un esquema no depende del nombre
+    interno de la variable, solo de su estructura."""
+    ren = {} if _ren is None else _ren
     if t is A.I64:
         return [0]
     if t is A.F64:
@@ -29,15 +33,17 @@ def type_to_b(t: A.Type):
     if t is A.UNIT:
         return [4]
     if isinstance(t, A.TVar):
-        return [5, t.name]
+        if t.name not in ren:
+            ren[t.name] = "abcdefghijklmnopqrstuvwxyz"[len(ren)]
+        return [5, ren[t.name]]
     if isinstance(t, A.TList):
-        return [6, type_to_b(t.elem)]
+        return [6, type_to_b(t.elem, ren)]
     if isinstance(t, A.TTuple):
-        return [7, [type_to_b(x) for x in t.items]]
+        return [7, [type_to_b(x, ren) for x in t.items]]
     if isinstance(t, A.TAdt):
-        return [8, t.name, [type_to_b(x) for x in t.args]]
+        return [8, t.name, [type_to_b(x, ren) for x in t.args]]
     if isinstance(t, A.TFun):
-        return [9, [type_to_b(x) for x in t.params], type_to_b(t.ret), sorted(t.effs)]
+        return [9, [type_to_b(x, ren) for x in t.params], type_to_b(t.ret, ren), sorted(t.effs)]
     raise ValueError(t)
 
 
@@ -191,8 +197,9 @@ def b_to_pat(b):
 # ---------------------------------------------------------------- defs y módulos
 
 def def_hash(d: A.Def) -> str:
-    """Hash de contenido de una definición (excluye nombre y meta)."""
-    return _sha(cbor.encode([type_to_b(d.ttype), term_to_b(d.body)]))
+    """Hash de contenido de una definición (excluye nombre y meta).
+    Renombrado canónico de TVars por esquema (ADR-013)."""
+    return _sha(cbor.encode([type_to_b(d.ttype, {}), term_to_b(d.body)]))
 
 
 def host_def_hash(ttype: A.TFun) -> str:

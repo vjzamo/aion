@@ -1,5 +1,18 @@
 # AION_CHANGELOG
 
+## 2026-11-06 — Sesión 6 — ciclo 5: ADR-013 polimorfismo + dial fino por modelo
+### Añadido
+- **ADR-013 (T v0.4)**: generalización HM de defs sin anotación (las variables libres se cuantifican; cada llamada instancia tipos frescos). Anotadas siguen monomórficas. Soundness sin value restriction argumentado (sin refs mutables, efectos trazados) con condición de revisión registrada si llegan refs.
+- **Serializador**: renombrado canónico de TVars por primera aparición → hashes independientes de nombres internos de variables. E6 revalidado: **200.000 PASS, 0 fallos**.
+- **Dial fino por modelo (ADR-006 completado)**: `tools/pick_profile.py` — evalúa las 6 variantes ({canon,lite}×{c,kw,r}) para un tokenizador dado y elige la mínima; tests de semántica (todas las variantes parsean a la misma S) y de no-empeoramiento.
+- Tests: doble instanciación de `id2` con i64 y [i64] en un módulo; verificación instancia-of en el perfil sin esquema.
+
+### Corregido
+- `_build_std` entregaba TFun donde el nuevo sistema exige Schemes; acceso a esquemas en EHash y agent_eval.
+
+### Estado
+Suite **132 passed + 1 skipped** (tiktoken no disponible en el pytest del sistema; los tests de tokens corren con el venv). Bloqueante intacto: acceso a modelos (E1–E5 / G1.3).
+
 ## 2026-11-06 — Sesión 5 — ciclo 4: ADR-012 anotaciones opcionales
 ### Añadido
 - **ADR-012 (T v0.3)**: anotación de esquema opcional en `fn`. Inferencia topológica de esquemas con reglas estrictas: `recursive_needs_annotation` (ciclo sin anotación), `polymorphic_needs_annotation` (esquema abierto; defs monomórficas en v0.3), aridad = máximo `$n` usado (parámetro sin usar se elimina — diferencia semántica documentada). El canónico siempre imprime anotaciones; nuevo **perfil de generación sin esquema** (`A.module(m, schema=False)`) que solo elimina las prescindibles; verificación cierra por hash del S resuelto.

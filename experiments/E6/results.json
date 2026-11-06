@@ -1,10 +1,10 @@
 {
   "experiment": "E6",
-  "n_iterations": 500000,
+  "n_iterations": 200000,
   "seed": 20261106,
-  "duration_s": 159.9,
+  "duration_s": 63.7,
   "failures": [],
   "verdict": "PASS",
-  "date": "2026-11-06T18:34:23",
+  "date": "2026-11-06T20:46:43",
   "note": "round-trip B y T sobre módulos aleatorios; fallo = pérdida de equivalencia"
 }
