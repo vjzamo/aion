@@ -79,6 +79,8 @@ Pat        = "-" ( INT | FLOAT ) | INT | FLOAT | STR | "true" | "false"
 7. **Sin tuplas de 1 elemento** (el paréntesis agrupa); sin `TVar` suelto en anotaciones (solo parámetros de `typ`).
 8. **Tipos función anidados** se imprimen agrupados: `((i64) -> i64) -> i64 &{}`.
 9. **Fns no son valores** en v0.1 (uso como valor → error estructurado `fn_requires_call`); referencia por hash `#hash(...)` produce ref aplicable.
+10. **ADR-012 (v0.3)**: anotación de `fn` opcional; sin ella el esquema se infiere (topológico) con reglas estrictas — recursión sin anotación → `recursive_needs_annotation`; esquema abierto → `polymorphic_needs_annotation`; aridad = máximo `$n` usado. El canónico imprime SIEMPRE las anotaciones de las defs resueltas; el **perfil de generación sin esquema** las elimina salvo en recursivas; verificación por hash del S resuelto.
+11. Los efectos del cuerpo deben coincidir EXACTAMENTE con los declarados (`effect_missing`/`effect_unused`) y ⊆ `@cap` del módulo (`missing_capability`).
 10. Los efectos del cuerpo deben coincidir EXACTAMENTE con los declarados (`effect_missing`/`effect_unused`) y ⊆ `@cap` del módulo (`missing_capability`).
 
 ## 5. Ejemplo canónico

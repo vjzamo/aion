@@ -1,5 +1,20 @@
 # AION_CHANGELOG
 
+## 2026-11-06 — Sesión 5 — ciclo 4: ADR-012 anotaciones opcionales
+### Añadido
+- **ADR-012 (T v0.3)**: anotación de esquema opcional en `fn`. Inferencia topológica de esquemas con reglas estrictas: `recursive_needs_annotation` (ciclo sin anotación), `polymorphic_needs_annotation` (esquema abierto; defs monomórficas en v0.3), aridad = máximo `$n` usado (parámetro sin usar se elimina — diferencia semántica documentada). El canónico siempre imprime anotaciones; nuevo **perfil de generación sin esquema** (`A.module(m, schema=False)`) que solo elimina las prescindibles; verificación cierra por hash del S resuelto.
+- **Medición (E0 v3)**: perfil sin esquema = **0,91× del canónico** (media 25 tareas; clamp 0,76×; módulos puramente recursivos 1,0×). Combinado con ADR-011: perfil de generación de main ≈ **0,92× vs Python** — bajo paridad con esquema verificable por hash.
+- Tests ADR-012: equivalencia de S resuelto canónico↔sin-esquema en 25 tareas, rechazo de recursión directa y mutua sin anotación, ejecución sin esquema.
+- E0 ampliado con métricas lite por tarea y totales S2.
+
+### Corregido (hallazgos de los tests)
+- `is_recursive`: detección de ciclos (auto-bucle nunca se detectaba).
+- Los tipos de defs anotadas entraban en el contexto DESPUÉS de inferir las no anotadas.
+- Esquema abierto sin anotación ahora se rechaza (soundness de defs monomórficas).
+
+### Estado
+Suite **131/131 PASS** · E6 500k PASS · E0 v3 (25 tareas + lite). **La cola offline queda oficialmente CERRADA** (NEXT_ACTIONS): todo lo restante requiere acceso a modelos (E1–E5, decisión G1) o instrucción específica del usuario.
+
 ## 2026-11-06 — Sesión 4 — ciclo 3: respuesta de diseño medida a E0
 ### Añadido
 - **Suite S2** (4 utilidades medianas): sorti (ordenación por inserción con recursión sobre listas), bsearch (búsqueda binaria con let+match anidado), fizzbuzz (con itos), roman (13 ramas de umbral — caso de amortización). Referencias Python incluidas.
