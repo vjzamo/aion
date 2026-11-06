@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a43a6df0872e2a28ca172e93833c1d29 (add)
+@cap {x1}
+typ T0 = C0
+fn d0 : () -> bool &{io, x1} = #337aac59
+fn d1 : (bool, str) -> bool = if (Q, Q) -> #8381dc22 {(Q) -> #15c98c0d} else {if [] {-499587322.60114646} else {565901303.7582309}}
+fn d2 : (str, (() -> ((bool) -> f64 &{x1}) &{x1})) -> i64 = #44078c5c * ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -34475740.033331275)

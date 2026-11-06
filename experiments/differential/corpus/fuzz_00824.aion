@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta "comilla\"?"
+@meta -924370301.1919734
+typ T0 = C0 | C1
+fn d0 : (bool, [bool]) -> unit = let %2 = false in (zz9, x) -> (true, x)

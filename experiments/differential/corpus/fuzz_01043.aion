@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #75b387fff0195344fbe04ea55e83b3a8 (add)
+@meta [{"k0":-9540703.80046773,"k1":"hola mundo"},{}]
+typ T0 = C0(str) | C1(Arbol<(bool, str)>, bool)
+fn d0 : ((f64, bool, (f64, str)), str) -> bool = (x) -> "a"
+fn d1 : ((bool, bool), [str]) -> Result<f64> &{io, x1} = let %1 = [] in -622257893.38833

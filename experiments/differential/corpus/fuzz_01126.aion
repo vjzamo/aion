@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8680890cc486bb86e2c495e06ee4ea4b (add)
+@cap {io, net, x1}
+@meta [-348377366.01357317,true]
+fn d0 : () -> Par &{io, x1} = Q

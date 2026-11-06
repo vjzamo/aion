@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta "a"
+typ T0 = C0(i64)
+typ T1 = C0((bool, str, Result<unit>)) | C1([f64], unit)
+fn d0 : () -> (str, (f64, bool, str), bool) &{io, x1} = Q

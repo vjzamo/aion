@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7938e9077beda8e6f5922440204348f5 (add)
+@cap {net}
+@meta false
+typ T0 = C0(() -> bool &{net, x1}, bool) | C1(Result)
+typ T1 = C0((Arbol, bool), str) | C1((f64) -> (i64, str, i64), [(str, str, i64)])
+fn d0 : ((unit, bool, (bool, f64, str))) -> [i64] = let %2 = (-$3, [-437212962872], let %3 = 411187672143 in ()) in []

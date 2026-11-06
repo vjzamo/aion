@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #70950427e9d46d6ef3a90056bb1262fd (add)
+@cap {io, net, x1}
+typ T0 = C0 | C1(unit, [i64])
+typ T1 = C0
+fn d0 : (((i64) -> [unit])) -> f64 = v(true, #23e728eb)

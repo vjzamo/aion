@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #eaa1244205726378ef0e0fc9009ba716 (add)
+@cap {io, net, x1}
+fn d0 : () -> Par &{io, x1} = false
+fn d1 : (str) -> [[f64]] = false
+fn d2 : () -> [Arbol] &{io, x1} = (Q, y_2) -> ()

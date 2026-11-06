@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #548abdedcad7dc3acc4dafcbf51fe45b (add)
+@meta {"k0":464857799.5169878}
+fn d0 : (unit) -> (() -> str &{x1}) = q(-(-877917369527, -784607134.313223, "ñandú ✓"))

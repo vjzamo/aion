@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+fn d0 : () -> (() -> [unit] &{io, x1}) = if let %2 = #6342018d in ((), $3, ()) {((), f("", "comilla\"?"))} else {"hola mundo"}

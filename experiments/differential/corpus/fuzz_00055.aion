@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7e21782440967841f2cf00dd4b14d58c (add)
+@cap {io, net}
+@meta -888266732.3325129
+@meta false
+fn d0 : (str) -> Arbol &{x1} = ""
+fn d1 : (unit, unit) -> str = g(match match $3 {case 149218798.29233575 -> ()} {case -369365445387 -> $1})
+fn d2 : (([f64], [i64], () -> f64 &{net, x1}), str) -> i64 &{io} = ()

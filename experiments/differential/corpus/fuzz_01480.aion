@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta true
+@meta false
+typ T0 = C0(unit) | C1(unit, (bool) -> ((f64) -> i64) &{io})
+typ T1 = C0 | C1
+fn d0 : () -> i64 &{io, x1} = [let %3 = -609405706.8330865 in y_2, $2]
+fn d1 : () -> i64 &{io, x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

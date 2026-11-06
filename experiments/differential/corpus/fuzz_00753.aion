@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #00776a23db90a3a8c9c408e071a1db12 (add)
+@meta "0x00"
+typ T0 = C0(i64, Par<unit>) | C1([i64])
+fn d0 : ((() -> str &{x1}), [[i64]]) -> (() -> Par<i64>) &{io, x1} = z(())

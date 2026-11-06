@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [{"k0":null,"k1":null},-189396651927]
+fn d0 : () -> str &{io, x1} = if -728009229977 {121513972.49470353} else {n()}
+fn d1 : () -> (f64, [str], f64) = true

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta "comilla\"?"
+@meta {"k0":778872495.5569785}
+fn d0 : (unit, Par<str>) -> f64 &{io, x1} = -16771875300
+fn d1 : (f64, ((i64) -> Par &{x1})) -> i64 &{io, x1} = -"comilla\"?"
+fn d2 : (unit) -> Arbol<str> &{x1} = let %3 = "linea\\n?" in z((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> ())

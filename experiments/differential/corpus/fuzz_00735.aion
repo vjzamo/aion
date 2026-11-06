@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c61b18c59a6ff705a755b908e29be52f (add)
+@cap {io, net, x1}
+@meta {"k0":[]}
+typ T0 = C0([i64]) | C1(i64)
+fn d0 : (Arbol<Par<str>>, ((str) -> (str, f64) &{io})) -> [bool] &{io, x1} = let %2 = 949588046.3476336 in -919323195.9296364
+fn d1 : (i64) -> f64 &{io} = let %1 = x in f(x, 127129866450)
+fn d2 : ([i64]) -> bool &{io} = "hola mundo"

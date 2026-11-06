@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 337195215.79654384
+@meta 936735244978
+fn d0 : (f64, Arbol<str>) -> unit &{io, x1} = $1 / (let %3 = ((), false) in (-739973905053, "ñandú ✓"))
+fn d1 : ((() -> i64 &{net})) -> (() -> f64) = -701974643589
+fn d2 : ((() -> bool)) -> f64 &{x1} = (zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> if $2 {(Q, y_2) -> false} else {$3}

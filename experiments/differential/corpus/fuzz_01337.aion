@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ed06859826e8657f675045927dfebfeb (add)
+@cap {io}
+typ T0 = C0
+fn d0 : () -> bool = (q(), f([-407872259156]))

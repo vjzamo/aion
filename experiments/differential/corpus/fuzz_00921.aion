@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #580515636a79d6fc6a27c7cd63709a14 (add)
+@meta ""
+typ T0 = C0
+fn d0 : () -> (str, (str, unit, unit), (bool, unit)) &{io} = (Q, y_2) -> match "tab\\t?" || -101707537298 {case zz9 -> #a62a3513, case _ -> if -901705375191 {$1} else {-179298202106}}
+fn d1 : (f64, bool) -> bool = let %3 = -284133907916 in (#9e9310b0, "hola mundo", -())
+fn d2 : () -> str &{x1} = match u($2, -126126812.01282227) {case -133195436570 -> [true, if 575972829728 {y_2} else {709650971408}]}

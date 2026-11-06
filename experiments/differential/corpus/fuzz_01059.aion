@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : ((((str, str)) -> (bool, str, i64)), str) -> f64 &{io, x1} = #f7ff2959
+fn d1 : (unit) -> f64 = "tab\\t?"
+fn d2 : ((i64, i64), (i64, bool)) -> (() -> i64 &{io, net}) &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> (match "comilla\"?" {case "hola mundo" -> x, case 936672115.985147 -> ()}, (809085854453, $2))

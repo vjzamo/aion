@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(unit, Result<Par<f64>>) | C1(f64, bool)
+fn d0 : ([(str) -> i64], (bool, (f64) -> unit, bool)) -> Result<unit> &{io, x1} = let %1 = (let %3 = true in if -1012050180894 {"ñandú ✓"} else {$1}) in -224062795885
+fn d1 : (i64) -> str &{io, x1} = -303621907778

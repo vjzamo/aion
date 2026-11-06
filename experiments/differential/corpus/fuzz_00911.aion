@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta [744990708.8138075]
+typ T0 = C0(unit) | C1(str, i64)
+fn d0 : (f64, ((i64, unit, str), (i64, bool), [unit])) -> ([f64], i64) = (-809989778235, 454612174189 != -false)
+fn d1 : (((f64) -> (i64, bool, unit) &{io, x1})) -> i64 &{io, x1} = if Q {[]} else {[if $3 {-552666177.4345642} else {$2}, (1017900021345, "hola mundo"), -171202386.86334968]}
+fn d2 : () -> f64 = "0x00"

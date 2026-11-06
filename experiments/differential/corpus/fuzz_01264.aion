@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -55702806.51231885
+@meta [753066579.0384684,"comilla\"?",70533407.23399162]
+fn d0 : ([f64]) -> f64 &{io} = 625019835103
+fn d1 : (i64) -> (str, [bool]) &{io, x1} = x * ((zz9) -> $1)

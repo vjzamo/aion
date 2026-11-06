@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #35d6cdc378c02c97978e4a23251deeba (add)
+@cap {io, net}
+@meta {"k0":false,"k1":-309910979136}
+typ T0 = C0(str, bool)
+typ T1 = C0(() -> f64 &{io})
+fn d0 : (Par, unit) -> str &{io} = x
+fn d1 : ((((() -> str)) -> f64)) -> i64 = match Q {case "a" -> g("", -785332454936)}

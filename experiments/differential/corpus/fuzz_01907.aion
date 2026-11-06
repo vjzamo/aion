@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta []
+fn d0 : (unit, unit) -> str &{io, x1} = -#9ec614b0
+fn d1 : () -> (() -> Result) &{io} = ()
+fn d2 : (unit) -> f64 &{io, x1} = "0x00"

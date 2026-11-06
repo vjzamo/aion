@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7eb9287b3879107843c87fc42521e50b (add)
+@cap {io, net, x1}
+fn d0 : (str) -> i64 &{io} = if [y_2] {#bbd33527} else {if match $2 {case 228113267.3750968 -> $1, case 501682544775 -> $3} {(y_2, x) -> true} else {()}}
+fn d1 : ((() -> str &{io, net}), unit) -> unit &{io} = y_2
+fn d2 : ((i64, unit), Arbol<str>) -> Arbol<Result> &{io} = ()

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+typ T0 = C0(unit, () -> str &{io, x1}) | C1([i64])
+typ T1 = C0((unit, bool, f64), [Arbol<f64>]) | C1(str)
+fn d0 : (str, [unit]) -> bool = if (Q) -> match "hola mundo" {case 176626014579 -> Q} {v()} else {n()}
+fn d1 : (Par<unit>, bool) -> i64 = false
+fn d2 : (bool) -> (Par, (unit) -> unit &{io, x1}) = ()

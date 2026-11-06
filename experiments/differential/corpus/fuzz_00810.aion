@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6be4e81e7b1f7d23f357ca8ec6d0e380 (add)
+@meta {}
+fn d0 : (i64, ((unit) -> bool &{io, x1})) -> unit &{io, x1} = [[$2]]
+fn d1 : () -> (Result, f64, [i64]) &{x1} = let %1 = "ñandú ✓" in match #819bb2d3 {case 365835173080 -> $3}
+fn d2 : (bool) -> (str, f64) &{x1} = 346574715258

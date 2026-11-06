@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9bb95306c4d5742900bca9904bc1b9dd (add)
+@cap {io, net, x1}
+typ T0 = C0 | C1([(bool, bool)])
+typ T1 = C0(Par, Arbol) | C1(unit, bool)
+fn d0 : () -> Result<str> &{io} = Q
+fn d1 : (str) -> str &{x1} = (y_2, zz9) -> if k() {(323515002341, $3)} else {$1}

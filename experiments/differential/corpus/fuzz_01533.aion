@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 97092670651
+@meta false
+fn d0 : (str, f64) -> f64 = let %2 = $1 in let %2 = h("linea\\n?") in Q

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d7b782a11afcb6698858c0cfaa96dde5 (add)
+typ T0 = C0(i64) | C1
+fn d0 : (f64) -> (f64, unit, i64) &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> Q

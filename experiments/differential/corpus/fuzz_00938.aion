@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "comilla\"?"
+typ T0 = C0(str, [Result<unit>]) | C1
+fn d0 : (Arbol<(f64, f64, str)>, Result) -> i64 &{io} = 903522996890

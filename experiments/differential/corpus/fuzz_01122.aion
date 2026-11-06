@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f55776eceec607efae0bf1a99352f688 (add)
+@cap {io, net, x1}
+@meta 6696147.528508782
+@meta []
+typ T0 = C0 | C1(Result, i64)
+typ T1 = C0(Par<[unit]>) | C1
+fn d0 : (Arbol<str>, ((str) -> f64)) -> [(str, f64, str)] = match -true {case 464115900603 -> #f4cc47b4}
+fn d1 : (bool, i64) -> (unit, str) &{io, x1} = [y_2, match (149510482.70236826, 239092490.00937724, -71181475.90191865) {case 443522478253 -> $3}]
+fn d2 : () -> Arbol = []

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : () -> (unit, Par, (bool) -> bool &{io, net}) &{x1} = "0x00"
+fn d1 : () -> str = if ((-644608185.8168877, 860415304112, $1), -$3, #0df02ce4) {if 482077458628 {if "hola mundo" {408082573.6134043} else {()}} else {false}} else {match -870561441861 > () {case -994619394.5999442 -> ()}}

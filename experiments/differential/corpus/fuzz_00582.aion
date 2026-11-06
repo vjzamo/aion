@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [1089844097600,642902092915,"a"]
+typ T0 = C0
+typ T1 = C0((f64) -> [f64] &{io, net}) | C1(i64)
+fn d0 : (Arbol<unit>, unit) -> str &{io, x1} = match $1 {case _ -> ["a"], case 171276634.53410625 -> if #3414f7d9 {let %3 = () in $1} else {266441260.5901692}}
+fn d1 : (str) -> str &{io} = (Q) -> (match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case _ -> "tab\\t?"}) > w(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, $3)

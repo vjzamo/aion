@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2ec1c499507d9219494ffa059d69899d (add)
+@cap {x1}
+@meta {"k0":-1077175166042,"k1":"linea\\n?","k2":{}}
+@meta -874156918.3670456
+fn d0 : (Par<[bool]>, [i64]) -> str &{io, x1} = -587305436710
+fn d1 : (((bool) -> unit), (((i64, bool)) -> Par<unit>)) -> Par<f64> &{x1} = f(if (1015641690433, "comilla\"?") {#5a7f3090} else {()})
+fn d2 : ([f64], f64) -> bool &{io, x1} = 368468896991

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta {}
+fn d0 : (i64) -> [str] &{x1} = Q
+fn d1 : (Par<Par<i64>>, Arbol<(i64, bool)>) -> unit &{x1} = y_2

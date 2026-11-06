@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : ((() -> unit &{io})) -> str &{io, x1} = -197718401.88716805
+fn d1 : (f64, f64) -> f64 &{io} = #798998f5

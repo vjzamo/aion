@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #88750e43ddcb722558df806cfdfc91fd (add)
+@cap {net}
+typ T0 = C0([Par<unit>])
+typ T1 = C0(str, f64)
+fn d0 : () -> (Par<unit>, f64) &{io, x1} = "a"
+fn d1 : (f64, f64) -> str = 397572598687
+fn d2 : (((i64, unit), i64), f64) -> f64 = #f5a12abe

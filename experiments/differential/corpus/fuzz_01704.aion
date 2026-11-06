@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d476b4455c962bea6a991eab36e7b1e4 (add)
+@meta 713581765.0071383
+@meta -460803507.3872676
+typ T0 = C0((unit, (bool) -> str)) | C1
+fn d0 : () -> ((f64) -> str &{x1}) &{io} = [$3, ([365685608190, zz9, ()], 601684812771, $3), ()]

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta -1098875957277
+typ T0 = C0(Par<f64>)
+typ T1 = C0 | C1((bool) -> [str], Arbol)
+fn d0 : (f64) -> f64 &{io, x1} = true
+fn d1 : (bool, (((() -> f64)) -> str)) -> Arbol<Result<bool>> &{io} = [-$3, if (x) -> x {#27480438} else {$3}]
+fn d2 : () -> [() -> i64 &{io, x1}] &{x1} = (x) -> (-611953452.6789516 >= (), (zz9, Q) -> true, 809809957.6553319)

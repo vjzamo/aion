@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #96e53d7de9dd1ac7764f372a440d7e28 (add)
+@cap {x1}
+@meta false
+@meta true
+typ T0 = C0(((unit) -> unit, Result<i64>, str))
+fn d0 : () -> f64 = zz9
+fn d1 : () -> (() -> (i64, str) &{net}) = []
+fn d2 : (i64) -> ((unit) -> (unit, str, i64)) = ($1, -781110878214 < 322144349.7137492, -56040311967)

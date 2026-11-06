@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1430d8cf7ac33cb525a48ddd3b46e6d0 (add)
+@cap {io, net, x1}
+@meta true
+@meta true
+fn d0 : ((() -> [bool] &{net}), str) -> f64 &{x1} = (x, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> let %3 = -485535817846 in if false {-101731206776} else {$2}
+fn d1 : () -> Par<(unit, f64)> &{io} = (y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> let %1 = (if "ñandú ✓" {zz9} else {"linea\\n?"}) in let %1 = 799512801.4601953 in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d2 : () -> (f64, (f64, unit, unit)) &{io, x1} = match -x {case Nada("ñandú ✓") -> (let %1 = y_2 in $3, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> 413454325.1155815), case true -> x}

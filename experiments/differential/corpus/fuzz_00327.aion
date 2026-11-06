@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a3ac52f2df342396881a2de714386d5e (add)
+@cap {io, net}
+@meta "linea\\n?"
+typ T0 = C0(Par, str)
+typ T1 = C0(((f64, str, unit), bool, str), str) | C1
+fn d0 : (((unit) -> f64 &{net, x1})) -> [f64] &{x1} = f(false, false)
+fn d1 : (bool, Result) -> [unit] &{io, x1} = $3

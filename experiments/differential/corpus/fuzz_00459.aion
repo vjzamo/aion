@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e0815cebef4404e435721cb5bd3b569e (add)
+typ T0 = C0(str) | C1((str, [f64]), f64)
+typ T1 = C0 | C1
+fn d0 : () -> Result<(bool, unit)> = []

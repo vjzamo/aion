@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [441981635.9577186,373808524398,-534817222.8978263]
+fn d0 : () -> bool &{x1} = (if if $3 {764015704.8858235} else {$1} {1065705742097} else {if -438147898584 {false} else {false}}, #1806e2a1)
+fn d1 : (Par, str) -> (() -> i64) &{io, x1} = ()
+fn d2 : () -> [(f64, str, f64)] &{io} = ()

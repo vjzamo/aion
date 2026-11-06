@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #74a2ec0841b2f9404ddeba35dbfe87d9 (add)
+@meta false
+fn d0 : () -> [unit] &{io} = let %3 = "hola mundo" in #cb4fe292

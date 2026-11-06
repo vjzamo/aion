@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+@meta "hola mundo"
+fn d0 : (bool, unit) -> (() -> f64 &{net}) &{io} = #1a41867f
+fn d1 : (str) -> ((str) -> (i64, unit, bool) &{x1}) &{x1} = #a2e77f05

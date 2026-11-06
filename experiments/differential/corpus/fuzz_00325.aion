@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #63a2a497386d624393f026e30f9b5ff1 (add)
+@cap {io, net, x1}
+@meta -241585372156
+@meta true
+fn d0 : ((bool, unit, f64), bool) -> (() -> i64 &{io, x1}) &{io} = false
+fn d1 : () -> [f64] = ()
+fn d2 : (((bool) -> bool)) -> str &{io, x1} = true

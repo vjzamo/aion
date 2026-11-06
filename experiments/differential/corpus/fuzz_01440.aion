@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e28f6a2380b58a9f430d074c4bb710d3 (add)
+@cap {io, net, x1}
+fn d0 : (str) -> unit &{io, x1} = ((let %3 = zz9 in (), $3), [$2], "0x00")
+fn d1 : (Arbol<f64>, i64) -> f64 &{io} = $1
+fn d2 : (f64) -> str = #61f09021

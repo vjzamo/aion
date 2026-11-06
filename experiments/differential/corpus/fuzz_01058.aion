@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d575eb03a319f0a521f11e5af6b0dc41 (add)
+@cap {io}
+@meta "linea\\n?"
+@meta ""
+typ T0 = C0([f64], f64)
+typ T1 = C0
+fn d0 : () -> str &{io, x1} = ([f(zz9)], [-(), let %3 = -926248321.1661676 in zz9, $2], $3)
+fn d1 : ((() -> (() -> f64 &{x1}))) -> ([bool], bool) &{x1} = ()
+fn d2 : ((() -> bool &{net}), str) -> str &{io, x1} = (Q, zz9) -> #e6e30d25

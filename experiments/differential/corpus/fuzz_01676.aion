@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta ["hola mundo",true]
+fn d0 : (((i64) -> bool &{x1}, Arbol), (() -> (f64, str))) -> Arbol<Par<i64>> = -(Q <= false) > (let %3 = -879983650.862759 in ())
+fn d1 : (bool, ((Par<unit>) -> i64 &{io, net})) -> ((Par) -> Result &{io}) = -(761677488.8747911, if zz9 {y_2} else {702334366.4929755})

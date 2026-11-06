@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta []
+@meta "ñandú ✓"
+typ T0 = C0(i64)
+typ T1 = C0(f64) | C1(i64)
+fn d0 : (Arbol) -> [[f64]] = if (-421859036.5749837, ()) || (let %2 = false in 810894688587) {match $1 {case 6313707.199500799 -> 799387024.4455566, case y_2 -> 575987057.4894743 >= false}} else {z(w(542445910326, "tab\\t?"))}

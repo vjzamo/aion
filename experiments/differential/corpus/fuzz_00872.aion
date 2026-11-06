@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta ["comilla\"?"]
+fn d0 : () -> str &{x1} = $2
+fn d1 : () -> f64 &{io, x1} = Q
+fn d2 : (f64, (bool, f64, bool)) -> i64 &{io, x1} = (Q, x) -> match false {case zz9 -> $1, case _ -> k($2, "comilla\"?")}

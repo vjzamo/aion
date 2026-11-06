@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9b8416f3cc8b5af3bfa391aa6235e7ce (add)
+@cap {io, net, x1}
+@meta {"k0":834677471870,"k1":false}
+typ T0 = C0(bool, i64) | C1
+typ T1 = C0(Arbol<i64>) | C1(f64, bool)
+fn d0 : (str) -> [f64] = true

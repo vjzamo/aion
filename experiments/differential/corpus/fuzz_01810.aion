@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ca29ab92b02b81083299da9ef1bea63c (add)
+@cap {x1}
+@meta {"k0":"linea\\n?","k1":-217887709106}
+typ T0 = C0(i64, str) | C1(((str) -> i64 &{net}, bool))
+fn d0 : (([f64], unit, i64), unit) -> ([str], bool, Arbol) = 489580287.55555964
+fn d1 : (bool) -> unit = let %3 = (if $3 {()} else {-752513720.6098349}) in "linea\\n?"

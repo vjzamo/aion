@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(f64, (() -> str &{io, net}, i64))
+fn d0 : (str) -> ([f64], (unit, f64)) = match "" {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> #5d36ac1f, case 1088342645146 -> match if "ñandú ✓" {"hola mundo"} else {-692647384276} {case _ -> if -670858925070 {true} else {713119501.6701429}, case y_2 -> #7444dee5}}
+fn d1 : ([[str]], str) -> str &{io, x1} = (match if 874173393.3976948 {-891339805.0677732} else {true} {case _ -> #adda72c8, case zz9 -> 480094757.5152581}, #933868dc)

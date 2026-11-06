@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2a9d27fdd898155e2ac597326104c4bf (add)
+@cap {io, net, x1}
+@meta "0x00"
+typ T0 = C0(f64, f64)
+fn d0 : (Result<(unit, str)>, [Arbol]) -> bool &{io} = []
+fn d1 : (str, (i64, bool, f64)) -> str &{io} = -799341610104

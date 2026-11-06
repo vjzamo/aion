@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+fn d0 : ((i64, Result, (unit, bool))) -> ((bool) -> ((unit) -> f64 &{io}) &{net}) = ()
+fn d1 : () -> ((f64) -> [f64] &{io, x1}) &{io} = true

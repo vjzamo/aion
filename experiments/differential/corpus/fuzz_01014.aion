@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta {}
+@meta true
+typ T0 = C0(unit, Result) | C1(((unit, str, bool), [i64]))
+typ T1 = C0(Par, f64)
+fn d0 : (bool) -> i64 &{io, x1} = -q()
+fn d1 : (f64, str) -> ((bool) -> (() -> f64 &{net, x1}) &{x1}) &{io} = match () {case 81179802.8126316 -> if (zz9, x) -> x {g("comilla\"?", $1)} else {let %1 = -977100087.2665101 in -825081362178}, case 410918099.4033909 -> $1}

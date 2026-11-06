@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3c275871e10d2544576c1ac5d5537e37 (add)
+@meta ["linea\\n?"]
+@meta -828865737.9746943
+fn d0 : () -> Par<Result> = (match (false, (), x) {case -147146684283 -> match 1002031894160 {case true -> -212637404408}, case y_2 -> -"linea\\n?"}) * [(-191707650.93854582, -73810094753), -true]
+fn d1 : ((f64, f64, Arbol<str>)) -> (() -> f64) = -442566415280

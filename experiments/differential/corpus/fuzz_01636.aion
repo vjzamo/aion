@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+@meta true
+typ T0 = C0(i64, [(str, str, bool)])
+fn d0 : (Arbol) -> str = match #36dcccae {case _ -> if -$2 {x} else {((), true)}}
+fn d1 : () -> ([f64], unit, f64) &{io, x1} = false
+fn d2 : ([unit]) -> (([str]) -> i64) &{io} = -$2

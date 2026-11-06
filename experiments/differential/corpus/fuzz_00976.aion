@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #cfdc2948045c5988058f30ea4695b994 (add)
+@meta false
+fn d0 : (bool) -> i64 &{x1} = ""
+fn d1 : () -> i64 &{io, x1} = ()
+fn d2 : ((bool, f64, bool)) -> f64 = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

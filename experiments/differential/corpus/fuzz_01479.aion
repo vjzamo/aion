@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {"k0":-643863245.972842,"k1":{},"k2":{}}
+fn d0 : (Par) -> f64 &{io} = [(), -532638295.2953146, z("tab\\t?")]
+fn d1 : (unit) -> i64 = (y_2) -> false
+fn d2 : (f64) -> (f64, (str, unit), str) = 308864303.5472617

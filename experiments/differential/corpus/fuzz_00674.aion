@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (((unit, i64), (unit, f64, str)), [Arbol]) -> Result<str> &{x1} = ([], -"a")
+fn d1 : (f64, str) -> f64 &{io, x1} = "a"

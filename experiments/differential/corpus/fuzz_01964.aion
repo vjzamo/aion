@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c9638cf6f173294b39cc466b0351e016 (add)
+@meta 530272543.6247871
+typ T0 = C0 | C1((i64, (i64, str)), (unit, (unit, bool)))
+fn d0 : () -> unit &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -m(true, false)
+fn d1 : (f64) -> Arbol = ()

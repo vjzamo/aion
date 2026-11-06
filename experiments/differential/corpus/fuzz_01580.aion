@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #cf736769afd64bc034ce8b202fb1a327 (add)
+@meta -135814973952
+typ T0 = C0(unit, [i64])
+typ T1 = C0(i64) | C1
+fn d0 : ((() -> Par &{net, x1})) -> [[str]] &{io, x1} = let %3 = ((y_2) -> [true]) in if let %3 = () in -46107999100 {898358446.4273884} else {x}
+fn d1 : (unit, bool) -> (i64, bool) = #74ac49d3

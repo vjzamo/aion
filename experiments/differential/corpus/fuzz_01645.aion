@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [{"k0":"comilla\"?"}]
+typ T0 = C0(unit, bool) | C1
+typ T1 = C0(f64, [() -> i64 &{x1}]) | C1
+fn d0 : (Par<Result<bool>>, ((((bool) -> f64 &{io, x1})) -> unit &{io, x1})) -> Par = v((y_2) -> Q)

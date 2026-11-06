@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta "ñandú ✓"
+@meta [{"k0":"a"}]
+typ T0 = C0(i64, f64) | C1(bool, () -> i64 &{net})
+typ T1 = C0([i64]) | C1(() -> i64 &{io}, str)
+fn d0 : (f64, (bool, i64, unit)) -> f64 &{io} = -359764398279 + ("", if "tab\\t?" {-532945541.05285186} else {()}, if "a" {true} else {true})
+fn d1 : ((Result, str)) -> (((str, f64)) -> unit &{x1}) &{io, x1} = if (let %1 = $3 in 937301440.1317074) && "ñandú ✓" {x} else {(match false {case false -> ()}) == false}

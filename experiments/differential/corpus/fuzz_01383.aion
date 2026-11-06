@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta -375061513.636233
+fn d0 : () -> bool = 385679082696
+fn d1 : (str) -> (() -> Arbol<str> &{net}) &{x1} = "linea\\n?"
+fn d2 : (bool, Result<i64>) -> bool = false

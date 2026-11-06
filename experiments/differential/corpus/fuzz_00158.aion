@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta true
+typ T0 = C0(Arbol<f64>, () -> [i64] &{io})
+typ T1 = C0(bool, f64)
+fn d0 : ((() -> Par<i64> &{x1})) -> str &{io} = ()
+fn d1 : ((() -> unit &{x1}), unit) -> bool &{io} = #6f4153c0
+fn d2 : (bool) -> ((unit) -> (i64, f64, str)) &{io, x1} = if if $2 {[$2, -683180877.1056149]} else {if zz9 {"0x00"} else {true}} {()} else {[]}

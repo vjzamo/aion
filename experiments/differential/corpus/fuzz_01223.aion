@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : (unit) -> Par<Arbol<i64>> &{io, x1} = $2

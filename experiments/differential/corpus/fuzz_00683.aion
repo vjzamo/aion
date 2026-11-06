@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : ((unit, str)) -> (() -> i64) &{io} = [x, (), ()]
+fn d1 : (Par) -> str &{io} = match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - zz9 == -224427737722 {case "hola mundo" -> false}

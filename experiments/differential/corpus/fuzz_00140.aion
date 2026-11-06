@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9de7a987131c276a55b8fc32d84dcfc9 (add)
+@cap {io, x1}
+@meta "0x00"
+@meta -750286536.289768
+typ T0 = C0(i64) | C1(bool)
+typ T1 = C0(str)
+fn d0 : () -> bool &{io} = (if -791570882056 {false} else {"0x00"}, -862415950.421166)

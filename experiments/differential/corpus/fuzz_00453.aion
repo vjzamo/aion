@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta "tab\\t?"
+fn d0 : ((f64, str), (unit, (bool) -> bool &{io, net})) -> [str] = (let %1 = 721430128240 in 789153874.075489 * -923228829.4782047) / "comilla\"?"
+fn d1 : () -> bool &{io, x1} = zz9

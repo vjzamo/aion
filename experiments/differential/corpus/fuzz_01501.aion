@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {}
+@meta true
+fn d0 : (bool) -> (() -> Result<f64> &{io, net}) &{x1} = 699792431.2266004

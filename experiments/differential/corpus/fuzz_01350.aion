@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #773c8ed0a3d6e225579dbb6d0e8f8d25 (add)
+@cap {net, x1}
+@meta -967282325.3987921
+fn d0 : (bool, ((f64) -> (unit, str) &{io, x1})) -> [Arbol] = (zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $1
+fn d1 : () -> unit &{io} = m()

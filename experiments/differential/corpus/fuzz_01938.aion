@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #23be374801486b9ae478e980beecb517 (add)
+@cap {net}
+@meta {}
+fn d0 : () -> f64 &{io, x1} = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> Q) >= Q
+fn d1 : (f64, (() -> [bool] &{io})) -> [bool] &{x1} = -7620268.7181952
+fn d2 : () -> bool &{io, x1} = [match $3 {case "hola mundo" -> [zz9, $1, "hola mundo"], case -623278136.0909734 -> 1027394721704}]

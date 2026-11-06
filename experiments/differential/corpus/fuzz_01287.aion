@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "tab\\t?"
+typ T0 = C0(Result, bool)
+fn d0 : (i64) -> Result<bool> &{io, x1} = let %2 = [(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 356914397.0799577, -x] in 315284464.6483927

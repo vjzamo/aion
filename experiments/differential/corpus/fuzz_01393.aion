@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [331361245.57659745,{"k0":true,"k1":true}]
+fn d0 : () -> f64 = ([], #c84dc590, match (y_2, x) -> "0x00" {case x -> let %2 = () in "tab\\t?"})
+fn d1 : ([() -> str &{x1}]) -> Result = y_2

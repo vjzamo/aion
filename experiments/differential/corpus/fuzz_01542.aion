@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {"k0":[],"k1":true}
+@meta -575358809332
+typ T0 = C0
+typ T1 = C0(bool, (i64, (str, unit)))
+fn d0 : () -> i64 &{io} = (y_2) -> #148d247f

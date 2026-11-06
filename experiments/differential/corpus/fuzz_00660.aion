@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta "a"
+@meta -150513044.90908098
+typ T0 = C0(() -> i64 &{io, net}, [bool]) | C1(str)
+fn d0 : (unit, (str, unit)) -> [Result] &{x1} = #95fd8a12

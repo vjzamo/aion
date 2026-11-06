@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e559464a5fc6d9d6559098876ea27fb0 (add)
+@cap {io, net, x1}
+fn d0 : (i64, ((f64) -> ((str) -> str &{x1}) &{x1})) -> (() -> str &{io, x1}) &{io} = -36086566908
+fn d1 : (bool) -> [Arbol] &{io, x1} = ()
+fn d2 : (i64) -> Arbol<f64> &{io, x1} = n(v(if $3 {x} else {$3}))

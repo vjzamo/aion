@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #54221bd0381e837135df31f650068403 (add)
+@cap {io}
+typ T0 = C0 | C1(bool, (str) -> i64 &{io, net})
+typ T1 = C0(bool, [f64]) | C1([(bool) -> i64 &{io, x1}])
+fn d0 : () -> (() -> i64 &{net, x1}) &{io, x1} = ((Q, x) -> [-377122272.42056227, (), false], (), -116025335160)
+fn d1 : () -> (bool, (bool, bool, i64)) &{io, x1} = let %1 = -452001447259 in match -954077108578 {case 132473780.7824521 -> ()}

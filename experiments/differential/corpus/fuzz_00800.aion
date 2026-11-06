@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #286a6c270c3916b9302c487c5aaaa965 (add)
+@cap {io, net, x1}
+@meta 735666345954
+@meta -127794412386
+typ T0 = C0
+typ T1 = C0(i64) | C1(Result)
+fn d0 : ((() -> unit &{net, x1}), f64) -> ((f64, i64, i64), bool) &{io, x1} = -(let %1 = (match true {case -108513790017 -> "linea\\n?", case -618588738338 -> false}) in "a")
+fn d1 : (bool, [unit]) -> (i64, Par, unit) = $3 || 1003910436183

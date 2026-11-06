@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1acecb18a892986f016ee1e3fa67626e (add)
+@meta {}
+@meta true
+typ T0 = C0(i64)
+typ T1 = C0(bool, str)
+fn d0 : () -> ((bool, unit), unit, str) &{x1} = ()
+fn d1 : (unit, bool) -> unit &{io, x1} = match Q {case x -> (Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> (x, x) -> zz9, case "a" -> 963307394201 <= "tab\\t?"}
+fn d2 : (i64, f64) -> str &{io} = (x, zz9) -> -campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

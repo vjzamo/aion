@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #966862c1aa45ce168ebb25e30613748b (add)
+@cap {io, net, x1}
+fn d0 : () -> unit = match #b9f33d24 {case -537913134.5267968 -> #9aef5519}
+fn d1 : (bool, [i64]) -> Result<f64> &{x1} = $1

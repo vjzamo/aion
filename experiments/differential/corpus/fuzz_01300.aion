@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta ["tab\\t?",[null,"comilla\"?",-138290927.9341284]]
+typ T0 = C0 | C1(() -> bool &{net, x1})
+typ T1 = C0 | C1
+fn d0 : (i64, (() -> Arbol &{io, x1})) -> bool &{io, x1} = -957681193342
+fn d1 : (bool) -> ((str) -> (() -> unit &{io})) &{io} = match #710b12e9 {case _ -> (), case x -> ()}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta {"k0":{"k0":null}}
+fn d0 : () -> (() -> f64) &{io, x1} = [let %3 = ("ñandú ✓", -709414898539) in v((), 194010956972)]
+fn d1 : (i64) -> bool &{x1} = false

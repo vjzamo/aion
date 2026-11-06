@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 437072109902
+@meta 107299253565
+fn d0 : (((str, bool, str), Par<str>)) -> (bool, [unit]) &{io, x1} = #cddd32cb

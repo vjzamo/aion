@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #cbb911b931aa285f1ce60e2f574113a1 (add)
+@cap {x1}
+@meta [[581905996.9159024,false,-957838798.9654611]]
+@meta {"k0":-93976981.28208828,"k1":782846892155,"k2":-1020700416361}
+typ T0 = C0(Arbol) | C1((i64) -> ((bool) -> str &{net, x1}), f64)
+fn d0 : (str, unit) -> (() -> unit &{io}) &{io, x1} = ()

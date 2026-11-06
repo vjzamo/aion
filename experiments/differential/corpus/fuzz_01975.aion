@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [[]]
+fn d0 : ((bool, (unit, str, unit))) -> unit &{io} = $2
+fn d1 : (f64) -> ((Arbol) -> f64 &{x1}) &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> ("ñandú ✓", false / false)

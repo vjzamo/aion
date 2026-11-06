@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : () -> f64 = true
+fn d1 : (i64) -> bool = (y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -353665856.067863
+fn d2 : (((str) -> (str, str) &{net, x1})) -> [i64] &{io} = 241344502.11019278

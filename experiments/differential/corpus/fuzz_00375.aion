@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fbbf293d481736344b03d8be261aeeb2 (add)
+@cap {x1}
+typ T0 = C0(Par)
+fn d0 : (str, (() -> str &{io, net})) -> str &{io, x1} = []
+fn d1 : () -> Par<(i64) -> bool &{x1}> &{io, x1} = "0x00"
+fn d2 : (f64) -> (bool, Arbol<f64>, unit) &{io, x1} = (let %3 = $3 in match $2 {case -579783227320 -> -485478321.4361984}, false, z(true, ("tab\\t?", -90825515642)))

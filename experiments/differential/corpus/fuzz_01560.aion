@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bc2bd063dba78ed76b4aa92b93730972 (add)
+@cap {io, net, x1}
+@meta 131851771.28170753
+fn d0 : (((str) -> bool &{io, net}, () -> bool &{x1}), f64) -> f64 &{io, x1} = zz9
+fn d1 : ((i64, unit)) -> (() -> bool) &{x1} = $3
+fn d2 : ((Par, (i64, bool, bool)), i64) -> Result = match false {case x -> $2, case _ -> [899460975.0248775, -889989665375]}

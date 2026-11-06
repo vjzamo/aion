@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+typ T1 = C0(f64) | C1(bool, () -> f64 &{io, x1})
+fn d0 : (f64, f64) -> f64 = zz9

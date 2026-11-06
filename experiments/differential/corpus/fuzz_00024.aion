@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c60f704ab36fb1da7513fdeaae4b54f9 (add)
+@meta [-479876786324,{"k0":-1049068846066,"k1":null,"k2":"comilla\"?"}]
+@meta true
+typ T0 = C0 | C1
+typ T1 = C0(unit) | C1
+fn d0 : (f64, bool) -> Par<[unit]> &{io, x1} = false
+fn d1 : () -> Result<(bool) -> i64 &{x1}> = x

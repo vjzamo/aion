@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #548f87875dbf6ff9bd61cdb68c96e58a (add)
+@meta false
+@meta {"k0":{}}
+typ T0 = C0(i64, () -> (bool, unit, f64) &{io, net})
+fn d0 : () -> unit &{x1} = z()
+fn d1 : (i64, f64) -> i64 &{x1} = #2c1daf1e
+fn d2 : (Arbol) -> bool = 149188100.6138537

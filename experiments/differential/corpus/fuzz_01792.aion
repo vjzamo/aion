@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2cb0f9c5c1b619a6380aaa9e496f2f40 (add)
+@cap {io, net}
+@meta 107513838.03558826
+fn d0 : () -> str &{io, x1} = $1
+fn d1 : () -> bool = match "a" {case x -> (), case _ -> 894159962.1481646}

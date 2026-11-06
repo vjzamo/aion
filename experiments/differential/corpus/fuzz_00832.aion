@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #481490d2c08b8828b059fbe87698e3aa (add)
+@cap {io, x1}
+@meta false
+@meta -402029746576
+fn d0 : ((unit, [str], Result<unit>), (Result<str>, Par<unit>, bool)) -> bool &{x1} = [$3, $1]
+fn d1 : (((bool) -> unit &{io, net}), str) -> str = ()

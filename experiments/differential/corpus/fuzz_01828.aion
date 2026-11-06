@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+typ T0 = C0 | C1(Par<[bool]>, [[unit]])
+typ T1 = C0(bool) | C1(bool, i64)
+fn d0 : () -> i64 &{x1} = ()
+fn d1 : ([f64], f64) -> f64 &{io, x1} = (-$2, "hola mundo", ((Q) -> zz9, #4e8be09d, "linea\\n?"))
+fn d2 : (f64) -> ((i64, str, bool), str) = k(#83cc383e)

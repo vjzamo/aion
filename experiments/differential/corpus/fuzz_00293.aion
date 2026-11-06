@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta false
+@meta -237212039780
+fn d0 : () -> f64 &{x1} = ()

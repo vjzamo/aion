@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+fn d0 : () -> bool = (zz9) -> [-267387353325, true, ()] > ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> 362046839337)

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (i64, bool) -> Par<Result<str>> &{io, x1} = "tab\\t?" && m()
+fn d1 : (((f64) -> i64 &{io, x1})) -> (() -> [f64] &{io, x1}) &{io} = #45329084

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b75e528bb04cf05189ef03cf956aaebe (add)
+@meta [{"k0":"0x00"},true,-466199333.35036314]
+typ T0 = C0((f64, (bool, unit, unit), i64), str)
+fn d0 : () -> f64 &{io, x1} = (zz9) -> -(false, "a", Q)

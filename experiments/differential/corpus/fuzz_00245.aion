@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dc94b3ae766106a1d659bf37b9f4b647 (add)
+@cap {net}
+@meta "a"
+typ T0 = C0(i64) | C1
+typ T1 = C0 | C1
+fn d0 : (Par<unit>, i64) -> unit &{io} = (match "" {case true -> true, case true -> 918950048911}) - (match 370108808.18353224 {case "" -> ()}) >= n()
+fn d1 : (i64, ([f64], f64, Arbol)) -> [Result] = f((Q, x) -> -x, [$1, let %1 = 848829709.8396173 in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9])

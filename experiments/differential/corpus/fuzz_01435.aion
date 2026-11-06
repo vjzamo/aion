@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c273210b6aeab0a18a15aa4dbe34fbb2 (add)
+@cap {io, net}
+typ T0 = C0(str, f64)
+fn d0 : (Par<i64>) -> i64 &{io} = 527570501.4880562 > p([$3, true])

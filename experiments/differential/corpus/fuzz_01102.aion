@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : ([(bool, i64)], (f64, () -> unit &{io, x1})) -> str &{x1} = if (q(823652384.5269532), (), match 253371368434 {case Q -> 289390811.1057527, case zz9 -> ()}) {if $3 {if "linea\\n?" {$3} else {""}} else {(-986421298835, y_2, 245379207283)}} else {((), if "comilla\"?" {()} else {-242440279.03366017}, "comilla\"?")}

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4757895462929542f1de966c8487dde8 (add)
+@cap {x1}
+@meta 610142916439
+@meta {}
+typ T0 = C0(((str, i64), bool)) | C1((f64, f64), (Par<bool>, [f64]))
+typ T1 = C0
+fn d0 : ((() -> i64), bool) -> [(unit, bool, str)] &{x1} = if #1a70c5f7 {(("hola mundo", -566377480.0409305, zz9), match zz9 {case true -> $3, case zz9 -> 325780053.5141716}, -true)} else {w()}
+fn d1 : () -> i64 = "hola mundo"

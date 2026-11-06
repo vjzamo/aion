@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1a849c5f224d4f3e79f491e6c03d130c (add)
+@cap {io}
+@meta -823269560175
+typ T0 = C0 | C1((unit) -> (f64, i64), f64)
+typ T1 = C0(bool)
+fn d0 : () -> i64 &{x1} = match if "linea\\n?" {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {#bb2762e7} {case _ -> "tab\\t?", case 202179187371 -> match -952924397.1244215 {case x -> false}}
+fn d1 : () -> str &{x1} = "0x00"

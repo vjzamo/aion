@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3334d73ce850ed8103638e1542c21c66 (add)
+@cap {net, x1}
+typ T0 = C0 | C1
+typ T1 = C0
+fn d0 : (Result<bool>) -> unit &{x1} = true
+fn d1 : (f64, (() -> (() -> unit &{io}))) -> Arbol = ""
+fn d2 : (i64, f64) -> str = 356732712.0738033

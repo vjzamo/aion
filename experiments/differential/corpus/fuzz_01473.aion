@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #57422314065bfbce65a6d0a90070d466 (add)
+@cap {io, net, x1}
+fn d0 : () -> unit = k()
+fn d1 : (((i64) -> (i64, unit, f64)), Par<() -> str>) -> i64 = let %2 = "ñandú ✓" in true

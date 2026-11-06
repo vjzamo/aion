@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+typ T0 = C0(i64, [(unit, bool, i64)]) | C1
+fn d0 : () -> [i64] &{io, x1} = (#e12b9dcc, match "comilla\"?" {case _ -> let %2 = $2 in true, case "tab\\t?" -> ["comilla\"?"]}, let %1 = (let %1 = "" in "comilla\"?") in let %2 = 368966997.89784837 in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)
+fn d1 : () -> Par<unit> &{io, x1} = "linea\\n?"
+fn d2 : ([(unit) -> f64 &{io, x1}]) -> f64 = ()

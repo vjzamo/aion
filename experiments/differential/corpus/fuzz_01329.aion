@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0f45bc7ef4304e25a7cae60c070f34b7 (add)
+@cap {io}
+@meta "hola mundo"
+@meta []
+fn d0 : ((() -> bool &{net}), [bool]) -> bool &{x1} = if 563114769227 {g()} else {-528539964.9703543 * [()]}

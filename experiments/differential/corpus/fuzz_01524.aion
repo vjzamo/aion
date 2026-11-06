@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+typ T1 = C0 | C1(f64)
+fn d0 : ([(str) -> i64], i64) -> ((str, str), Par<unit>) &{x1} = "hola mundo"
+fn d1 : (str, f64) -> [bool] &{x1} = true
+fn d2 : () -> bool = if if if () {461174053.75776076} else {$3} {if 260605828509 {true} else {y_2}} else {[false, 774595509968, $3]} {$2 < true} else {h()}

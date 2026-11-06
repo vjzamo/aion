@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 530817941.33800364
+typ T0 = C0(() -> ((bool) -> unit) &{x1}) | C1(bool, [Par])
+typ T1 = C0(Result, () -> i64 &{net})
+fn d0 : (Par<str>, unit) -> i64 &{io, x1} = -922143469.2096955
+fn d1 : (([i64], str, (i64) -> str &{net}), unit) -> (() -> [i64] &{io}) &{io} = match if -708656322912 {$1} else {$2} {case _ -> ()}

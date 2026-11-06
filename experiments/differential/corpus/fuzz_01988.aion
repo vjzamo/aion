@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #33aed43f9b796edb455e2ddbd5f579a4 (add)
+fn d0 : (Arbol<(f64, unit)>) -> bool = ((let %1 = 26629303.18188429 in "hola mundo", match y_2 {case x -> true}, (false, -927212519.8199532)), "tab\\t?", ())
+fn d1 : (((str, bool), f64), ([str], (i64, i64, bool))) -> f64 &{io, x1} = match "a" {case (241641618.99474096, true) -> (), case "a" -> -840325581.7504658}
+fn d2 : (bool) -> bool = if (660482846904, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> true) {h(let %1 = $2 in Q)} else {$1}

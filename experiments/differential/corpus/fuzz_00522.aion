@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta ["tab\\t?"]
+typ T0 = C0(unit)
+fn d0 : ((str, unit), (Arbol, (i64) -> bool &{net}, i64)) -> [i64] = f()
+fn d1 : (unit, [unit]) -> str = #129b645c

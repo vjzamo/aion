@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta {}
+@meta false
+typ T0 = C0(i64, unit)
+fn d0 : () -> unit &{io} = [g()]
+fn d1 : ((i64, [f64]), f64) -> unit &{io, x1} = "ñandú ✓"

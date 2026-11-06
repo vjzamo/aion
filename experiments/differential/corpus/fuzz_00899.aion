@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : (Result) -> f64 &{io, x1} = (let %3 = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> ()) in (-520999215128, zz9, true), (), [(), ()])
+fn d1 : (str) -> f64 = if 202674003.9024346 {match -853082121.7476192 {case 901838395.9133778 -> -597288087.391878, case "hola mundo" -> let %1 = -569686995.4339685 in $1}} else {true}
+fn d2 : ([f64]) -> i64 &{io, x1} = 465103652182

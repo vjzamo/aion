@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #be112294f16304df6fec7fcb3feb75a8 (add)
+typ T0 = C0
+fn d0 : (Arbol, f64) -> (unit, Par<f64>) = -967690523956

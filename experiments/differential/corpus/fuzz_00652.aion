@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #32329f0c1a0430082c0af8749ec1e57e (add)
+@meta false
+typ T0 = C0([[str]])
+typ T1 = C0(Result)
+fn d0 : ((str, unit, str), Arbol<Par>) -> ((bool) -> bool &{io}, (f64, unit), unit) &{io} = true
+fn d1 : () -> str &{io, x1} = true

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7a77c0ea2098a21303fd48a769958079 (add)
+@cap {io, net, x1}
+fn d0 : () -> bool &{io, x1} = #8591876c
+fn d1 : (i64) -> (((unit, f64, str)) -> [f64] &{io, x1}) &{io, x1} = ()

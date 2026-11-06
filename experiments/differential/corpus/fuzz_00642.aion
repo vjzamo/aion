@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+typ T0 = C0(str) | C1(Result<f64>, Par<f64>)
+fn d0 : (f64) -> bool &{io, x1} = g($1, zz9)
+fn d1 : (str) -> i64 = (zz9, Q) -> -222958665654

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d7389402833a9090a4932167e4373225 (add)
+@cap {net, x1}
+@meta []
+typ T0 = C0(str) | C1(Result<str>)
+fn d0 : (i64) -> i64 &{x1} = "comilla\"?"
+fn d1 : () -> str = if match let %1 = () in false {case Q -> -"", case "linea\\n?" -> n()} {w()} else {"a"}
+fn d2 : () -> (((str, unit, bool)) -> [bool] &{io, x1}) &{x1} = let %3 = (#ef6bfe22, ((), "comilla\"?")) in x

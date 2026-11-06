@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta 924619854291
+@meta false
+typ T0 = C0(i64) | C1(unit)
+typ T1 = C0(((unit, bool, unit), f64, unit)) | C1
+fn d0 : ([str], f64) -> i64 = "ñandú ✓"
+fn d1 : (Arbol<[str]>) -> unit &{x1} = match if (zz9) -> x {[404710236563, $3, "tab\\t?"]} else {($1, $3, $3)} {case false -> 364100232.4026365, case false -> -813102090852}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bda3489223719a68ad9d0303917ee5d2 (add)
+@cap {io, net, x1}
+fn d0 : (f64, i64) -> Arbol<[unit]> &{x1} = (132570439002, (y_2, zz9, "ñandú ✓") > ((zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "a"), 281431078.30091333)
+fn d1 : () -> ((unit) -> Result<f64>) &{io, x1} = $3
+fn d2 : (bool) -> f64 = ()

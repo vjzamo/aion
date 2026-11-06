@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+typ T0 = C0(Arbol)
+typ T1 = C0(unit, () -> (i64, f64) &{io, net})
+fn d0 : (i64) -> [f64] &{io, x1} = match true {case true -> true, case -562495532069 -> let %1 = (match true {case x -> 4652669454, case _ -> 356602628.0866451}) in 575665915.5806057}

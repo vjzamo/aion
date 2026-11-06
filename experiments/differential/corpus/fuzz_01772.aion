@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta -444062626.7150121
+@meta [false,[false],"0x00"]
+typ T0 = C0(() -> unit &{net, x1})
+typ T1 = C0
+fn d0 : (str, str) -> [unit] &{io} = "a"
+fn d1 : (unit) -> ([bool], bool, (bool, i64, unit)) &{io, x1} = if let %2 = (let %2 = () in -201970428548) in #cfa43357 {"0x00"} else {((zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> Q) || (match 972686051.246829 {case y_2 -> "tab\\t?", case x -> ""})}
+fn d2 : () -> Arbol<i64> &{io, x1} = true

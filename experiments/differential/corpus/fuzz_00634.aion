@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #244d4c2f3bff2adf839f6316c3d8fecc (add)
+@cap {net}
+@meta "tab\\t?"
+@meta 456944766967
+fn d0 : (i64, bool) -> Par = v((x) -> if 543571376.4870131 {"hola mundo"} else {$2}, if if 873849876643 {()} else {zz9} {("", -658218935.1361461, 870939099117)} else {-"a"})
+fn d1 : () -> (i64, Arbol) = y_2
+fn d2 : () -> [Par<bool>] = if () {#20a95b61} else {(zz9, x) -> -957722395.0766823}

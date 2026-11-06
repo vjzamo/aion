@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ea48e12cf3afe668a98cd15efa2d75a0 (add)
+@cap {io, net, x1}
+@meta -884884032934
+@meta "linea\\n?"
+typ T0 = C0 | C1
+fn d0 : (f64) -> str &{io, x1} = [501750632461, false, false]

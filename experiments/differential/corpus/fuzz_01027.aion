@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ac73a00ca13dc7d6dcf5f8d9e75d3a78 (add)
+@cap {io, x1}
+@meta [610047272.6245153,-923129492967]
+@meta false
+typ T0 = C0(Par<(unit) -> bool>, unit)
+typ T1 = C0(bool, (Arbol, (i64, i64), str)) | C1(str, str)
+fn d0 : (Arbol) -> [str] &{io, x1} = "a"
+fn d1 : (str) -> ((i64, f64, bool), i64) &{x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> 209346590324

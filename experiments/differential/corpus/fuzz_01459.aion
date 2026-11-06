@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1b6c65b7cbea7774583d24e0dbdf44e9 (add)
+@cap {io, net, x1}
+@meta "a"
+fn d0 : (bool, str) -> unit &{io, x1} = false

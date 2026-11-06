@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta [false]
+@meta 831210219987
+typ T0 = C0 | C1
+typ T1 = C0 | C1
+fn d0 : ((() -> unit &{io, net}), i64) -> [() -> i64 &{io, x1}] = true

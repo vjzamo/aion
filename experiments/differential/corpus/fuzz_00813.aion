@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0 | C1
+fn d0 : ((str, f64, Arbol)) -> i64 = ()
+fn d1 : (bool) -> (() -> [str] &{net}) &{x1} = let %3 = 320994160.85790443 in Q
+fn d2 : () -> [(i64, i64)] &{x1} = #583bb139

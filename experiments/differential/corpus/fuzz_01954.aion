@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #170ec91b8633c560190bf7627778b2d8 (add)
+@cap {io, net, x1}
+@meta [false,{"k0":null}]
+typ T0 = C0(unit, bool) | C1
+typ T1 = C0(() -> f64 &{net, x1}, [unit]) | C1(Par)
+fn d0 : () -> unit &{io, x1} = false > true

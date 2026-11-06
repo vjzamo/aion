@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(unit)
+fn d0 : () -> bool &{io} = ()
+fn d1 : ([bool]) -> [str] = 983725521.970083

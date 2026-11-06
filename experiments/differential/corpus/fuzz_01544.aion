@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e10ec1594a29bd2ced5e2f80e5a11e0f (add)
+@meta "0x00"
+typ T0 = C0(Par)
+typ T1 = C0
+fn d0 : ([Result]) -> i64 = match q(match -122551208.70505536 {case 940086636.327734 -> $1, case "ñandú ✓" -> "hola mundo"}) {case "0x00" -> $2}
+fn d1 : (Result, str) -> i64 &{io, x1} = [(Q, zz9) -> if "" {true} else {-801419514.5620482}]

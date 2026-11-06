@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d0ce7f1302977290eac63cc58ce9c27d (add)
+@cap {io, x1}
+typ T0 = C0
+fn d0 : (f64, [str]) -> ((f64) -> str &{io, net}) = u(false, [if () {239739326620} else {$2}])
+fn d1 : ([[unit]], Result<bool>) -> ((Par) -> f64) &{io} = u(let %3 = k() in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, ((), (Q) -> zz9, [false, "0x00", ()]))
+fn d2 : (Arbol) -> unit = let %2 = -185291210384 in ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 681671048.8186717, if y_2 {88517979.38347077} else {true}, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, "hola mundo", $3))

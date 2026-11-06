@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta [[-894524315103,877420551300],-549700863021]
+@meta []
+typ T0 = C0(unit, unit)
+typ T1 = C0(unit)
+fn d0 : () -> bool = match match match "a" {case _ -> "hola mundo"} {case _ -> let %3 = () in $3} {case (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 434779133438) -> $2, case -194729144076 -> ()}

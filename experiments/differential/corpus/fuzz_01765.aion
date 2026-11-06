@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7ea08bb743e3c4119ce27bfad7203ce6 (add)
+@cap {net, x1}
+@meta {"k0":true,"k1":-367924694.1144277}
+@meta "ñandú ✓"
+typ T0 = C0
+typ T1 = C0(i64, (f64, i64)) | C1(() -> i64 &{x1}, i64)
+fn d0 : ([f64], (str, Par<bool>)) -> i64 = let %2 = -() in #da7774f6

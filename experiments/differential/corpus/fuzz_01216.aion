@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #222644ae30121e686cc24c8ad2948a97 (add)
+typ T0 = C0(i64) | C1(unit, () -> (f64, str, str) &{x1})
+typ T1 = C0([str]) | C1
+fn d0 : (f64, (Result<f64>, (f64) -> str &{io})) -> unit &{x1} = [[["comilla\"?", $1]], match if Q {-1447010884} else {-32265580.330980778} {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> 904092496.5961704, case -304701610.22711074 -> -826329629824}, z(let %3 = -1081781644461 in false)]
+fn d1 : () -> i64 &{x1} = #cb3889c4 >= [973936041004, ()]
+fn d2 : (bool) -> Arbol<(bool, str, bool)> = ((), "comilla\"?")

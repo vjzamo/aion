@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f26880745b63350f60218f8c8ae3165e (add)
+@cap {io, net, x1}
+@meta -976673352612
+@meta -246381296.6126331
+fn d0 : (Result) -> unit = let %3 = u() in "linea\\n?"
+fn d1 : ((() -> unit &{io, net})) -> (((bool, str, unit)) -> str &{net, x1}) = x
+fn d2 : ((Arbol, bool, [unit]), str) -> f64 = (y_2) -> ()

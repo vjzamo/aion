@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0f38c21b5cc389f3bbd9f602c1b23435 (add)
+@cap {io, x1}
+@meta [true]
+@meta 407943242.3046799
+typ T0 = C0(() -> [str] &{io, x1}) | C1
+typ T1 = C0 | C1(i64)
+fn d0 : (bool, bool) -> (() -> unit &{io, x1}, str, str) &{io, x1} = "comilla\"?"
+fn d1 : (str, f64) -> (bool, bool) &{io, x1} = if match 307073861.4408152 {case false -> ()} {(-518720943.4552758, [], $3)} else {let %2 = () in x}
+fn d2 : ((f64, bool, str)) -> i64 = $2

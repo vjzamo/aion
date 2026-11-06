@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta false
+@meta true
+fn d0 : () -> (() -> unit &{x1}) &{io} = [$1, if 70582806795 {-206366288817} else {971592238649}]
+fn d1 : () -> f64 &{io} = "a" >= -593862635.0351803
+fn d2 : ([bool]) -> f64 = -(let %1 = zz9 in -())

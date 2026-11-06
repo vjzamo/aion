@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bf86da4ca490f54a22ce52f6111e591d (add)
+@cap {io, net, x1}
+@meta -1010786644891
+@meta 370952175865
+typ T0 = C0(unit)
+typ T1 = C0
+fn d0 : (Result, bool) -> (() -> (i64, i64, i64) &{io}) = true
+fn d1 : () -> bool = if [false, y_2, [33305496002, $2, $1]] {if (true, 578072884272, y_2) {-207670714539} else {m(-193941296.85366762, false)}} else {211819638692}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+@meta [-52771337.28243899,-708968147241,false]
+fn d0 : (i64) -> ([i64], Arbol) = false
+fn d1 : ((() -> (() -> i64) &{io}), Arbol<Arbol>) -> f64 &{io, x1} = -((zz9) -> p())

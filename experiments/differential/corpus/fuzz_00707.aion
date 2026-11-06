@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {}
+typ T0 = C0
+fn d0 : () -> f64 &{io} = match #bd184eed {case "ñandú ✓" -> -945440152.7705238}
+fn d1 : (i64, f64) -> (unit, [i64], i64) = -409137103821

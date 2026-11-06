@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (unit, Par) -> unit &{x1} = y_2
+fn d1 : (str, (unit, str, (f64, unit, unit))) -> str &{io} = $3

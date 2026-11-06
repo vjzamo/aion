@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e3b7443b00907019ed074a8e7ead1f50 (add)
+@cap {x1}
+@meta 774855077085
+fn d0 : ([Par<i64>]) -> f64 &{io} = ([y_2, x] && y_2) <= (if "a" {match -584942192952 {case true -> ()}} else {()})
+fn d1 : (bool, f64) -> ((Result) -> unit &{io, x1}) = $2

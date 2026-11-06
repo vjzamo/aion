@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #85005ea1746eef73a218675dd4adb873 (add)
+@meta true
+fn d0 : (Par) -> (() -> f64 &{x1}, i64) &{io} = -1472653863

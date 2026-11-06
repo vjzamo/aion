@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 126039169341
+@meta -414254505.5733644
+typ T0 = C0 | C1([(bool) -> f64], bool)
+fn d0 : () -> str = v(if if $2 {()} else {()} {let %3 = x in -501136338639} else {let %2 = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa in -50980392399}, if if true {-359401848516} else {"ñandú ✓"} {true} else {$1 <= y_2})
+fn d1 : () -> unit = -1015369107388
+fn d2 : (bool) -> i64 &{x1} = 372044947.96218765

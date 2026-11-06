@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {}
+typ T0 = C0
+fn d0 : () -> str &{io, x1} = if #ee106411 {()} else {k()}
+fn d1 : () -> (unit, [i64]) &{io, x1} = 352569018.390069

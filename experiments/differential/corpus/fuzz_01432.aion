@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #94a53c05204fd9051469b5bcb0a10723 (add)
+@cap {io, net, x1}
+@meta {"k0":[null,785479915.2495956,null]}
+@meta -765107511139
+typ T0 = C0(i64)
+fn d0 : (bool) -> [i64] &{io} = let %3 = ((y_2) -> -$2) in -["0x00", 120868019216, $1]

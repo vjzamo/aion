@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+typ T0 = C0(unit) | C1(f64, [(f64, i64, f64)])
+typ T1 = C0
+fn d0 : (unit, (Result, [unit], bool)) -> bool = ()
+fn d1 : (f64, [Par<unit>]) -> Arbol &{io, x1} = "linea\\n?"
+fn d2 : (str) -> Result &{io, x1} = match match if -888114917.0242077 {435761834287} else {$2} {case y_2 -> Q} {case (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> -(-()), case _ -> (match $3 {case _ -> Q}, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, [-292977026.3275316])}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -75295030134
+@meta ["",958102979899]
+typ T0 = C0(((() -> bool &{io, net})) -> i64 &{x1})
+fn d0 : (i64, ((bool) -> (bool, bool, str))) -> (() -> i64) &{io, x1} = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> let %1 = -771040853.5475827 in "comilla\"?", ())

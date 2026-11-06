@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b1f4967006c498fc3e718e33a5f4536c (add)
+typ T0 = C0(bool, Arbol)
+typ T1 = C0([unit])
+fn d0 : ((() -> str &{io, x1}), (i64, bool, f64)) -> i64 = $1
+fn d1 : (unit, [str]) -> ((i64, unit), str) = z()
+fn d2 : (Result) -> (f64, i64) = "a"

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #213fecf0b1aa3e13cbc8dfb853c01259 (add)
+typ T0 = C0 | C1(Result)
+fn d0 : () -> f64 &{io, x1} = true
+fn d1 : (unit) -> (() -> unit &{x1}) &{x1} = q(true)
+fn d2 : () -> i64 = -763248418.8375119

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+fn d0 : (((i64, unit, bool), (i64, str), bool)) -> (Par, [unit], Result) &{x1} = let %1 = "hola mundo" - "a" in (254610428506, 709395838691, (-380264037.58389723, ()))
+fn d1 : () -> bool &{io, x1} = #d159572b
+fn d2 : () -> bool &{x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> #5d4b7358

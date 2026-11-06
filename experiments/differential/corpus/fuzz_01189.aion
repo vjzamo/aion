@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5e915ae7edaa6e9a0447d8166efff33f (add)
+@cap {x1}
+fn d0 : (f64) -> (f64, str) &{io} = let %3 = (false, -x) in if (zz9, -63400263.5061965, ()) {-129977215.88607419} else {[]}
+fn d1 : () -> i64 &{io} = #027fe0e4 >= ()
+fn d2 : () -> f64 = let %3 = -((zz9, zz9) -> true) in #d97dcb10

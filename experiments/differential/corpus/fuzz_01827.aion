@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d2917b3d57f45adcd5c28112a792d68d (add)
+@cap {x1}
+@meta -414568276712
+@meta ["ñandú ✓"]
+typ T0 = C0([[bool]]) | C1(bool, Result<i64>)
+fn d0 : (((f64, f64, str), str)) -> i64 &{io, x1} = -(((zz9) -> $3) < (match -489574613.22531694 {case zz9 -> x}))
+fn d1 : (str, i64) -> f64 = ()

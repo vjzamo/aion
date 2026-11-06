@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7b9f8392eee431e5b3886d03c4d20eb6 (add)
+@cap {io, net, x1}
+fn d0 : ((() -> ((i64) -> i64) &{io}), i64) -> Arbol = let %2 = $1 in match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case zz9 -> let %1 = 488789616.8098614 in (), case 214811955474 -> "comilla\"?"}
+fn d1 : () -> Arbol<str> = 592735927841
+fn d2 : (bool, Par<i64>) -> (bool, Result) &{io} = z(match [849500488.6695051, ()] {case "tab\\t?" -> []})

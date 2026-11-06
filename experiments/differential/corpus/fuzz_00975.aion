@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3d6041853c6eef5efe7f068163ad7df3 (add)
+@cap {net}
+fn d0 : () -> bool = h()
+fn d1 : (unit, ((bool) -> unit &{net})) -> str &{io, x1} = x

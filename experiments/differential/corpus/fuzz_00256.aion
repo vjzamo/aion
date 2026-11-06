@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8909fa0c3b1fc100af9cc7c7910f5ebc (add)
+@cap {io, net, x1}
+@meta {}
+@meta {"k0":{"k0":-956747723017}}
+typ T0 = C0((() -> f64, (unit, bool, f64), str)) | C1(Par)
+fn d0 : ([[str]]) -> str &{x1} = (717454167.2232375, (x) -> (zz9) -> "0x00")
+fn d1 : (unit, Par) -> [bool] = let %1 = true in ()

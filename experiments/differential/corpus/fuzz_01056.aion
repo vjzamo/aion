@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta ""
+fn d0 : () -> (bool, str) = #3b5d005e
+fn d1 : ([(f64, f64)], (i64, Result, Arbol)) -> bool = [["0x00", match false {case true -> 122226147.71261263, case _ -> 913431848.0981369}], if #67348bd9 {-992171358.8500717} else {-461706811.9828924}]
+fn d2 : ([f64]) -> bool = -(match y_2 == zz9 {case false -> zz9})

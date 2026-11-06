@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta false
+@meta -177852773944
+typ T0 = C0(i64, str) | C1(f64)
+typ T1 = C0(unit, (Result<str>, bool))
+fn d0 : () -> (() -> (str, unit) &{io, net}) = if (Q) -> (-1042374726933, 183925972985) {"linea\\n?"} else {-(false, "a", -834169326952)}
+fn d1 : ((str, (bool) -> unit &{net, x1}), str) -> f64 &{io, x1} = let %3 = true in -k(y_2, $1)

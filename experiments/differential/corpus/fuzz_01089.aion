@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #471489debaaec4f9d9de8e2f26d07e5a (add)
+@cap {io, net}
+@meta true
+typ T0 = C0(bool, () -> (i64, unit) &{net, x1})
+fn d0 : (([str], unit, str), (() -> f64 &{net, x1})) -> unit = k()
+fn d1 : ([f64], unit) -> f64 &{io} = let %2 = [true, false, (455855241.5854957, zz9)] in #06ba528b

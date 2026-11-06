@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta "hola mundo"
+@meta true
+typ T0 = C0(i64, () -> bool)
+fn d0 : () -> str &{io, x1} = #d9261801

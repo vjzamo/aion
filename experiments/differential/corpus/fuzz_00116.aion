@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a1f4c1cbb43cc3f0fe8a875b12c045b7 (add)
+@meta [false]
+typ T0 = C0 | C1
+typ T1 = C0(f64, bool)
+fn d0 : () -> [bool] &{io, x1} = (zz9, Q) -> 284795223164
+fn d1 : () -> [(f64, str)] &{io, x1} = $1

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+typ T0 = C0(f64) | C1(() -> str &{net})
+typ T1 = C0 | C1(unit)
+fn d0 : (bool, bool) -> unit &{io, x1} = (y_2, y_2) -> p(-812104409.931498)
+fn d1 : () -> unit = ("a", $1)
+fn d2 : (str) -> (Result<i64>, Arbol, () -> str) &{io, x1} = $3

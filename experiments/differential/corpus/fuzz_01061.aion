@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9ae922447fb7436c540e3deae2cd30a7 (add)
+@cap {io, x1}
+@meta "a"
+@meta false
+typ T0 = C0 | C1((((f64) -> bool &{net, x1})) -> Par, bool)
+typ T1 = C0
+fn d0 : () -> f64 &{io, x1} = g(-882276292.7028989)

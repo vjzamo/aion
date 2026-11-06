@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : ([[bool]], i64) -> (([unit]) -> unit &{net}) &{io, x1} = match h(-"0x00") {case _ -> if () {"hola mundo"} else {y_2}}
+fn d1 : (str, str) -> bool = "comilla\"?"

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9699a7819c3ad1e123f086c3ce947b05 (add)
+@cap {io}
+fn d0 : () -> Result &{io, x1} = k(if 312561452762 {true} else {x}, "comilla\"?")

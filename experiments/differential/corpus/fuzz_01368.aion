@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5b284715f7518ac8304739e1085e9cca (add)
+@cap {io, x1}
+@meta {"k0":{"k0":false,"k1":null,"k2":946970266854}}
+@meta false
+fn d0 : (((Arbol) -> bool &{io}), str) -> str &{io} = v()

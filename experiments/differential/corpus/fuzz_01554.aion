@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #41423affb9bc85b6865740b0107fc448 (add)
+typ T0 = C0((f64, Result), f64) | C1([Result])
+fn d0 : ([f64]) -> bool &{io, x1} = let %3 = 304660234.3075285 in -(583301638189, 32863567.210861683)

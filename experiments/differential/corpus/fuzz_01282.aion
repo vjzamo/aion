@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e766d29537948c4e9d08e9f7313218e3 (add)
+@cap {io, net, x1}
+@meta []
+@meta false
+typ T0 = C0([str]) | C1(Result<(unit, i64)>)
+fn d0 : () -> [[unit]] &{io, x1} = (let %1 = 1014452639353 in -591796883.5691183) > ["tab\\t?"]

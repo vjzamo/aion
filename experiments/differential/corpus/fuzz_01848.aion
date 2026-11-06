@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta -319851211.0533416
+typ T0 = C0(unit, unit)
+fn d0 : () -> f64 = (Q, zz9) -> (match false {case "tab\\t?" -> "tab\\t?", case false -> ""}) == (if x {34450493.829582214} else {-275268060051})
+fn d1 : ((bool, (str, i64), [i64]), bool) -> (unit, (f64) -> bool &{x1}) = let %1 = -162237232.24418604 in ()

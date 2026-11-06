@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f8ab18c35e4ef317d2c1327d35339a6d (add)
+@cap {x1}
+@meta {"k0":231598522.10827875,"k1":{},"k2":{"k0":null,"k1":"comilla\"?"}}
+@meta "linea\\n?"
+typ T0 = C0([str], str)
+typ T1 = C0((str) -> i64 &{net, x1}, unit)
+fn d0 : ([bool], (() -> str &{x1}, Par<f64>, i64)) -> f64 = $1
+fn d1 : ((f64, str, i64)) -> i64 &{io} = ()

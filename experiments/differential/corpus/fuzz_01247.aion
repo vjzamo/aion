@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {"k0":"tab\\t?","k1":"tab\\t?"}
+@meta "a"
+fn d0 : (Arbol<i64>, str) -> unit &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> (#08c94581, x, #a163b1f6)
+fn d1 : (str) -> [i64] = [[($2, (), -665447067105)], if [true] {#b3955dd4} else {y_2}, (zz9) -> (false, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)]
+fn d2 : (Par<f64>) -> bool &{io, x1} = "linea\\n?"

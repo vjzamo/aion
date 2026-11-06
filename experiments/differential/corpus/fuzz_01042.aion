@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2e3b52fbf536d42eeff3cb8b8d94ae1e (add)
+@cap {io}
+@meta true
+typ T0 = C0(i64, [str])
+fn d0 : () -> ([f64], bool) &{x1} = [(let %2 = 998458516.3500485 in 390890693769) <= (let %3 = Q in true), [let %1 = true in x]]

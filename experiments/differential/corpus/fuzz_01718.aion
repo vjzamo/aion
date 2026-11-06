@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 456490727922
+typ T0 = C0
+fn d0 : (Arbol, f64) -> Result<[i64]> &{io, x1} = #12b80805
+fn d1 : () -> str = -false
+fn d2 : ((() -> bool &{x1})) -> [bool] &{io, x1} = let %2 = "ñandú ✓" in -420636841.61310816

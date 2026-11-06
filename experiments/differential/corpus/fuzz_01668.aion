@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f1002f64d15ae61b25b586cfbc215c0d (add)
+@cap {io}
+@meta "a"
+@meta false
+typ T0 = C0(unit) | C1(unit)
+fn d0 : ((unit, str), [unit]) -> (i64, str) &{io, x1} = (#8bb6a970, [()], true)
+fn d1 : (unit) -> ((Par<str>) -> (bool, unit)) = true
+fn d2 : (str, unit) -> i64 &{io, x1} = g(g(match x {case "ñandú ✓" -> $3}, false))

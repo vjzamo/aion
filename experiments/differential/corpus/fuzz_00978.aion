@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f5ee62fbaf46b4f536a390b0a6dfb41e (add)
+fn d0 : () -> i64 &{io} = let %2 = $3 in w()
+fn d1 : (i64) -> [f64] = #9645c29f
+fn d2 : ([Par], ((f64) -> bool &{io, net}, i64)) -> unit &{io, x1} = [()]

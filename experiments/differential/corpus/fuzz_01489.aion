@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d4f06c376deb11983462920bc183b690 (add)
+@cap {io, net}
+@meta {}
+@meta 381699530812
+typ T0 = C0(str) | C1
+typ T1 = C0 | C1(f64, () -> [f64] &{net})
+fn d0 : (Result, (f64, i64)) -> bool = (if [] {-968243788.346566} else {let %1 = () in $2}) - [#bfbdd536]
+fn d1 : (i64) -> bool &{io} = "tab\\t?"
+fn d2 : ((i64, Arbol<bool>, bool), bool) -> i64 &{io, x1} = "0x00"

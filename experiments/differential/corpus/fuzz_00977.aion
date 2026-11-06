@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #563d2865e1111dcd7a7c73cf5d348f23 (add)
+@cap {io, x1}
+@meta [{"k0":-771249998.3406363}]
+@meta {"k0":{},"k1":820376752.9332781}
+typ T0 = C0 | C1((i64, (f64, str, i64), f64), i64)
+typ T1 = C0(str, bool) | C1
+fn d0 : () -> (f64, [bool], bool) &{io} = if zz9 {false} else {#f866c61a}

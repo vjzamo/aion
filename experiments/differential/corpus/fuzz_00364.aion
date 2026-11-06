@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 996967596.8091931
+typ T0 = C0((unit) -> [str]) | C1(f64)
+fn d0 : () -> f64 &{x1} = -1049103146340
+fn d1 : () -> (f64, str, str) &{io, x1} = zz9
+fn d2 : (bool) -> bool &{io, x1} = -(y_2, (), p(false))

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #520b855dbb8bb9fe4f200e31e79d269d (add)
+@meta 714474365018
+fn d0 : (i64, [str]) -> (f64, f64) = []

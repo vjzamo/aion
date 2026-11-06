@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "0x00"
+fn d0 : () -> ((unit) -> f64 &{x1}) &{io, x1} = match "0x00" {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> (), case y_2 -> h("hola mundo")}
+fn d1 : (str, str) -> bool &{io, x1} = (Q, Q) -> #ce911622
+fn d2 : () -> bool = -(match (Q) -> () {case false -> false - ""})

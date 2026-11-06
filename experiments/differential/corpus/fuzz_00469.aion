@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "0x00"
+@meta 784817481.2140903
+typ T0 = C0((unit) -> i64 &{x1}, bool) | C1
+typ T1 = C0(unit)
+fn d0 : ((f64, Par<bool>), bool) -> unit &{io, x1} = ("0x00", $1, #7f19fc02)
+fn d1 : (((f64, unit, str), unit)) -> (f64, bool) = let %2 = $2 || () && $1 in (y_2, #a5f47eec, "hola mundo")

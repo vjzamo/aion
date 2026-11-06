@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3fe700cfeadc0d0636b69a8ec7e0c71f (add)
+@cap {io, net, x1}
+@meta []
+typ T0 = C0(str, i64)
+typ T1 = C0(f64, Par<i64>) | C1(str)
+fn d0 : (([str], f64), (unit, (bool, f64, bool))) -> (f64, [unit], Arbol<unit>) = ()
+fn d1 : (i64, i64) -> bool = #ef46007a

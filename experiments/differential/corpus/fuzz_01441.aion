@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7e83b15ea4ef1a37c0eb59a78fa60804 (add)
+@cap {io, net, x1}
+typ T0 = C0
+fn d0 : () -> [(str, i64)] = $1
+fn d1 : (([unit], () -> bool &{x1})) -> Result<f64> &{x1} = (match -1014329228643 {case 75400876986 -> [false], case 579602494115 -> (Q) -> ""}) < [492851410.0411494]
+fn d2 : (i64) -> unit = ""

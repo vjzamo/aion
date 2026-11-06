@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e77dd7227c379a6fbe8119719ef7d529 (add)
+@cap {x1}
+typ T0 = C0(((bool, bool), f64, f64))
+typ T1 = C0(i64) | C1(((() -> str &{io, net})) -> (bool, unit, i64) &{io})
+fn d0 : (str) -> bool &{x1} = match #b8de8130 {case 447899750.6087227 -> #e3020689}

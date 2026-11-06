@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4a602dafa00aac38c352a20e38d9ad01 (add)
+@cap {io, net, x1}
+@meta false
+typ T0 = C0
+fn d0 : () -> str &{x1} = f()

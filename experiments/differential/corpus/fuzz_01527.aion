@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta -999792473413
+@meta [[false,null]]
+fn d0 : (([i64], str)) -> Par<f64> &{x1} = match #e7c1803b {case "" -> ([zz9, "ñandú ✓", x], let %2 = "comilla\"?" in 108338085.52888894, ()), case false -> "comilla\"?"}
+fn d1 : (bool) -> str = match $3 {case Q -> (y_2) -> $2}

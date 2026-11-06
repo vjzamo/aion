@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5a9829d3e383a12076240c127a874923 (add)
+@meta ""
+@meta "tab\\t?"
+typ T0 = C0(f64) | C1
+fn d0 : (f64, f64) -> [[i64]] &{io, x1} = h("ñandú ✓", -(let %3 = zz9 in Q))
+fn d1 : () -> Par<Arbol<bool>> &{io, x1} = ()
+fn d2 : (Arbol<f64>, f64) -> [i64] &{x1} = []

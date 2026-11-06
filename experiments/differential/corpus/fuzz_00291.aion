@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #276da7f3b2920dbab66aaae70a2c3205 (add)
+@cap {io}
+@meta false
+typ T0 = C0 | C1(i64)
+typ T1 = C0(str, Result<() -> bool &{io}>)
+fn d0 : () -> unit &{io, x1} = 913842289.1686413
+fn d1 : ([f64]) -> f64 &{io} = match (x) -> zz9 {case 651519308732 -> 404069592.7672181, case (true, _) -> 686102588.5842116}
+fn d2 : () -> Result<(str, str)> &{io, x1} = ()

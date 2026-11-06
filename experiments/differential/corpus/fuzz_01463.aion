@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #aee4b068e43fd4d63b90dfcc59a5171f (add)
+@cap {io, net, x1}
+@meta {"k0":-812481733.0872623}
+@meta -851866876332
+fn d0 : (((i64) -> Arbol<i64>)) -> Result &{x1} = (let %1 = -289744798752 in false, "", 428541621074)
+fn d1 : (str, ([f64], [i64], str)) -> [unit] &{io} = true
+fn d2 : (f64, str) -> Arbol<str> &{io, x1} = "comilla\"?"

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #019d518ad45ea4a458f08cb1d34f9d68 (add)
+@cap {io, net, x1}
+typ T0 = C0(bool, bool)
+fn d0 : (f64, str) -> [() -> str &{io, x1}] &{io, x1} = "tab\\t?"
+fn d1 : (f64) -> Par<[f64]> &{io} = if p([false, zz9]) {Q} else {-$3}

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #07021a7821ae770b7cff261e108f4dcd (add)
+@meta true
+typ T0 = C0(i64)
+typ T1 = C0 | C1
+fn d0 : (f64, i64) -> Par &{io} = let %3 = (match $1 {case -723002044.2486567 -> if () {35094034552} else {()}}) in (#0b095c67, ($1, -14557102.7714777))
+fn d1 : () -> Arbol = if zz9 {-797808529.6466715} else {"ñandú ✓"}
+fn d2 : (f64, (str, () -> i64, (f64, unit))) -> i64 &{io, x1} = ()

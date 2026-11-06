@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta true
+@meta 585164204351
+fn d0 : (str) -> Par<[unit]> &{io, x1} = (if y_2 {$2} else {(Q, Q) -> 115966370321}) || #957d6b18

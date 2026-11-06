@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #26376ba23dd886e8b1d0737fbda8c026 (add)
+@cap {io}
+@meta {}
+typ T0 = C0(f64, bool)
+fn d0 : ([(i64, i64)], ((bool) -> unit)) -> i64 &{io, x1} = $1
+fn d1 : (f64, bool) -> unit &{io, x1} = if -974210005.4685099 {v(k($3, "linea\\n?"), -x)} else {match if 984913018154 {12761817.536851168} else {()} {case "a" -> Q, case 225660016657 -> -383683453.55265605 / true}}
+fn d2 : () -> [f64] = (x) -> (871682560095 <= "a", ["a", -682229343.7303735])

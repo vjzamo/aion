@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #38a62270a75567900cbb0295978b0ba3 (add)
+@cap {io, x1}
+fn d0 : ((((unit, bool)) -> i64 &{io, net}), f64) -> Par<bool> &{io, x1} = (if (Q, Q) -> $3 {zz9} else {if () {zz9} else {true}}, match "0x00" {case zz9 -> "hola mundo", case true -> -572213780668 && 994436370.4193461}, -653310962.7073448)

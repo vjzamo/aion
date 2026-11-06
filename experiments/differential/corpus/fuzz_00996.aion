@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bdfa192e47908abeae416b98a12f6f5c (add)
+@cap {io}
+@meta 1094680382263
+@meta 539802282.3716676
+fn d0 : (Arbol) -> ((i64) -> str) = q()
+fn d1 : ((bool, (unit, i64, i64), (i64, i64)), Par) -> unit = $1

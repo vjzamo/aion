@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7ec424b0298a3a67d8d645f7280b6815 (add)
+@cap {io, net, x1}
+@meta {"k0":"hola mundo","k1":"0x00"}
+@meta ["a",1074977893457]
+typ T0 = C0([bool], (Arbol<bool>) -> (() -> f64 &{io, net}))
+fn d0 : () -> bool &{x1} = m()

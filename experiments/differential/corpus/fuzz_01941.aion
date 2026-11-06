@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5c3a45105ff425291eb848addf1378ae (add)
+@cap {io, net, x1}
+fn d0 : () -> str = zz9

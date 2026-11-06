@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b68c15a3d9a033533620a08a328d0b4d (add)
+@meta -356843088.65951395
+typ T0 = C0
+fn d0 : (f64, f64) -> unit &{io, x1} = match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case _ -> q(-351533455.4829737, 673193345.7111998) != -$1, case "" -> -("0x00", "linea\\n?")}
+fn d1 : (str) -> [(f64) -> i64] = 952871861.1573067

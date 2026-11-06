@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9f5623a2f0c23175140362d885c3c7f1 (add)
+@cap {io}
+@meta 759195495175
+@meta "tab\\t?"
+typ T0 = C0
+fn d0 : () -> (f64, str, bool) = h(match (Q) -> -621372668477 {case x -> 1064621363856}, if "tab\\t?" {708032818.0754035} else {-740433864322})
+fn d1 : (f64, bool) -> Arbol<[str]> &{x1} = -472356162.2766361
+fn d2 : () -> Result<(unit, f64)> &{x1} = -667767987844

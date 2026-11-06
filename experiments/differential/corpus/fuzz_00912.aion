@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":[-735957123.5294815],"k1":"a"}
+typ T0 = C0(f64, bool) | C1(unit, bool)
+fn d0 : () -> [bool] &{io, x1} = match (match zz9 {case -959567899.9002306 -> false, case "0x00" -> $2}, "tab\\t?" < false, $2) {case (-136009647.91879737, zz9) -> [x, match true {case _ -> "a", case 1074601108226 -> 89364947373}], case 618302824767 -> if -true {$1} else {#97bb90a9}}
+fn d1 : (i64) -> bool &{io, x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d2 : () -> Arbol<Result> &{io, x1} = (Q) -> -523964561871

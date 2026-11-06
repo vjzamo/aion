@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1733ca807d973bec555d8a65db1e8166 (add)
+@cap {x1}
+@meta {"k0":-556046117.5034428,"k1":[null,-707713256474,-687440640219],"k2":-243534979.22500145}
+@meta {}
+fn d0 : (f64, [() -> str &{x1}]) -> bool &{x1} = "hola mundo"
+fn d1 : () -> unit = y_2

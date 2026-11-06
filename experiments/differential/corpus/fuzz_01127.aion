@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7011eda348abf14290f90d86e89c74d2 (add)
+@cap {io, net, x1}
+@meta "a"
+typ T0 = C0 | C1(bool)
+fn d0 : (bool, (([bool]) -> (f64, bool, unit))) -> (() -> bool &{io, net}, (i64, unit), f64) = #1c51ba15
+fn d1 : () -> (() -> i64) = let %2 = -(match 264451911.57117033 {case _ -> zz9, case zz9 -> Q}) in (#2772fc06, p(), -251664372821)

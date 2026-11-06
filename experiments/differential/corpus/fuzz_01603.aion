@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : ([[unit]]) -> Arbol &{io, x1} = let %3 = (let %1 = [(), "ñandú ✓"] in (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> ()) in true
+fn d1 : (Arbol, unit) -> (((() -> unit)) -> (unit, f64, str)) &{x1} = 231670263.3860588
+fn d2 : () -> (bool, () -> bool &{net}, bool) &{io, x1} = #c3b70a97

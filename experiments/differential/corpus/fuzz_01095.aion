@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9730e995d38a8611576ee470027a3d4c (add)
+fn d0 : ((() -> str &{net}), unit) -> bool = -882568083941

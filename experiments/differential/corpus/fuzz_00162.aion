@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5c67e3df3087ac37225d719988e78e76 (add)
+@meta [162722533600,[],{"k0":-809703943764}]
+typ T0 = C0((i64, unit), [str]) | C1(str, Par<Result>)
+typ T1 = C0(f64, Par<(f64, bool)>)
+fn d0 : () -> bool &{io} = -(match 821414109.5160615 {case _ -> ""})
+fn d1 : (f64, i64) -> [i64] &{io, x1} = "tab\\t?"
+fn d2 : (bool) -> str &{io, x1} = x

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #04c120305984d409c0ae6fa73f1897c5 (add)
+@cap {io, net, x1}
+@meta {}
+@meta 194781428059
+typ T0 = C0 | C1(i64, [unit])
+fn d0 : (f64) -> Arbol<f64> &{io} = if -"a" == (true || ()) {849120350899 + ((zz9, zz9) -> true)} else {$3}

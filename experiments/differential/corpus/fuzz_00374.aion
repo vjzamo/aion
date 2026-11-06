@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b3de7343053bfb3a8f6484346e813c0f (add)
+@cap {net}
+fn d0 : ([(i64) -> bool &{io, net}]) -> f64 = -(if $2 {()} else {941076727595}) == -319312876819

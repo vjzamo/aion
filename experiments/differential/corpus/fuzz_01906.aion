@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta true
+typ T0 = C0((i64, unit))
+fn d0 : () -> i64 = (if let %2 = "comilla\"?" in "hola mundo" {let %1 = 889233365.7430363 in "hola mundo"} else {()}, ((), -697861214758, (zz9, "hola mundo")))

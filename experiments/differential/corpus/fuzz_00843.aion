@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 69317463352
+@meta [{"k0":null,"k1":null}]
+typ T0 = C0(unit)
+fn d0 : (Result, bool) -> Arbol<i64> &{io, x1} = let %2 = [#4cef39b9, -"", "ñandú ✓"] in $1
+fn d1 : (unit) -> [f64] &{io} = (x) -> -g("hola mundo")

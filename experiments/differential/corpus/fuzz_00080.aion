@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta -727057666632
+typ T0 = C0([(bool) -> str], Result)
+fn d0 : () -> (() -> unit &{net, x1}) = #f40965c7
+fn d1 : ([bool], ((f64, unit, i64), (bool, f64))) -> Result<Result<f64>> &{io, x1} = -$1
+fn d2 : (Result<unit>, bool) -> [(i64) -> i64 &{io, x1}] = h(#fbce88ea)

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ff193f21baac2c701e09c75c55ba92f8 (add)
+@cap {io, x1}
+fn d0 : () -> bool = #59e77351
+fn d1 : () -> (([unit]) -> unit &{io, x1}) &{io} = (x, Q) -> match y_2 < 512024198389 {case zz9 -> if "tab\\t?" {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {$1}}
+fn d2 : (bool, f64) -> [f64] = if [(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> "0x00"] {x + (if true {$2} else {"0x00"})} else {Q}

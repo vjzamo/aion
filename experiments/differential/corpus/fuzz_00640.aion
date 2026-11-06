@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #274a68b938a78402e9c21b898221015d (add)
+@cap {net, x1}
+@meta false
+fn d0 : () -> Par &{io, x1} = h(if #1c88f9cf {470320344273} else {(zz9) -> "ñandú ✓"}, true || zz9)
+fn d1 : (f64, unit) -> bool &{io} = [$3]
+fn d2 : () -> i64 &{io, x1} = (Q) -> ()

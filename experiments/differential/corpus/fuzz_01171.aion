@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d0c6934a62071742b90a5f5547d0683a (add)
+@meta -481778386005
+fn d0 : (bool) -> [() -> bool &{x1}] &{io, x1} = f(-$2)

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (Par) -> str &{io, x1} = Q
+fn d1 : () -> i64 &{io} = -699280527.2339854
+fn d2 : (unit, (() -> str &{net})) -> (unit, i64, unit) &{io} = if (y_2, x) -> -702582655816 {""} else {28278211.652809024}

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c64a484e622de91b72802c604af388bc (add)
+@cap {io}
+typ T0 = C0 | C1
+typ T1 = C0
+fn d0 : ([Arbol<bool>]) -> Result<str> &{io, x1} = let %2 = (if (zz9, Q) -> zz9 {[zz9, x, -525702809525]} else {-407926392122}) in $1
+fn d1 : (Arbol<[str]>) -> f64 = (#3538ac96, y_2)
+fn d2 : () -> str = -(match -() {case 164836197.62142992 -> "tab\\t?"})

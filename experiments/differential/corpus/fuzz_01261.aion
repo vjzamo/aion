@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5933f32bdbf109bb09067dfb4dfaacce (add)
+@cap {net}
+typ T0 = C0(() -> Par<unit> &{io, x1}, str)
+typ T1 = C0(() -> unit &{net, x1}, () -> bool &{net, x1}) | C1
+fn d0 : (f64) -> [unit] &{io} = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 261841500665, match false {case "tab\\t?" -> (y_2, "comilla\"?", "a")}, 884405324995)
+fn d1 : (str, bool) -> Arbol<str> &{io, x1} = $1
+fn d2 : ((() -> i64 &{net, x1})) -> f64 &{io, x1} = match -967326889.5415163 {case _ -> 183184009863, case "a" -> "a"}

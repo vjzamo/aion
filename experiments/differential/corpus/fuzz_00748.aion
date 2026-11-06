@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta "a"
+fn d0 : ((() -> (unit, f64, f64) &{io, net})) -> [[bool]] &{io, x1} = ((-69717989774, (x, zz9) -> $2), (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> (), match match -460508662172 {case "ñandú ✓" -> false, case false -> y_2} {case "tab\\t?" -> n(), case "hola mundo" -> ($3, (), 591059948382)})
+fn d1 : ([() -> f64], bool) -> str &{io, x1} = []

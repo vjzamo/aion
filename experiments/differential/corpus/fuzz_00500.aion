@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2694417bd1ce58e1cf4fa1498019a290 (add)
+@cap {io}
+typ T0 = C0(() -> (i64, str) &{x1}, i64) | C1(Par<str>, unit)
+fn d0 : (Result) -> bool &{io, x1} = (x, (y_2) -> "comilla\"?", (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> if true {()} else {$2})
+fn d1 : (unit) -> [(unit, i64, bool)] &{io} = let %1 = true in (let %2 = () in true, match -715867859255 {case 162636469839 -> true, case -213877432919 -> $1})
+fn d2 : (Arbol<[str]>) -> i64 = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> -815374068.8252434 == zz9, "")

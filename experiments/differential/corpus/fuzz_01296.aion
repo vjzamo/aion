@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -771105906.3887994
+@meta "hola mundo"
+typ T0 = C0([i64], [bool])
+fn d0 : () -> Arbol<Par> &{x1} = (Q) -> let %3 = -"" in [226718016335, -969166657.0822852, ()]

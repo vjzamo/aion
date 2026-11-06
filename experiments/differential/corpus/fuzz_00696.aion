@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -48908354.48885512
+typ T0 = C0(f64, [f64]) | C1(((unit, unit), bool))
+typ T1 = C0
+fn d0 : (str, (() -> str)) -> i64 &{io, x1} = h((y_2, Q) -> let %1 = "linea\\n?" in -346331813.01305103, -20146038027)
+fn d1 : () -> ((f64) -> Par &{net}) &{io, x1} = #6725223d

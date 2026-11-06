@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f5c5b8d9a8cfe6fdd4fdd6c7e937574d (add)
+@cap {io, x1}
+typ T0 = C0(f64) | C1(i64, f64)
+typ T1 = C0(f64)
+fn d0 : (Par) -> (() -> (bool, unit, str)) &{io} = (let %3 = Q in "0x00") || false
+fn d1 : (Par, Result<(str, f64, unit)>) -> ((f64) -> (i64, f64)) &{x1} = -(if if x {Q} else {()} {let %1 = () in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {#b32bd02a})

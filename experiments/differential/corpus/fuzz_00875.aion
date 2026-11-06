@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(f64) | C1
+fn d0 : () -> [i64] &{io} = $3
+fn d1 : ([[i64]]) -> f64 &{io, x1} = -(if 305175178012 {#2586709a} else {false})
+fn d2 : () -> f64 &{io, x1} = if match y_2 {case "tab\\t?" -> (), case _ -> -53276448479} {if -$2 {$3} else {if 752172492602 {-680904497.6923852} else {333191301513}}} else {()}

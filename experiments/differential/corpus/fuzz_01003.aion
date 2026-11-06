@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -131783289.4819864
+typ T0 = C0(i64)
+fn d0 : (f64, (i64, unit)) -> [unit] &{io} = (-994910190.6174024, true)
+fn d1 : (i64) -> str &{io, x1} = [[], 4587311.947905421]
+fn d2 : ([bool]) -> f64 = #b0ea519c

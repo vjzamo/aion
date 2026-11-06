@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [574488651.0702062,{"k0":null},[895115807.5370765]]
+@meta true
+fn d0 : (str, [Par]) -> str &{x1} = #bf81602a && #9694e485
+fn d1 : ([[f64]]) -> i64 &{io, x1} = "0x00"
+fn d2 : (str) -> ((unit) -> str &{x1}) = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> let %2 = -682704218.9444602 in ()

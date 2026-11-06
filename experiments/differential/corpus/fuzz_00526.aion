@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9b00ac5c14af7f664be738ea80f4661e (add)
+@cap {net}
+@meta {"k0":-391686198.0689552,"k1":1021379988440,"k2":-601294374.3373034}
+fn d0 : ((bool, (bool) -> unit &{net, x1}, [str])) -> (Arbol<bool>, (f64, unit, unit), str) &{io, x1} = -((Q, y_2) -> -$1)
+fn d1 : (([str], bool)) -> Result<unit> &{io, x1} = 784466764583

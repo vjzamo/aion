@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7d81b0f4ffb6077c802932b9f4af3ac0 (add)
+@cap {io, net, x1}
+fn d0 : ((Result<bool>, unit), f64) -> (str, bool) &{io, x1} = y_2

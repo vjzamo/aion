@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (bool) -> bool = if if n(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, $1) {true} else {g("ñandú ✓", "comilla\"?")} {(#90c5fcf8, false, "comilla\"?")} else {y_2}
+fn d1 : (i64, ((i64, str), i64)) -> str &{x1} = 216404515.07312632

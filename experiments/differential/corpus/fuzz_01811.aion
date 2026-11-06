@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta [{"k0":false,"k1":-206434689.4202882},485968273.3603356]
+@meta true
+typ T0 = C0([str])
+typ T1 = C0 | C1(Par<str>)
+fn d0 : (((i64, i64, unit), bool)) -> (((unit, str)) -> f64 &{net, x1}) = ((y_2) -> zz9, if y_2 {"a"} else {()}, [-890321586.4685059, (), "a"]) + q($1)
+fn d1 : (i64) -> unit &{io, x1} = -514250660922

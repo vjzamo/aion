@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #adea35feb6bcfd73eede4e3dc4ffe832 (add)
+@cap {net, x1}
+@meta 462506577.9018004
+fn d0 : () -> bool &{x1} = -z()
+fn d1 : (bool) -> unit = if if f(681332328900) {if true {125202605.76225805} else {-842130389006}} else {$2} {[]} else {(zz9, x) -> false}

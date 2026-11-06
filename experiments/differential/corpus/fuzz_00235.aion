@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d8ad33125054c3596c546d2113273e59 (add)
+@cap {io, x1}
+fn d0 : (Par) -> unit = -(match () {case _ -> ()}) + (if (-958536663.2176723, -362759159599, false) {"hola mundo"} else {false})
+fn d1 : (str, (([f64]) -> bool &{x1})) -> i64 &{x1} = $2
+fn d2 : (i64, ((bool, bool, f64), (str, unit, i64), () -> i64 &{net, x1})) -> bool &{io, x1} = $3

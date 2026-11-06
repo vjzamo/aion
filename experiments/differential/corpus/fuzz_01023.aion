@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+@meta "tab\\t?"
+typ T0 = C0
+fn d0 : () -> f64 = ()
+fn d1 : (((f64) -> str &{io, net}), i64) -> i64 &{io} = 80156013.7668438
+fn d2 : ([() -> str &{net}], ((i64) -> unit)) -> [Arbol] = let %1 = p() in match 252517260.60106063 {case -497955468.06227154 -> [y_2, "linea\\n?"], case _ -> 696633141974}

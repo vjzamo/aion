@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta "linea\\n?"
+fn d0 : (unit) -> f64 &{io} = "ñandú ✓"

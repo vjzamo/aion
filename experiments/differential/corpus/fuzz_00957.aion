@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -773652696349
+fn d0 : () -> unit &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> (if () {$2} else {""}) <= ("ñandú ✓" < 271339925.6864774)
+fn d1 : () -> f64 &{x1} = let %1 = 581585346.3980944 in -288535521.00923085

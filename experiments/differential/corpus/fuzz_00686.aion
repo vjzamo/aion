@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0
+typ T1 = C0(bool) | C1
+fn d0 : (f64, f64) -> bool = u()
+fn d1 : (Arbol<str>, f64) -> i64 &{x1} = -608099340.8487647
+fn d2 : (bool) -> i64 &{io} = (x) -> ((Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 265916465114) - 908585768.8377695

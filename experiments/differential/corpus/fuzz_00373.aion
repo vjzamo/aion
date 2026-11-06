@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta 808186855406
+fn d0 : () -> f64 = "0x00"
+fn d1 : () -> i64 &{x1} = match zz9 {case Nada(false, zz9) -> (#5444956f, (Q, y_2) -> y_2)}

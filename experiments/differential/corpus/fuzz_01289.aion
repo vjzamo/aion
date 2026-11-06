@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #18a956bb7e1370397cf0a40c7562b40d (add)
+@cap {net, x1}
+@meta {"k0":[-895144890023],"k1":[false,113339535350],"k2":{"k0":null,"k1":false}}
+fn d0 : (i64) -> bool &{io, x1} = false
+fn d1 : ((unit, (unit, unit, unit), i64)) -> unit &{io} = if -(let %3 = "0x00" in -303921370542) {-u()} else {$1}

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7d90c6c6f4a2ec343bf0a5964009f9b4 (add)
+fn d0 : (unit) -> str &{io, x1} = let %2 = 240174122.42667007 in w(q(-7304792406, $3), 717541893363)
+fn d1 : (bool, Result) -> str &{io, x1} = 473607842383

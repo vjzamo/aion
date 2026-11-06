@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta false
+typ T0 = C0
+typ T1 = C0(bool)
+fn d0 : (((bool) -> bool &{x1}, i64, f64), str) -> bool = if ((Q, Q) -> -680203703034, true, match $3 {case _ -> "", case _ -> -647475764968}) {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> true < 385501091.99374413} else {y_2}

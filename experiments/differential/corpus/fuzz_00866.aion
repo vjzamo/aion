@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta 203750324214
+fn d0 : (((bool) -> Result), bool) -> f64 &{x1} = "a"
+fn d1 : (str) -> f64 = (528339693.3193023, (y_2) -> k(936605803650, ()))
+fn d2 : (bool, bool) -> (() -> i64) &{io, x1} = $3

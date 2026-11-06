@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0 | C1(f64)
+fn d0 : () -> f64 = match match () && true {case "comilla\"?" -> (x, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $1} {case _ -> $2, case Err(-75810381.95215535, _) -> "linea\\n?"}
+fn d1 : ([(str, f64, i64)]) -> i64 = ()

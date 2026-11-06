@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #cbd206f52ffa46d598a5931d1eb73502 (add)
+@cap {io, x1}
+@meta -433613236219
+typ T0 = C0(str)
+fn d0 : (str, i64) -> bool &{io} = let %2 = () in $2
+fn d1 : (unit, bool) -> unit &{io, x1} = (x, Q) -> (-367532782.4726273, zz9 <= -204512761.89969516)
+fn d2 : (Par<f64>) -> (() -> bool &{io, x1}, bool, f64) &{io, x1} = 623056036.6844096

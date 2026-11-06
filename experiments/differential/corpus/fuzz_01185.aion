@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #47dcfe2512df4fd04e5d7aad444783c7 (add)
+@meta -47083936069
+@meta []
+fn d0 : (Result) -> (unit, [str]) &{x1} = if (($1, true, -626253689903), ((), -194044407.47030473, Q), if -842972468.780498 {zz9} else {()}) {()} else {zz9}
+fn d1 : (i64, i64) -> str = (Q, x) -> 298706508205
+fn d2 : ((f64, str, str)) -> (f64, (bool, str)) &{x1} = () >= -($1 && ())

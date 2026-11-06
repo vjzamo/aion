@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+typ T0 = C0
+fn d0 : (unit, ((f64) -> unit &{net})) -> bool &{io, x1} = [] && (if false {false} else {match zz9 {case "comilla\"?" -> -553534991.3656296, case -105806953.43651378 -> Q}})
+fn d1 : (Arbol<i64>, i64) -> bool &{io, x1} = #4aa55013
+fn d2 : (str, str) -> bool &{io} = match $1 {case Q -> ((Q, y_2) -> y_2) <= [zz9, $3], case 66198185.93130791 -> ((y_2) -> true) < 382207348864}

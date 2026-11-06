@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : ([bool], ((bool) -> i64 &{net})) -> bool = match () {case zz9 -> "ñandú ✓", case -939744068350 -> let %1 = -"0x00" in let %2 = false in -1021211633884}
+fn d1 : (f64, str) -> str &{x1} = -437323349.0053072

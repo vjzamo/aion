@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta []
+@meta []
+fn d0 : (unit) -> str = let %1 = x in -733726787206
+fn d1 : () -> bool = [if -true {-911339360.7664424} else {$1}, #850037d4]
+fn d2 : (f64) -> f64 = $3

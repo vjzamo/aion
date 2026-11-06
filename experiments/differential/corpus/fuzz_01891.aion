@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3ee2c64673a444957a15124b354f0b94 (add)
+typ T0 = C0(Arbol<str>)
+fn d0 : () -> unit &{io, x1} = match match -466370134.9145761 {case false -> $2, case _ -> w(())} {case "hola mundo" -> ()}

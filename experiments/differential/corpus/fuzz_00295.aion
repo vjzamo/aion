@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "a"
+typ T0 = C0(i64) | C1((unit) -> Arbol<unit> &{io})
+typ T1 = C0
+fn d0 : (str) -> (() -> str &{io}) &{io} = -y_2 > -zz9 <= $1
+fn d1 : (([i64], unit, Result)) -> ((Result) -> (() -> unit &{net, x1}) &{io}) = $3
+fn d2 : (Arbol<Arbol>) -> bool &{io, x1} = match -591011200032 {case true -> [false, true]}

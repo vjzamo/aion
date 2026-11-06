@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #967a45a5a59f9ddcf98868ef4f5e8685 (add)
+@cap {io, x1}
+@meta {"k0":274964439.7740991,"k1":"tab\\t?"}
+@meta true
+typ T0 = C0(() -> unit &{net, x1}, f64) | C1((bool) -> str &{io, x1}, unit)
+fn d0 : () -> i64 = x
+fn d1 : (str, unit) -> bool = -1032950407988

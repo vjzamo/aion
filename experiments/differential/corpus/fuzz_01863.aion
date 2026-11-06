@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -494726537.0920071
+@meta {"k0":[-361940419.1611366,null,null],"k1":[null,206581127503,698533225.3263795],"k2":-797153764.3057508}
+fn d0 : (str, i64) -> [f64] = -[-602046450232, (), 379670073895]
+fn d1 : (str) -> bool &{x1} = (match Q {case "ñandú ✓" -> (Q, y_2) -> -29520587537, case true -> match "ñandú ✓" {case _ -> true}}) && ((x) -> 296708945.70075345)

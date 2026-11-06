@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta ""
+@meta 359568447497
+typ T0 = C0 | C1(unit, [bool])
+typ T1 = C0(i64, ([unit], i64, f64))
+fn d0 : (bool) -> (() -> f64 &{x1}) &{x1} = -558434844.3687913
+fn d1 : (Par, [() -> str &{io, x1}]) -> bool = -(if 163682438.8171444 {match -118351460.89726913 {case false -> 476229283.1609001}} else {"linea\\n?" > y_2})
+fn d2 : (Arbol, [i64]) -> (i64, Arbol) = (true, #98d58a29, match (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 902756444742, "") {case 228038207.35807467 -> if true {$2} else {$1}})

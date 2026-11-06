@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta true
+typ T0 = C0
+typ T1 = C0([unit], [unit]) | C1(Par<unit>, (str) -> bool &{x1})
+fn d0 : ((() -> bool &{x1}), str) -> i64 &{io, x1} = $1
+fn d1 : ([f64], unit) -> bool &{io, x1} = let %3 = v() in []

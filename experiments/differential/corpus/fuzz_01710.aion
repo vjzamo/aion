@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #94cfbf28a42daa9f667a2fce401c1033 (add)
+@cap {net, x1}
+@meta {"k0":"hola mundo"}
+typ T0 = C0(f64)
+typ T1 = C0
+fn d0 : (bool, bool) -> [str] &{x1} = zz9
+fn d1 : () -> str = x

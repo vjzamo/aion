@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #edb9a00037b921c67f5e8d9df17a89eb (add)
+@cap {x1}
+fn d0 : ((() -> i64 &{x1})) -> Arbol<Par> &{x1} = q(if if campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {false} else {281948471.4095931} {match 757869667.5053895 {case _ -> true, case -919200731.6732349 -> $2}} else {482159949300})
+fn d1 : () -> Par<unit> = (Q, x) -> 175580188678
+fn d2 : () -> [str] = -#65b497ca

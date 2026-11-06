@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c61f99413b4298f7d2c9723d9d20e872 (add)
+@cap {io, net}
+@meta 616105989.5101254
+@meta 287571336.0998256
+fn d0 : ([i64]) -> ((str, str), (bool) -> f64 &{x1}) &{x1} = let %3 = -(-"comilla\"?") in let %1 = (let %3 = 99659307366 in x) in "tab\\t?"
+fn d1 : (Arbol<bool>, [Par<f64>]) -> i64 = -(p(), 103094639.81215787)

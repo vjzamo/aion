@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #74acc90dfc480739dd9dd1860633e53c (add)
+@cap {x1}
+fn d0 : (str) -> i64 &{io, x1} = if [] {(("comilla\"?", -1035475511257, x), if 75055676.44304752 {800887146939} else {x}, 959600710.2500899)} else {-644232748249}
+fn d1 : () -> ((f64, bool), (bool, i64, bool), (str, unit)) &{io} = -831658092052
+fn d2 : (unit) -> (() -> (bool, f64) &{x1}) = (Q) -> match (y_2) -> "linea\\n?" {case -137612020262 -> (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -1008724679464, case true -> if -956245603402 {false} else {654028272321}}

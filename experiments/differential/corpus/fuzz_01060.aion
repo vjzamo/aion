@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0ced1b7dd55dc308bd8d2471e5b5dcb6 (add)
+@cap {io}
+@meta -215320881164
+@meta "linea\\n?"
+typ T0 = C0
+typ T1 = C0(f64)
+fn d0 : () -> str &{io, x1} = (-935135547536, 332473830901, ()) < $3

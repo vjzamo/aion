@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #79b83e596679c7c19d2d4ea80c512427 (add)
+@cap {net, x1}
+@meta true
+fn d0 : (i64, Result) -> (([str]) -> str &{io}) &{io, x1} = if (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> #d029e959 {"comilla\"?"} else {$2}

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -203966300970
+@meta {}
+fn d0 : () -> str = (if 46662136288 {[$1]} else {y_2}) - ()
+fn d1 : () -> i64 = #c505bebd
+fn d2 : ([(unit, i64, str)], [unit]) -> Par<(i64, unit)> &{io} = -962376523.9846673

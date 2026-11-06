@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 877667285364
+@meta true
+typ T0 = C0([(f64, unit, i64)], ((str, f64)) -> f64)
+typ T1 = C0 | C1(f64, bool)
+fn d0 : () -> f64 = match let %2 = "linea\\n?" in v(false, -945687954609) {case _ -> (), case -943226136610 -> if y_2 {[-265750475223]} else {366865902.04778314}}

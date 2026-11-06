@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [[null,"",true],905852445.3054967]
+@meta []
+fn d0 : (i64) -> (() -> Result) &{io} = let %3 = (true || y_2, (y_2, x) -> x) in 97789142661
+fn d1 : ((() -> unit &{io, x1})) -> f64 &{x1} = "tab\\t?"
+fn d2 : () -> ((bool, f64), Par) &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -(let %2 = 435719196983 in $3)

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+fn d0 : ((Result<unit>, Arbol), [() -> str &{io, net}]) -> (() -> (unit, bool) &{net}) &{io, x1} = true
+fn d1 : ([(i64, i64, f64)]) -> bool &{io, x1} = (Q, y_2) -> [true]
+fn d2 : (unit) -> i64 &{x1} = $3

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta [-736505079691,[]]
+@meta {"k0":-981353836942,"k1":6317124.875332236}
+typ T0 = C0 | C1(i64, str)
+fn d0 : ([bool], str) -> i64 &{io, x1} = ()
+fn d1 : (Par, f64) -> Result &{io} = 474523212967 >= -89599194.02415645

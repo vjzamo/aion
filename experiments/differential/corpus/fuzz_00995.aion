@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #85b1284b36ac54f45f06d4288ca9b32f (add)
+@cap {io, net, x1}
+@meta -327793606790
+@meta {"k0":[]}
+typ T0 = C0((unit, Par), f64)
+typ T1 = C0(bool) | C1(i64, [bool])
+fn d0 : (unit, bool) -> ((str) -> str &{net, x1}, str) &{io, x1} = "tab\\t?"
+fn d1 : (i64, str) -> Result<(f64) -> i64 &{io}> &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $3

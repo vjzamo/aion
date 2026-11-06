@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #63e5a9c13bbf33d914711feda2b68658 (add)
+@meta ["0x00",-128069751636]
+typ T0 = C0(f64, Arbol) | C1(bool)
+typ T1 = C0(bool, f64) | C1(i64, ((bool, unit, bool), bool, bool))
+fn d0 : (bool, [str]) -> str &{io, x1} = match -327161464.34228134 {case false -> #92a95695}
+fn d1 : (i64, Result<f64>) -> Arbol<(i64, i64)> = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d2 : (Par<f64>, str) -> str &{x1} = -22075468146

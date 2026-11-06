@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #74da7c8a420d299a472879f790e75ee7 (add)
+@cap {net}
+typ T0 = C0(() -> str) | C1
+fn d0 : (bool, i64) -> ([str], bool, Arbol) &{io} = if () {-true} else {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}

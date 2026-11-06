@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta 95533227296
+@meta {"k0":["ñandú ✓"],"k1":"ñandú ✓","k2":41663965040}
+typ T0 = C0(unit, f64) | C1(f64)
+fn d0 : () -> Result<Arbol<i64>> &{io} = ("ñandú ✓", campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)
+fn d1 : (bool, ((str) -> unit)) -> (() -> unit) = [] >= [750541911.0421016 >= (), match -247740093379 {case _ -> -358054985677}, v(true, ())]
+fn d2 : (Result<[f64]>, [f64]) -> Result<str> &{io, x1} = if (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> #5f4027db {("ñandú ✓", () && false, (214702996837, -157996344.32186854, $1))} else {(match () {case true -> (), case -578594915.1310833 -> true}, -222708254.8228836, "comilla\"?")}

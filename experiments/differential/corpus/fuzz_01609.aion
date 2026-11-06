@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta -761270086.8484379
+@meta {"k0":-101432970033,"k1":true}
+fn d0 : () -> bool &{x1} = (1057658627660, u(964165666300, #81eb1efb))
+fn d1 : (((Arbol) -> str), Result<i64>) -> (f64, (i64, str, str)) &{x1} = v()

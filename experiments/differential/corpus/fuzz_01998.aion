@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -137608802.99692333
+typ T0 = C0(f64) | C1(bool)
+fn d0 : (unit) -> f64 = (match 477793110.25253844 {case x -> true}) || y_2

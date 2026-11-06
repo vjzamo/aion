@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(([str]) -> Par, bool)
+fn d0 : (Par<() -> unit &{net}>, str) -> unit = $1 / -127219188.71060061
+fn d1 : ([unit], (f64, bool, unit)) -> (Result, [str]) = #4d52d52f
+fn d2 : (i64) -> Result<(bool, str)> &{io} = (true, let %1 = zz9 in ())

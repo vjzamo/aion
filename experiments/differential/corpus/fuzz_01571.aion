@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e38573613e60639bb3cfe892815e7bfa (add)
+@cap {x1}
+@meta {"k0":30148758.322810173}
+fn d0 : ([[str]], unit) -> str &{io} = true
+fn d1 : (i64, str) -> unit = -((true, "ñandú ✓", 960940090.5928044) >= 919369979.5373371)

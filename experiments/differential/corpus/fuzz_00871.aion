@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+fn d0 : ((() -> unit)) -> bool &{x1} = let %2 = zz9 in true

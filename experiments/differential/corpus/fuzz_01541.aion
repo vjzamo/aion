@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0b4a8d5ccc806d34ed66f15933e6095b (add)
+@cap {net}
+@meta true
+@meta true
+typ T0 = C0((i64, Par<unit>))
+fn d0 : () -> ((str) -> i64 &{net, x1}) &{x1} = (Q) -> match (Q, y_2) -> -710692603658 {case _ -> 176159132605 != 993721430982}
+fn d1 : (f64, i64) -> (f64, [str]) = match if (x) -> false {()} else {(-1004088444797, $3)} {case Err("ñandú ✓", zz9) -> [165846734975, -false, [$1, 994918065333]]}
+fn d2 : (Result, unit) -> [bool] &{io} = #c506d0e1

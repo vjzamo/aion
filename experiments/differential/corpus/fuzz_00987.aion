@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ec579af06b846cd92be68417a3a96c5a (add)
+@cap {io, net}
+@meta {"k0":-838871803949,"k1":"","k2":[]}
+@meta "linea\\n?"
+typ T0 = C0([i64]) | C1(Arbol<f64>, i64)
+fn d0 : (unit) -> i64 = ("ñandú ✓", let %2 = $2 && x in (true, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, ()))

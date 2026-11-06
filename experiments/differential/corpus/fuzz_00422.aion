@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2aa42216162ca2d067b8a323f3cdc712 (add)
+typ T0 = C0(([f64]) -> str &{io, x1}, str) | C1
+fn d0 : ((() -> i64 &{io})) -> bool &{x1} = (match false {case 453029335.2019305 -> "" <= zz9, case x -> match "linea\\n?" {case x -> x}}, match [false, 878601279.0873168] {case "hola mundo" -> g(()), case true -> (623356097.242645, $3, true)})
+fn d1 : (i64, (i64, f64, (i64, bool, f64))) -> i64 &{io} = $2
+fn d2 : ((() -> bool), str) -> unit &{io} = if -368437481.31963074 {(#288ac500, (Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> true, ())} else {#b85cccb4}

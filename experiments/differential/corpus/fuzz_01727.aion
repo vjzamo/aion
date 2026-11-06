@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #48aa5de81826845547c3d12989a2e732 (add)
+@cap {io, net, x1}
+@meta 491785357.793689
+fn d0 : () -> [[i64]] &{io, x1} = false
+fn d1 : () -> (() -> [str]) &{x1} = let %2 = (match match -887424034.6250917 {case "hola mundo" -> y_2} {case true -> -306403225897}) in ()
+fn d2 : (bool, (bool, Result<bool>)) -> bool &{io} = (y_2, y_2) -> ()

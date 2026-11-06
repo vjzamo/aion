@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dc6661d600262bc68ce5325df1d0ba7d (add)
+@cap {io, net, x1}
+@meta 97264484.73571348
+@meta []
+fn d0 : ((() -> bool), bool) -> f64 = "linea\\n?"
+fn d1 : (unit, Par<(bool) -> i64 &{io}>) -> bool &{io, x1} = match -572530732.6424501 {case "0x00" -> 278281068.0599537}
+fn d2 : () -> ((i64, unit, i64), str, f64) &{io} = "hola mundo"

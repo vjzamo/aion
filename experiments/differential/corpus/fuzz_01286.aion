@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta {"k0":["a",null,null],"k1":202252167810}
+@meta 791938370.2522178
+typ T0 = C0(unit)
+fn d0 : () -> [Arbol<unit>] = -(let %3 = m($3) in [])

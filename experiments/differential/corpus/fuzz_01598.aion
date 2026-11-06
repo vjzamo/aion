@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta 278800969.2188766
+fn d0 : (unit) -> bool = 403240329580
+fn d1 : () -> i64 &{io, x1} = $2
+fn d2 : () -> (Par<unit>, (unit, i64), str) &{io} = ((#0e8d273f, #796f8b25, $2), if 1091559669588 {174806148593 != false} else {(Q, x) -> -605738118.3864232})

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #afe22dbf1a2a2ce7cd4da55bd2326b65 (add)
+@cap {net, x1}
+@meta -228107223.08930016
+typ T0 = C0(f64)
+typ T1 = C0(unit, ([f64]) -> Arbol<f64> &{net})
+fn d0 : () -> (() -> unit &{net, x1}) &{x1} = (-"comilla\"?", h())

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : ((unit, i64, [i64]), unit) -> ((Par) -> i64 &{x1}) &{x1} = "hola mundo"
+fn d1 : () -> unit &{io, x1} = $2 || -(let %1 = true in 937934073511)
+fn d2 : () -> unit &{io, x1} = 144515603540

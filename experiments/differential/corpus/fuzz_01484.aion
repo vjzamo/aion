@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #afe0b4cf5a8f7e210c1e25af8a349b61 (add)
+@cap {io, x1}
+fn d0 : () -> str = (let %3 = $3 >= "hola mundo" in match -334079306736 {case -403344788.7248447 -> ()}) >= -985408942.4615508

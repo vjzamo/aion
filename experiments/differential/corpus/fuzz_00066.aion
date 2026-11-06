@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : (f64, i64) -> [() -> str &{net, x1}] = if -(if 871115727.8565397 {639960805694} else {Q}) {x} else {if -Q {x + false} else {x}}
+fn d1 : (i64, f64) -> f64 &{io, x1} = -944156035206

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e46765ce47f8a533a3fbfa640b19604b (add)
+@cap {io, net}
+@meta false
+@meta "ñandú ✓"
+fn d0 : (bool, [(unit, unit)]) -> f64 &{io, x1} = if match u(-75626797173, 351320275.5682447) {case -939282532.866122 -> match -972700373379 {case -595517261.2462935 -> $2, case _ -> $2}} {[w()]} else {()}
+fn d1 : () -> bool &{x1} = zz9

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #86a8855ac586394c173ae11080ce253b (add)
+@cap {io, net, x1}
+@meta -383514204.2924504
+typ T0 = C0(f64, i64) | C1
+fn d0 : ([Result<unit>]) -> str &{io, x1} = (k(), [false >= zz9], match 661853699.7894926 {case true -> [y_2]})
+fn d1 : () -> bool &{io, x1} = false
+fn d2 : () -> (() -> [bool] &{net, x1}) &{x1} = (Q) -> false

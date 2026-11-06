@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5b56034e569b27ac591d7b9e8dd7690f (add)
+@cap {io, x1}
+@meta true
+fn d0 : () -> bool &{x1} = $1
+fn d1 : ((str, Par<bool>, f64)) -> (() -> (f64, f64)) = 698032476.7385714

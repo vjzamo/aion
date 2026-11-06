@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+fn d0 : (Result, ((unit) -> Par &{x1})) -> unit = (m(), -3349977970 <= ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> 948392915314))
+fn d1 : ((bool, Par, bool), i64) -> [(i64) -> f64] = (Q) -> 571245606776
+fn d2 : (unit, (() -> (() -> bool &{net, x1}) &{io})) -> [() -> bool &{net}] = -779509633.5520241

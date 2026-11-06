@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #30ab5b300e11bf712c37ffbc36404718 (add)
+typ T0 = C0 | C1(i64)
+typ T1 = C0(unit) | C1(((bool, str, unit), bool, bool), bool)
+fn d0 : () -> bool = if h(-1002645613112, $1) {#a80f0d0d} else {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+fn d1 : (bool) -> [unit] &{x1} = (zz9) -> -560243846.8241379
+fn d2 : (unit, Result<[f64]>) -> str &{io} = (if [zz9, "comilla\"?", Q] {zz9 <= true} else {let %3 = () in -745006208071}) / [[], -"ñandú ✓", $1]

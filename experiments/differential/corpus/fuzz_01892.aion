@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(i64, unit)
+typ T1 = C0 | C1(i64)
+fn d0 : ([i64]) -> unit = -856440762.2955575

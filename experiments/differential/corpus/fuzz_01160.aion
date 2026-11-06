@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d24d352fa0a8e61289831143e4150f2a (add)
+@meta {"k0":"hola mundo","k1":729781710008}
+typ T0 = C0(((bool, i64, f64)) -> (bool, f64, bool) &{net})
+typ T1 = C0
+fn d0 : () -> [str] = let %1 = () in x

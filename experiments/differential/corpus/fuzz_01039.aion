@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b97a09dc6623098079d8ec284b7e5bc5 (add)
+@cap {io, net, x1}
+@meta 320573105.78799963
+typ T0 = C0
+fn d0 : (Result<(f64) -> str>) -> ((unit) -> str) &{io, x1} = let %2 = (let %3 = (Q, -225543858255) in -"linea\\n?") in "0x00"
+fn d1 : () -> f64 = $2
+fn d2 : () -> str &{io, x1} = ()

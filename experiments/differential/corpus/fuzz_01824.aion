@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta [{"k0":-660619891.1639531,"k1":null,"k2":null},{"k0":null},[false,true]]
+typ T0 = C0
+fn d0 : () -> (() -> (() -> str &{net, x1}) &{x1}) &{io} = match k() != $2 {case zz9 -> -163594168141, case ("0x00", "") -> 857214811849}

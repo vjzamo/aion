@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta "ñandú ✓"
+@meta -524445424.6573092
+fn d0 : () -> [i64] &{x1} = "hola mundo"
+fn d1 : () -> (() -> unit &{io, x1}) = true
+fn d2 : (f64, unit) -> Result<str> &{x1} = 401794606.7597141

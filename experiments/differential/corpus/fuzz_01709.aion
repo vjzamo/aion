@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(str)
+typ T1 = C0(bool, () -> f64 &{x1})
+fn d0 : (str) -> unit = let %2 = (match $1 {case "hola mundo" -> -634241694.5405405}) in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : (bool) -> Arbol &{x1} = false

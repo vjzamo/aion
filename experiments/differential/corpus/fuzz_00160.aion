@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : () -> ((bool) -> str &{io}) = (if (y_2) -> () {$1} else {()}) == (y_2 == true, let %2 = "tab\\t?" in zz9)
+fn d1 : () -> bool &{io, x1} = if false {$2} else {false}
+fn d2 : (str, [[i64]]) -> f64 &{io, x1} = 358901396.5824635 / 331143877944

@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 834651060.2000322
+@meta 140160328170
+typ T0 = C0 | C1
+typ T1 = C0(str) | C1(bool, unit)
+fn d0 : () -> Result<bool> = -((Q) -> (36261359445, 769918237.9725678))
+fn d1 : () -> str &{io, x1} = [[w(444218084.3596082)], let %3 = [$1, $3] in (), [$3]]
+fn d2 : ([() -> i64 &{net, x1}]) -> f64 = "hola mundo"

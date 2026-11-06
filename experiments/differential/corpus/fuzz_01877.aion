@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta {"k0":-328716680636}
+@meta -161412732.19127417
+fn d0 : ((i64, unit), unit) -> (Arbol<bool>, f64) &{io, x1} = if ((zz9, y_2) -> 872327507.9376929) || -666661797687 {false} else {if 464825385588 {true} else {false}}

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta -682508607.5009866
+@meta {"k0":true,"k1":false,"k2":"0x00"}
+fn d0 : ((Result<unit>, (str, bool, unit), bool), (() -> [unit] &{io, net})) -> f64 &{io, x1} = -576523876.4838822
+fn d1 : (Arbol, [str]) -> (() -> str &{io, x1}) &{io} = #3d112e4a

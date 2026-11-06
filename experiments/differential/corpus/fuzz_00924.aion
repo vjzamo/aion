@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":true,"k1":{"k0":"tab\\t?"}}
+@meta -132002478.45579183
+fn d0 : (Arbol<[f64]>) -> Arbol &{io} = -true
+fn d1 : (str) -> bool &{x1} = 892024183.7886696
+fn d2 : () -> str = 670874736.4370883

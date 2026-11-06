@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1f782bb131863689e039ab895b2e4d0c (add)
+@cap {io, net}
+@meta [313927984.52743626,-1037411381109]
+fn d0 : (Par<(bool) -> i64 &{io, x1}>) -> Arbol<str> &{x1} = 899657334.1726897

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -45636190.269304276
+@meta true
+typ T0 = C0(bool) | C1(Result)
+fn d0 : () -> (() -> f64 &{x1}) &{x1} = -(-"hola mundo")
+fn d1 : (i64, Result) -> f64 &{io} = (-308632153.35100853, if let %1 = true in () {"comilla\"?"} else {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -368551906685}, -587402184820)

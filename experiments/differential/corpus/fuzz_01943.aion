@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta "ñandú ✓"
+@meta "a"
+fn d0 : () -> Arbol &{io, x1} = #cba08ff8
+fn d1 : ([(str, unit, i64)]) -> bool &{io} = -895921542.3481992
+fn d2 : () -> bool &{x1} = $1

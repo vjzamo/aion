@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #32de21bc8d9834059a7acbc55b1b2153 (add)
+@cap {io, net, x1}
+@meta true
+typ T0 = C0(unit, () -> unit &{x1}) | C1(unit)
+typ T1 = C0
+fn d0 : () -> (i64, [i64]) &{io, x1} = let %2 = $2 in (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> (Q, x) -> $1
+fn d1 : (Result<() -> i64 &{x1}>) -> (f64, (str) -> f64, bool) &{io, x1} = (x) -> "ñandú ✓"
+fn d2 : (str) -> [(f64, bool)] = -808164408744

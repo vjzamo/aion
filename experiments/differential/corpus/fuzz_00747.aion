@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5141e14cecc02487a0aca18825ea1bf9 (add)
+@cap {x1}
+@meta -373079143.16110075
+typ T0 = C0((str, i64), () -> ((str) -> unit &{x1}))
+fn d0 : (bool, f64) -> [(f64, i64)] = (Q, x) -> $3

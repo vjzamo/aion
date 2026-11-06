@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8c00149d334947c6083a966e9378425b (add)
+@cap {io}
+typ T0 = C0(((f64, bool), i64))
+typ T1 = C0(() -> Par<bool>) | C1(str)
+fn d0 : () -> i64 = false
+fn d1 : (bool, Par<() -> i64>) -> Arbol<(f64, bool)> &{x1} = -(331931856.27730536, $3, let %1 = -33228574.965456128 in "tab\\t?")
+fn d2 : (bool) -> f64 &{io} = $3

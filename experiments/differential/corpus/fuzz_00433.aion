@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #920b08ebb5a7d87d6b9acba29bb1654d (add)
+@cap {io, net, x1}
+@meta true
+@meta [{"k0":-71317321.74626458,"k1":null},-443855777075,-556620767291]
+typ T0 = C0([i64], () -> (unit, str, i64) &{io, net})
+fn d0 : () -> unit &{io, x1} = "tab\\t?"
+fn d1 : ([bool], Par<(str, f64)>) -> Arbol &{x1} = $2

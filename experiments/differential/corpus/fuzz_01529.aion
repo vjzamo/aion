@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [true]
+@meta false
+typ T0 = C0((Arbol<i64>, str)) | C1(unit, i64)
+fn d0 : (Arbol<i64>) -> i64 = $1
+fn d1 : () -> str &{io} = match match -true {case zz9 -> (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "ñandú ✓", case true -> -297682128.3223047} {case (false, false) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, case 52339947.05114651 -> 882173907.2432823}
+fn d2 : () -> f64 = -219425433163

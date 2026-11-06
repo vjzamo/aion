@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta true
+@meta -613292638236
+typ T0 = C0
+fn d0 : ((str, (f64, bool, unit))) -> i64 &{x1} = -788126539472
+fn d1 : (f64, ((str) -> [unit] &{io, x1})) -> (f64, Result) &{x1} = 454038265.1064081
+fn d2 : (((i64, f64, i64), i64, unit)) -> Result<bool> &{io, x1} = let %3 = (let %1 = $2 in -81841130.93937278) in match () {case -902984220.0328455 -> zz9, case false -> match $3 {case "a" -> "comilla\"?"}}

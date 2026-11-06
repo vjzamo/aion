@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #862fdfe568ae1d0b32a1ef22da070f00 (add)
+typ T0 = C0 | C1
+fn d0 : (f64) -> str &{io} = -#38d0ef50

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #31c624bf01b097b3efdb0fd469e18c21 (add)
+@cap {io, net, x1}
+@meta [608080837797,-139710352969]
+fn d0 : (([i64], Par, (bool) -> str &{x1}), f64) -> f64 &{io, x1} = y_2
+fn d1 : (i64) -> str &{x1} = ("a" < (-910417477008 > false), -593848941098, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)

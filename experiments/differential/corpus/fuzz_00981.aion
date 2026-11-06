@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta false
+fn d0 : (i64, i64) -> [i64] &{io} = [-283881969.20978093, []]
+fn d1 : ((str, bool, Arbol)) -> f64 = f((), (y_2) -> ())

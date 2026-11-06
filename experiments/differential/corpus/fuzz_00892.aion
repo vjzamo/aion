@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -242679861.45366025
+@meta false
+typ T0 = C0(i64) | C1
+typ T1 = C0(bool, unit)
+fn d0 : (f64, i64) -> bool = (Q, Q) -> -976614312.6124477

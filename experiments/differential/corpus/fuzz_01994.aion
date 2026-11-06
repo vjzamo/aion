@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #24379dbebbd998abf17ffb0b7d974735 (add)
+@cap {net}
+@meta "comilla\"?"
+@meta "0x00"
+fn d0 : (unit) -> bool = "comilla\"?"
+fn d1 : () -> Par &{io, x1} = false
+fn d2 : () -> i64 &{io, x1} = let %3 = (let %1 = () in let %3 = true in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) in #43e18d25

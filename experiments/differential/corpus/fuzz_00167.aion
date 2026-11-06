@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #48de6126f4b7a7d760f8f14792309fb0 (add)
+@cap {io, x1}
+@meta "comilla\"?"
+typ T0 = C0
+fn d0 : () -> Par = #509115ba
+fn d1 : (i64) -> (() -> str) = if w() != 863947865818 {[true, (), ($3, $1)]} else {let %2 = [()] in let %1 = "linea\\n?" in $1}

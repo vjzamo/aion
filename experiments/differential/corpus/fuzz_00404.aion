@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -876057636.9117907
+typ T0 = C0(Arbol)
+fn d0 : (bool) -> unit &{io, x1} = match #207b3e51 == (match -280474084551 {case "0x00" -> -741080736.2209432, case "" -> Q}) {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> $2}
+fn d1 : (str, f64) -> [() -> bool] = $3
+fn d2 : ((([bool]) -> unit &{net})) -> i64 &{x1} = $1

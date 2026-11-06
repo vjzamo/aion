@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dd08b25795832db3edeebe999fd33788 (add)
+@cap {io, x1}
+@meta {}
+@meta -650690674.8324517
+fn d0 : () -> Result = match [#1ef9cfdd] {case -113325572736 -> true, case true -> 493999822427}
+fn d1 : ([[bool]]) -> ((unit) -> bool &{io, x1}, str) &{x1} = if -(if $1 {"linea\\n?"} else {-520310855.65105784}) {[251327362.54815125]} else {$3}

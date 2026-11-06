@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f956d986c374fab83a8e421d8d2f449f (add)
+@cap {x1}
+@meta [[true,""]]
+@meta {"k0":85851374.54734492}
+typ T0 = C0 | C1(() -> Par<str> &{net, x1}, unit)
+typ T1 = C0
+fn d0 : ([(str, bool, f64)]) -> [str] = -(if "ñandú ✓" {560799547201} else {$3}) * #13ee4e2d

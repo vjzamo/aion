@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #59b4c9c80c6ec32f64dec8bb7745d851 (add)
+@cap {io, x1}
+@meta {}
+typ T0 = C0(Result) | C1(Result<[unit]>)
+fn d0 : ([i64], [(bool, str, i64)]) -> unit = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> #03805489

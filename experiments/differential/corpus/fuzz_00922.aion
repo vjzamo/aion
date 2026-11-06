@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #605648fff51ced675ad31bfd549a2f62 (add)
+@cap {io, x1}
+@meta {"k0":88441163.43913388,"k1":771697836.8942912}
+@meta "0x00"
+typ T0 = C0 | C1(unit, Arbol)
+fn d0 : ((i64, f64)) -> ((bool, unit, unit), Par<f64>) &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> ""

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8261d1730b02f81412839b2418edbaee (add)
+@cap {io}
+@meta "tab\\t?"
+@meta {"k0":-242542076.4726509,"k1":"","k2":{"k0":"","k1":null,"k2":true}}
+typ T0 = C0((i64, () -> str &{net, x1})) | C1(Par)
+fn d0 : () -> str &{io} = -(match false {case false -> let %1 = true in "ñandú ✓", case false -> $2 <= -629742011759})
+fn d1 : () -> str = true
+fn d2 : () -> (() -> unit &{net}) &{io} = 467362460.9298222

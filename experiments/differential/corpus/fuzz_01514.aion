@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [false,["ñandú ✓",null,true]]
+typ T0 = C0(() -> Arbol)
+fn d0 : ((() -> Result<f64> &{net, x1})) -> str = if #5b6b8d03 {(Q, Q) -> match -407893850407 {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> $1}} else {[x]}

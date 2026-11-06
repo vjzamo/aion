@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta {}
+typ T0 = C0((f64, unit))
+fn d0 : () -> unit &{io, x1} = #a41ee529

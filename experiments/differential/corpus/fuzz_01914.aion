@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #20b41528f3b611878fa1173d28524eed (add)
+@cap {io, net}
+@meta false
+fn d0 : () -> f64 &{io} = #552195a9
+fn d1 : ((() -> unit &{io, net}, str), ((((i64) -> str &{io, net})) -> str &{io, x1})) -> str &{io, x1} = let %3 = $2 in [#4632d252, [(), Q, -676126610.6023467]]
+fn d2 : () -> unit = $1

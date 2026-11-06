@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta ["ñandú ✓"]
+@meta ""
+typ T0 = C0
+typ T1 = C0(str, str) | C1(bool, bool)
+fn d0 : ([Result]) -> str = $2
+fn d1 : (str) -> [f64] &{io, x1} = ()
+fn d2 : (i64, Result<Arbol<str>>) -> Arbol<Par<i64>> &{io} = "ñandú ✓"

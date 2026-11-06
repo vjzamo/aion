@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0be5ea6c19129314cdfe591c6412be6d (add)
+@cap {x1}
+fn d0 : (f64, bool) -> (() -> f64) &{io, x1} = u()

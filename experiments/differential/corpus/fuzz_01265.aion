@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5fcfc53ed9a586f9579f53d86a53d2ef (add)
+@cap {io, net, x1}
+@meta [[null,null,null],81832173084]
+typ T0 = C0((Result, unit, [bool]), Par)
+fn d0 : () -> (() -> i64) = 758243924843
+fn d1 : ((() -> bool &{net}), i64) -> Arbol<(i64, unit)> &{io, x1} = if let %3 = 871268279237 > $3 in let %1 = Q in x {-213491210738} else {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 130949471458}
+fn d2 : (unit, (Result, (f64, bool, i64), f64)) -> (() -> (f64, unit)) = -(match "comilla\"?" {case true -> -894652153925, case -391722726.84419847 -> if false {x} else {497537860139}})

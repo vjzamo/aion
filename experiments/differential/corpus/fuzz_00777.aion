@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta 309993756.5161166
+@meta -9210668664
+fn d0 : ([i64]) -> Result &{io, x1} = $2
+fn d1 : () -> Arbol &{io, x1} = "linea\\n?"

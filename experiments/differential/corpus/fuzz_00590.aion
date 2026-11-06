@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 695221031603
+@meta "a"
+typ T0 = C0(bool)
+fn d0 : (str) -> unit &{io} = if 454673213.30890346 {-campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {if #443422fc {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {w()}}
+fn d1 : () -> ((Par<f64>) -> i64) = match 859119250561 * "ñandú ✓" {case "ñandú ✓" -> (let %1 = $3 in true, zz9)}

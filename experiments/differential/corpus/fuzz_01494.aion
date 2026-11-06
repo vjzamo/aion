@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0575bf8a82647b943d52891016f96b28 (add)
+@cap {io, net}
+typ T0 = C0(f64, () -> i64) | C1(f64, ((unit, str), str))
+typ T1 = C0(() -> (i64, unit)) | C1
+fn d0 : () -> (f64, str, (bool) -> unit &{io}) = if true {let %2 = n(y_2, 838061341.3400054) in u()} else {[campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]}
+fn d1 : ([(unit) -> f64 &{io, net}]) -> unit &{io} = -[]
+fn d2 : () -> bool &{io, x1} = (-86902170584, match u($1, -806221975.794683) {case -8673477.251351714 -> "0x00", case 160804184.89318037 -> match x {case _ -> -83972585.61358535, case true -> true}})

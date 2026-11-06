@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -982680827820
+fn d0 : () -> str &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> let %3 = "linea\\n?" in $3
+fn d1 : () -> bool = ((), Q)

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta -706211247.4420831
+@meta 828894417.6970391
+fn d0 : () -> [() -> f64] = k(let %3 = k(-478656363714, "ñandú ✓") in "0x00")

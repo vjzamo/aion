@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta [false,1097091969025,"hola mundo"]
+typ T0 = C0(Arbol, f64) | C1(i64, str)
+typ T1 = C0(() -> [bool] &{net, x1}, ((() -> bool)) -> ((i64) -> i64 &{io, x1}) &{net, x1}) | C1(([unit], f64), str)
+fn d0 : (str, i64) -> f64 = (Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $3
+fn d1 : () -> f64 &{x1} = -"a"

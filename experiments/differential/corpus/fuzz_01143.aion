@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta []
+typ T0 = C0(() -> [unit], i64)
+typ T1 = C0 | C1([str])
+fn d0 : ([str], bool) -> ((bool) -> f64 &{x1}) &{io, x1} = [-z(()), u(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, [true, 713577820.1203141, false])]
+fn d1 : ((() -> Par<str>)) -> f64 = z(zz9, if Q {()} else {-899077406.6515338}) > ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> 187715349.7323296)

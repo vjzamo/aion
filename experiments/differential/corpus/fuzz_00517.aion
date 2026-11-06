@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -744548763.887402
+fn d0 : () -> bool = $2
+fn d1 : ((() -> Par<i64>)) -> (() -> [i64]) = (match n() {case _ -> ("", 378350351813, "comilla\"?"), case _ -> ($1, zz9, ())}) >= [let %3 = "" in $3, -505913328.4136088, $2]

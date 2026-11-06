@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f210058191247ebb08fc722e415047e5 (add)
+@cap {net, x1}
+@meta 136431534.52342653
+@meta {"k0":false,"k1":[],"k2":673077383337}
+typ T0 = C0(str) | C1(f64, bool)
+fn d0 : (Result<unit>, (() -> i64)) -> str &{io} = if $3 {let %1 = (if "" {924917505.102931} else {()}) in "a"} else {([Q, -599895444.8733109, ()], -145444478.99221158)}

@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0db5d6682495c8b9d292cc1c92f712d9 (add)
+@cap {io, net, x1}
+@meta {"k0":[],"k1":-404387153.91667986}
+@meta 1026839040391
+typ T0 = C0(str, (Arbol, Arbol))
+typ T1 = C0(str, [str])
+fn d0 : (str) -> i64 &{io} = if [let %2 = () in false, 119201304097] {"0x00"} else {()}
+fn d1 : () -> i64 &{io, x1} = $3
+fn d2 : (f64, (str, unit, (str, str, str))) -> [(unit, f64)] &{io, x1} = match () {case ("0x00", -563060731459) -> #6f4d675c / true, case "" -> ()}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+fn d0 : (i64) -> bool &{io, x1} = ()
+fn d1 : ([unit]) -> [unit] = [if #509c7ef4 {-961905537042} else {(-1020615654561, true, $1)}, (-432254834391, ("linea\\n?", (), 102400772894), [620608414.9415522, y_2, $3]), [y_2, (Q) -> x]]
+fn d2 : (bool) -> (([i64]) -> i64) = if true >= 204428997873 != (if -121536555536 {764273372.3999536} else {()}) {match -622787256.8024454 {case 955170181997 -> (zz9, $3, $2)}} else {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> ()}

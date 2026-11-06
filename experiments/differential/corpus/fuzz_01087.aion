@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bf36d5f076fbecbf59733312fb6b5e51 (add)
+@cap {io, net, x1}
+@meta false
+fn d0 : ([Par<unit>]) -> i64 &{x1} = (-788758817500, $1)
+fn d1 : () -> (() -> unit) &{io, x1} = f(#a98c3e7f, y_2)

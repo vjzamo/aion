@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bc0be542e90b5f08521a6bf603187cd7 (add)
+typ T0 = C0(str, Result)
+fn d0 : () -> f64 &{io} = ()
+fn d1 : ([[bool]]) -> [str] &{io, x1} = -303488193367

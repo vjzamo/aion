@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #aa5406c8e45febd07e23ea6004841ada (add)
+@cap {io, net, x1}
+@meta "comilla\"?"
+@meta ""
+typ T0 = C0
+fn d0 : () -> bool = 508012115354

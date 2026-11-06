@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0cc33a4b28089900c409fb5e331ee29e (add)
+@cap {io, net, x1}
+@meta 349663048.216311
+typ T0 = C0(f64)
+typ T1 = C0(str, str) | C1((i64) -> i64, str)
+fn d0 : () -> unit = $1
+fn d1 : (i64) -> i64 &{io, x1} = ($3, #b95c5a1a, if p(y_2) {"comilla\"?"} else {#a4414137})
+fn d2 : (bool) -> ((i64) -> [f64]) &{io, x1} = "hola mundo"

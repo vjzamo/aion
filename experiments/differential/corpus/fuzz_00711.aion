@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2305e64ca32aaa938ae2d0ddb00c7e16 (add)
+@cap {io, x1}
+@meta -439279318594
+typ T0 = C0(str) | C1([i64])
+typ T1 = C0 | C1(f64)
+fn d0 : (unit, Result) -> bool &{io, x1} = if -(260994923.49822664 / zz9) {495469611104} else {"ñandú ✓"}
+fn d1 : (Result) -> [bool] &{io, x1} = []
+fn d2 : (unit, (() -> (unit, bool))) -> (unit, (unit, f64, unit), (i64) -> str &{x1}) &{io} = q(if 886166616.0863466 {let %1 = -672851303987 in Q} else {-x}, match () {case _ -> ()})

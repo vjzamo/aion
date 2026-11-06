@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -72894709.31550896
+@meta 836566872.1693394
+typ T0 = C0(str, [i64]) | C1
+typ T1 = C0(str)
+fn d0 : () -> unit &{io} = (Q, zz9) -> ()
+fn d1 : (f64) -> Par &{io} = let %2 = (if y_2 {-409542228.3056438} else {()}, if Q {"ñandú ✓"} else {$3}, -843488406851) in ()

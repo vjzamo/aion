@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #72700cdb44a4d03548a2eeda0d54bedb (add)
+@cap {net}
+@meta {}
+@meta -812650625.5285332
+typ T0 = C0(f64, Par)
+typ T1 = C0(unit, (unit, () -> i64 &{io, x1}, Arbol)) | C1(i64)
+fn d0 : (unit) -> Arbol<[unit]> &{io, x1} = "hola mundo"
+fn d1 : (bool, i64) -> str &{io, x1} = $2

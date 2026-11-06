@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0(() -> f64) | C1(unit, ((unit, bool), Result<str>, i64))
+fn d0 : () -> [Arbol] &{x1} = match $2 {case (true, -767293706499) -> match $3 {case _ -> zz9, case false -> f()}, case Ok() -> if Q {#dd8b1b9c} else {-405565102103}}
+fn d1 : () -> i64 = z()

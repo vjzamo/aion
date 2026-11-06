@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta 410763239570
+typ T0 = C0
+typ T1 = C0 | C1(i64)
+fn d0 : () -> (() -> unit &{io, net}) &{io, x1} = match 397430819447 {case (false, x) -> (zz9, zz9) -> [], case y_2 -> let %2 = n(-459642466197, ()) in 545738795218}
+fn d1 : (i64, unit) -> (() -> (() -> i64 &{io}) &{net}) &{io} = match "" {case false -> let %2 = 221484779.87440705 in if -160415768527 {-356815364.56460214} else {-921285567249}, case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+fn d2 : (Par) -> unit &{io, x1} = -1031289078197

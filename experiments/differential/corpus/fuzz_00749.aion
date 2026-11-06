@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9d0848b79a637080e97a1ac465ebf242 (add)
+typ T0 = C0
+fn d0 : ((() -> str), str) -> f64 = ""
+fn d1 : (unit, bool) -> (((unit, str, i64)) -> i64) &{io, x1} = [(y_2, zz9) -> (x, false, ())]
+fn d2 : (f64, Arbol) -> [bool] &{io, x1} = [y_2, -884900047931]

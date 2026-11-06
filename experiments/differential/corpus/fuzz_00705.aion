@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+@meta 418856923.2878969
+fn d0 : ([() -> str]) -> f64 = match 838868711166 {case -870127893600 -> n()}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta false
+typ T0 = C0
+fn d0 : (bool, bool) -> i64 = 435022596.53101516

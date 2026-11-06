@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ec5413d500c91739ad36ff86ee51ee41 (add)
+@cap {io}
+@meta -53159895.22832608
+@meta [1075440806589,395903538.8874552]
+typ T0 = C0(bool, i64) | C1(bool, (f64, f64, str))
+typ T1 = C0
+fn d0 : (str) -> Par<Par<i64>> &{io, x1} = [(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> false]

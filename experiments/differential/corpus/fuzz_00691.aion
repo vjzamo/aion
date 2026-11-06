@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0 | C1(bool, ((unit, str), bool))
+fn d0 : (bool, bool) -> str &{io} = match 104240812633 {case (836021749.5179734, "a") -> ((x) -> (), if "" {"comilla\"?"} else {850853585388})}
+fn d1 : () -> unit &{io} = #87174a98
+fn d2 : (unit) -> (() -> unit &{io}) = if () {if match -673511584.1433825 {case "comilla\"?" -> $1, case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> -856404335.0099719} {#207b5edc} else {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> false}} else {$1}

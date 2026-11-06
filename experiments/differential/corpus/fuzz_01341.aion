@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #38b0753038ba8d162b9788548492e16b (add)
+@cap {io, net}
+typ T0 = C0(([str], (bool, bool, f64)))
+typ T1 = C0((unit, Result<str>)) | C1(() -> Par<unit> &{io, x1})
+fn d0 : (bool) -> (() -> [unit] &{io}) = -false
+fn d1 : (bool) -> bool &{x1} = if match ("a", $1, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) {case "ñandú ✓" -> ()} {175300607885} else {$1}

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":508452738.83407235,"k1":"tab\\t?"}
+@meta 542541981719
+typ T0 = C0(i64, Par)
+fn d0 : (f64) -> Result<bool> = [[y_2], () < ($3 != -1054352698)]
+fn d1 : ((() -> unit &{io, x1}), (bool, i64, i64)) -> bool = w()
+fn d2 : (i64) -> [(i64) -> bool &{x1}] &{io, x1} = match if -$3 {$3} else {225264886.45321894} {case Err(false, "hola mundo") -> -840167204.3513795, case (-85674740588, _) -> -169704138.26097095}

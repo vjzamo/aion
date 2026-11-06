@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #253de0940736f9d9e34ea1df30607e89 (add)
+@cap {x1}
+@meta 739057097108
+typ T0 = C0((Result<unit>) -> i64, ((str) -> i64, () -> unit &{io, net}, (unit, i64))) | C1(f64)
+typ T1 = C0
+fn d0 : (Arbol<() -> bool &{io, net}>, f64) -> Result<i64> = $1
+fn d1 : () -> Par<bool> = n((y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> let %3 = true in -646266177032, ())
+fn d2 : () -> (Arbol, Par) &{io} = true

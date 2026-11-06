@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #37ee3c99d975359483be2afea6f89ef0 (add)
+@cap {net, x1}
+@meta {"k0":[]}
+@meta 457201126087
+typ T0 = C0(f64)
+typ T1 = C0(str)
+fn d0 : (bool, unit) -> bool &{io, x1} = (y_2) -> 873782522323

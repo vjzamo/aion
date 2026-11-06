@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b48593eae49a80b99da3e2b12068c034 (add)
+@cap {net, x1}
+@meta 592298919634
+fn d0 : (Par<(unit, f64)>) -> unit &{x1} = -true
+fn d1 : (str, [str]) -> unit = "comilla\"?"
+fn d2 : (Arbol<Arbol>, Par<bool>) -> str = y_2

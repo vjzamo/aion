@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 72151560751
+@meta {}
+typ T0 = C0
+fn d0 : (bool) -> Result<str> = 19593005130
+fn d1 : ((bool, unit, f64)) -> [f64] &{io, x1} = ()

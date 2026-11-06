@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta []
+@meta "comilla\"?"
+typ T0 = C0 | C1
+typ T1 = C0(Result)
+fn d0 : (unit) -> [(f64, f64)] = (zz9) -> (x, zz9) -> match 524891749.8117349 {case false -> ()}
+fn d1 : (unit) -> [bool] = let %2 = (match -285766179.1964072 {case -443275926924 -> h("tab\\t?"), case 1007964180831 -> true}) in #9ee31b1f

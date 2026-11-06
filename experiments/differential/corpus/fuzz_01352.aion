@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -406147838.5810486
+typ T0 = C0 | C1(i64)
+typ T1 = C0
+fn d0 : () -> (i64, unit) = -(let %2 = ((x) -> -59078925648) in "a")
+fn d1 : () -> Result<str> = [y_2, x] + (match false {case 918574324465 -> (), case _ -> match $2 {case "ñandú ✓" -> ()}})

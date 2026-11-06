@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b326ef6f981071cd3f1bdae304bf7326 (add)
+@cap {io, net, x1}
+@meta false
+typ T0 = C0
+fn d0 : (i64, Result<[i64]>) -> [() -> f64] &{x1} = (if [] {match "" {case _ -> 1083381050840, case 706515498431 -> x}} else {-857246457.0031636}) == $2
+fn d1 : ((() -> (i64, f64, bool)), Result) -> (i64, Arbol) = -330463570262

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+@meta true
+typ T0 = C0((str, (str) -> unit &{io, net}), Par<i64>)
+typ T1 = C0(f64, i64)
+fn d0 : () -> unit = (zz9, Q) -> g((y_2, true), zz9)
+fn d1 : () -> f64 &{x1} = ()

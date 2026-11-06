@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #388305cd4e7a6e64f192999eba89daa0 (add)
+@meta "0x00"
+@meta true
+typ T0 = C0(Result, bool) | C1((i64, (bool, bool, str), f64))
+typ T1 = C0
+fn d0 : () -> str &{io, x1} = v()
+fn d1 : (unit) -> ((Arbol) -> [bool] &{io, net}) = $3
+fn d2 : (Par) -> bool = -1059438173589

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #46778f6e2b01380c4e4af881470493c1 (add)
+@cap {io, x1}
+@meta {"k0":"comilla\"?","k1":{"k0":false}}
+typ T0 = C0 | C1
+fn d0 : () -> ([i64], [bool]) &{x1} = -80823596888
+fn d1 : (bool, Arbol) -> i64 &{io} = ()

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f26cbc918b313c37b96d98b994a8e982 (add)
+@cap {x1}
+@meta {"k0":[],"k1":true,"k2":{"k0":null,"k1":"tab\\t?","k2":null}}
+typ T0 = C0
+fn d0 : ([unit]) -> Result = if w(802857431350) && (let %1 = -517117830.07838696 in -159637677.21652508) {(-$2, -919949621.5399903)} else {(zz9, x) -> Q}

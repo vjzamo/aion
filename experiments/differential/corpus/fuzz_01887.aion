@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #37b258e875d5d698628abf4841b29a00 (add)
+typ T0 = C0
+fn d0 : (Par<unit>, str) -> bool &{io, x1} = -866673922989
+fn d1 : (bool, (Result, i64)) -> i64 = -1096243453799

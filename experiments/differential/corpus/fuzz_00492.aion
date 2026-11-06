@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta [{"k0":true,"k1":true,"k2":1053783146851},true,[-399810243074,311454335462]]
+@meta true
+fn d0 : () -> [str] &{io, x1} = -385175644.7357795
+fn d1 : () -> str = (if zz9 {true} else {-y_2}, v(836085646493, []), [368706945494, false * x, if campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {$2} else {$1}])

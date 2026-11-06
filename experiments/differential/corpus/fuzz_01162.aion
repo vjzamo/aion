@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fb823ad51ed197557b63ba22907eaf68 (add)
+@cap {net}
+fn d0 : () -> (() -> i64 &{net}) &{io} = (zz9) -> #8b22ee70
+fn d1 : () -> i64 = let %3 = true in #cff509e6
+fn d2 : (str) -> str = true

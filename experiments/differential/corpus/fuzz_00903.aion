@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta []
+typ T0 = C0(bool)
+fn d0 : ((() -> bool)) -> [(i64, f64, f64)] &{io, x1} = false
+fn d1 : () -> bool &{io} = ()
+fn d2 : () -> f64 &{io} = $3

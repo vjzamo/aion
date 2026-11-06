@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a061443de48b2c5f384d057751f65b53 (add)
+@cap {io, net, x1}
+fn d0 : () -> Arbol<Arbol<str>> = v("hola mundo")
+fn d1 : (unit, f64) -> f64 &{io} = "a"
+fn d2 : (Result, (f64, i64, (bool, f64, str))) -> ((f64) -> ((str) -> i64 &{io, x1}) &{net, x1}) &{x1} = -917721056895

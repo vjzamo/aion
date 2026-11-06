@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta true
+@meta [[-811530578.1059345,-84876783.84883797,null],-238829374.03767526]
+typ T0 = C0([[str]])
+fn d0 : (i64) -> str &{io, x1} = -242514780.62881768
+fn d1 : (Arbol<f64>) -> bool &{io} = []

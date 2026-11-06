@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #371593fbf1c1a2f42615aa6e2c46ee56 (add)
+@cap {net, x1}
+fn d0 : ([[unit]], ((str) -> str &{net})) -> (unit, i64) &{io, x1} = "comilla\"?"

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #22f8a6f0fd358adbc14a6d964665617d (add)
+@cap {net}
+@meta true
+@meta "comilla\"?"
+typ T0 = C0(Result<f64>)
+typ T1 = C0(i64) | C1([str], f64)
+fn d0 : (Arbol<(unit, bool)>) -> bool &{io, x1} = match [Q, $3] != ("a" == ()) {case false -> -$1, case -734734582368 -> ()}

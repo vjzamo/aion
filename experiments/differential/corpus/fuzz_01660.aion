@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1efd745bd568adcb5219ced3a98ab428 (add)
+@cap {io}
+fn d0 : () -> f64 &{io, x1} = (match if 139791362.0147946 {1080043176467} else {$2} {case -272826703.28781116 -> ""}) < #53723040

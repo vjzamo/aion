@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(f64) | C1(f64)
+fn d0 : (Result<bool>, str) -> Par<Par> &{io} = ["linea\\n?", #d6eeaaae, true]
+fn d1 : (Arbol, bool) -> (() -> unit &{io, x1}, i64, bool) &{io, x1} = $3

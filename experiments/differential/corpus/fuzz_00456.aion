@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b6e9eb9c18b93053a06b57fe995b72d5 (add)
+@cap {net}
+@meta [[-802224207.2835155,548874537.7637296,false],-833588759.7798383]
+typ T0 = C0([unit], Result) | C1((str, () -> unit &{net}))
+typ T1 = C0(bool, bool)
+fn d0 : (((bool) -> Arbol<bool> &{x1})) -> bool = if $1 {-(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, -390933426637, y_2)} else {let %1 = "0x00" in k(92260822489, "ñandú ✓")}
+fn d1 : () -> str &{io} = f(match match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case -436621254.6920296 -> ()} {case _ -> (-892962829.0722052, false, -843571418067)})

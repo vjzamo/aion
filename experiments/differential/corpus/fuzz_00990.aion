@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7afcbc9d0d670b9a533befacdaeb666d (add)
+@meta [[]]
+typ T0 = C0
+fn d0 : (bool) -> [bool] &{io, x1} = q(if #fdd558dd {($2, false)} else {-712293418897})
+fn d1 : (((f64) -> unit &{io, net}, bool)) -> unit &{io} = 575993473.4980581
+fn d2 : () -> (f64, str, f64) &{io, x1} = -448624585651

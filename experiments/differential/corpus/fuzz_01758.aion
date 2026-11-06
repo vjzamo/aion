@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9585fa45c7ef9416f99fbfcf4165fe2e (add)
+@cap {net, x1}
+@meta {"k0":-305052859.456673,"k1":-425208797672}
+@meta "linea\\n?"
+fn d0 : (((Par<unit>) -> i64 &{io}), str) -> unit &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> ()

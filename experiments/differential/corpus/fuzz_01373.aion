@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #cc56557f64304efdba93647e5cc070e6 (add)
+@cap {io, net, x1}
+@meta [-517360676930,[17929263.11860478,null,-599147227.501574],"hola mundo"]
+@meta 1069854298124
+typ T0 = C0(i64) | C1(unit, Result)
+fn d0 : ([i64]) -> f64 &{io, x1} = #5c083359

@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a728aa11d14c2e60c47ea4e6a1109641 (add)
+@cap {io, x1}
+@meta "linea\\n?"
+@meta {"k0":true,"k1":"ñandú ✓"}
+typ T0 = C0([(unit, str)])
+typ T1 = C0
+fn d0 : ([i64]) -> Result<(unit, bool, str)> = u(n())
+fn d1 : () -> i64 &{x1} = v(((), (x, Q) -> $1))
+fn d2 : ((() -> i64), i64) -> str &{io, x1} = "tab\\t?"

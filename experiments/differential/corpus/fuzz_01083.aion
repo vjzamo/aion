@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1a03282dcde693230e6f14f6267cb905 (add)
+@meta false
+@meta {"k0":362044198134,"k1":["comilla\"?",true,false]}
+typ T0 = C0(Arbol)
+fn d0 : () -> unit &{io} = match let %2 = "linea\\n?" in () {case "linea\\n?" -> [$3, match () {case false -> ()}, -348809959914]}
+fn d1 : (Result, unit) -> (() -> str &{io}) &{x1} = k()
+fn d2 : (i64) -> f64 &{io} = -72142493.77399874

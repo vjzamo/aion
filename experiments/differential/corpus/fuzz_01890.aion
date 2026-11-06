@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #241374a042ef6a9da93184af00d36e63 (add)
+@cap {x1}
+@meta [[null],"linea\\n?"]
+@meta [{},{"k0":628180043.4189663,"k1":false,"k2":null},"0x00"]
+fn d0 : ([i64]) -> (() -> (str, f64) &{x1}) &{io} = (x) -> -457286079.30794585 <= zz9 == []
+fn d1 : (f64) -> ((str) -> f64 &{io, x1}) &{x1} = -#7909e67a
+fn d2 : (Result) -> f64 &{io} = (y_2) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

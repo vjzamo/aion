@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a9731a8adf0fd697f628d4a3918fc637 (add)
+@cap {net}
+@meta true
+@meta true
+typ T0 = C0(unit) | C1((str, i64))
+typ T1 = C0
+fn d0 : (bool) -> unit &{io, x1} = (#943bb93d, -846323480.2364681)
+fn d1 : () -> bool = (let %2 = true <= $3 in match -418862365.72160506 {case "comilla\"?" -> "ñandú ✓"}) == false

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bf57263660cf8b192d62df453deba574 (add)
+typ T0 = C0
+typ T1 = C0(i64, str)
+fn d0 : (str) -> bool &{io, x1} = (#66285292, #6877cb81)
+fn d1 : () -> Par &{io, x1} = if -() {#6095d163} else {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> [-498026550.1607051]}

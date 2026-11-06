@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0 | C1
+fn d0 : (i64) -> bool &{io, x1} = -733879965.3816447
+fn d1 : ((() -> (() -> str &{io, x1}) &{net})) -> Arbol = x

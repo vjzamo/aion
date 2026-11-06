@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":[true,null]}
+typ T0 = C0(f64) | C1([[unit]])
+fn d0 : () -> [(i64, f64, str)] = k() < q($3 && $2)

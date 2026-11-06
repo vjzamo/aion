@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #94ee45e3088643eec70667a67d2b8c79 (add)
+@cap {net, x1}
+fn d0 : (f64, (i64, str)) -> unit &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> #d9f7efae
+fn d1 : ((() -> f64), Arbol) -> [str] &{x1} = match -(-$3) {case zz9 -> (zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "", case false -> $1}

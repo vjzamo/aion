@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #14b7455b03635a35b0db8ee4eef04ecc (add)
+fn d0 : (((i64) -> f64 &{io, x1})) -> bool &{x1} = let %2 = true in -330945355.7804047
+fn d1 : ([str], unit) -> unit &{x1} = match 709642127161 {case false -> 189367117571, case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> y_2}

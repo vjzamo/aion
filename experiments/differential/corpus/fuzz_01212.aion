@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9aee773edd6d4877d9fbe988a45cb3ab (add)
+@meta true
+fn d0 : (Arbol) -> unit &{io, x1} = [()]

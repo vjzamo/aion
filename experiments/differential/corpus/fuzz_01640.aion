@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(i64, ((() -> str)) -> f64) | C1(bool)
+fn d0 : (Arbol<(i64) -> f64 &{net}>, [Par]) -> i64 = "tab\\t?"
+fn d1 : () -> bool = [n(false, false), p()]

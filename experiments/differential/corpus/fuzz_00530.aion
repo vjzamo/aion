@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+@meta true
+typ T0 = C0(unit, bool) | C1(unit)
+fn d0 : ((str, [f64])) -> (str, (unit) -> str &{x1}) &{io} = [false, Q, ((y_2, zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa), 139604032061, u())]

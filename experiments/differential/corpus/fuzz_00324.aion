@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #27a726d89bdd7bc56d59f6bf11ecf66d (add)
+@cap {io, net, x1}
+@meta 972548934661
+typ T0 = C0(i64, [bool])
+typ T1 = C0(Result<(i64) -> i64>) | C1(unit)
+fn d0 : (str) -> f64 &{io, x1} = 978650895000
+fn d1 : ([(f64, str)]) -> ((f64) -> f64 &{net, x1}) &{x1} = [match if true {""} else {()} {case 127676931197 -> y_2, case true -> "ñandú ✓"}, #b65bbc9a, n(false, (zz9) -> "")]
+fn d2 : ((() -> bool, (f64) -> bool &{x1})) -> (() -> f64) &{x1} = false

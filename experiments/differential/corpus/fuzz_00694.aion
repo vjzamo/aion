@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(((str, str), i64, f64))
+typ T1 = C0([(str, str, str)]) | C1(bool)
+fn d0 : ([[unit]]) -> (f64, bool, f64) &{io, x1} = (#e91493e3, false, -947048853198)
+fn d1 : ((() -> Result<f64> &{x1})) -> str = zz9
+fn d2 : () -> (f64, [i64]) &{x1} = (x) -> ((), #660543c5, $2)

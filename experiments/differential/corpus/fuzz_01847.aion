@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8b001bfd637ae47d95b41de29d3feb58 (add)
+@meta ""
+@meta ["a",false,-1063511405197]
+typ T0 = C0([f64], f64)
+typ T1 = C0 | C1(str, str)
+fn d0 : (f64, ((f64) -> i64 &{io})) -> str &{x1} = if 665284034.3503773 {let %3 = (921793444.3948808, (), $2) in if true {"hola mundo"} else {-732327824395}} else {[false]}
+fn d1 : (f64) -> [unit] = (x, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> #06b0839e)

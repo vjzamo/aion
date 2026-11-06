@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3c4588e0e4b036e9c7545382ce5c1bdd (add)
+@meta false
+@meta true
+typ T0 = C0
+fn d0 : () -> f64 &{io} = [if [-890961990961] {""} else {-120124670590}, false]
+fn d1 : (unit, (() -> Par &{net, x1})) -> (([bool]) -> Arbol<unit> &{net, x1}) &{io, x1} = 346530075692
+fn d2 : (([unit], bool)) -> unit &{io, x1} = Q

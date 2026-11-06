@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ae2aec3adca3c42cf91e8d4414b9d330 (add)
+@meta false
+typ T0 = C0
+fn d0 : (bool, bool) -> (f64, f64) &{io, x1} = f(())

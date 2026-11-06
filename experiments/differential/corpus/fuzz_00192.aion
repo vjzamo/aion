@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ad60ec354ccb6acdcf014026065d02b3 (add)
+@cap {io, net, x1}
+@meta {}
+typ T0 = C0
+typ T1 = C0
+fn d0 : () -> str &{io} = #a46668d9
+fn d1 : (f64) -> [f64] &{io, x1} = (if 757859952.2756318 {-105380350.46702051} else {$2}, [#47876bfe, z(-338372797.86315894, $3), "hola mundo"])

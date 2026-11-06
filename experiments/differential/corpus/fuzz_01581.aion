@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3284ba8b6d0417ad88ae8482efb618d4 (add)
+@cap {x1}
+@meta true
+@meta 49247391.854278564
+typ T0 = C0(unit) | C1(str)
+fn d0 : () -> unit &{io, x1} = 500253648.25811076
+fn d1 : () -> unit &{io, x1} = ""
+fn d2 : () -> bool &{x1} = [492329617.398648, (match x {case "0x00" -> 158291409.0312798, case false -> "ñandú ✓"}) <= (if Q {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {-570186938.4182179}), (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 225254301.83375978]

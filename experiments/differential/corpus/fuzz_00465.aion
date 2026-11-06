@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #419ce31f207882e7506af54f7ca9654e (add)
+@cap {io, net}
+@meta {"k0":["a",null,false],"k1":[null]}
+@meta true
+fn d0 : () -> unit &{io, x1} = $3
+fn d1 : ((() -> Arbol &{io, net}), f64) -> unit &{io, x1} = if "comilla\"?" {if $2 {false} else {x}} else {-(if $1 {false} else {-442906867601})}
+fn d2 : (Arbol) -> (() -> f64 &{net}) &{io, x1} = match [] {case (601708581075, 1048857075331) -> if $2 {699142125679} else {k((), true)}, case y_2 -> -169961793.1133443}

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "a"
+@meta 559021368.4500055
+fn d0 : (bool) -> bool = -1021366008613
+fn d1 : (((i64) -> i64 &{io}, [bool]), str) -> (((bool, i64)) -> unit) &{io} = [[(), match "hola mundo" {case x -> false}, "ñandú ✓"], 725687075.6868465]
+fn d2 : (str, i64) -> str = if ($2, "hola mundo", y_2) != x {()} else {let %2 = 618718780.7329872 in [651171553.8861156, y_2]}

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3409c3e0e98a48947df9478b8a4bef53 (add)
+@cap {net, x1}
+@meta true
+@meta [{"k0":-552025542993,"k1":""}]
+fn d0 : () -> ((f64) -> bool &{io, x1}) = (y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> [()] <= z(y_2)
+fn d1 : (Result, Result<bool>) -> f64 &{x1} = #6d0dcacd

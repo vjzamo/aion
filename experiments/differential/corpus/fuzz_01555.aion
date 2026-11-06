@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #790251d8699a2869a152317df287eecb (add)
+@cap {io, net}
+@meta 313059432.5970504
+@meta false
+typ T0 = C0(Result<() -> bool &{net, x1}>) | C1(unit, bool)
+typ T1 = C0(unit, [f64]) | C1([str], bool)
+fn d0 : () -> i64 = $3
+fn d1 : () -> [i64] &{io, x1} = if (if () {541183335.6917696} else {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}) - $2 {""} else {if -$3 {false} else {let %1 = -241964128.82465875 in 365777037213}}
+fn d2 : (unit) -> f64 = false

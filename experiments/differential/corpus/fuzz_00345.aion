@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f0ad8c3054c299214167191b38059548 (add)
+@cap {io, x1}
+@meta 332587061136
+@meta true
+fn d0 : () -> f64 = [match -23071516.147644043 {case _ -> if () {"a"} else {"a"}, case _ -> "comilla\"?"}]
+fn d1 : (f64) -> f64 &{io, x1} = 902492548348

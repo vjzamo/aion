@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta false
+@meta false
+typ T0 = C0(bool, f64) | C1(f64, bool)
+typ T1 = C0 | C1
+fn d0 : (unit) -> Result = true
+fn d1 : () -> (str, i64, bool) = zz9

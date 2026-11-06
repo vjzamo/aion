@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e79972329640f440aa1c173ea10c1f58 (add)
+@cap {io, x1}
+fn d0 : (bool, Result<[bool]>) -> (bool, Arbol) = false
+fn d1 : (unit) -> str &{io} = [-(match "ñandú ✓" {case -258798968346 -> -422709544.9630482})]

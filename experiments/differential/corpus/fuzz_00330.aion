@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "comilla\"?"
+@meta "comilla\"?"
+typ T0 = C0(bool) | C1((f64, (f64, unit), (i64, i64, unit)))
+fn d0 : () -> [(bool, i64, str)] = zz9
+fn d1 : (bool, ((bool) -> (str, bool, f64) &{x1})) -> str &{io, x1} = -850795885003

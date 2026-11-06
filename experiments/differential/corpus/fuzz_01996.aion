@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta false
+typ T0 = C0(f64, (i64) -> (() -> f64)) | C1(unit, f64)
+fn d0 : () -> ((str) -> str) &{io} = "tab\\t?"
+fn d1 : ((([unit]) -> unit &{x1})) -> f64 &{io} = -320150141.61600864 >= -zz9
+fn d2 : (((f64) -> unit &{x1})) -> unit &{io} = #9db39030

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9f15f92047517eb305d1c70c975ef627 (add)
+typ T0 = C0(str) | C1(f64, ((i64) -> unit, () -> bool &{io}))
+fn d0 : () -> (() -> unit &{x1}) = -((y_2, y_2) -> -771748687.8128352) == -$3 - ()

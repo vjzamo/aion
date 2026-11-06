@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta {"k0":true,"k1":{"k0":true,"k1":-53114606.77407861}}
+@meta 846400634541
+fn d0 : (f64) -> ((bool) -> (str, i64) &{io, net}) &{io, x1} = $2
+fn d1 : (i64) -> f64 = (Q) -> #5a77992d

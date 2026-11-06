@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #423176ab616d3b603542abd9be88b388 (add)
+@meta true
+typ T0 = C0(bool) | C1
+fn d0 : () -> [bool] = (x, zz9) -> y_2
+fn d1 : (Arbol) -> str &{io, x1} = -1056086534798

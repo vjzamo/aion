@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "ñandú ✓"
+typ T0 = C0(str, [() -> bool &{net}])
+fn d0 : () -> [Result<i64>] &{io} = match if () {-482982345.088661} else {3296591.978907466} {case _ -> let %1 = -y_2 in 454649563144}
+fn d1 : (Result) -> bool &{io} = p()

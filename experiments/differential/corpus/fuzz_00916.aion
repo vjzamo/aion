@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #617c55a44f7234373bc6524ee800d4ed (add)
+@meta "tab\\t?"
+@meta false
+typ T0 = C0(unit, bool)
+typ T1 = C0(i64, (() -> unit &{x1}, () -> bool)) | C1([str])
+fn d0 : () -> str &{io, x1} = $1 + -573445848606
+fn d1 : ([Arbol]) -> [Arbol] = match $1 {case "0x00" -> [if () {1059382836988} else {false}, false]}
+fn d2 : () -> [[unit]] &{io, x1} = 193702727031

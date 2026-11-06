@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #62a85d672c68f17f6d2f07d851115485 (add)
+@cap {io}
+@meta -932521334.7931607
+@meta [{"k0":null,"k1":-991740374.1666713,"k2":null}]
+fn d0 : (Arbol<(f64, str)>) -> (f64, (str, f64, i64), str) = k(-541796761.9178498)

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(bool) | C1(bool)
+typ T1 = C0(() -> unit &{net, x1}, str) | C1((f64) -> Par<i64> &{net, x1}, f64)
+fn d0 : () -> (() -> (() -> str &{net, x1})) &{io} = 925823647885
+fn d1 : (bool, [() -> i64 &{io}]) -> i64 &{io, x1} = let %3 = x in n()
+fn d2 : ((() -> unit &{io, net})) -> Arbol &{x1} = -1082984455140

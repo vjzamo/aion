@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8cfd368e154c8733d0bcb2bd1c0d83a9 (add)
+@cap {io, x1}
+@meta ""
+fn d0 : () -> str &{io, x1} = zz9
+fn d1 : () -> str = p(-(let %3 = () in ()), [522912203.881788 || -748488581.9167937, match 525264345.1193073 {case 641417137.1415823 -> $1}])
+fn d2 : (bool) -> ([i64], () -> bool &{io}) &{io} = ($3, "tab\\t?", [["ñandú ✓", false, 449929647.1057708], () >= $3])

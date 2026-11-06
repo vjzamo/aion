@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9aee99e6cb3a86735b6e388ce90b87ab (add)
+@meta [[-149720579.5627736,false,-47362055650]]
+@meta ["comilla\"?",303097547.6649978,571258796966]
+typ T0 = C0(unit, f64) | C1(unit)
+fn d0 : (i64, [Arbol<bool>]) -> f64 &{io, x1} = -(if 725754303.1181364 {["a", false, 985750566244]} else {()})
+fn d1 : () -> unit &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -705720522791
+fn d2 : ((() -> unit, (unit) -> str &{x1})) -> Par &{io} = m(#bdd8b1f5, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> true <= y_2)

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [-224566530.75089884,"ñandú ✓","hola mundo"]
+@meta {"k0":184199845.8439505,"k1":{"k0":298543729.8022158,"k1":null},"k2":true}
+typ T0 = C0(unit, bool) | C1(i64, unit)
+typ T1 = C0(i64, unit) | C1(f64)
+fn d0 : (unit) -> [bool] &{io, x1} = (Q, Q) -> if Q / campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {-1066361392701} else {()}

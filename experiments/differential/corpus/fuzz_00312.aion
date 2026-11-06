@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "0x00"
+@meta false
+typ T0 = C0((() -> i64 &{x1}, str, str), unit) | C1(str, str)
+fn d0 : (unit) -> bool &{io, x1} = -(let %2 = (let %1 = zz9 in -222843084182) in let %2 = true in $2)
+fn d1 : () -> [Arbol<bool>] = 289372136664
+fn d2 : ((() -> ((f64) -> bool &{x1}) &{io, x1}), bool) -> bool = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+fn d0 : () -> i64 &{x1} = ([555340424833], campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)
+fn d1 : () -> Par<str> &{io, x1} = (u($2), -998542533566)
+fn d2 : (i64, (() -> (() -> bool &{net, x1}) &{io, net})) -> str &{io} = match true {case (Q, _) -> $2, case Nada() -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #43994a2d4bdac8fb2167696437e3544a (add)
+@cap {net}
+@meta [[null],"comilla\"?",false]
+typ T0 = C0
+typ T1 = C0(unit, str)
+fn d0 : (str, bool) -> bool = -437559407614

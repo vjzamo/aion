@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fcac475a90fbdbc93c5d6843f0332708 (add)
+@cap {io, net, x1}
+typ T0 = C0(() -> Arbol &{io, net}, Result<Result<f64>>)
+fn d0 : (f64) -> (Par, Result) = 878577788.7401087

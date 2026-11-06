@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #df9de87d6e1b8322f6857342a7065c63 (add)
+@cap {x1}
+fn d0 : () -> [i64] = (230633585486, true, match if -1088682446796 {103676672.59420776} else {y_2} {case 367195573.97658587 -> -965169340797, case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> #e652bf1f})

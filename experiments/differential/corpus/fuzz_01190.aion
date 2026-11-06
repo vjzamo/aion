@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta "a"
+@meta -527914536046
+fn d0 : ((() -> (() -> str &{io, net}) &{net}), Arbol<(str) -> bool &{net, x1}>) -> [(f64, unit, bool)] &{io, x1} = (zz9) -> 440718185272
+fn d1 : (i64) -> (f64, bool, (i64, unit, f64)) = false
+fn d2 : ([bool]) -> Result<str> &{io, x1} = zz9

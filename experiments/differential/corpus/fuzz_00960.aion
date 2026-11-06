@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9df121fefa48c4a191107a8d2179e423 (add)
+@meta -695887134.7944589
+@meta {}
+fn d0 : () -> ((str) -> f64 &{net}, [str], unit) &{io} = $2
+fn d1 : () -> Result<(f64, i64, f64)> = "comilla\"?"
+fn d2 : (f64) -> f64 &{x1} = (x, zz9) -> $3

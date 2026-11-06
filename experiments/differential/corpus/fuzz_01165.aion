@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #09553f2f69759a472ec009af629a4474 (add)
+@cap {net}
+@meta true
+@meta {"k0":true,"k1":false,"k2":{}}
+typ T0 = C0(unit) | C1
+fn d0 : ((unit, f64), unit) -> str &{io, x1} = ("0x00", [zz9, x, ""] >= "ñandú ✓")
+fn d1 : (bool) -> f64 &{io, x1} = true

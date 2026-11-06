@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta {"k0":[],"k1":["hola mundo",-378221934213],"k2":-535779222217}
+typ T0 = C0(unit, (unit, (unit) -> i64 &{io}, (str, i64, unit)))
+fn d0 : () -> unit &{io, x1} = let %3 = p(let %1 = 283543296118 in x) in false
+fn d1 : (([unit], unit)) -> i64 &{x1} = ""
+fn d2 : ((() -> f64 &{net}, (f64) -> bool &{net}, str)) -> bool &{x1} = -154929019147

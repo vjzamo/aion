@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4abaa5c1e0e44bf7c9a3df42219922e6 (add)
+@cap {io, net, x1}
+@meta "tab\\t?"
+@meta true
+typ T0 = C0(unit) | C1
+fn d0 : (unit, i64) -> (([bool]) -> ((i64) -> str)) = -[]
+fn d1 : (bool, unit) -> unit &{io, x1} = false
+fn d2 : (i64) -> f64 = true

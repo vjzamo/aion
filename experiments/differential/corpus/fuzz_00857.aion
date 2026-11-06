@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a23246e6664351eb5a1cc5020b6c004a (add)
+@meta "0x00"
+typ T0 = C0 | C1(Result)
+typ T1 = C0(() -> i64 &{io, net})
+fn d0 : (str) -> Arbol<(unit) -> str &{io}> &{io} = let %1 = (let %3 = true in if -510333966.94832975 {936083310177} else {$1}) in (() + "0x00") / (() && ())

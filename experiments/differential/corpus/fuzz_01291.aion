@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #43cb04b173b9c3afacead3ae3f676827 (add)
+@meta [-236291847.05141032,{}]
+typ T0 = C0(bool)
+fn d0 : () -> unit = y_2

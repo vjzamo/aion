@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #db188b4241cca177e101759c7023982b (add)
+@cap {io}
+@meta true
+typ T0 = C0 | C1(i64, i64)
+fn d0 : (unit) -> i64 &{io, x1} = match if zz9 {false} else {#a347859e} {case 768999809.6618984 -> q(), case _ -> h(true, -445711136.88939524)}
+fn d1 : (f64, Arbol) -> f64 &{io, x1} = ((-687770979.0568612, #d3a0a5b2, (-24072500978, -666296291975)), y_2 == -251637291293 == 542966199142)

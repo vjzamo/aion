@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #31414bff005ea73dd320755f3947f70c (add)
+@cap {net}
+fn d0 : (unit) -> i64 &{io, x1} = match 683098678.5796852 {case 403911610.9948437 -> zz9, case -748165121532 -> Q - 418906849782 - g(true)}
+fn d1 : ((bool, bool), bool) -> unit &{io, x1} = v(true, false)

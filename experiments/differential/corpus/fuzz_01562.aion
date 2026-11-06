@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1b1d6b98e02b26a2e08a40f06d39dce8 (add)
+@cap {x1}
+@meta false
+typ T0 = C0
+fn d0 : () -> [Arbol<bool>] &{x1} = #bfa3688e

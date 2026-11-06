@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #443ba28e144f4359d16929e62b7cf5e6 (add)
+@cap {x1}
+typ T0 = C0
+fn d0 : (bool) -> str = "tab\\t?"
+fn d1 : ((bool, bool, f64)) -> str &{io, x1} = match if true < $2 {154809768254} else {q($1, -434581668444)} {case false -> (), case -1035982229741 -> Q}
+fn d2 : ((() -> f64 &{io}), Result<Arbol>) -> unit = -117781624.20157278

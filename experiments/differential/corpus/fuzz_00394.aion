@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+fn d0 : (f64, str) -> str &{io, x1} = -((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> let %1 = () in $1)
+fn d1 : ((() -> [str] &{io}), ((bool) -> unit &{io, x1})) -> unit = "0x00"

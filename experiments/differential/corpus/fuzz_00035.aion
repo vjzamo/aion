@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0 | C1(f64)
+fn d0 : (bool, [f64]) -> (([str]) -> [f64] &{x1}) &{x1} = -#f21f7e0e
+fn d1 : ([[str]]) -> str = if match [] {case 214247572372 -> (y_2) -> false, case 120423507.52731562 -> match "" {case 727739292141 -> 779006886.5437884}} {if -781395399.0638092 {80216675912} else {false}} else {[]}

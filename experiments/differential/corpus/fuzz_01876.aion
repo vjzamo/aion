@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4c9ca0f948af5b8c212d382095a9e382 (add)
+@cap {io}
+@meta "comilla\"?"
+fn d0 : ([(f64, i64, i64)]) -> bool &{io, x1} = k()

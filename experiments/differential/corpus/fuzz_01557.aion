@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #56a1b7d92c53a2a67f8ae835508a0644 (add)
+@cap {io, net}
+@meta []
+@meta -516272486.46659976
+typ T0 = C0
+typ T1 = C0 | C1(Par<[f64]>, bool)
+fn d0 : (((i64, bool, unit), unit, unit)) -> f64 &{io, x1} = let %2 = #32d7acf1 in false

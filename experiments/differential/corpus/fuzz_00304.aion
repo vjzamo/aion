@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta true
+typ T0 = C0(unit) | C1((bool) -> [unit])
+fn d0 : (Arbol, bool) -> bool &{io, x1} = [-602669686112 || -653545533.6964917, match $1 {case "" -> Q, case Q -> #1fe46f1d}, (Q, zz9) -> []]
+fn d1 : ((f64, bool, [str])) -> str = k("")

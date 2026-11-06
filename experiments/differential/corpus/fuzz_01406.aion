@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -568690434.5093725
+typ T0 = C0(str, i64) | C1(bool, (str) -> (str, str, bool))
+fn d0 : (unit, (Par, bool, Par<f64>)) -> f64 &{io} = -210203750.61248207 / 607468763.4443431
+fn d1 : (bool, Result) -> f64 &{io, x1} = (y_2) -> if (y_2, Q) -> true {y_2} else {Q}
+fn d2 : ((() -> (() -> str) &{io, x1})) -> str &{io, x1} = 483978357.0871098

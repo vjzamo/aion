@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+fn d0 : (unit) -> (Arbol<f64>, [bool], unit) = #52cf2b48
+fn d1 : () -> unit &{x1} = #88d42688
+fn d2 : ([Arbol<i64>]) -> unit &{io, x1} = ()

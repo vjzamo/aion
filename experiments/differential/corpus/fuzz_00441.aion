@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta true
+typ T0 = C0(unit) | C1
+fn d0 : (f64, ((i64) -> bool &{io, x1})) -> bool = let %3 = [n(696301763.3720095), match "hola mundo" {case true -> -761193625000, case _ -> "comilla\"?"}] in match if 548452184.1155124 {95291068232} else {()} {case false -> ("0x00", Q, -545883807.3699875)}
+fn d1 : () -> i64 &{io, x1} = #8c99fd6c

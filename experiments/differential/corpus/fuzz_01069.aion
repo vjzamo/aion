@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #793d72edc8bb14d1238664ea13212eea (add)
+@cap {io, x1}
+typ T0 = C0
+fn d0 : ([bool]) -> str = if [z(y_2), false, -()] {[-725309825.6236913]} else {()}

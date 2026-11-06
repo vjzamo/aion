@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+typ T0 = C0((Result, unit))
+fn d0 : (Result, (() -> Result)) -> ((bool, bool), i64, f64) &{io, x1} = -403979696.18718064
+fn d1 : (i64) -> (() -> (str, str, unit) &{io}) = Q
+fn d2 : (str) -> Result &{x1} = match (y_2) -> let %1 = "" in 872034216.8363857 {case true -> -343685569.9716393}

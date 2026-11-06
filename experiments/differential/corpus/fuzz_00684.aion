@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -532212378628
+@meta 283687905478
+typ T0 = C0
+typ T1 = C0(str) | C1(str)
+fn d0 : () -> unit = 18848965.29173851
+fn d1 : () -> str &{x1} = if (y_2, Q) -> let %3 = x in $2 {-true} else {#3afce357}
+fn d2 : (bool, [() -> i64 &{net, x1}]) -> (() -> [bool] &{net, x1}) &{io, x1} = match let %1 = true in $2 {case ("tab\\t?", "a") -> (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, $1)}

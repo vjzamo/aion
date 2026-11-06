@@ -1,5 +1,14 @@
 # AION_CHANGELOG
 
+## 2026-11-06 — Sesión 9 — ciclo 8: segunda implementación (Rust) + verificación diferencial PASS
+### Añadido
+- **`prototype-rs/`**: segunda implementación independiente del núcleo en Rust (CBOR canónico, lexer, parser completo T v0.4, impresor canónico, SHA-256 de defs/módulos; crate `sha2`; toolchain Rust instalada).
+- **Verificación diferencial Python↔Rust** (`experiments/differential/`): corpus de **2.032 módulos** (29 reales + 2.000 fuzz) — **PASS: 0 divergencias** en T canónico byte-a-byte, hash de módulo y hashes por definición. Es el ensayo real del criterio de conformance de FASE 8 (implementaciones independientes que acuerdan).
+- El harness cazó y permitió corregir 3 divergencias reales del puerto: orden de entidades por NOMBRE (no por bytes codificados), efectos opcionales tras `->`, prefijo `%` del dedup.
+
+### Estado
+Suite **132+1skip**. FASE 1–4 ✅ · FASE 3 ✅ · FASE 5 🟡 (E1–E5 con modelos) · FASES 6–9 según gates. El requisito "≥2 implementaciones independientes" del gate G4 tiene ya su primera demostración.
+
 ## 2026-11-06 — Sesión 8 — ciclo 7: P1 soundness demostrada en Lean — FASE 3 COMPLETA
 ### Añadido
 - **P1 DEMOSTRADA MECÁNICAMENTE**: `prototype/formal/CoreSoundness.lean` (Lean 4.35.0) — soundness big-step del núcleo puro (enteros/bools/funciones/let/if; De Bruijn; closures; EnvHasTy/VHasTy mutuas estilo cons; lema envGet por inducción en el índice). `#print axioms soundness` = **[propext]**, sin `sorry`. Alcance declarado: núcleo puro; efectos/trampas siguen cubiertos por esbozo + conformance (documentado).

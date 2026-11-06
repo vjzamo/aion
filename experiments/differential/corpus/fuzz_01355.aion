@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [""]
+typ T0 = C0(i64, unit)
+fn d0 : (Arbol<i64>, (str, str)) -> (() -> unit &{io, net}) = false

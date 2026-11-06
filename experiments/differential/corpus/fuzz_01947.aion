@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {}
+@meta {}
+typ T0 = C0
+fn d0 : ((Arbol<bool>, f64)) -> i64 = (Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -()
+fn d1 : (Result<i64>) -> (() -> f64 &{net, x1}, i64, Result) &{x1} = match -152828666477 {case zz9 -> $2 * () * (let %2 = "a" in 901318339.1141579)}
+fn d2 : ((() -> str &{io, net}, unit), str) -> (f64, Arbol) = match 435557380852 {case "ñandú ✓" -> #fdc84da7}

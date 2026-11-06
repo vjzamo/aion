@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b2f3a178ab77e9c22775f014d9f7c883 (add)
+@meta -704375844.2729762
+fn d0 : () -> i64 &{x1} = 493164100.94221735
+fn d1 : () -> [str] &{x1} = (#a3ee2bcc, "ñandú ✓", match (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 135206294459 {case false -> let %3 = $3 in -913485819.0863216})

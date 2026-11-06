@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b266109fb17d86fa6fcc1d79c6aefcc4 (add)
+@cap {io}
+typ T0 = C0(i64, f64) | C1
+fn d0 : () -> bool &{x1} = Q
+fn d1 : () -> unit &{io, x1} = 771613969735
+fn d2 : () -> i64 = true

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f17ab1d742a9b960ecd7c21b3162f077 (add)
+@cap {x1}
+@meta 451348403.35339165
+@meta "0x00"
+typ T0 = C0(bool, str)
+fn d0 : () -> f64 = let %1 = w() in y_2
+fn d1 : (f64, Result) -> i64 &{io, x1} = #71fd3557

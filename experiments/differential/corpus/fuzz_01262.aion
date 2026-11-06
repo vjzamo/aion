@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta 9074814685
+@meta 955991699710
+fn d0 : () -> (() -> f64 &{io, x1}) &{io, x1} = [[[zz9, 699746294.2958825]], v(let %3 = 321718156.1990614 in 299486627.7731314), (y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> #c6e7b0f4]

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e1a8f4a5d927ba8e404115fbda83f89e (add)
+@cap {io, net, x1}
+@meta 596169497.1384494
+@meta -458387199591
+typ T0 = C0((f64, unit)) | C1(f64)
+fn d0 : (Arbol, Result<Arbol<unit>>) -> bool = false
+fn d1 : () -> unit &{io, x1} = 511050648.7148552
+fn d2 : ([i64]) -> ((i64, bool, i64), bool) &{io, x1} = (y_2, zz9) -> 953057722524

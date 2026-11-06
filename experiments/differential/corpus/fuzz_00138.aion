@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta -587571985.6338391
+@meta {}
+typ T0 = C0 | C1((i64) -> bool &{net, x1})
+fn d0 : () -> ((unit) -> i64) = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : (bool, i64) -> f64 &{x1} = $3 < #476aeea2
+fn d2 : () -> i64 &{io} = if match zz9 {case 914451838.6191096 -> y_2, case _ -> (x, x) -> false} {#b5c8aecd} else {Q}

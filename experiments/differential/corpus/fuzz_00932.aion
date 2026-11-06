@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta "tab\\t?"
+typ T0 = C0 | C1([[str]], bool)
+typ T1 = C0 | C1(f64)
+fn d0 : (((((i64) -> unit)) -> unit &{io, net}), str) -> ((bool) -> i64 &{net}) = let %2 = #7cf2c975 in $2
+fn d1 : (str) -> str &{x1} = [("comilla\"?", [x, "linea\\n?"], ()), zz9]
+fn d2 : () -> bool &{io, x1} = -272543059744

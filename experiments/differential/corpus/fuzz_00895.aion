@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0eb20b78c92cdee36ad0c6ef701a7c38 (add)
+@cap {x1}
+typ T0 = C0 | C1(Arbol, i64)
+fn d0 : () -> str = $3
+fn d1 : (str) -> [(bool, unit, unit)] &{io} = -225718981.5343554
+fn d2 : (bool, i64) -> unit &{io, x1} = let %1 = (if ("0x00", -644006161733, ()) {$3} else {zz9}) in z()

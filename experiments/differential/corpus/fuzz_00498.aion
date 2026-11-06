@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #082167f2a93a7efac8e042f3be617a3a (add)
+@cap {io, net}
+@meta false
+@meta {}
+typ T0 = C0(unit, str)
+typ T1 = C0 | C1(bool, i64)
+fn d0 : ([Par<f64>], i64) -> Result = -($2 - (false + -592754315.668736))
+fn d1 : (bool) -> unit &{io} = ()

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bd516a9980b93236bf0daa467d14cd20 (add)
+typ T0 = C0
+fn d0 : () -> i64 &{x1} = -720958613.4848573

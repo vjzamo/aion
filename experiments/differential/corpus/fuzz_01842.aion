@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 868126266.1413498
+@meta "a"
+typ T0 = C0(unit)
+typ T1 = C0([i64], str) | C1
+fn d0 : (unit, Arbol<[unit]>) -> str &{x1} = y_2
+fn d1 : () -> Result = -178786743.2901225

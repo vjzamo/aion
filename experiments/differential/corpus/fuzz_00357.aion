@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #96c96ce0472c2226b4760729684b6825 (add)
+@meta -731007364942
+fn d0 : () -> bool &{io, x1} = match zz9 + 346835936.1647093 {case _ -> #0ffb5e1f, case -339630648.7642795 -> #09d5d3bf}
+fn d1 : (unit, bool) -> Par<f64> &{io, x1} = $3

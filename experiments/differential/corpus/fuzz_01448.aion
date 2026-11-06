@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7baee2fa008cd742cb15cbe4098586ef (add)
+typ T0 = C0(((str, str, unit)) -> bool &{io}, () -> Par &{x1})
+fn d0 : (f64, Par) -> f64 = if true {match [Q, "a"] {case true -> 582625933877, case 715720009859 -> if true {40861685.01051772} else {-270663224927}}} else {if if $2 {zz9} else {true} {[(), 846352869391, false]} else {-92223501.84405088}}

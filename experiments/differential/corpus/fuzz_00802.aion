@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e2643b8351de65a7a3003bdd13f9ef14 (add)
+@cap {io, x1}
+@meta 220495819.1575184
+typ T0 = C0 | C1(bool, bool)
+fn d0 : ([bool]) -> i64 &{io} = if (Q) -> n(true, -633713341707) {let %2 = -548602350.9998488 in k(66357846.04979241, "a")} else {() == "ñandú ✓"}
+fn d1 : (unit, unit) -> str = $2

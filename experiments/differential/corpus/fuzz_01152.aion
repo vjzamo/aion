@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta true
+@meta -486503985.61096364
+fn d0 : () -> f64 = "0x00"
+fn d1 : (((unit) -> (str, str, bool) &{x1})) -> str &{x1} = let %1 = -942648437.0168719 in 116728451.81533384

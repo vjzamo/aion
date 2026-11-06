@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "linea\\n?"
+@meta false
+typ T0 = C0((bool) -> bool &{net}, [unit]) | C1([() -> unit &{net, x1}], () -> i64 &{net})
+typ T1 = C0(Par, f64) | C1((bool, bool))
+fn d0 : () -> str &{x1} = let %1 = [if -565242970267 {-686433934.1252995} else {()}, -"ñandú ✓", $1 > true] in let %2 = #ea4bf92d in []
+fn d1 : (unit, [str]) -> str = []

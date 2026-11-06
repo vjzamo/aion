@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta "linea\\n?"
+@meta "tab\\t?"
+typ T0 = C0 | C1
+fn d0 : (Arbol, f64) -> f64 &{io, x1} = (314791081.7156112, ("ñandú ✓", false, -758855779.4508532), [])

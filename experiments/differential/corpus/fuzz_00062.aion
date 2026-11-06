@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta [{},{"k0":null,"k1":-492414250823}]
+typ T0 = C0
+typ T1 = C0
+fn d0 : (((f64, i64, bool), f64, str), Result<Par>) -> unit &{io, x1} = let %3 = ((y_2, x) -> 442378236.0332632) in let %2 = (match false {case "comilla\"?" -> 702263053.7515006, case 790993666959 -> $1}) in $3
+fn d1 : () -> bool &{io, x1} = (zz9) -> 614628164658
+fn d2 : () -> (f64, (bool, f64)) &{io, x1} = "0x00"

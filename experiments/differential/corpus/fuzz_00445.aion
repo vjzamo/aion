@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -281812734352
+fn d0 : () -> i64 &{io, x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : () -> bool = 652738997653
+fn d2 : (Result<i64>, unit) -> str &{x1} = match () {case (523231293639, true) -> #40931e5a, case (_, y_2) -> false}

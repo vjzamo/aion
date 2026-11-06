@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+typ T0 = C0((unit, str))
+fn d0 : () -> bool &{io} = false
+fn d1 : ([(bool, bool, unit)], [Arbol<f64>]) -> (() -> Result<f64> &{net, x1}) &{io, x1} = "hola mundo"

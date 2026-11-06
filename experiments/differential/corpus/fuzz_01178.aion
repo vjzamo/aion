@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f084d36e09857dfe2a0be0e992ef4b3e (add)
+@meta -119018144.72722137
+@meta [[764313593.1324503,null],876262307.6629858,"hola mundo"]
+fn d0 : (([str], (f64, bool, f64))) -> (f64, f64) = true

@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c0c209d46ff9b58a0325be1e59ab4f3d (add)
+fn d0 : ((unit, str, f64), Arbol<str>) -> str &{io, x1} = #93016433

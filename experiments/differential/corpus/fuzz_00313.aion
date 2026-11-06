@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #15c675768ee3aa39076bfd7a9f787f9f (add)
+@meta {"k0":{"k0":293813287323,"k1":578532918.7117999,"k2":null}}
+typ T0 = C0 | C1
+typ T1 = C0(Result<(str, str)>)
+fn d0 : () -> bool = (x, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> #f3fe476f
+fn d1 : () -> f64 &{io, x1} = (y_2, Q) -> let %2 = () in true
+fn d2 : () -> ([str], bool, unit) &{x1} = "tab\\t?"

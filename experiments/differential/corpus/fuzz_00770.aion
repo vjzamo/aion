@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #87596c4da3ad613b70495da0bba7d7e8 (add)
+@cap {io, net, x1}
+@meta []
+typ T0 = C0((unit, i64), [bool]) | C1(i64)
+typ T1 = C0(str) | C1((str) -> Result &{net})
+fn d0 : (bool) -> str &{io} = [((), -$3, ""), false, #966f825e]
+fn d1 : () -> (str, unit) = y_2
+fn d2 : () -> str = Q

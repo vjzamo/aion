@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #18d936786cf5c32543f1c50da534e304 (add)
+@cap {io}
+@meta "hola mundo"
+@meta 70361652520
+typ T0 = C0(str) | C1(i64, ([f64], unit))
+fn d0 : () -> Result &{x1} = 45196238357
+fn d1 : (((str) -> str, (unit) -> unit), ((str) -> bool &{net, x1}, [unit])) -> f64 &{io, x1} = -219147516831

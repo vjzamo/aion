@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+fn d0 : () -> f64 &{io, x1} = g(let %1 = () in true, true)
+fn d1 : () -> ((bool, str), unit, str) &{io, x1} = x
+fn d2 : (((unit, f64), unit), [str]) -> i64 &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -338913532759

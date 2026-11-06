@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (bool) -> str &{x1} = #305c61ea
+fn d1 : (i64, bool) -> f64 = "a" < -#578f0241
+fn d2 : () -> i64 &{io, x1} = [843208509067]

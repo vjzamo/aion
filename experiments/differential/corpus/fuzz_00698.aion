@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ba6ca30a6adc84119f84bd7e6ec5b022 (add)
+@cap {net, x1}
+typ T0 = C0([unit], i64) | C1(f64, i64)
+fn d0 : () -> [[i64]] &{io, x1} = match [Q, [true, Q]] {case Err(-1006846291096) -> ()}
+fn d1 : () -> (((f64, str, unit)) -> Par &{net}) &{io} = [$1]
+fn d2 : (bool) -> str &{x1} = [((zz9, y_2) -> true) / (let %2 = y_2 in ())]

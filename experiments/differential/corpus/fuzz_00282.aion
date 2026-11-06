@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(unit, bool)
+typ T1 = C0
+fn d0 : (bool) -> (() -> i64 &{net, x1}) &{io, x1} = y_2
+fn d1 : (Result<Result<str>>, bool) -> i64 = 581364255919

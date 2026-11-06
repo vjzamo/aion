@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3aeb96e43b48def29b91bcc5220563c4 (add)
+@cap {net}
+typ T0 = C0(unit, str)
+fn d0 : ([f64]) -> (i64, Arbol<unit>, () -> bool) = (x, Q) -> -(122013390.68490791, true, "")
+fn d1 : (unit, i64) -> i64 &{x1} = if 437310139436 {((), -"")} else {w()}
+fn d2 : ((Arbol, f64), f64) -> f64 &{io, x1} = ()

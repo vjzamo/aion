@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (f64) -> bool &{io, x1} = if ([zz9, $3, $3], $1) {$2} else {[if -730711613.391646 {97833284386} else {"hola mundo"}, -"linea\\n?", -913160958458]}
+fn d1 : ([bool], bool) -> i64 &{io, x1} = "0x00"

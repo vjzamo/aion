@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "0x00"
+typ T0 = C0(() -> (str, bool, str)) | C1(str)
+fn d0 : ((() -> bool &{x1}), (() -> [unit] &{io, x1})) -> f64 &{x1} = (x) -> x

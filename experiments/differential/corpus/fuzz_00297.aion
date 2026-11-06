@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #67a4d29020e4c7d9bf2a41d0727878ff (add)
+@meta {"k0":true}
+@meta [false,-510212107018]
+fn d0 : () -> str &{io} = -#88be0962
+fn d1 : ((str, unit), (f64, f64, bool)) -> (() -> str &{x1}) &{io, x1} = true != z(605665454654, match zz9 {case "linea\\n?" -> $1, case false -> "linea\\n?"})
+fn d2 : () -> str = #c23f0465

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0332e46107e7dc07af28be47589a3aff (add)
+@cap {io, net}
+fn d0 : (unit) -> f64 = (x) -> let %2 = (let %3 = x in ()) in ("comilla\"?", (), ())
+fn d1 : ((([f64]) -> (() -> f64 &{net}) &{net, x1}), Result<i64>) -> (() -> unit &{net}) &{io, x1} = ()
+fn d2 : ([bool]) -> (str, bool) &{io, x1} = -359226103.6800728

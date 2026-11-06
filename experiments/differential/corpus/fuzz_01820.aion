@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2807737ed362ab231804fa80bee7e003 (add)
+@cap {io, net}
+@meta "0x00"
+fn d0 : () -> str &{io} = m()

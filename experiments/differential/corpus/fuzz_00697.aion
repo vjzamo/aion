@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b64594ae3851bb858841a4544dffacc0 (add)
+@cap {io, x1}
+fn d0 : () -> f64 = true

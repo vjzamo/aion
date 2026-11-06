@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #de408b624313c46f8c0d7604ecb6cdb5 (add)
+@cap {io}
+fn d0 : () -> [(f64, i64, i64)] &{io, x1} = () + 1046495980718
+fn d1 : () -> i64 = ()
+fn d2 : (((str) -> i64 &{x1}), (i64, (i64) -> f64 &{net})) -> f64 = Q

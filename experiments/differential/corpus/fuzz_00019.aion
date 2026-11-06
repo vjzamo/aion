@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9a1ad8ea4bc74d88d440aa16a73af0e9 (add)
+@meta ""
+@meta {"k0":-902334388137,"k1":136318824.54242873}
+fn d0 : ((unit, [i64]), unit) -> Par &{io, x1} = (#1fbd56d3, 864348168.3132241)
+fn d1 : ((Arbol<str>, (i64, bool, str), () -> bool), unit) -> str &{io, x1} = ()

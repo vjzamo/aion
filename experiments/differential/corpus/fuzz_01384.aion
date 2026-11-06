@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d3a9d9861b17bb17c2686bb2dea3ac04 (add)
+@cap {io, net, x1}
+fn d0 : ((() -> Result &{io, net})) -> bool &{x1} = "0x00"
+fn d1 : ((f64, Par<bool>, (f64, str, unit)), (f64, f64, unit)) -> Result<unit> = let %1 = (match #91738743 {case _ -> ["", (), ()], case y_2 -> $1}) in [("0x00", $2, Q)]
+fn d2 : () -> ((i64, unit, bool), f64, (bool, unit)) = if #b3f8cad8 {"ñandú ✓"} else {"comilla\"?"}

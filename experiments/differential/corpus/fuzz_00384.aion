@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2154824068cba8677afcac0af0d4ebec (add)
+@cap {io, net, x1}
+@meta []
+typ T0 = C0(bool, (((i64) -> str &{io, net})) -> i64 &{io})
+fn d0 : () -> i64 &{x1} = [match [] {case true -> () >= $2}, 434511847.5372741]
+fn d1 : () -> ((str) -> str &{io, net}, str, unit) &{io, x1} = false
+fn d2 : (i64, str) -> i64 &{io, x1} = 627233244.5526638

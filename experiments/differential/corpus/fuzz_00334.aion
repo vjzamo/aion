@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e86876158110f743b07f9e09cec81adf (add)
+@cap {io}
+@meta true
+@meta true
+typ T0 = C0((Arbol, f64), unit)
+typ T1 = C0((f64, f64), bool)
+fn d0 : (unit, [Arbol<str>]) -> unit = (let %3 = -true in ()) - (#dc662cdc > #115cedf3)
+fn d1 : (((i64) -> i64 &{net}, bool, bool), bool) -> str = if let %1 = 92404480082 in z($2) {"comilla\"?"} else {let %3 = $2 in y_2}
+fn d2 : () -> f64 &{x1} = [#9bbe5059]

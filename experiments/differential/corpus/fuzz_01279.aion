@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4fe2853881c415dcb8fd092531af3e54 (add)
+fn d0 : () -> Result &{io, x1} = Q

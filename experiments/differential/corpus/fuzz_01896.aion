@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta "hola mundo"
+typ T0 = C0 | C1([(i64) -> str &{io, x1}], [(unit) -> str])
+typ T1 = C0(str)
+fn d0 : () -> (([f64]) -> (bool, unit) &{net, x1}) &{io, x1} = [if (Q, Q) -> $1 {#7c5173b1} else {#372f3f09}, (), match (x, $3, $1) {case zz9 -> (x, y_2) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}]
+fn d1 : (((str) -> str &{io}), str) -> unit &{x1} = match #cb54db4f {case -73122059652 -> $3}

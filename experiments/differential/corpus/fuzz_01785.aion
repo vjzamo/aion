@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ab9718ca584e997c21c70a0978e40507 (add)
+fn d0 : (bool, str) -> (() -> [str]) = $1

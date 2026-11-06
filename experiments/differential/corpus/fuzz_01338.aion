@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fca7cfd119789a573494541a3ae69377 (add)
+@meta {}
+typ T0 = C0([() -> unit &{io, x1}], i64) | C1(unit, Result<i64>)
+typ T1 = C0
+fn d0 : (Arbol, bool) -> Arbol<str> &{io, x1} = -()
+fn d1 : (unit) -> str = "0x00"

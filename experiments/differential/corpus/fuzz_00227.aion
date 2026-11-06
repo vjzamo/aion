@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta true
+@meta true
+fn d0 : ((() -> i64), i64) -> (() -> str &{io, net}, f64) &{x1} = let %1 = 669430926.8155594 / false < ["a", "0x00"] in 794861089458
+fn d1 : (Result, [[i64]]) -> (((() -> f64 &{net, x1})) -> (f64, unit, i64)) &{io} = [-982204749362]

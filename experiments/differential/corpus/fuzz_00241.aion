@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+fn d0 : (unit, ([i64], (i64, bool), str)) -> i64 &{io} = if #5b4fb69b {#dfff23f4} else {(z(()), $2, [])}
+fn d1 : (unit) -> str = ()
+fn d2 : (f64, [unit]) -> str &{io, x1} = $1

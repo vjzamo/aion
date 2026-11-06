@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (unit, i64) -> [[i64]] &{io, x1} = let %3 = () in 702217514.6037388 != (true, "hola mundo", $3)
+fn d1 : () -> f64 = match () && () - 681253776.7617853 {case -694902992.5037994 -> []}
+fn d2 : () -> (() -> f64 &{net}) &{io, x1} = if (match "linea\\n?" {case -287481140467 -> "comilla\"?"}) >= () * "linea\\n?" {y_2} else {if ((), Q) {()} else {let %2 = zz9 in $1}}

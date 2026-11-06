@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c44337a1ee242e93cdf1096019538452 (add)
+@cap {io, net}
+@meta "0x00"
+@meta ""
+typ T0 = C0(f64, i64) | C1
+fn d0 : () -> str &{x1} = -(let %2 = $1 in 734485658.7278125)
+fn d1 : ([(i64, bool, unit)], bool) -> f64 &{io, x1} = 810033216.5694366

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #af7451a9eb2359499b4bd236fd37cc47 (add)
+@cap {net}
+typ T0 = C0(Par<unit>) | C1(() -> (() -> unit &{io, net}) &{io, x1}, () -> [f64])
+typ T1 = C0(unit, str)
+fn d0 : (bool, [f64]) -> (((() -> bool &{x1})) -> str &{x1}) &{io, x1} = match $2 {case _ -> 635835369.6205897}
+fn d1 : (unit) -> str = ($2, "hola mundo")

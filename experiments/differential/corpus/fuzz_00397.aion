@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1d7682c3999d0c8f7ea7658140642fe1 (add)
+@cap {io, x1}
+@meta -907793235786
+@meta "linea\\n?"
+typ T0 = C0(Result)
+typ T1 = C0(bool, (unit, [bool]))
+fn d0 : (Par<unit>) -> bool &{io, x1} = $3
+fn d1 : (str, (() -> str)) -> (Arbol, [bool]) &{io} = #10a5a83a
+fn d2 : ((i64, bool, Par<bool>)) -> f64 &{io, x1} = false

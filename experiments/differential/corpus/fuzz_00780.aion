@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9b0da1762ba5d9ea0dd767ff34431653 (add)
+@cap {io, net, x1}
+@meta {"k0":160685033994}
+@meta true
+typ T0 = C0(f64, (f64) -> f64 &{io, net}) | C1((() -> f64 &{io}, [str], bool), () -> Par)
+fn d0 : () -> [f64] &{x1} = false
+fn d1 : (i64, i64) -> unit &{x1} = ("ñandú ✓", $3, -(match "" {case zz9 -> "hola mundo"}))

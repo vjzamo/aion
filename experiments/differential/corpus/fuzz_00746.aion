@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f33353f16d182912fe495d601358d61a (add)
+@cap {net, x1}
+@meta {"k0":["tab\\t?",null],"k1":true,"k2":["tab\\t?",true,null]}
+fn d0 : (str) -> [unit] &{io, x1} = if (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $3 {() - ($3 || "ñandú ✓")} else {match "0x00" {case -227265334153 -> false, case _ -> [()]}}

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1c61ad9b6375cf2652da92760bbaf759 (add)
+@cap {io, net, x1}
+fn d0 : ((() -> (str, str)), unit) -> unit = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "0x00"
+fn d1 : (f64, Arbol) -> str &{io} = ()

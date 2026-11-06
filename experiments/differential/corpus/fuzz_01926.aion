@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #97d184075439de4270297cb9c43e23ed (add)
+@cap {io}
+@meta false
+@meta {"k0":"a"}
+fn d0 : (unit, [str]) -> i64 &{io, x1} = "linea\\n?"
+fn d1 : (unit) -> [i64] = g()
+fn d2 : () -> Par<unit> = 240906121.48269677

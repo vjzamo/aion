@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d75e62f830e19e573276ec427eefc9a2 (add)
+@cap {net}
+@meta -693164444521
+@meta -834662562054
+typ T0 = C0((bool, str)) | C1(i64, [(i64) -> f64 &{net}])
+typ T1 = C0
+fn d0 : ((i64, Par<bool>, () -> unit &{net})) -> i64 &{io, x1} = "tab\\t?"
+fn d1 : ((str, [unit], Arbol<str>)) -> str &{io} = 335483284525

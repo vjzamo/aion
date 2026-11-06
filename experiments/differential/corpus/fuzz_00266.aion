@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f6c76325efff414f275c96b39f9284b0 (add)
+@cap {net, x1}
+@meta true
+fn d0 : (str) -> [unit] &{io, x1} = true
+fn d1 : (i64, Arbol) -> i64 &{io, x1} = ()

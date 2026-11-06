@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+typ T0 = C0(unit, Arbol)
+fn d0 : ((([i64]) -> i64 &{io})) -> f64 &{io} = "tab\\t?"
+fn d1 : () -> bool = (Q, $2) <= -769457954358

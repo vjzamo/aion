@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta {"k0":-127858197.74377632,"k1":235497738.65111017,"k2":-177924424121}
+@meta -365046033697
+typ T0 = C0((i64, str), str) | C1(bool, f64)
+fn d0 : (bool) -> i64 &{io} = true
+fn d1 : (str, ((unit) -> bool &{net})) -> (() -> str &{net, x1}) &{x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> let %1 = -true in 1037959914026
+fn d2 : (f64, str) -> [str] = -70799821570

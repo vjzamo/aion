@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+@meta true
+typ T0 = C0
+fn d0 : () -> unit &{x1} = -649750906.2525027
+fn d1 : (bool, bool) -> f64 &{io} = -968468883495
+fn d2 : (((((unit) -> unit &{io, x1})) -> Par<f64> &{io, x1}), bool) -> (f64, [bool], i64) &{io} = (match 420299267.6477008 {case "0x00" -> 562424193.7393064, case 466909856463 -> Q}, #b06734bd) && "linea\\n?"

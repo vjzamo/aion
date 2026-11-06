@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f30f777f4cdcb2673b82c5b0d49f5087 (add)
+@meta "a"
+fn d0 : (((bool) -> ((i64) -> bool &{io, net}) &{io, x1})) -> bool &{x1} = ""
+fn d1 : ([unit], ((Arbol<unit>) -> unit &{net})) -> bool &{io} = #dd527bf5
+fn d2 : () -> i64 &{x1} = Q

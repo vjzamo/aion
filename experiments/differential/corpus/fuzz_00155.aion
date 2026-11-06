@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2df15c46db301ded6032f38e1b90b2e4 (add)
+@meta 501939130.9963949
+fn d0 : (f64, str) -> f64 &{io} = if 649665928.3933132 {(-338253297109, 511205921.44137526) / "linea\\n?"} else {-966540975978}
+fn d1 : () -> i64 &{io, x1} = match if match false {case false -> $2} {#020263aa} else {if "tab\\t?" {-428395189.7745999} else {$2}} {case 721150655144 -> "a"}

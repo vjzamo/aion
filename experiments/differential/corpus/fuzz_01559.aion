@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #78a7155f6b7356c0448cd25688af259d (add)
+@cap {net, x1}
+@meta -804790136968
+@meta []
+typ T0 = C0 | C1([i64], (unit, str, f64))
+typ T1 = C0(Par<Arbol>, str) | C1(str, bool)
+fn d0 : (str) -> i64 &{io, x1} = -(let %2 = true == "0x00" in zz9)
+fn d1 : () -> bool &{x1} = #a873bcab
+fn d2 : (f64, [i64]) -> i64 &{io, x1} = let %3 = "a" in m([-933138866953, (), y_2])

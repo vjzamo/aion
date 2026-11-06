@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6e009fbe5269685e456f3bbf9fd932e1 (add)
+typ T0 = C0
+fn d0 : (([bool], unit), ((Result<unit>) -> [unit] &{x1})) -> i64 = $3
+fn d1 : (f64) -> unit &{io, x1} = -405483776.9652349
+fn d2 : ((Arbol<str>, str)) -> Par<(bool, bool, unit)> = #adba65e8

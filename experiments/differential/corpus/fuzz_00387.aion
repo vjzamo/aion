@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d89926454b2240be5742587826362f5f (add)
+@cap {net}
+typ T0 = C0(unit)
+fn d0 : () -> str &{io, x1} = ((y_2, Q) -> $1, f(#25aabacd), (zz9) -> -y_2)

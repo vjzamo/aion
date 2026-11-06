@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta ["a"]
+fn d0 : (unit, unit) -> Arbol &{io, x1} = [k(827075092.1200396), if match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case "tab\\t?" -> -997212525.8586124} {h(())} else {Q}, let %2 = ((Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -868763246.3430529) in ("ñandú ✓", false, ())]
+fn d1 : (bool) -> i64 &{x1} = if match [759089110.8800714] {case 924968758466 -> $2, case "linea\\n?" -> (Q, y_2) -> Q} {match 598439361.1639221 {case 192990272.71899724 -> #7f536171}} else {(match () {case -711521368.3401217 -> false}, let %2 = 483166534.7668581 in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)}
+fn d2 : (f64, str) -> Result &{io} = #26aacc38

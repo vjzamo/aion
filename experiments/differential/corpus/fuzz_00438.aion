@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : () -> f64 &{io, x1} = -1004155971824
+fn d1 : (Par<bool>) -> bool &{io} = [966106344.968039]
+fn d2 : ([Result], [bool]) -> [(str, unit)] &{io} = true

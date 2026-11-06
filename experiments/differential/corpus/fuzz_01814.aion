@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0 | C1([(str) -> f64 &{net, x1}])
+fn d0 : (f64, bool) -> [f64] &{x1} = (let %3 = (let %2 = 629175303.4770389 in -286975157250) in (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> ()) + (("a", true, ()), $3, y_2)

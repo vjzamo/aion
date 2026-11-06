@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {"k0":"comilla\"?"}
+@meta -564028791026
+typ T0 = C0(f64)
+fn d0 : (bool, str) -> (() -> f64) &{x1} = let %1 = (true, -149808818820) && (303954512401, (), -692476767165) in if match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case "ñandú ✓" -> ()} {match -627079964653 {case 1020362344967 -> -44780282970, case _ -> ()}} else {true}
+fn d1 : ((f64, bool, (i64, unit))) -> unit &{x1} = $2
+fn d2 : (unit) -> str &{io, x1} = true

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7afdbd03e77e50ac9f07cf6ee382d9be (add)
+@meta [{},"tab\\t?","comilla\"?"]
+typ T0 = C0
+typ T1 = C0(i64) | C1(str)
+fn d0 : (i64, f64) -> unit &{x1} = match "a" {case true -> x}

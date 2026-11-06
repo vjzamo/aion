@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b11df9d24d775a944d0a05d581d0a483 (add)
+@cap {io, net}
+fn d0 : () -> i64 &{io} = x

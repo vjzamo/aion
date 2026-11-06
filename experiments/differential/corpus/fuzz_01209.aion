@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6531c434982e27749165da48d395502e (add)
+@cap {net}
+@meta ""
+typ T0 = C0(f64, f64)
+typ T1 = C0((f64, Par<i64>, i64))
+fn d0 : (unit) -> unit = if $1 {-522736363511} else {([$2, 815433894880], ["a", zz9, zz9], 264185896114)}
+fn d1 : (str) -> (([str]) -> (bool, i64)) &{x1} = ()
+fn d2 : ((() -> bool &{net})) -> unit &{io, x1} = -320801170307

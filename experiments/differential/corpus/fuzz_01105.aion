@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #79519379a57c194cdb0d0ea50692b575 (add)
+@cap {io, net}
+typ T0 = C0(i64) | C1
+fn d0 : (bool, unit) -> f64 &{x1} = "0x00"
+fn d1 : (([unit], () -> bool, str), unit) -> unit = let %2 = [] in [(false, "0x00", -957558680338), campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+fn d2 : (bool) -> (() -> str &{net, x1}) &{x1} = ""

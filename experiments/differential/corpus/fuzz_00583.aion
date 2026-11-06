@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5fb9d6dd24f4a64d937b764a0a6607c2 (add)
+@cap {io}
+typ T0 = C0 | C1(unit)
+typ T1 = C0([Result], (i64, unit, (f64, bool)))
+fn d0 : (f64, f64) -> [bool] &{x1} = h()
+fn d1 : (f64) -> unit = if -2951421.7330744267 || ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> y_2) {Q} else {u(let %1 = 790509557875 in Q)}

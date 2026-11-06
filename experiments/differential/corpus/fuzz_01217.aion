@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f1a2ce14025d0f5b801a07d1de1b7776 (add)
+@cap {net}
+@meta true
+typ T0 = C0(unit, bool) | C1
+fn d0 : () -> ((f64) -> Par) &{io} = [Q]

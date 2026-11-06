@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bfdcd7cded7bf2d2f08d1eb7484301ae (add)
+@cap {io, net, x1}
+@meta 837995836.065814
+typ T0 = C0 | C1((bool, (unit, bool, unit), unit), bool)
+typ T1 = C0(f64, (Result<unit>) -> str &{io, x1}) | C1(str, i64)
+fn d0 : (bool, (bool, Par)) -> (() -> (bool, i64) &{net, x1}) = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> let %3 = "comilla\"?" in #5f9580a4

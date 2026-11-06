@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta {"k0":804159733561,"k1":[null],"k2":[]}
+@meta {"k0":-379985455289}
+typ T0 = C0([unit])
+typ T1 = C0([Par<str>]) | C1(f64)
+fn d0 : (f64, f64) -> unit &{x1} = true
+fn d1 : () -> unit &{x1} = (zz9, Q) -> $2
+fn d2 : () -> f64 &{io} = if $3 {"comilla\"?"} else {if #0a585276 {(false, false, 991077441.9392371)} else {match () {case 47127644316 -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}}}

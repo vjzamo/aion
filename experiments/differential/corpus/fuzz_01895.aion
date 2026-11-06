@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0049245791adbac3867aac723066e5e1 (add)
+@cap {io, net, x1}
+@meta 271997803.1401541
+fn d0 : ([(i64) -> unit &{io, x1}], str) -> unit &{x1} = ["", let %2 = [false] in (172703727832, 243273125238), (true, true)]
+fn d1 : (f64) -> Arbol = true

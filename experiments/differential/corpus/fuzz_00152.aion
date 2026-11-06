@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #36b369ea38e2285852d947f9341376f9 (add)
+@cap {x1}
+fn d0 : (Result<i64>, (bool, i64)) -> [[unit]] &{io} = #2f59eb4a

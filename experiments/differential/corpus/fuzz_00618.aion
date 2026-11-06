@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4f4e5c72b6e8a64fc8068f9ec0673562 (add)
+@cap {io, net, x1}
+fn d0 : () -> bool &{io} = (if if -695278704019 {true} else {true} {(zz9, x) -> "linea\\n?"} else {-403817460509}, z(#b257273b, ($2, "tab\\t?", "comilla\"?")))
+fn d1 : () -> f64 = (x) -> [match -151023986.86856925 {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, case false -> "hola mundo"}, 642715033942 * -859668462.4889457, if -313451260.0671972 {"a"} else {$1}]

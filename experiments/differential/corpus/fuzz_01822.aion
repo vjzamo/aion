@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta true
+typ T0 = C0 | C1(bool)
+typ T1 = C0(f64)
+fn d0 : (Result<bool>, unit) -> f64 &{io} = true

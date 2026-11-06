@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6f835e8082fb233f643b09f5f04abd72 (add)
+@meta ""
+@meta [true,955717718099,"0x00"]
+typ T0 = C0(unit, (f64, () -> bool))
+fn d0 : ([i64], (Arbol, str, (f64, f64, unit))) -> i64 &{io, x1} = u((let %3 = y_2 in Q) == #0e25ef86)
+fn d1 : ([(bool) -> i64]) -> i64 = (-1049852399301, #cd6a46da)
+fn d2 : () -> i64 &{io, x1} = [if let %1 = "comilla\"?" in true {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> ()} else {#93785d35}]

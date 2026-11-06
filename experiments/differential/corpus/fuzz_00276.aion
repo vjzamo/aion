@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f708180073d8f3074d6092da19876c6f (add)
+@cap {io, net}
+fn d0 : (f64, (str, (f64, f64), Arbol)) -> unit &{x1} = -78290385.24980497

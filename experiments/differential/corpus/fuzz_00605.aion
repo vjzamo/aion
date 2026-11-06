@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (i64, bool) -> (() -> f64 &{x1}) &{io} = match -564401164.0626398 {case "" -> ()}

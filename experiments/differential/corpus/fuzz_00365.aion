@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #feba4de1e81d9a697358d292153321f3 (add)
+@meta 807787606098
+typ T0 = C0(bool, unit) | C1
+fn d0 : ((f64, (bool, unit, i64), unit)) -> i64 = "a"
+fn d1 : () -> f64 &{x1} = z(())

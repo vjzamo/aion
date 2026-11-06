@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #90aa3a9d790ad0ef73b458d032c4d8e4 (add)
+@cap {io, x1}
+@meta 671593654219
+typ T0 = C0
+typ T1 = C0(unit)
+fn d0 : (unit, bool) -> ((f64, f64), [unit]) = p(1030293959274)

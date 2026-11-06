@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+fn d0 : ((() -> ((i64) -> unit &{x1}) &{net})) -> (f64, Arbol, [f64]) &{x1} = -932042216.9594269
+fn d1 : (unit) -> bool &{io} = -922970874682
+fn d2 : (bool, (unit, unit, bool)) -> f64 &{x1} = ()

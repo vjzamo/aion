@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta 816981247.6079731
+fn d0 : (i64, bool) -> (() -> Par &{io, net}) &{io, x1} = match 134212419.53002715 {case false -> -74578351.66246068, case ("comilla\"?", Q) -> ()}
+fn d1 : (bool) -> (bool, str, bool) &{io, x1} = $2
+fn d2 : ((() -> bool)) -> str &{io, x1} = [-939976394.6806327]

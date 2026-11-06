@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [[],"a"]
+typ T0 = C0(([i64], i64), [(i64) -> str])
+fn d0 : (unit) -> unit &{io} = match [(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q, ())] {case "linea\\n?" -> "linea\\n?"}
+fn d1 : () -> [i64] &{x1} = #21ffc67b != campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

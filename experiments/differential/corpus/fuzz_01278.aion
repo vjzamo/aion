@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e5b8ba5404b7a642cca4874415480349 (add)
+@meta {"k0":211882726.26403046,"k1":true}
+fn d0 : () -> f64 &{io} = -"ñandú ✓"
+fn d1 : (f64, i64) -> str = #1b58af89

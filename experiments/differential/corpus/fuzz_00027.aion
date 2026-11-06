@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #802c8fd7092d52bfb1b254402cb2bf50 (add)
+@cap {io, net, x1}
+fn d0 : (bool, str) -> ([bool], bool, Par) &{io, x1} = let %1 = -z($2, "ñandú ✓") in if true {x} else {(y_2, x) -> "a"}
+fn d1 : (unit, f64) -> i64 &{io} = false
+fn d2 : ([(unit, unit, i64)]) -> (Par, (i64, str)) &{io, x1} = false

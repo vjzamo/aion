@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #05120d9bab2ce4ef2d362928781a6005 (add)
+@cap {io, net, x1}
+@meta false
+@meta 453784887643
+typ T0 = C0(i64, (((str) -> bool)) -> f64 &{io, net}) | C1
+fn d0 : (i64, f64) -> Result = if false {-735937681.2684944} else {$2}
+fn d1 : () -> unit = if () {-true >= $3} else {u(y_2)}

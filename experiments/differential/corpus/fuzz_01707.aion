@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #aaab9fb0a726ad7205c7b17ea3b69557 (add)
+@cap {io, net}
+typ T0 = C0 | C1(bool, [i64])
+fn d0 : (bool) -> (f64, unit) &{x1} = #9041cb48
+fn d1 : ([(str) -> i64]) -> str = #b7f6d00a

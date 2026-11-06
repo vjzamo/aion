@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #01882ec100c2ca0d1d197bd137de2624 (add)
+@cap {net}
+@meta [769619501774,true,["linea\\n?"]]
+typ T0 = C0 | C1
+fn d0 : (str, ((unit) -> ((str) -> bool &{x1}) &{io, net})) -> bool &{io, x1} = (match "linea\\n?" {case x -> ((), campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa), case -935766593.9652922 -> -492717015.78789485}) * (#779f2411, (x) -> "linea\\n?", n(false, zz9))

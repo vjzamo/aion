@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1832c302f232efb56529c80f1a748eb4 (add)
+@cap {io}
+@meta [{"k0":-471986931465}]
+@meta ["tab\\t?",[null],-53076282998]
+typ T0 = C0(bool, f64)
+fn d0 : () -> Result<i64> &{io, x1} = 788080341.9283056
+fn d1 : () -> Result = "linea\\n?"

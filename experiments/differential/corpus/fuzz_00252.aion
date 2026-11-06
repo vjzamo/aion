@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #cbb281b4f3d3043ff4aea5bce74362fd (add)
+@meta [""]
+typ T0 = C0(f64, (Result<i64>, unit)) | C1(f64, i64)
+fn d0 : () -> (() -> Result &{net}) &{x1} = $3
+fn d1 : () -> bool &{io} = (k(225357414958), (x, q()))
+fn d2 : () -> bool &{io} = -(let %3 = [] in ())

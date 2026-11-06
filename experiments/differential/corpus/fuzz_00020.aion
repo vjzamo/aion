@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d4c9ab2f3e8f2f332f1ad67206f590b3 (add)
+@cap {io, net, x1}
+@meta -962235486.4301726
+@meta -517705289.56543946
+fn d0 : (bool, f64) -> bool = 306190566475

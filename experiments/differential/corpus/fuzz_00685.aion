@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {"k0":false,"k1":[false,"tab\\t?"]}
+typ T0 = C0(i64) | C1
+fn d0 : (i64) -> i64 = Q
+fn d1 : () -> f64 = match [f(()), w(), -701691102705] {case 892930578205 -> n()}
+fn d2 : () -> f64 &{io, x1} = -true

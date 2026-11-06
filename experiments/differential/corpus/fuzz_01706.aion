@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b83aa6e1619213622911f5eed35e7cfb (add)
+@cap {net, x1}
+@meta []
+@meta {"k0":true,"k1":true,"k2":150887697797}
+typ T0 = C0((i64, () -> bool, [str]), f64)
+typ T1 = C0(i64)
+fn d0 : (unit, Arbol<bool>) -> ([f64], [unit], Par<unit>) = 241637762715
+fn d1 : () -> Result = if "linea\\n?" {[-31098528026]} else {m()}
+fn d2 : () -> unit &{io, x1} = zz9

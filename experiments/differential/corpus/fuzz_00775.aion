@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c352642f1b08a497b5c8a5a623bcf9c0 (add)
+@cap {x1}
+@meta {"k0":867764988725,"k1":{"k0":"comilla\"?","k1":false,"k2":null}}
+@meta {"k0":{"k0":null,"k1":"hola mundo","k2":false},"k1":""}
+typ T0 = C0(f64, f64)
+typ T1 = C0(f64, f64) | C1(((i64, i64, i64)) -> [bool])
+fn d0 : () -> str &{io, x1} = false
+fn d1 : () -> unit &{io} = if "comilla\"?" {let %1 = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> ()) in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {k($3) || []}
+fn d2 : (bool) -> unit &{io, x1} = []

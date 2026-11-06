@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4481a2ad1315453ecd4a1bc3006b5398 (add)
+@cap {io, net, x1}
+fn d0 : (str, [[unit]]) -> [f64] &{io} = #bbc38715

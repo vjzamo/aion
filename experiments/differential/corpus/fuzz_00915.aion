@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #224f9470cfc1f1859ae132c9c1375e53 (add)
+@cap {io, net, x1}
+fn d0 : () -> unit &{x1} = ("", [h($3), 709290750.6182408], $1)

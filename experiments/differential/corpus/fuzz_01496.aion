@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -963079472486
+fn d0 : (Par) -> i64 = #0ff9c792
+fn d1 : (Arbol, i64) -> bool &{x1} = false > $1 < -121629197355
+fn d2 : (i64, ((Result<i64>) -> unit &{x1})) -> f64 &{io, x1} = (if [] {-true} else {p()}, (y_2, zz9) -> true * Q, (x) -> 792008041660)

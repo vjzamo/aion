@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #550da94af85ac00f19a353ed062b19b9 (add)
+@cap {io, net}
+fn d0 : (unit) -> Result = ()
+fn d1 : (Arbol) -> [Par] &{io, x1} = -$1
+fn d2 : (i64, i64) -> (Arbol, str, unit) = if if () {u(Q, $3)} else {if () {$1} else {false}} {q(((), "comilla\"?"))} else {()}

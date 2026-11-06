@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #718482ae9ad5aeaa057a9d058688d9c1 (add)
+@cap {io, net}
+typ T0 = C0(f64)
+fn d0 : (i64) -> ((unit) -> Result<str> &{io, net}) &{io, x1} = match match [-283286116.30160534, -234219108828] {case 769422926633 -> #abbed435, case Q -> match 1055010209643 {case true -> Q, case "tab\\t?" -> 717210456.1186564}} {case true -> "ñandú ✓"}
+fn d1 : (([str], (f64) -> str), ((i64) -> Arbol &{net})) -> [bool] = (Q) -> ""
+fn d2 : (f64, (bool, bool)) -> ((bool, bool, f64), unit, [f64]) &{x1} = y_2

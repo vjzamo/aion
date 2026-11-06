@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #127e2fbdc3504570a018f8757e9ad9db (add)
+@cap {net}
+@meta "a"
+typ T0 = C0((bool, str, i64))
+typ T1 = C0(Arbol, (f64, (bool, i64)))
+fn d0 : (((str, i64, bool), f64)) -> Par &{io, x1} = -[(), ("", zz9, -868520002.0392659), #20515471]
+fn d1 : (f64) -> i64 = if if ("tab\\t?", 722291847846, false) {-true} else {if () {682839382640} else {()}} {$3} else {false}

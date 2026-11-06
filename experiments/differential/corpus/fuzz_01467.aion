@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #237a7c58cf14af08a97b482c4bedfdc4 (add)
+@cap {io, net, x1}
+@meta {}
+@meta [true]
+typ T0 = C0(str) | C1(((i64, f64), f64))
+fn d0 : (Result, Par<(bool, i64, i64)>) -> [i64] = ()
+fn d1 : ([i64], Arbol) -> f64 = [let %3 = v(true) in match () {case -614642294.7912318 -> $2, case zz9 -> 389353575.5204017}]

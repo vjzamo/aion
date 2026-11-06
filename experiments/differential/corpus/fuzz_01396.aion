@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3fa8df4cec930a34c6edad3de34f3562 (add)
+@meta "ñandú ✓"
+@meta 975225683027
+typ T0 = C0(((f64, f64, f64)) -> str &{net, x1}, unit) | C1
+typ T1 = C0
+fn d0 : (((i64) -> i64 &{io, x1}, i64)) -> f64 &{io, x1} = -735644934672
+fn d1 : () -> Result<i64> &{io} = ""
+fn d2 : () -> bool = 1049632350842

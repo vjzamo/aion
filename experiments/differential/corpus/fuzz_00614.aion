@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0(f64, Par<i64>) | C1(Arbol, Par)
+typ T1 = C0
+fn d0 : () -> bool = [false, #e31a3ca1, $3]

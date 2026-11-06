@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 338037305.26586294
+typ T0 = C0(f64, i64)
+fn d0 : () -> ((i64, bool), str) &{x1} = match (zz9) -> -496060206.4811548 {case Nada() -> #a2cf1735}
+fn d1 : () -> [f64] &{io, x1} = false

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1b62dc707fbcce550d5f3750094d8a38 (add)
+@cap {io}
+@meta false
+@meta -953106080714
+typ T0 = C0(i64, str)
+fn d0 : (((str) -> [unit] &{net, x1}), f64) -> str &{io} = "linea\\n?"
+fn d1 : () -> [Result] &{io} = let %3 = true in (match "ñandú ✓" {case "linea\\n?" -> Q, case true -> "hola mundo"}) >= -828571323.8076991
+fn d2 : (Result<f64>) -> Result = 21522858.058541775

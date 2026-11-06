@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta {}
+typ T0 = C0
+fn d0 : ([str]) -> (() -> (bool, str) &{net}) &{io} = []

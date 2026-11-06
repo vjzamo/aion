@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e01dc9e4e62618880eca0581df957529 (add)
+fn d0 : () -> (() -> i64) &{io} = ()
+fn d1 : () -> [(unit, f64, unit)] &{x1} = -808969725338
+fn d2 : ([bool]) -> (() -> [f64] &{net, x1}) = -x

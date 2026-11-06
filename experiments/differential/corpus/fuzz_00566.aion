@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8448039ea64b689ab01549e1981e350c (add)
+@cap {io, net, x1}
+typ T0 = C0(str, unit)
+typ T1 = C0(f64, bool)
+fn d0 : ([f64]) -> Par<f64> &{io, x1} = #16079bd3 == $3
+fn d1 : (([i64], f64, bool)) -> f64 &{io} = -247380273.3926587

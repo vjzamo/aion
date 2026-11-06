@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta -896837587.0769519
+fn d0 : (f64) -> str = -(if zz9 > -236756122.8992803 {-"comilla\"?"} else {match () {case -885901366.9637489 -> 790474764552, case Q -> $2}})
+fn d1 : ([i64], str) -> (unit, Par<bool>) &{io, x1} = [$3] == "linea\\n?"

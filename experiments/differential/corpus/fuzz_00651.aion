@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(str)
+fn d0 : (((f64) -> i64 &{io})) -> (unit, Par<unit>, i64) &{x1} = -((Q) -> match -749480048791 {case 569471631.8249252 -> -71518611313})
+fn d1 : ((() -> [bool] &{io})) -> (([str]) -> [str]) = (zz9, y_2) -> x
+fn d2 : (((i64) -> bool &{x1}), unit) -> str = -()

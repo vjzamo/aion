@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta []
+fn d0 : (bool) -> ([str], Result) &{io, x1} = -false
+fn d1 : (bool, [str]) -> i64 = v(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, "ñandú ✓")

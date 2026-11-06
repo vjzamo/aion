@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "hola mundo"
+@meta {"k0":[],"k1":false,"k2":true}
+typ T0 = C0(f64)
+fn d0 : () -> f64 &{x1} = -640647906.8147379

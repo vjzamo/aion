@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #830482e1fddefb1735942faf30c6d2b4 (add)
+@cap {io, net, x1}
+@meta {}
+typ T0 = C0 | C1
+fn d0 : (str, i64) -> bool &{x1} = -169762628591
+fn d1 : () -> f64 = -()

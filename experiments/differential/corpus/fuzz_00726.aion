@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta []
+typ T0 = C0 | C1
+fn d0 : ([[f64]], f64) -> str &{io} = z()
+fn d1 : (f64, Result) -> i64 &{x1} = -true
+fn d2 : (str, (f64, Result, (bool, str, str))) -> f64 &{x1} = []

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8c2749cccbe7c3625e23114554d8b2b7 (add)
+@cap {io}
+@meta "linea\\n?"
+typ T0 = C0
+fn d0 : (bool) -> ((Par<unit>) -> [unit]) &{io} = if -495140220.3152182 {"hola mundo"} else {((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> "") * #1105a128}
+fn d1 : (str, unit) -> bool = match (-208659500597, ()) {case "0x00" -> []}
+fn d2 : () -> (str, str) = ()

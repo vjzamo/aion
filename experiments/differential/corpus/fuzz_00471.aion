@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "ñandú ✓"
+typ T0 = C0
+typ T1 = C0(Par<bool>, [(unit) -> str &{io, x1}]) | C1
+fn d0 : (bool) -> ((unit) -> Result<unit> &{net, x1}) &{io, x1} = ()

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9bc9abd1144774a11ee2e881ac0794d4 (add)
+@cap {io}
+@meta "a"
+fn d0 : () -> str &{io} = -(let %3 = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, $1, zz9) in (x, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 304252443.7822623)
+fn d1 : (Par<(f64) -> str &{io}>, i64) -> bool &{io, x1} = -651226411634
+fn d2 : (unit) -> Par &{io, x1} = y_2

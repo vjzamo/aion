@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta 695062038.7782109
+@meta "ñandú ✓"
+fn d0 : (unit) -> f64 &{io, x1} = v(zz9, (x) -> let %1 = false in x)
+fn d1 : (i64) -> Par<Par<f64>> &{io, x1} = n(446132437.8634498)

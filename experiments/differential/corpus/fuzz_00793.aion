@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3ae5472fecc04652493bb384cf66b9d2 (add)
+@meta {}
+@meta "tab\\t?"
+fn d0 : () -> i64 &{io} = ""

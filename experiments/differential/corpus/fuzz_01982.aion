@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [[null,null],-441023527.7980387]
+typ T0 = C0(unit, () -> [bool] &{io, x1}) | C1(Arbol<str>)
+typ T1 = C0(bool, ((bool, unit, str), (str, unit), (f64) -> unit &{io}))
+fn d0 : () -> (() -> unit &{x1}) = #79b34398
+fn d1 : (i64) -> bool &{io, x1} = true
+fn d2 : (str, bool) -> f64 &{x1} = match (Q) -> $3 {case (-55067208667, "0x00") -> let %1 = -583330352368 in -$2, case _ -> k()}

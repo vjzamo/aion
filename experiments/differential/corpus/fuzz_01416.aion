@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta "linea\\n?"
+typ T0 = C0(unit)
+typ T1 = C0(i64, f64)
+fn d0 : (unit) -> unit &{x1} = ()
+fn d1 : (unit, i64) -> unit &{x1} = "tab\\t?"
+fn d2 : () -> Arbol<unit> &{io, x1} = "ñandú ✓"

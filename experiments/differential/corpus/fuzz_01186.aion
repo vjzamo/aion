@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e871c79e75103b6c13c2891a66093aad (add)
+@cap {io, net, x1}
+@meta ""
+typ T0 = C0(Par<() -> i64 &{io, x1}>, unit) | C1
+fn d0 : (i64) -> Par<i64> &{io, x1} = let %2 = (let %2 = ((Q) -> x) in [true, y_2]) in ()

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+typ T0 = C0(Par<str>, [(str, i64, str)]) | C1
+typ T1 = C0(bool, bool)
+fn d0 : (unit, Par) -> Result<[bool]> &{io} = if -331124485910 {[#a499456e, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 683425338.3675325, $3), let %3 = () in ()]} else {if campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {p("", y_2)} else {true}}
+fn d1 : ((() -> Arbol &{net, x1}), f64) -> bool &{io} = 942489173176

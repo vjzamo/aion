@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3e94d642a2ad145c1dc60aeb80519527 (add)
+fn d0 : (unit, str) -> Arbol<i64> &{io, x1} = $1
+fn d1 : (unit) -> Arbol = match -$2 {case Err(911935131641) -> if 835709156.0747497 {#c3b8f795} else {138328313.14815998}}

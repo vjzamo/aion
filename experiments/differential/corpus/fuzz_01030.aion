@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(() -> [bool] &{io})
+typ T1 = C0((bool) -> bool, ((i64, str), f64, (bool, f64)))
+fn d0 : (Par<(unit, unit)>) -> unit &{io} = if v((), false) {(y_2, x)} else {[-141915812.30076432, if 348531435345 {"linea\\n?"} else {165503166.1820917}]}
+fn d1 : ([i64]) -> str = m(if (false, 411576499440, "0x00") {let %3 = -69086438873 in -513178275165} else {if -182004410.1614344 {false} else {"tab\\t?"}})

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #969d2a01d8bb95352ad50f78efc4dc5a (add)
+@cap {io, x1}
+@meta 65995535.45079064
+@meta {"k0":true,"k1":true}
+typ T0 = C0(f64) | C1(((bool, i64)) -> ((i64) -> unit))
+typ T1 = C0(i64, (str, Result))
+fn d0 : ((i64, Result<unit>, [f64]), bool) -> bool &{x1} = 677176234381
+fn d1 : () -> f64 &{io} = ($1, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 246397564818)

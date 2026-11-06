@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : ((() -> Arbol<str> &{io, net}), Result<unit>) -> (() -> [f64] &{io}) = if k(if () {-871696347.3246107} else {""}, let %1 = "" in -837399113.9254782) {([Q, "tab\\t?", x], -997654235697, match y_2 {case false -> -604075665734})} else {210480923.13798285}
+fn d1 : ([str]) -> [f64] &{x1} = [((zz9) -> Q, () || Q, 367892774.5880983), "comilla\"?", Q]

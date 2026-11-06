@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0(bool, str) | C1(i64, f64)
+typ T1 = C0(f64, i64)
+fn d0 : (i64, i64) -> str &{io, x1} = ($3, match if -810222702.3524694 {true} else {zz9} {case true -> match "" {case "hola mundo" -> ""}, case true -> true})
+fn d1 : () -> unit = ("0x00", "comilla\"?")

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c0ac01f0554dc7a7e02ed72bcf6fe809 (add)
+@meta -1055888141062
+typ T0 = C0 | C1
+fn d0 : (Par<i64>) -> Arbol = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> if 205518978934 {433824593.3757856} else {422833445234}
+fn d1 : (Arbol<[f64]>, i64) -> (bool, str, unit) = ()
+fn d2 : () -> i64 &{io} = -(match if -628049888823 {434155897225} else {()} {case "" -> -45066761.7643559, case 105569515229 -> true})

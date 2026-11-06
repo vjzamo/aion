@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f32e3f0731e4dd12cc535a2d85829a90 (add)
+@cap {io, net}
+@meta "hola mundo"
+typ T0 = C0 | C1([[str]], i64)
+typ T1 = C0([str])
+fn d0 : (unit) -> str &{io} = #9853c5cb
+fn d1 : (i64, str) -> f64 &{io} = z([(Q, Q) -> 804695026.8269575, true])

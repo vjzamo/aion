@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta -633986242.5985858
+typ T0 = C0(bool, [unit]) | C1(str)
+typ T1 = C0(bool, [unit])
+fn d0 : () -> (i64, (i64, str, bool)) = #1ed9e6eb
+fn d1 : (unit, f64) -> Arbol<str> = let %1 = f(("tab\\t?", -648708545.8308771, -452118455011)) in 28790650038
+fn d2 : () -> bool &{io, x1} = $3

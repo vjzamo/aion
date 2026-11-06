@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta ""
+@meta [306349318.3485086]
+fn d0 : ((() -> i64 &{x1}), (((str, bool, unit)) -> Result<bool>)) -> i64 = if () {match m($3, "") {case -405664317843 -> if 919821522.7096491 {()} else {true}}} else {()}
+fn d1 : (bool) -> Arbol<bool> &{io, x1} = [#2d35bcfb, -["a"]]

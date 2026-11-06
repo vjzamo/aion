@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a92adb7d5c6ad2e38792401d4f3dafb5 (add)
+@meta "a"
+@meta {"k0":"","k1":"tab\\t?"}
+fn d0 : (Arbol) -> [i64] &{io, x1} = if (-873103386667, (-844922467142, true, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa), match $2 {case Q -> Q}) {483763155.518358} else {(422316213317, ())}

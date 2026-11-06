@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (i64, bool) -> i64 &{io, x1} = g(123276569.43659067 * "", y_2) * (let %1 = $2 in $3)
+fn d1 : () -> (bool, [unit], [i64]) &{io, x1} = -462311650.8837024
+fn d2 : () -> (((str, unit, f64)) -> (() -> f64 &{net})) = #1a781c21

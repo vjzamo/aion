@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #516a03f298ecca3bbbf0de9bfb5b071a (add)
+@cap {x1}
+@meta true
+fn d0 : () -> [(f64, f64)] = -938499436.783086 - #a8ad278c
+fn d1 : () -> bool &{io, x1} = q($2)
+fn d2 : () -> Arbol<unit> &{io, x1} = $1

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dd653ba6e1ae5a73f981fe508a2fd225 (add)
+@cap {io, net, x1}
+@meta true
+fn d0 : () -> str = []
+fn d1 : ((() -> i64 &{io})) -> unit &{x1} = ()
+fn d2 : ((() -> ((str) -> str &{net, x1}))) -> str &{io, x1} = 73268463625

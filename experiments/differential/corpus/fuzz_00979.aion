@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f8496a2a8327960eca37cf0f404c2a48 (add)
+typ T0 = C0
+fn d0 : (bool, ((unit) -> f64, f64)) -> ((bool) -> (bool, f64, unit) &{net}) &{io, x1} = #833881f7
+fn d1 : (bool) -> (() -> str &{net, x1}) &{io} = [u(), 581037133.9120567] == 386863190.69735825
+fn d2 : () -> Arbol<bool> &{io, x1} = -(-true || x)

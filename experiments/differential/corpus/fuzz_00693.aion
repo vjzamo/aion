@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1e257809270ab020b9fb02e9bdbca4ac (add)
+@cap {io, x1}
+fn d0 : (Par, [i64]) -> i64 &{io, x1} = 320365451347
+fn d1 : (([bool], (unit, str), (f64) -> str &{net, x1}), unit) -> unit &{io, x1} = y_2
+fn d2 : (bool) -> Result<(i64, i64, f64)> &{x1} = $3

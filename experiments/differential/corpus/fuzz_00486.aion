@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4805cd0712e87e455eeb68a881ba9d1b (add)
+@cap {x1}
+@meta 647177759499
+typ T0 = C0(unit, f64) | C1(f64)
+typ T1 = C0(((f64, i64, f64), f64)) | C1(str)
+fn d0 : (bool) -> (((unit, i64, unit)) -> str &{net}) = (zz9) -> [747678478.0354967]
+fn d1 : () -> unit &{io, x1} = match let %1 = -Q in -769509627.2213613 {case _ -> true == "", case 495733172.06836796 -> match let %3 = "ñandú ✓" in false {case "comilla\"?" -> zz9, case "" -> -()}}
+fn d2 : (str) -> (((() -> unit &{net})) -> (str, unit)) &{x1} = -((y_2) -> #84726c0c)

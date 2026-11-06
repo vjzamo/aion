@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b40b8fb038036116faebb536c1e42397 (add)
+fn d0 : () -> f64 = 151431038.27584934

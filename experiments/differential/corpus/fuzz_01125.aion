@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b91d06fd2a8a9e28c0c26c591a9165ff (add)
+@cap {io, net}
+typ T0 = C0
+typ T1 = C0 | C1(i64)
+fn d0 : ((() -> unit, bool), bool) -> [(bool, str, i64)] &{io, x1} = if (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> let %3 = y_2 in "a" {-$3} else {"comilla\"?"}
+fn d1 : () -> [str] = $2

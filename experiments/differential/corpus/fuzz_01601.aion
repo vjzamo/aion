@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8ddc7a705092bba58d76b618b64fe793 (add)
+@cap {io, net}
+@meta "linea\\n?"
+@meta [{"k0":false,"k1":-539160935.9061677},false]
+typ T0 = C0(i64, [(str) -> bool]) | C1(Par<bool>, bool)
+fn d0 : () -> [() -> str] = let %3 = (match #84e89df8 {case 133730202.62057185 -> (), case -475990355.61157274 -> f($1, -932642964.3362195)}) in (x) -> #d0d405a4
+fn d1 : () -> i64 = match (x) -> let %3 = $1 in () {case 614308547.0978618 -> #254d271a}
+fn d2 : () -> bool = ($3, 844314811.8787422)

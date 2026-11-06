@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta true
+typ T0 = C0
+typ T1 = C0(() -> i64 &{io}, [unit])
+fn d0 : (bool, f64) -> unit &{io, x1} = [(), 701499022.0470076, if #34a23e82 {"0x00"} else {Q}]
+fn d1 : (Par<bool>) -> ((unit, unit, unit), bool, [str]) &{io, x1} = -((zz9) -> false * "")
+fn d2 : () -> unit &{io, x1} = (#9e36195f, -x, y_2)

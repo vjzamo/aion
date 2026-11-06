@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(Result<bool>) | C1((Result) -> str)
+typ T1 = C0(str, i64)
+fn d0 : (i64) -> Result<(bool, i64, unit)> = let %1 = -699597607511 in false
+fn d1 : (bool) -> bool &{x1} = y_2
+fn d2 : () -> f64 &{x1} = (Q) -> k(()) < x

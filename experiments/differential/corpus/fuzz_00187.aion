@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta -169034958.51540756
+@meta [-313434064,[null,-934113048422,true],[]]
+typ T0 = C0(str, i64) | C1([i64], (bool) -> Par<i64> &{x1})
+fn d0 : () -> Par<Par> &{io} = match (match 294421230.2566931 {case 472053802081 -> 937591886331, case -31825384788 -> false}, 599507272715) {case 795052034595 -> $3, case -466108562162 -> false}

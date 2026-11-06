@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4f1da0594042cf49dc3c6e131e6f258c (add)
+@cap {io, net, x1}
+@meta true
+typ T0 = C0(str)
+fn d0 : (unit) -> [() -> str &{x1}] &{io, x1} = z(w())
+fn d1 : (bool, i64) -> unit &{io, x1} = if -(if $2 {$3} else {"linea\\n?"}) {-433586730.11122596} else {let %1 = ((x) -> zz9) in [$2]}

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta [24825034215]
+@meta -790830294.5322006
+typ T0 = C0(([f64]) -> (bool, f64), i64) | C1
+typ T1 = C0(i64)
+fn d0 : () -> str = -w()
+fn d1 : () -> unit = "ñandú ✓"

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta -421215218.8833449
+fn d0 : () -> (str, Arbol, (str) -> f64 &{net, x1}) &{x1} = true
+fn d1 : () -> Par<Result<bool>> &{io, x1} = match [($1, -946560676.2792755, 555756135.072123), () || (), () - x] {case _ -> zz9}
+fn d2 : () -> str &{io, x1} = $3

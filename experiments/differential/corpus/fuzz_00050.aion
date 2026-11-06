@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #db95b2e4e00195d74d61f1c2b140a653 (add)
+@cap {net}
+@meta [[397504367.63584375]]
+typ T0 = C0(i64, f64) | C1
+fn d0 : (bool, [f64]) -> i64 &{io} = ((151550294515, #4df1ac8c, x), -("", false, 748425913090))
+fn d1 : ((([unit]) -> (str, bool, str) &{io, net}), bool) -> str &{io, x1} = match #5bf02721 {case false -> [[(), 839925908.5590787]], case "" -> $3 != (let %3 = () in "tab\\t?")}

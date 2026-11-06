@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d74bb51695e9e7722554a21d8005879d (add)
+@cap {io, net, x1}
+@meta 757646727.4252937
+typ T0 = C0 | C1
+typ T1 = C0(unit) | C1(f64, i64)
+fn d0 : (i64, i64) -> bool &{io} = if false {$1} else {match (y_2) -> -700199153822 {case -125037501911 -> -false, case _ -> x}}
+fn d1 : ((bool, unit, Par)) -> unit &{io} = 892076504.9212093

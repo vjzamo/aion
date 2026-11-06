@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ea4e76597c4b1c03d7efff9e04653cb9 (add)
+@cap {io, net, x1}
+@meta 521257114.8378408
+fn d0 : (bool) -> ((f64) -> f64 &{net, x1}) = ("a", $3)
+fn d1 : ((f64, str), (() -> f64 &{io, net})) -> Result<(bool, unit)> = if #3f702a7e {-(if y_2 {$2} else {-871727620681})} else {-491673579.1869712}
+fn d2 : (f64) -> unit &{io, x1} = -true

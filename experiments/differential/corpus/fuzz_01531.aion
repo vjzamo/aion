@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a37dbc4e8e401e787d51b566beca4a35 (add)
+@cap {net}
+typ T0 = C0(bool)
+fn d0 : (Par, Arbol) -> unit &{io} = false
+fn d1 : (Result, f64) -> unit = ()
+fn d2 : ([[i64]]) -> [bool] &{io} = #c59c5a6c

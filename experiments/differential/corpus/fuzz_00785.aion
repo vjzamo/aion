@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 618818209.6583912
+fn d0 : (bool) -> unit = let %2 = (let %1 = (if "comilla\"?" {"a"} else {270886714399}) in (-110837601.57183576, true)) in -244519784.1597786
+fn d1 : (((((bool) -> unit &{net, x1})) -> unit &{io, net})) -> f64 = 967730089.7752774
+fn d2 : (Result, f64) -> (Result, (unit, unit, unit), Arbol) &{x1} = [() < zz9, #d4dda32a, match x {case -515705017711 -> x}] / "a"

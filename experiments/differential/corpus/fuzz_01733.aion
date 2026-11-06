@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #74558aa416db0ec0dfcd09f666c63bd9 (add)
+@cap {x1}
+@meta -658430063703
+@meta 1020646969779
+typ T0 = C0(str, bool)
+fn d0 : (i64, (() -> (() -> str &{io, net}) &{net, x1})) -> i64 = [(Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "0x00", (zz9) -> -606729385.7169952]
+fn d1 : ((() -> unit &{io, net}), bool) -> (() -> bool) &{io} = #9abd8bd4
+fn d2 : ((str, f64), Arbol) -> unit = -364636877888 <= (true == (zz9, $1, x))

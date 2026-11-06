@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #36e8597492c4ee5dc812437c19ac9a3f (add)
+@meta [false,"tab\\t?"]
+fn d0 : () -> i64 = (true, -(126906623.7601645 / campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa))
+fn d1 : (str) -> [[str]] &{x1} = let %1 = (if $1 {true == 614723760.9265726} else {146691679383 != $2}) in -(Q && campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)

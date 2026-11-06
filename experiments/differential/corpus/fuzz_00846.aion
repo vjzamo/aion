@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta 269394229.079834
+typ T0 = C0((f64, i64, unit)) | C1(unit, f64)
+typ T1 = C0(i64, ([str]) -> i64 &{net}) | C1((bool, [unit], (i64, f64, i64)))
+fn d0 : () -> unit &{x1} = u(-"0x00")

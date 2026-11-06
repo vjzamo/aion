@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+@meta {"k0":[]}
+fn d0 : () -> i64 = -158880449996
+fn d1 : (((Result<bool>) -> str &{net, x1}), str) -> bool &{io, x1} = [462687936986, ()]

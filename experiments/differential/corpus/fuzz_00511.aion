@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #88d7812ea4c278ebc8e745bdc5488e47 (add)
+@cap {net, x1}
+@meta [{"k0":"","k1":null},{"k0":null}]
+@meta [[405097545.17233324,"comilla\"?"],false,["a"]]
+fn d0 : ((f64, str, f64), unit) -> ((i64) -> bool) = match true {case "a" -> true, case -423626353173 -> ()}
+fn d1 : (Par) -> ((bool) -> f64 &{io, net}) &{x1} = n(z(#16d33296), match #10f2c423 {case zz9 -> u(()), case zz9 -> let %3 = -602030707.9095249 in zz9})
+fn d2 : ((() -> f64)) -> f64 = z((), q((), ()))

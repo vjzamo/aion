@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta 298312991269
+fn d0 : ((() -> str &{io})) -> unit &{x1} = "comilla\"?"
+fn d1 : (str, str) -> bool &{x1} = $2

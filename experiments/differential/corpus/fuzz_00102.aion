@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #70f97add1db3404e575fb22acd229bb0 (add)
+@cap {net}
+@meta {"k0":false,"k1":"a"}
+fn d0 : () -> Arbol<f64> = y_2
+fn d1 : (bool) -> unit = let %2 = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> [364727056575]) in if "tab\\t?" {#f9c3d6a4} else {(y_2) -> "0x00"}

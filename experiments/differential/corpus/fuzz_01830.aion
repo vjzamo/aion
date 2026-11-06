@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4295199ae76ce0941ff9b93e3f98c7d5 (add)
+@cap {net, x1}
+typ T0 = C0(() -> ((f64) -> i64 &{io}) &{x1})
+typ T1 = C0 | C1(f64, bool)
+fn d0 : () -> (() -> i64) &{io, x1} = match -809869166.3315306 {case Err("ñandú ✓") -> true}
+fn d1 : (i64, bool) -> f64 &{io, x1} = [(Q) -> match "tab\\t?" {case _ -> false}]
+fn d2 : () -> f64 &{x1} = w(())

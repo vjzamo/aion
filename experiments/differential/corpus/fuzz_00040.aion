@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #80958dab526e25116cd9b2f391b7fdc3 (add)
+@cap {io, net}
+@meta 266299698.76558447
+typ T0 = C0(() -> [unit], str)
+fn d0 : () -> i64 &{x1} = let %1 = #6234be92 in 274700348.19061136
+fn d1 : (((bool, unit), bool, f64)) -> f64 = y_2
+fn d2 : ([bool], ((((bool) -> i64 &{x1})) -> str &{io, net})) -> f64 = -850482038.517507

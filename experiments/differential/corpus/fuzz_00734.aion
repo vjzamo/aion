@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #183d3337da48cf818455b5e462352980 (add)
+@meta {"k0":{"k0":"a"},"k1":"ñandú ✓","k2":false}
+typ T0 = C0 | C1(bool)
+fn d0 : (unit) -> (((() -> bool &{net})) -> str &{net, x1}) &{io, x1} = #5ed8ddad

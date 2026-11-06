@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta "a"
+@meta 667258730043
+fn d0 : ((Result, (unit) -> i64 &{net}, Arbol<unit>), f64) -> i64 = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> ("0x00", () != false, let %3 = -975309435480 in ())

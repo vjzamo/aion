@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":755925964440}
+@meta {}
+typ T0 = C0(Result<i64>, f64) | C1([i64], [(unit, bool, bool)])
+typ T1 = C0
+fn d0 : (i64, i64) -> str = #dc7a4ed9
+fn d1 : (str) -> i64 &{io, x1} = match 996789246755 {case -244575054075 -> if match $2 {case 374720008.9093597 -> false} {[-1038471625728]} else {match () {case -906417075.4967171 -> 335328194.33762264, case x -> x}}, case "" -> -549513497.1510172}

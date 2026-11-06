@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e712469dcac28383be5e07b6e6640150 (add)
+@cap {io, net, x1}
+@meta "ñandú ✓"
+typ T0 = C0(f64, () -> str &{io, net})
+typ T1 = C0 | C1([(unit, bool)], unit)
+fn d0 : (unit) -> ((f64, str), i64, unit) &{io, x1} = (Q, Q) -> [Q, (Q) -> (), (x) -> $2]

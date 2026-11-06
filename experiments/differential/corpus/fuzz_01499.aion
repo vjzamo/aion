@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta []
+typ T0 = C0 | C1(unit)
+fn d0 : (unit) -> Result<[unit]> &{io, x1} = 959361900.6397824
+fn d1 : (str, (() -> i64 &{net})) -> (unit, bool, str) &{io, x1} = -$1
+fn d2 : (i64, [str]) -> str = (if [] {#568f535c} else {"ñandú ✓"}) != [()]

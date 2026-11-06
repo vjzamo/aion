@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3a92b6b456a6d27c575a555253a60530 (add)
+@cap {net}
+@meta "ñandú ✓"
+fn d0 : ((i64, Arbol, Arbol<unit>)) -> ((str) -> Arbol<bool> &{io, x1}) &{x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

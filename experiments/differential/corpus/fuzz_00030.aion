@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0eab8b02f1fab4be4060b84ee46d58a4 (add)
+@cap {net, x1}
+@meta {"k0":"linea\\n?"}
+@meta -670607153.6603919
+fn d0 : () -> i64 &{x1} = false
+fn d1 : (i64, Arbol<str>) -> i64 = (y_2, () == -(), u())

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(str)
+typ T1 = C0
+fn d0 : (i64, Result<(f64, bool, bool)>) -> f64 = "a"

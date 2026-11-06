@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a999ea91803c8b49b076aed4a9d1a36c (add)
+@meta -66965380.42912769
+typ T0 = C0
+typ T1 = C0
+fn d0 : (((i64) -> i64 &{x1})) -> unit = w([#e3d74649, if zz9 {-237870019.13751054} else {true}])
+fn d1 : (i64) -> i64 &{io, x1} = y_2
+fn d2 : () -> f64 = let %3 = #5a22b331 / ((x) -> ()) in "hola mundo"

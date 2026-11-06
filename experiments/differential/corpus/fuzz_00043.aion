@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2aabc215c60b6dc5eaaaf6dc36642644 (add)
+@cap {io}
+typ T0 = C0(str, str)
+typ T1 = C0 | C1
+fn d0 : (unit, bool) -> f64 = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #48b856c5f2a07a115c95ea1cf31b37e2 (add)
+@cap {io, net, x1}
+fn d0 : () -> ((unit) -> bool &{net}) = -39232535.78897691

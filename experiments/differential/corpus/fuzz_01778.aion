@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8906da15732812dcee5ecb4c4ebfb3a0 (add)
+@cap {x1}
+@meta "linea\\n?"
+@meta false
+typ T0 = C0 | C1(f64, [Par<unit>])
+fn d0 : (([f64], [i64], [unit]), unit) -> Arbol &{x1} = $2
+fn d1 : ([bool], [unit]) -> Par<bool> &{io} = f()

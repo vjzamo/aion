@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -780394294.8288631
+fn d0 : (Arbol, [i64]) -> str &{io, x1} = 477045330.38047004
+fn d1 : ((Par<f64>, (unit, i64, str)), Arbol) -> bool &{io} = -608327756.0983257
+fn d2 : (str, unit) -> i64 = [-555984051.0590755, ((), -254814058569) != (if $2 {-282903692439} else {()}), let %3 = $2 in [true, 638305256513]]

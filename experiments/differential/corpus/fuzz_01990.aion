@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7cb65027e9772f434ec6e8025a12cd82 (add)
+@meta "ñandú ✓"
+@meta true
+typ T0 = C0(i64) | C1((i64, bool, i64))
+fn d0 : () -> (unit, i64) &{io, x1} = (#40cf74be, $1, 119403243269 / "comilla\"?")
+fn d1 : () -> str &{io, x1} = -"hola mundo"
+fn d2 : () -> f64 &{x1} = false * m()

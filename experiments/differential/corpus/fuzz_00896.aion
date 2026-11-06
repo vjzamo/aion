@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #83a3c774ceb4d7b12a677befdfcdfcc4 (add)
+@meta "0x00"
+@meta -769163824362
+typ T0 = C0(f64) | C1(str, str)
+fn d0 : (bool, unit) -> (Arbol, unit) &{io, x1} = ()

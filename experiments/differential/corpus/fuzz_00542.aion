@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #655d4a8e1af7c94e6821d16c84fe61e2 (add)
+@cap {io, net, x1}
+@meta 762236803918
+@meta []
+fn d0 : (([i64], unit, (bool, bool)), bool) -> unit = [campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, if y_2 {let %3 = "0x00" in $3} else {match Q {case true -> 864402600.6981618}}]

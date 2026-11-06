@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta []
+typ T0 = C0(bool, f64)
+fn d0 : (str, f64) -> str = -(if u(x, -131502519906) {[$2, false, $3]} else {()})
+fn d1 : ((() -> Arbol<i64>)) -> [str] &{io, x1} = ()
+fn d2 : () -> i64 &{io, x1} = #90e6cf42

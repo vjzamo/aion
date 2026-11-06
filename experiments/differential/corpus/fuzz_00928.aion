@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 89775519.32256365
+fn d0 : (f64, str) -> unit = 386757039423
+fn d1 : () -> (() -> unit &{io, net}) = w()
+fn d2 : ((() -> i64 &{io, x1}, Par<unit>, Arbol<bool>)) -> f64 = 915160683.8047554

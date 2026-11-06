@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #714828b2d64515e81d957e9dd1300b6e (add)
+@cap {net, x1}
+@meta "0x00"
+@meta {"k0":-955841366.5854455,"k1":{"k0":-949788343.1958547,"k1":735585762.2804408}}
+typ T0 = C0(Result<bool>) | C1(f64)
+fn d0 : (f64) -> ((f64) -> ((f64) -> bool &{io, x1}) &{io, net}) &{x1} = true
+fn d1 : () -> ((f64) -> str &{io}) &{io} = match if "a" {[true]} else {(true, (), 225298705.72264528)} {case "0x00" -> #e41537f6, case Err("0x00") -> match [-824021177591] {case _ -> [], case true -> #ef565427}}
+fn d2 : () -> (((() -> i64)) -> (() -> bool &{io, x1}) &{net}) &{io, x1} = false

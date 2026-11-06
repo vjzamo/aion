@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+typ T0 = C0([() -> f64 &{x1}], (str, Result)) | C1((f64, () -> bool &{net, x1}, (i64, f64, bool)))
+typ T1 = C0(f64) | C1
+fn d0 : (bool, ((Arbol<f64>) -> str &{net, x1})) -> bool &{io, x1} = if true {if (zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> false {()} else {"0x00"}} else {false > 213262055131}
+fn d1 : (bool) -> str &{io} = 262239269.9170606

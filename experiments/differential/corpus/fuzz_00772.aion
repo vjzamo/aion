@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+@meta false
+fn d0 : () -> (i64, [f64], unit) &{io} = match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case -509088492314 -> f(match () {case _ -> -49476724326})}
+fn d1 : (Par<bool>, f64) -> unit &{x1} = -p("a", [$1, "a"])

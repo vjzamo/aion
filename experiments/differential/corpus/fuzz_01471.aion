@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #db9b0283242980830f9f6665c6626817 (add)
+@cap {io, net, x1}
+@meta 253075377.59937215
+@meta false
+typ T0 = C0(() -> (f64, f64, str) &{io, net})
+fn d0 : (f64) -> (i64, Arbol<i64>) = (zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> Q

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+@meta -145156498114
+fn d0 : (i64, f64) -> [i64] &{x1} = -267782715.00939476
+fn d1 : ((str, str, str)) -> i64 = if match f() {case _ -> 682244487.9168197, case _ -> #c7d3a60e} {(-228280539985, (zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -271566364.6872257)} else {m()}

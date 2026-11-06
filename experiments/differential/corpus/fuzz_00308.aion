@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -611281891.9627261
+@meta -110458884226
+typ T0 = C0(i64, f64) | C1((i64, i64, i64))
+fn d0 : (bool, unit) -> (Arbol<bool>, [str]) &{x1} = true
+fn d1 : ((i64, i64), f64) -> ((unit) -> bool) &{io, x1} = p(let %3 = #72d318aa in (y_2, Q) -> -137288981137, (y_2) -> k((), -924112012019))

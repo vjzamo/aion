@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta [[null],"a"]
+typ T0 = C0 | C1
+typ T1 = C0
+fn d0 : () -> Arbol = (let %1 = ((x) -> ()) in w(573597246.2669783, ())) == "linea\\n?" * []

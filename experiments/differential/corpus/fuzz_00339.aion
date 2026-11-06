@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta false
+typ T0 = C0(unit, bool)
+fn d0 : () -> unit = w(if ((), "", y_2) {false} else {-352531683.58305717 > zz9}, 907548873.2212136)

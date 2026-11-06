@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -601732078.4409506
+@meta 141221403570
+typ T0 = C0(Arbol<unit>)
+typ T1 = C0((unit) -> unit &{net}, unit) | C1
+fn d0 : (str) -> [Result<bool>] &{x1} = if 248894246.16979384 {$3 / -()} else {-778402264.185523}
+fn d1 : () -> [Par] &{x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> if 611612632.3518152 {#84bca7a4} else {#65c1a1d3}
+fn d2 : (bool) -> i64 &{x1} = if ((), -991925416.0863054) {[match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case _ -> zz9}, $2, ($3, false)]} else {true}

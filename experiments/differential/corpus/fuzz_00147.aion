@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #32299d2fc4e9feba0d9ff29d55c20edc (add)
+@cap {io}
+@meta 787834234926
+typ T0 = C0(bool, bool)
+fn d0 : (bool) -> str = k()
+fn d1 : ((() -> str &{net}), bool) -> bool = 237865804.78825212

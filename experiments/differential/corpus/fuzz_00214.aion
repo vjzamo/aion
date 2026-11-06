@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #37b9a3c59c3093da36925ecf5d2ea1f8 (add)
+@cap {net}
+typ T0 = C0
+fn d0 : () -> f64 = m()
+fn d1 : () -> (str, () -> i64) = if false {(Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -228656591.48146045} else {match ("hola mundo", (), y_2) {case 262391530.63445568 -> if "a" {900268944.8429782} else {403560468.99202514}}}

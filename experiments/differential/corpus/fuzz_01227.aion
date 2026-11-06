@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #96c2faf395c81ca8fb85d8605eb4615c (add)
+@cap {io, net, x1}
+typ T0 = C0 | C1(((unit) -> bool &{io, net}, (unit, bool, bool)), (Arbol) -> str &{net, x1})
+typ T1 = C0 | C1(() -> unit &{x1}, unit)
+fn d0 : (Par) -> str &{x1} = ((n("ñandú ✓", false), 375521407.0922954, if -548926711.7983732 {false} else {385710524861}), -393811048.88452744)
+fn d1 : () -> (() -> f64 &{net, x1}, str, unit) = k($2, -(match $3 {case 120685850295 -> "tab\\t?", case "0x00" -> ()}))

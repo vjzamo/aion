@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1934e3b5c7782ac5fa765fbe4de7e3e7 (add)
+@cap {io, net, x1}
+@meta true
+@meta "tab\\t?"
+typ T0 = C0([() -> i64 &{net, x1}], str)
+typ T1 = C0 | C1([i64])
+fn d0 : () -> [i64] = ()
+fn d1 : ([f64], (((() -> f64 &{net})) -> (f64, unit, f64) &{io})) -> [[str]] &{io, x1} = match #f493fd19 {case "hola mundo" -> -398840654236, case true -> k(match $1 {case true -> $2, case "a" -> 510960718832}, $1)}

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+typ T1 = C0
+fn d0 : (str, [unit]) -> unit &{x1} = match if [x, "0x00", 799716324724] {[(), ()]} else {"tab\\t?"} {case _ -> (y_2, Q) -> true, case "0x00" -> match let %3 = -960987148392 in -1056304681346 {case x -> m($2), case "tab\\t?" -> x}}

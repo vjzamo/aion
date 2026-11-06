@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta 966734054.1803255
+@meta true
+fn d0 : (i64, ((str, unit), (unit, bool, bool))) -> str &{x1} = match 524297831172 {case 1050245436526 -> y_2}
+fn d1 : () -> Result &{x1} = m()

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ae8a112981eb778f2b3ac7a791ef9f8f (add)
+@cap {x1}
+@meta -551708386253
+typ T0 = C0(Arbol, f64)
+typ T1 = C0 | C1
+fn d0 : () -> Arbol &{io, x1} = $1
+fn d1 : (i64, unit) -> ((str) -> f64 &{x1}) = (y_2, zz9) -> (y_2) -> let %3 = "a" in ()
+fn d2 : (bool, ((unit) -> (() -> bool &{x1}))) -> (([unit]) -> bool &{io, net}) = let %1 = 237816960.28552723 in ()

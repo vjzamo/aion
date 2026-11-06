@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8b779c41a441cdac46c9ae9134bdee25 (add)
+@cap {x1}
+@meta true
+@meta true
+fn d0 : (i64, Par) -> unit &{io} = 123711117194
+fn d1 : () -> f64 &{io} = -((zz9, x) -> () / true)

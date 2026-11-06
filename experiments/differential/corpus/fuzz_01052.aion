@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6c6b8b1c7bf35058e79dd3cd4038d30e (add)
+@cap {x1}
+fn d0 : ([Par<bool>]) -> Result &{x1} = ()
+fn d1 : (unit, bool) -> [i64] &{io, x1} = false
+fn d2 : () -> [[bool]] &{io, x1} = ()

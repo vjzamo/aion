@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5f7d05ab8e66e57449bbda8f9643d515 (add)
+@cap {io, net, x1}
+@meta 258548770563
+@meta "hola mundo"
+typ T0 = C0(bool, Arbol) | C1(i64)
+typ T1 = C0([i64], Result) | C1(((bool, str, bool), i64), str)
+fn d0 : () -> f64 = ()
+fn d1 : ((unit, [i64])) -> str &{io, x1} = true
+fn d2 : () -> unit = (x) -> () / ("ñandú ✓" || -452404162.47170794)

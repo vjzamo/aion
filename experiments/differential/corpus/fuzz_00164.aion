@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta 865346120847
+@meta {"k0":"linea\\n?","k1":-862600716.5736711,"k2":-965462706283}
+fn d0 : (i64) -> (() -> Par<unit> &{io}) &{io, x1} = false
+fn d1 : ((() -> bool &{net, x1}), unit) -> f64 &{io} = -707222535908

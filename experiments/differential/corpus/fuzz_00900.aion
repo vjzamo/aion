@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 419544962.50737333
+typ T0 = C0(bool, unit)
+fn d0 : ([str], i64) -> (() -> bool &{io}) &{io} = let %1 = (let %1 = (584058211388, -967854868.448351, 235716202.06114817) in if true {true} else {-519184350.7873095}) in 391760920769
+fn d1 : () -> ([i64], i64, str) = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> let %1 = (if -1077875749315 {542003303.4491484} else {-413809203.62164736}) in let %3 = 758318454.574255 in "0x00"
+fn d2 : (str, unit) -> f64 &{io, x1} = () / -false == ()

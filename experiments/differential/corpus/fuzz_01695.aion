@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta true
+@meta -141830047.7027737
+fn d0 : (Par<i64>, (() -> unit &{io})) -> i64 &{x1} = $1
+fn d1 : (bool, Result) -> f64 = n()

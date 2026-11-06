@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #01ee077cb87d5a11717b940e4d2f9d08 (add)
+@cap {net}
+@meta {}
+typ T0 = C0((i64) -> unit &{x1}, [[bool]]) | C1(bool)
+typ T1 = C0 | C1
+fn d0 : () -> Result<f64> &{io} = [([], 466198520983, 479229991.60461164), -w("a", 50988246.26899636), "comilla\"?"]

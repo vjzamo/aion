@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta "a"
+@meta -343535333.17998135
+fn d0 : (bool, (str, [bool], (str) -> bool)) -> ((Result<str>) -> Result<unit> &{net, x1}) = m(if 379637657714 && 218475992.6996348 {if "a" {-75758848.39623237} else {false}} else {let %1 = "comilla\"?" in ()}, [$2] + "ñandú ✓")

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta []
+typ T0 = C0(() -> (f64, unit, i64) &{net}, bool)
+fn d0 : (unit, unit) -> str &{io} = ("hola mundo", ((), ($2, x), true))
+fn d1 : ((Arbol<unit>, [f64]), Par<Result>) -> bool = if (Q, y_2) -> false {()} else {true}

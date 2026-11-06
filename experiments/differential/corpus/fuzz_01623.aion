@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #50b18825f5555da2918613990fe615d7 (add)
+@cap {x1}
+@meta 83275052.8586359
+fn d0 : () -> (() -> unit &{io, x1}) &{io, x1} = match "comilla\"?" {case "linea\\n?" -> ([835166673317, $2, $1], -164787029.92699158, ()), case y_2 -> y_2}
+fn d1 : () -> i64 &{io, x1} = ()
+fn d2 : () -> i64 = ()

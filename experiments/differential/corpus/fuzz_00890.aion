@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b4e74a9193cbc70753302aaebab53f34 (add)
+typ T0 = C0(i64)
+typ T1 = C0((str) -> (str, str, bool) &{io, net}) | C1
+fn d0 : (unit) -> unit = -#f6cd44fd

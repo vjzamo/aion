@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0
+typ T1 = C0(Par<f64>, f64) | C1((((unit) -> f64 &{io, x1})) -> bool &{x1}, f64)
+fn d0 : () -> ((f64) -> f64 &{io, net}, () -> f64 &{net}) = #a06cc566
+fn d1 : (bool) -> ([i64], i64, f64) &{io, x1} = x || zz9
+fn d2 : () -> f64 = ()

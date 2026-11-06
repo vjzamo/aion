@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta ["a"]
+@meta true
+typ T0 = C0
+fn d0 : (unit, str) -> i64 = match if true {["tab\\t?", -879482921013]} else {match "ñandú ✓" {case -39022518.42205119 -> -349496099.19644535, case "comilla\"?" -> Q}} {case Err(-508510477710) -> "0x00", case zz9 -> if campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {h(119614924.34044075)} else {[-1015920523115, (), ""]}}

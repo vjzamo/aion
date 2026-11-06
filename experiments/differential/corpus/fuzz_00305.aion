@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0(bool, unit) | C1(Par<str>, ((unit, i64)) -> [f64] &{io, net})
+fn d0 : () -> bool = "comilla\"?"
+fn d1 : ((() -> f64)) -> ([str], bool, (str) -> unit) &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> #24e55103

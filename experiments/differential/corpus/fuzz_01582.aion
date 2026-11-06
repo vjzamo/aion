@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6eb80b42adafd539996ee3f054b54684 (add)
+@cap {io, net, x1}
+typ T0 = C0(Arbol<bool>) | C1(str, i64)
+fn d0 : () -> Result = match (y_2) -> () / false {case "comilla\"?" -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> "tab\\t?" && (651604899439, 570423822.940994, -65630457.276745915)}

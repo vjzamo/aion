@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0([i64], (f64) -> [i64] &{net, x1}) | C1
+typ T1 = C0((str, [str], bool), bool)
+fn d0 : (str) -> Arbol &{io} = -(let %1 = -560726833.1746813 in -959625.6037493944) || $2
+fn d1 : ((f64, str), (i64, f64)) -> str &{x1} = true
+fn d2 : () -> f64 &{io} = #79db3fde

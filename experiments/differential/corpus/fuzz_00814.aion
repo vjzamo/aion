@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+@meta false
+typ T0 = C0(Result<[bool]>, i64) | C1([i64], Par<bool>)
+typ T1 = C0([bool]) | C1([f64])
+fn d0 : (bool) -> str &{io, x1} = 648359238.9252393
+fn d1 : () -> ([f64], bool, i64) = match #8725bad1 {case (zz9, Q) -> [], case true -> [Q, (zz9, x) -> ()]}
+fn d2 : (i64) -> ((f64) -> ((i64) -> i64 &{io, x1})) &{x1} = "hola mundo"

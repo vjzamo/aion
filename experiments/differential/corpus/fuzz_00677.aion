@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b5c3df30c0d6b505ad9ac57028c815bc (add)
+fn d0 : (str, (f64, (str, unit, unit))) -> f64 &{io, x1} = "" * (let %1 = () != 748514212.628083 in -$3)
+fn d1 : (Arbol<(unit, unit, i64)>, i64) -> [Par] &{x1} = (y_2, y_2) -> #ab136b68
+fn d2 : () -> str &{io, x1} = x

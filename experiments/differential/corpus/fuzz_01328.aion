@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a6cd2bf4ef137679914b5587c45563ec (add)
+@cap {io, x1}
+@meta true
+@meta -144495326775
+fn d0 : () -> Arbol<[i64]> &{io} = -432425007428
+fn d1 : (unit) -> (() -> [i64] &{io, x1}) &{x1} = -253413474983
+fn d2 : (bool) -> Par &{x1} = let %1 = #8b3b343e in if #1f44b671 {()} else {let %1 = $2 in ()}

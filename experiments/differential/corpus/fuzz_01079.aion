@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b0a21d1fdaaf5808ba76476e65b2a606 (add)
+@cap {io, net, x1}
+@meta true
+@meta true
+typ T0 = C0([() -> str &{net}]) | C1
+fn d0 : (Arbol, Result) -> [bool] &{io, x1} = -119492075.25568378
+fn d1 : (bool) -> unit = let %2 = (match 70413567.70999932 {case "tab\\t?" -> #1af5bb3e}) in [true, $3, (zz9, y_2)]

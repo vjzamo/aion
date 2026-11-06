@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #28d2c33b0eb73695711ec6f4a71a07ec (add)
+@cap {io, net, x1}
+@meta false
+fn d0 : (f64) -> (() -> Par &{net, x1}) &{x1} = ()
+fn d1 : () -> str &{io} = #25ad711a

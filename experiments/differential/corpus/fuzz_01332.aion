@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+typ T1 = C0([Par<unit>], bool)
+fn d0 : () -> bool &{io} = if -581332879.2644458 {match 773927381.9557376 {case _ -> -327487032.1107714}} else {"0x00"}
+fn d1 : (f64) -> (str, [str]) = ((x) -> -553412083189) < u([-909951181281], f(true))
+fn d2 : () -> f64 = ($2, -664661180.3204527)

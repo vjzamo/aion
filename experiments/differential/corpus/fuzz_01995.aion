@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {}
+@meta {"k0":{"k0":null,"k1":141854191.99212384},"k1":false}
+fn d0 : (Arbol<bool>) -> bool &{io, x1} = (true, #c8d33751, #ceff9f01)

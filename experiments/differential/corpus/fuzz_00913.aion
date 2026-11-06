@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e8cfd2d87451c7529abe724c0844f598 (add)
+@cap {io, net, x1}
+fn d0 : (str, str) -> [(f64, i64, bool)] &{io, x1} = -435994131973
+fn d1 : (str, (() -> i64 &{io})) -> [bool] &{x1} = q((zz9) -> (Q) -> 844060958556, true)
+fn d2 : (str, str) -> Par &{x1} = let %2 = (zz9, w(), -campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) in #c5ff0ad4

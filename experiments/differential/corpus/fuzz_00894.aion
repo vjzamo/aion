@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #99f732505e177360310b046a8a22f25a (add)
+@cap {net, x1}
+@meta true
+@meta "ñandú ✓"
+fn d0 : (bool) -> str &{io, x1} = Q
+fn d1 : (Result) -> i64 &{io, x1} = -(let %3 = #a242fe4d in ())
+fn d2 : () -> i64 &{io} = -(if if Q {-642397578177} else {true} {["", $2]} else {-zz9})

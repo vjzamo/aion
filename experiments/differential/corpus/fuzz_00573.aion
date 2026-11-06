@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #44758b84433e3ae6c6aa163068461369 (add)
+@cap {x1}
+@meta {"k0":-616206514.8790041,"k1":true}
+fn d0 : (str, unit) -> [Result<i64>] &{x1} = let %1 = (let %3 = $1 in (Q, y_2) -> true) in $3
+fn d1 : (Result<(unit, bool)>, str) -> unit &{x1} = "ñandú ✓"

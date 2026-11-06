@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta "ñandú ✓"
+@meta false
+typ T0 = C0 | C1((((f64) -> str &{net, x1})) -> bool, (f64, [f64]))
+typ T1 = C0(str)
+fn d0 : () -> str &{io, x1} = (let %1 = (if false {"0x00"} else {893141538.413918}) in 891889958.567539) != $3

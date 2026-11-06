@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+fn d0 : ([f64]) -> unit = ("ñandú ✓", #79e9c05b, match () < 273603159663 {case "0x00" -> false})

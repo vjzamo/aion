@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta -135413801262
+typ T0 = C0(bool) | C1(unit)
+fn d0 : () -> [(i64) -> str] = ()

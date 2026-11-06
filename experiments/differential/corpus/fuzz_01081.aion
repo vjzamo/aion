@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -442290822129
+typ T0 = C0((str, Result<str>), (Par<i64>, unit, bool)) | C1(Result)
+fn d0 : ([[bool]], f64) -> [bool] &{x1} = false

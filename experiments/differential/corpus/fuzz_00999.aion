@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #55c8a80a511085ad0c3a804f7aa76a18 (add)
+@meta false
+@meta -365195542819
+typ T0 = C0(i64) | C1(i64)
+fn d0 : ((i64, f64)) -> bool = (Q) -> "hola mundo"
+fn d1 : () -> i64 &{x1} = let %3 = (if match 743394430377 {case true -> false, case _ -> $2} {382339261.12493706} else {match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case "linea\\n?" -> ()}}) in match match -85509817.20769799 {case 225529836307 -> "hola mundo"} {case -845782577.0830127 -> ["", $3], case "linea\\n?" -> (192541086.2650845, $3)}
+fn d2 : (bool, unit) -> f64 = -352733107.8914906

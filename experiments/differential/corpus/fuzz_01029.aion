@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #cc51d4b6bc6d57298d581e99e16c9d89 (add)
+typ T0 = C0(i64)
+fn d0 : (str) -> [i64] &{io, x1} = #2c514efc
+fn d1 : () -> unit &{x1} = -622140048.1149311
+fn d2 : () -> [str] &{x1} = y_2

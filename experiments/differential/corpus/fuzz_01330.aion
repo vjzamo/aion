@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [-447807303131,{"k0":true,"k1":null,"k2":null},-313308268.06175387]
+typ T0 = C0(() -> [f64] &{net}, (i64, str))
+fn d0 : (i64) -> f64 &{io, x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

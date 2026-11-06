@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #70c36a39c7029a2facf82c10a4a49399 (add)
+@cap {net, x1}
+@meta true
+@meta 2709727.410971284
+fn d0 : (f64) -> ((f64) -> Par<str> &{x1}) &{io, x1} = match [[], let %2 = 23872465061 in (), -()] {case 785963260.8283443 -> -404760277.19863343}
+fn d1 : (Arbol) -> [bool] &{io, x1} = -591827563675

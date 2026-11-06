@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #94181620e0fc440672bbe2bbdcc5aeaf (add)
+@cap {io}
+fn d0 : (str) -> (((() -> unit &{net, x1})) -> bool) &{io, x1} = m(true)
+fn d1 : (i64) -> ((str) -> (unit, bool)) &{io, x1} = -880520418733
+fn d2 : () -> (((str, f64, f64)) -> bool) &{io, x1} = match [[105311352466]] {case (y_2, -999248306.4022522) -> (zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> f((), true), case "0x00" -> ()}

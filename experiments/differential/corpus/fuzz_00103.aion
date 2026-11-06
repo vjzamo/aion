@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #393f2a9a176fe586b777ed000c22897d (add)
+@cap {io, x1}
+fn d0 : (str, f64) -> str = let %2 = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> "") in "linea\\n?"

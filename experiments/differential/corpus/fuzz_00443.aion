@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+fn d0 : () -> bool &{x1} = match [[718896730.9337809, (), $2], (Q, y_2) -> "ñandú ✓", Q || "hola mundo"] {case 345829551717 -> match v("comilla\"?", ()) {case _ -> if "linea\\n?" {false} else {"tab\\t?"}}}
+fn d1 : ((f64, (str, i64)), Arbol<unit>) -> bool &{x1} = v(234878685287)

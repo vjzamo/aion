@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [[],-936116237430,-789140346.59038]
+@meta 617455326101
+typ T0 = C0((Result, f64, i64)) | C1(f64)
+typ T1 = C0 | C1(i64)
+fn d0 : (unit, i64) -> unit &{io, x1} = [-695081056.3637762, true, let %3 = (match "0x00" {case -541667790304 -> x, case Q -> y_2}) in [$3, x, 589237892511]]

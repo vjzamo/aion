@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e3a3e568bd46b365e38636b93ca5e054 (add)
+@cap {io, net, x1}
+typ T0 = C0(unit)
+fn d0 : (f64, f64) -> unit = -49527713087
+fn d1 : (unit) -> [str] &{io, x1} = -89372020.74863017
+fn d2 : (Result) -> (f64, (str, str), (str) -> i64 &{net}) = ()

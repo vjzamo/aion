@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0
+typ T1 = C0(unit) | C1
+fn d0 : ((i64, str, [str]), str) -> unit = if Q {-437459872.1629592} else {#44d4a547}
+fn d1 : (i64, Par<Par<unit>>) -> f64 &{io, x1} = 475927633433

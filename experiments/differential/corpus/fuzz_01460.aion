@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+fn d0 : ((unit, f64, str)) -> Arbol &{x1} = if if $3 {match "a" {case Q -> $3, case _ -> "comilla\"?"}} else {false} {-326651982.9454013} else {[]}

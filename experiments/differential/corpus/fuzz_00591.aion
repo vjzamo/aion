@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0605e02fdf30f6ec90dc5dbe2dcab3d5 (add)
+@cap {x1}
+typ T0 = C0
+fn d0 : (bool) -> i64 = 876666219055
+fn d1 : (f64, str) -> bool &{io, x1} = y_2
+fn d2 : (str, i64) -> i64 &{io, x1} = -() <= -true == (if [false, 717607215523] {#69023f90} else {#aac64ffc})

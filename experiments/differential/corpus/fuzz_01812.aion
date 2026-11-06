@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #020f3e80df1c99120ed4393160ff19c0 (add)
+@cap {io, net, x1}
+@meta -632345192436
+fn d0 : ((unit, [i64])) -> ((i64) -> bool) &{x1} = #923e5e7d
+fn d1 : ((() -> unit &{io})) -> (() -> unit &{io}) &{io, x1} = #56b00a59
+fn d2 : ((Result<bool>, str, bool), (bool, (bool, bool), unit)) -> ((bool) -> unit &{io, x1}) &{io, x1} = 387130337.959687 == []

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta false
+@meta "linea\\n?"
+fn d0 : ((Par<f64>, f64)) -> f64 &{io, x1} = ()

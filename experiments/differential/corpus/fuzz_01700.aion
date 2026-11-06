@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a2bb6c46e854e5a7724b786991479c90 (add)
+@cap {net, x1}
+@meta true
+fn d0 : () -> Par &{io} = "comilla\"?" / -826906676.7506013
+fn d1 : () -> [bool] &{io, x1} = if () {-123507857468} else {match #6e7352d7 {case -523909100081 -> (676926444.9945936, (), "comilla\"?"), case 874464619.6817777 -> $2}}
+fn d2 : (i64) -> unit &{io} = ""

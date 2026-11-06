@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #90f7cd67b7ed23b9097069b6094d52b8 (add)
+@cap {net}
+@meta false
+fn d0 : (unit) -> (() -> unit &{io, net}, bool, f64) &{io} = [w(true)]
+fn d1 : () -> i64 &{x1} = match let %2 = v($3) in [] {case 782367857105 -> x}
+fn d2 : () -> [f64] &{io, x1} = false

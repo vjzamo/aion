@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(unit, str)
+fn d0 : (bool) -> str &{io, x1} = if x {let %2 = $3 in ()} else {(-154685016.21697104, "ñandú ✓" == $2, [302187707430, -589166141462, 45371603032])}
+fn d1 : (i64, (Result<i64>, f64, () -> bool &{io, x1})) -> Arbol<str> = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $1
+fn d2 : () -> str &{x1} = -772464227.8181553

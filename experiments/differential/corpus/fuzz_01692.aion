@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dfffe20aa645c16004bcdbe44cf55f49 (add)
+@cap {io, net, x1}
+@meta -934157506.4979131
+typ T0 = C0
+fn d0 : (((unit) -> bool &{io, x1}), Par<Arbol<i64>>) -> (i64, f64) &{io, x1} = (let %3 = f("ñandú ✓") in if () {Q} else {()}, (-"", ["linea\\n?"], false), (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -831729821166)
+fn d1 : (Par) -> f64 = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d2 : (f64, str) -> bool &{io} = Q

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f604fdf1e10428939be05d4cae21650e (add)
+@meta "a"
+@meta true
+fn d0 : ((i64, bool), Result<[bool]>) -> f64 &{x1} = -705106768.545938
+fn d1 : (i64, [unit]) -> bool &{io, x1} = ["tab\\t?", (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> v($2), #9d15c09b]
+fn d2 : ((() -> f64 &{io, x1}), unit) -> str = (Q) -> if "ñandú ✓" {-Q} else {match 570270616.8709021 {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> false}}

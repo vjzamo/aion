@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4d75f9e2a864fcae20ff30526ffd6c63 (add)
+@meta true
+typ T0 = C0(f64, str) | C1
+fn d0 : (Result) -> str &{io} = "comilla\"?"
+fn d1 : () -> i64 &{x1} = [#0f30149b, "a", p()]
+fn d2 : (unit, bool) -> [Par] &{io, x1} = 72113964.77105403

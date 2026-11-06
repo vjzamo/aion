@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0([Result<i64>]) | C1([[f64]])
+fn d0 : () -> [Arbol<str>] &{x1} = ()
+fn d1 : (unit, str) -> f64 &{io} = [if match true {case _ -> $2} {()} else {-306939746.74483025 != -40149343540}]

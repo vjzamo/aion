@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fd5c315cb212d744b91d5bec5874a6a9 (add)
+@cap {io, x1}
+typ T0 = C0(bool)
+fn d0 : () -> f64 &{x1} = $1 + -(if "tab\\t?" {"ñandú ✓"} else {668402919.4593656})

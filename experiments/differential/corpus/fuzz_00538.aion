@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+fn d0 : () -> (((i64, unit)) -> (unit, str) &{net}) &{x1} = ()

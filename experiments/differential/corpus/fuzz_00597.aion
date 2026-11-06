@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 348465912.1768501
+@meta [532961172.954839,341051035301]
+typ T0 = C0(str)
+typ T1 = C0([f64])
+fn d0 : () -> (f64, bool, [bool]) &{x1} = if () {-939539962.7618899} else {if 251645272987 {let %3 = true in 920635502.5408816} else {false}}

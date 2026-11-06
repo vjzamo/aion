@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #60671ff798a3dc070b4496545ce90080 (add)
+@meta {"k0":false,"k1":false,"k2":{"k0":null}}
+fn d0 : ((f64, str)) -> [str] &{io, x1} = v(645422704.9655094 && Q, if u(y_2) {(zz9) -> true} else {$3})
+fn d1 : () -> Arbol &{io, x1} = #7711e013
+fn d2 : (Par<bool>) -> i64 = zz9

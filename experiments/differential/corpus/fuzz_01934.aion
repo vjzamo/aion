@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+fn d0 : (str) -> i64 &{io, x1} = #3beaf5a4
+fn d1 : () -> str = let %3 = false in 462111672.0346308

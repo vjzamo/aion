@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e045ca85094b126879bb056fab710635 (add)
+@cap {io, net, x1}
+fn d0 : (str) -> i64 &{x1} = if true {-$1} else {[-true]}

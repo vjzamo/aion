@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #43321a9c6d663da46c3750c7ddf243b0 (add)
+@cap {io, net}
+@meta [{"k0":null},false]
+@meta 1083694480402
+typ T0 = C0 | C1(Par, str)
+fn d0 : ([bool]) -> unit &{x1} = f()

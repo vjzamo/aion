@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8725c898eaa71148cd9c6d7f3560daa3 (add)
+@cap {io, net, x1}
+@meta 595250244.3794553
+typ T0 = C0((unit) -> Result<f64> &{io, net})
+typ T1 = C0 | C1(((f64, bool), (unit, bool)))
+fn d0 : ((unit, bool, unit)) -> ((f64) -> [str]) &{io} = v(-(-978240165.4317871, 612051614.382354), -($3, 24415006022))

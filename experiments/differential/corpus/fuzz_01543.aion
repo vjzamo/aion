@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0ce3844a8c785eb0459f6b81d8b71b58 (add)
+@cap {io, net, x1}
+typ T0 = C0(((bool, str), [i64]), unit) | C1(str)
+fn d0 : (unit) -> unit = 126053001790
+fn d1 : () -> [() -> i64] &{x1} = [[]]
+fn d2 : (Arbol, unit) -> unit &{x1} = #c081a04a

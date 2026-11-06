@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dc617b48d6b22bf7ceb9c23f87cb1330 (add)
+@cap {io, x1}
+@meta [false,{"k0":null,"k1":null}]
+fn d0 : (Arbol<bool>) -> (() -> i64) &{x1} = let %2 = -"hola mundo" in ()

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #072029d90a9724045b1480201650cee3 (add)
+@cap {io, net, x1}
+@meta "ñandú ✓"
+typ T0 = C0((f64, str), unit) | C1
+fn d0 : (i64, Arbol<bool>) -> [bool] = #1b6d5025
+fn d1 : (str) -> (() -> bool &{io, net}) = [$1, -$2, ()]

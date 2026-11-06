@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fa5ab67643313429afddad8f2980ec69 (add)
+@cap {net}
+@meta "0x00"
+@meta "linea\\n?"
+typ T0 = C0(Arbol, [str])
+fn d0 : () -> i64 = if false {"a"} else {Q}
+fn d1 : ((bool, str), unit) -> unit &{io, x1} = (Q) -> z()
+fn d2 : () -> [(i64, str)] &{io, x1} = if m() {false} else {#dda27048}

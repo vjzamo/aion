@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : () -> Result<str> = Q
+fn d1 : (str) -> str = -931855174758
+fn d2 : () -> bool = let %2 = -379262663.6356797 in zz9 || $1

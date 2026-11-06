@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta ["tab\\t?",{"k0":false,"k1":-358479660.4682194}]
+@meta true
+typ T0 = C0(str)
+fn d0 : ([() -> unit], str) -> [f64] &{io, x1} = "comilla\"?"
+fn d1 : (f64, str) -> (str, unit, str) = -[#8b42bcdf, ()]
+fn d2 : () -> (str, (unit, str, unit), f64) &{x1} = true

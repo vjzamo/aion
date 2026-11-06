@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta {}
+@meta "tab\\t?"
+fn d0 : (str, i64) -> unit = $2

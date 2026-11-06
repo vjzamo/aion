@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4d02209c2e58f9e97c21a4b5bc12acc1 (add)
+@cap {io, net, x1}
+@meta 487327812296
+@meta -837606399.7180487
+typ T0 = C0(i64) | C1([[f64]], str)
+typ T1 = C0(str, [(unit, f64, i64)])
+fn d0 : () -> str &{io, x1} = false
+fn d1 : (f64) -> (i64, i64) = (([-456782565.22259367], -""), false)
+fn d2 : ([() -> unit &{net}]) -> Par &{io, x1} = (if #3727c2db {[true, "a", "ñandú ✓"]} else {(y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)

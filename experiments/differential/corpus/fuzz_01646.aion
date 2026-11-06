@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d93d8c046ae3e834773e5e73d0de8dc2 (add)
+@meta true
+typ T0 = C0(() -> [f64], (unit, (unit, str), (str, i64))) | C1
+typ T1 = C0(bool, bool)
+fn d0 : () -> unit = $1 && -"ñandú ✓"
+fn d1 : (Par<f64>) -> str &{x1} = match -(match "comilla\"?" {case -133154056.00965667 -> x}) {case Nada(910887549949, "comilla\"?") -> let %3 = () in 867802437873, case 525374419716 -> #229ada66}

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #cab28045c2e87075fa94183ca35f171f (add)
+@cap {io, net, x1}
+@meta {"k0":"comilla\"?","k1":40204130.68518281,"k2":false}
+typ T0 = C0((((f64) -> f64 &{net})) -> str, () -> i64 &{net, x1}) | C1
+typ T1 = C0
+fn d0 : (((i64, bool), Arbol, (f64, bool, f64))) -> [unit] &{io, x1} = #35827e78
+fn d1 : ((() -> unit &{net, x1})) -> Result<[str]> &{io, x1} = $3
+fn d2 : () -> unit &{io, x1} = (true, (zz9, -372231796379), 1029746662848)

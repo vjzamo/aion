@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #850923dd9cd181edccc9ee44b407ebd5 (add)
+@cap {x1}
+@meta 851590839257
+@meta false
+typ T0 = C0
+fn d0 : () -> i64 &{x1} = (y_2) -> "hola mundo"
+fn d1 : () -> Arbol &{io, x1} = w(true)

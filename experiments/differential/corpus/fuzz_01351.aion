@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b84e3cfae070fe4b2f01f25d88b05cd6 (add)
+@cap {x1}
+@meta {"k0":-452681742476,"k1":["0x00",null],"k2":{}}
+typ T0 = C0((unit, i64), str) | C1
+typ T1 = C0(i64, f64)
+fn d0 : ([unit], unit) -> [unit] = $1 * $2

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fc6511d62b422a956ec04dd1419ce9ef (add)
+@cap {io, net, x1}
+typ T0 = C0(unit)
+typ T1 = C0((Par<str>, str), str)
+fn d0 : (i64) -> f64 &{io, x1} = [(zz9, Q) -> match 1017449434806 {case true -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}]
+fn d1 : () -> unit = -323170019219
+fn d2 : (f64, i64) -> str &{io} = h()

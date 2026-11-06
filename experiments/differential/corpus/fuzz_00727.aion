@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta ["ñandú ✓",true,"ñandú ✓"]
+typ T0 = C0 | C1(i64, () -> i64 &{x1})
+fn d0 : (Result<bool>, i64) -> str = 974031714546
+fn d1 : ((([i64]) -> f64 &{io, x1})) -> str &{io} = -212112605353
+fn d2 : (Par<unit>, str) -> f64 &{x1} = let %2 = m(w(true)) in [true]

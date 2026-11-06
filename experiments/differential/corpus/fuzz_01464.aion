@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0 | C1([(unit) -> f64])
+fn d0 : () -> bool &{io} = "a"
+fn d1 : () -> Par &{io} = false

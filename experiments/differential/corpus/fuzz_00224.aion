@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fe4d3922cff653bf65e4d8d42d59e3ff (add)
+@cap {io}
+typ T0 = C0(unit)
+typ T1 = C0 | C1(Arbol)
+fn d0 : (((bool) -> [bool])) -> unit = x

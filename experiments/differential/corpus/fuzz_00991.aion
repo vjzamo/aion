@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7d20197dcf61240a3374145b7539ff85 (add)
+@meta true
+typ T0 = C0 | C1(str, f64)
+typ T1 = C0(Par<f64>)
+fn d0 : (Par) -> ([str], (i64, f64, bool), (bool, bool)) &{io} = []
+fn d1 : (f64, str) -> [() -> f64 &{net, x1}] &{x1} = let %2 = -1070728852176 / 808875113.8351274 <= w() in "linea\\n?"

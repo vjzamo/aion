@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ed7578cb2f93c65cf1c7f813d21c6f7a (add)
+@cap {io, net, x1}
+fn d0 : (bool) -> i64 = (y_2, x) -> false

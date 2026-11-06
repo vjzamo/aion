@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7a121725a587b6c2582e9172f13e5fc9 (add)
+@meta 594406732676
+@meta false
+fn d0 : (unit) -> bool = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : (i64) -> ((str) -> Par<unit> &{net, x1}) &{io, x1} = false

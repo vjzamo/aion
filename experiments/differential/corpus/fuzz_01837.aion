@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta -515176841789
+fn d0 : (f64) -> unit &{io, x1} = (zz9) -> 799250199330
+fn d1 : ((i64, i64)) -> Result = x

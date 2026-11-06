@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #102f53575a5d0e787546e32a7786c320 (add)
+@cap {x1}
+@meta false
+@meta {"k0":true,"k1":"comilla\"?"}
+fn d0 : (bool, (() -> [unit] &{net})) -> bool &{x1} = $1
+fn d1 : ([bool]) -> (([f64]) -> [unit] &{io, net}) = [#4dd16a3d, "hola mundo", -661654008.0357056]

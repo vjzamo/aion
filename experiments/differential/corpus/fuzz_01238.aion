@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #65fdf62163764d255cc27d81a9d1abf9 (add)
+@meta 679685413433
+fn d0 : ([Result<i64>]) -> i64 &{x1} = (y_2, x) -> $2
+fn d1 : (i64) -> (unit, unit, str) &{io, x1} = let %2 = ((y_2, x) -> if () {y_2} else {-336203030.95140815}) in let %1 = $3 in if false {"tab\\t?"} else {"comilla\"?"}

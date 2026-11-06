@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #28919ec259fb9216cffac9be67ea41dc (add)
+typ T0 = C0(bool)
+typ T1 = C0(str)
+fn d0 : () -> i64 &{io, x1} = -97854734979
+fn d1 : (bool) -> unit &{io} = "comilla\"?"
+fn d2 : (f64) -> (() -> f64 &{io}) &{io, x1} = true

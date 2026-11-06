@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #25458e1b73c449eba1ba77817d9300c2 (add)
+@cap {io, net, x1}
+@meta "linea\\n?"
+typ T0 = C0(() -> Arbol<i64>, str) | C1(([f64], i64))
+fn d0 : () -> (() -> (f64, bool, i64) &{net, x1}) &{io, x1} = -777729667.378323
+fn d1 : () -> ((Arbol<f64>) -> i64 &{io, net}) = match y_2 {case x -> ((), #903a0a42, let %2 = "ñandú ✓" in $1), case -701693038.0285451 -> ()}

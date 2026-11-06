@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #71bf9ac4568be81ea40e1724b2d4658e (add)
+@cap {io, net, x1}
+fn d0 : () -> i64 = h(-($3 < 264863407015))
+fn d1 : (i64, Par<(i64, bool)>) -> str = ((#249eef99, [$2, "hola mundo"]), if match () {case "hola mundo" -> ()} {let %2 = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa in y_2} else {f(false)})
+fn d2 : () -> Arbol &{io, x1} = ()

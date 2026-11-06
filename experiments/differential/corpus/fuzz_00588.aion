@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #593f4e31302351dedb4489c0982804fe (add)
+@meta {"k0":419522155.27749395}
+typ T0 = C0
+typ T1 = C0 | C1
+fn d0 : () -> i64 &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> if if "ñandú ✓" {-151895541.44212103} else {337706920.3879292} {()} else {184841088.2026813}
+fn d1 : (f64) -> Result &{io} = x
+fn d2 : (str, (() -> [unit] &{net})) -> i64 &{io, x1} = [501887626.13479877 && #2d505014, 265138188.83718395, q($1, ($1, -107917890.87293041, 300160766255))]

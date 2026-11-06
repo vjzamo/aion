@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #510c33117af7510fa2e5d69b7a04f80b (add)
+@cap {io, x1}
+@meta false
+@meta {}
+typ T0 = C0 | C1(() -> (f64, f64, bool) &{net}, [[bool]])
+fn d0 : ((() -> unit &{io, net}, unit)) -> (bool, bool) &{io, x1} = n(p([], 295432832.0162318))
+fn d1 : () -> Par &{io} = ()

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -981677697848
+@meta {}
+typ T0 = C0([[unit]]) | C1(bool)
+typ T1 = C0(bool, bool) | C1
+fn d0 : (unit) -> (() -> [i64] &{io, net}) &{io, x1} = $3
+fn d1 : () -> str &{io, x1} = h((), "a" / (match $3 {case "" -> -849596082282}))
+fn d2 : (Par, str) -> Par &{io, x1} = match 570807145841 {case _ -> (), case "" -> h()}

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3362f7866bbe4413ab58a58cf016c66c (add)
+@meta "hola mundo"
+@meta -495742.14080011845
+typ T0 = C0((() -> unit, Par<i64>), () -> i64 &{io, net})
+typ T1 = C0(bool, Par) | C1(unit)
+fn d0 : (((((i64) -> i64 &{net, x1})) -> (() -> unit &{x1})), Arbol<i64>) -> unit &{x1} = ([26724060151], -660405523981)
+fn d1 : (str, bool) -> bool = k(match -true {case false -> m(true, false), case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> [()]})
+fn d2 : (Par) -> f64 &{io, x1} = $2

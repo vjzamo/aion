@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #aca403dfb3e2353a87ce0b74841c4643 (add)
+@cap {io, x1}
+@meta "ñandú ✓"
+@meta 892392377.5253196
+typ T0 = C0
+typ T1 = C0 | C1(() -> (() -> str &{net}) &{net, x1}, () -> (f64, f64) &{io})
+fn d0 : (f64, unit) -> f64 = [if (-127105105.92183173, false) {f("tab\\t?")} else {(zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 787842137977}, [$2, ""], y_2]
+fn d1 : ((str, f64, [f64]), f64) -> Arbol<(i64) -> str &{io}> &{io} = #446bafb9

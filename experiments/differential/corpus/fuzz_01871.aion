@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e18023ce97a61302ef5ecfc484fa564e (add)
+@cap {io, net}
+@meta ["a",{"k0":"tab\\t?","k1":-514373987239}]
+typ T0 = C0(bool, unit)
+typ T1 = C0 | C1(f64)
+fn d0 : (unit) -> f64 &{io, x1} = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> if Q {861544433475} else {279940441.9207339}, $2, $2)
+fn d1 : ((((() -> f64 &{io})) -> Result<unit> &{net})) -> i64 &{io, x1} = [false]

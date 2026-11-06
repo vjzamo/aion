@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+fn d0 : ((() -> ((str) -> unit &{net}))) -> i64 = match false {case "0x00" -> true, case 439257409.01659226 -> Q}
+fn d1 : ((i64, f64, i64), Par<(f64, f64, f64)>) -> i64 &{x1} = "a"
+fn d2 : () -> f64 = 958727953440

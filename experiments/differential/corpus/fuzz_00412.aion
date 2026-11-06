@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3c03b6df886f356d3152821a19cdd14a (add)
+@cap {io, net, x1}
+@meta {"k0":[true,null,"comilla\"?"],"k1":-94165606141}
+typ T0 = C0
+typ T1 = C0([f64], Result<i64>) | C1(i64)
+fn d0 : ((((str, f64)) -> bool &{net}), Par) -> Arbol &{io} = if "tab\\t?" {zz9} else {()}
+fn d1 : (([i64], Result<unit>), Result<(unit) -> i64 &{net, x1}>) -> [i64] = h((-577247300.7989149, 147349952952), #97ea3409)

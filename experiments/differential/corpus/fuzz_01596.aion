@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #321c61a334148108550738724aa65139 (add)
+@cap {io, x1}
+@meta -855128021.0374761
+@meta {"k0":[null,null,"linea\\n?"]}
+fn d0 : () -> str = ((Q) -> (true, false), match [$2, -925353716.6413172, $1] {case 237409952619 -> [-899395220982]})
+fn d1 : (i64) -> ((unit) -> unit &{io}) &{io} = #8ee3eaf6

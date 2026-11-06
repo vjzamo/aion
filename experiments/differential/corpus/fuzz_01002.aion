@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ae178ddb98cb15e8fa7894c2c4a2b5ab (add)
+fn d0 : (bool) -> ((i64) -> unit, f64) = Q
+fn d1 : ([str]) -> Arbol &{io, x1} = u($2, match #b3f55bea {case false -> (), case zz9 -> 544350044.570941})
+fn d2 : () -> (() -> unit &{x1}) &{x1} = (Q) -> true

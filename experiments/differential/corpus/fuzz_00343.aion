@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [""]
+typ T0 = C0(bool) | C1(f64, [(bool, bool)])
+typ T1 = C0(str, () -> str &{net, x1}) | C1(i64)
+fn d0 : () -> [Arbol] &{x1} = if #9f19ba79 {() / ($2 - ())} else {"linea\\n?"}
+fn d1 : (unit, Par<(str) -> unit &{net, x1}>) -> ((i64) -> i64 &{net}) = (-525185618.0713105, (#586e4e44, w()), match #2bdd77df {case y_2 -> 231583820.18320847})
+fn d2 : (bool) -> (() -> unit &{io}) &{x1} = -(let %3 = (match "a" {case y_2 -> 57860563500, case -357758042.03948057 -> -876986840.5069616}) in let %1 = 715453000.1500928 in ())

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(unit, [() -> bool]) | C1(i64, str)
+typ T1 = C0 | C1([(unit, bool, str)])
+fn d0 : (Arbol, ((bool, f64), f64)) -> i64 &{io, x1} = (match match () {case -1007456695085 -> 969695736.6781449} {case "0x00" -> 859128855.1797016}) == ((y_2) -> ())
+fn d1 : (i64, str) -> f64 = (-("ñandú ✓" / ""), ())

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #aceaf191ded3d86edbefa92778f29577 (add)
+@cap {io, net}
+@meta -194753478.1508224
+@meta 749137712810
+fn d0 : (str, (() -> f64 &{io, net})) -> str = ()
+fn d1 : () -> str &{io} = match -641400656926 {case _ -> []}
+fn d2 : (Result<unit>) -> [Par<unit>] = -229397402803

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #26957b1394f56088ce0737d3e7b670c7 (add)
+@cap {io, net, x1}
+@meta 816289804712
+@meta true
+fn d0 : (((Result) -> (() -> f64 &{io, net}) &{net})) -> str = ([f(1039771932442), if false {-992805257.3232236} else {()}], "comilla\"?")
+fn d1 : () -> [Result] &{io, x1} = "hola mundo"
+fn d2 : (str) -> ((str, bool, f64), str, (f64, i64)) &{io, x1} = []

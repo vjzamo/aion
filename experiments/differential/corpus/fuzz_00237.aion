@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta 408957489302
+fn d0 : ([f64], [str]) -> [i64] = -435319435282
+fn d1 : (Par<i64>, f64) -> (() -> (i64, str) &{x1}) &{x1} = 284092523.86581063

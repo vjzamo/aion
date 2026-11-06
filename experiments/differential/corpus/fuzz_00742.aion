@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #61827d32b75c79e3f65b107e0f0edff9 (add)
+@cap {x1}
+typ T0 = C0
+fn d0 : (f64, (str, Par<str>, (unit, bool))) -> [Result<i64>] = q()

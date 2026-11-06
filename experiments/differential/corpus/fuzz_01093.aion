@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9d59ca6459de627232316f8bfab2deeb (add)
+@meta -487643664.6460283
+@meta {"k0":true,"k1":true,"k2":159674430.29119587}
+fn d0 : () -> f64 &{io, x1} = (398355566.76297474, $3)
+fn d1 : (i64, Result) -> str &{io, x1} = []

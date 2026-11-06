@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 349425168.7091775
+fn d0 : (bool) -> i64 &{io, x1} = [[false, ()]] != -166431008.1838534
+fn d1 : ((bool, f64, bool), i64) -> i64 &{x1} = (zz9) -> if (false, y_2) {(zz9) -> 707935306.5016932} else {-$3}
+fn d2 : (f64) -> ((bool) -> i64 &{net, x1}) = Q

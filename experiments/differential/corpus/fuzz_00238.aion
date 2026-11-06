@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta {"k0":"linea\\n?"}
+@meta -182101511221
+fn d0 : (i64) -> f64 &{io} = if () {q()} else {"comilla\"?"}
+fn d1 : (unit) -> (() -> Par<f64> &{io, net}) &{io} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

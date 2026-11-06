@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : () -> str &{x1} = y_2 / -171776285173

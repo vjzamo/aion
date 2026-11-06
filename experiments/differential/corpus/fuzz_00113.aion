@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1c78782eb50c8b030ea1816c35409269 (add)
+@cap {io, x1}
+@meta false
+@meta [-331915846.4808651]
+typ T0 = C0 | C1
+typ T1 = C0
+fn d0 : () -> i64 = -()

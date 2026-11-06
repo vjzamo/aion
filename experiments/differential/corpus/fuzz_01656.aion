@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #86394e9cd80411f67ddea3eb683b117a (add)
+@meta "a"
+@meta true
+fn d0 : ((() -> Arbol<i64> &{x1}), i64) -> f64 &{io, x1} = if -554757199.9426179 {[match "hola mundo" {case false -> -136875925331}, #5d080db5, #406bc3df]} else {false}

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta -343337366.3251333
+typ T0 = C0(i64, i64) | C1
+typ T1 = C0(unit)
+fn d0 : () -> Arbol &{x1} = n(-(if false {false} else {616389541.0926735}))
+fn d1 : () -> bool &{x1} = #396fd893
+fn d2 : (((f64, i64, unit), bool), unit) -> f64 &{io} = []

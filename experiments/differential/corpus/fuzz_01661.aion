@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":false}
+@meta {"k0":{"k0":null},"k1":"tab\\t?","k2":-738903376047}
+fn d0 : (f64) -> (unit, Arbol, Arbol) = match -102906877625 {case -712806265.2351952 -> q(match 389756702.4747894 {case _ -> 208477065.60553122})}
+fn d1 : (Arbol<i64>) -> (bool, (unit, bool)) = ()
+fn d2 : (str) -> (() -> unit &{io, net}) &{x1} = false

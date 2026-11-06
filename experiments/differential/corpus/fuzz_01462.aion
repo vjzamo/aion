@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #14c29c924358a412b42c4ad114944dd3 (add)
+@cap {io, net, x1}
+@meta true
+@meta 288180494126
+typ T0 = C0(((str) -> f64 &{io}, [str]), Par)
+fn d0 : ((() -> ((str) -> bool &{io}) &{io, x1})) -> (() -> bool &{io, net}) &{io} = $1
+fn d1 : ([Result<bool>], ((bool) -> str &{io})) -> bool &{io, x1} = #0f7de6c2

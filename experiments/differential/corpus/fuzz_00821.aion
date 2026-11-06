@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta 546329963.0582557
+@meta false
+fn d0 : () -> unit &{io} = [([], "ñandú ✓", if () {"a"} else {"ñandú ✓"})]
+fn d1 : ((i64, Arbol)) -> (bool, (str) -> bool, [bool]) &{io, x1} = match "hola mundo" {case _ -> (x, zz9) -> false, case _ -> -791556759.7572708}

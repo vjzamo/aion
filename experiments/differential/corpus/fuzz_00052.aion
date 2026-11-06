@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8d2d9e0c6d6d14523d8a832d6410ebb9 (add)
+@cap {net}
+@meta -85763726166
+@meta true
+fn d0 : ((([f64]) -> ((str) -> bool &{io, x1}) &{io})) -> bool &{x1} = "0x00"
+fn d1 : (i64) -> Par<f64> = -$3

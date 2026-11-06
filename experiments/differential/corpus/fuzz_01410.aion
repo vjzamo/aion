@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4d7e35434134ecd6da97b42900643223 (add)
+@cap {net}
+@meta {"k0":false,"k1":"hola mundo"}
+typ T0 = C0
+fn d0 : (str) -> (() -> bool &{io, x1}) &{io} = let %3 = ["comilla\"?", -298451944384, (y_2, y_2) -> ()] in h(match -925397729.0997217 {case "ñandú ✓" -> false}, -209297412.4356122)
+fn d1 : () -> str = 517673277.25399065
+fn d2 : (str) -> i64 &{x1} = "linea\\n?"

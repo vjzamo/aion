@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":true}
+typ T0 = C0(unit, (Par, i64)) | C1(bool)
+fn d0 : () -> (Arbol, () -> unit, f64) &{io, x1} = -586393206545
+fn d1 : ((str, bool)) -> ((i64) -> Par<bool> &{io, net}) &{io, x1} = match Q {case -94341293650 -> match () {case _ -> match x {case zz9 -> 187999475341, case _ -> y_2}, case _ -> ()}}
+fn d2 : (f64) -> [bool] = #2d399160

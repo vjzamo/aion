@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7c86908d4d84626b2e86b50f90f776a2 (add)
+@cap {io}
+@meta [{"k0":null}]
+@meta {"k0":{"k0":null,"k1":true,"k2":true}}
+typ T0 = C0(Result, [bool]) | C1(str, [[unit]])
+typ T1 = C0 | C1((str) -> [unit] &{x1})
+fn d0 : (unit) -> bool = z(Q, let %3 = true in false)

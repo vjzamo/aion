@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #abae15526143ba399d61212740a242f2 (add)
+@meta {}
+@meta [592506242.126157]
+typ T0 = C0((f64, unit, unit)) | C1([unit], unit)
+typ T1 = C0(unit, ((() -> unit &{net, x1})) -> [str] &{io, net})
+fn d0 : () -> (unit, unit) = x
+fn d1 : (unit, i64) -> f64 = match 835073533211 <= (y_2 == Q) {case -889984608874 -> (if false {true} else {-531354306.24290735}) && "a", case -638697915927 -> [#bf1e9a12]}

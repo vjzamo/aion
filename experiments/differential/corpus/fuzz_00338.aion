@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #56dd7280a4b9559ed3b619aed1af2b83 (add)
+@cap {net, x1}
+@meta ["ñandú ✓",[622403561509],756353018.3584149]
+typ T0 = C0(i64)
+typ T1 = C0
+fn d0 : () -> [Par<f64>] &{x1} = (-632486570759, let %2 = (let %1 = $2 in Q) in -false, if true {-183462956211} else {match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case x -> (), case 470202224.1555679 -> $1}})

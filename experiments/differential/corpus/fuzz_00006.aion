@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta []
+@meta true
+typ T0 = C0(unit, i64) | C1(unit, unit)
+typ T1 = C0((f64, [bool]), (f64) -> ((f64) -> i64 &{x1})) | C1
+fn d0 : (unit) -> ((f64) -> unit) = (x, Q) -> false

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : () -> i64 &{io, x1} = if let %2 = $2 in "comilla\"?" {if #8487e860 {y_2} else {false}} else {let %3 = (match x {case y_2 -> $3, case "comilla\"?" -> $3}) in q($3)}
+fn d1 : () -> bool = match $3 {case false -> let %2 = x in let %2 = () in (), case Nada(398450610.76793694, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $3}
+fn d2 : ([f64], Result) -> [f64] = 107769220.63102269

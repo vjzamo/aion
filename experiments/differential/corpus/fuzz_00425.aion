@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta false
+fn d0 : () -> bool = ()
+fn d1 : () -> [(unit, i64)] &{io, x1} = ()
+fn d2 : ((f64, unit, str)) -> unit &{io, x1} = (let %3 = #1df68a81 in [(), Q, ()]) <= []

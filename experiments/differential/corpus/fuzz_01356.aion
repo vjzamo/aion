@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "linea\\n?"
+typ T0 = C0(Par) | C1([f64])
+fn d0 : (i64) -> i64 &{io} = $2
+fn d1 : (i64, i64) -> f64 = #4cb49132
+fn d2 : ((str, [unit], [bool]), i64) -> (() -> unit &{net}) &{x1} = ()

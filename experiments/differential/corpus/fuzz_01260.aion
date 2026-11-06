@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta -197358810.6905098
+fn d0 : (i64, ((((i64) -> str)) -> unit)) -> [bool] = match #6d9e24a2 {case (_, _) -> (zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, case -157835944.50616813 -> 931445795.8038018}
+fn d1 : () -> f64 &{io} = ("linea\\n?", "a")
+fn d2 : () -> i64 = 599631928.8885744

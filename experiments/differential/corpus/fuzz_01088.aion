@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+@meta [{"k0":-694387235.7790139,"k1":null,"k2":null},437876416208,true]
+typ T0 = C0(Arbol, str)
+typ T1 = C0 | C1
+fn d0 : () -> f64 &{io, x1} = 381707197.3521185

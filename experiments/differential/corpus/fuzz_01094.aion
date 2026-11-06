@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #eb74fd362e996d2c913211917ac8d7de (add)
+@cap {io, net, x1}
+@meta 863575163.064091
+@meta {"k0":{"k0":null},"k1":-920122734.9464041,"k2":"a"}
+typ T0 = C0(bool) | C1(f64, str)
+typ T1 = C0 | C1(() -> bool &{io, net})
+fn d0 : () -> (() -> bool &{io, x1}) = (false, (-zz9, k()), if y_2 {x || -467298388901} else {if () {768482706738} else {268131763891}})
+fn d1 : (Arbol) -> [() -> str &{x1}] &{io, x1} = -zz9
+fn d2 : (Par, i64) -> (str, str, i64) &{io, x1} = let %1 = 953722958001 / 388150493.3471019 in ((), 646743167.0060716 == ())

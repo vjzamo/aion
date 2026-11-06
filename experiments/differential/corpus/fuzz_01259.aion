@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 911591112.409086
+fn d0 : (((str) -> f64)) -> [unit] &{io, x1} = y_2 > x
+fn d1 : () -> bool &{x1} = if (if $1 {114575401.18667245} else {()}, "linea\\n?" >= ()) {#c6ad1149} else {#a4541c32}

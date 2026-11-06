@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ae9fa508aaf2c23a93bad9a7d28e9d05 (add)
+@cap {io, x1}
+@meta false
+fn d0 : ([bool], unit) -> f64 &{io, x1} = [$1] && [match true {case _ -> ()}, #8a1c86c4, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]

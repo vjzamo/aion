@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : () -> (() -> (() -> f64) &{io, x1}) = match zz9 {case -92457092298 -> #92bcb714}
+fn d1 : ([bool], ((str) -> Par<str> &{net, x1})) -> f64 &{io, x1} = $3

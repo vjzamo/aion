@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -939174414.0333657
+@meta -139608163726
+typ T0 = C0(bool) | C1((Arbol<unit>) -> i64 &{io}, (Arbol, str, Par))
+fn d0 : (f64, ((bool, f64, str), unit, bool)) -> i64 &{io} = ()
+fn d1 : (f64) -> unit &{io} = [let %1 = ["linea\\n?", (), -553038797184] in [zz9, x, x]]
+fn d2 : (str, Par<f64>) -> i64 &{io} = if match [(), 633537868845] {case 370024924462 -> match zz9 {case 264631444544 -> 609971561.275569}, case "hola mundo" -> if -972378380370 {"hola mundo"} else {-72912875.06426132}} {(-644574644009 == (), "comilla\"?")} else {"tab\\t?"}

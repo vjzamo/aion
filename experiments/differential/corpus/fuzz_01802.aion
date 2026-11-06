@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+typ T0 = C0 | C1(i64, unit)
+typ T1 = C0(i64, (i64, bool, (bool) -> unit)) | C1(f64)
+fn d0 : ([Result]) -> bool &{io} = -841143561.6070542 != (if m(897381345557, $3) {match 484554607.28106546 {case 713823461.2119555 -> "tab\\t?", case "comilla\"?" -> x}} else {-false})
+fn d1 : ((() -> Par<str>)) -> str = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d2 : () -> str = q([-472532714.3483751, #fe3ad763, $3], -30354832.189579487)

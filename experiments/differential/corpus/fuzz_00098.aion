@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta 289504700.31540155
+typ T0 = C0(i64) | C1([(bool, bool)])
+fn d0 : () -> i64 = (275156307.71278834, ((y_2, y_2) -> false, true + (), ()), (-296835868042, q()))
+fn d1 : () -> str &{io, x1} = ()
+fn d2 : (f64) -> bool &{x1} = (if 485950433908 {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {"comilla\"?"}, true)

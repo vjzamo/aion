@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #88be99079860a9eb6d6dd82b6b34fe7a (add)
+@cap {net, x1}
+@meta [{"k0":null,"k1":1001034630172,"k2":null}]
+@meta -634137886389
+typ T0 = C0
+fn d0 : (unit) -> Result &{io, x1} = -664948800729

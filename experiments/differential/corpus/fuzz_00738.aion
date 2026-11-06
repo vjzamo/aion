@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta [false,[]]
+@meta "ñandú ✓"
+typ T0 = C0((str, str, f64))
+fn d0 : (str, i64) -> bool = -549414115665
+fn d1 : (str, Arbol<(f64) -> unit &{x1}>) -> [unit] = #e1ed0a59
+fn d2 : () -> str &{io, x1} = true

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #306e21135b0ce17083d94468867af23b (add)
+@meta -227330489701
+typ T0 = C0(unit, Par)
+fn d0 : (Par, [[f64]]) -> ([f64], str) = 536945807344
+fn d1 : ((([f64]) -> i64), Result<() -> bool &{io, net}>) -> bool &{io} = let %2 = #4805c734 in #e7ec7a8d

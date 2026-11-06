@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5ddad7a8452818feb2dc195e8e91ef0d (add)
+@cap {net, x1}
+@meta [false]
+@meta false
+fn d0 : (i64, Arbol) -> bool &{io, x1} = ((y_2, zz9) -> -"linea\\n?") >= p(match () {case 199039308441 -> "a"}, false - Q)
+fn d1 : () -> Result &{x1} = -477201206559

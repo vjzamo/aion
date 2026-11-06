@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8763ab7accdf809dd7c91dd0a39a820a (add)
+@cap {io, x1}
+fn d0 : (str, str) -> unit = $2

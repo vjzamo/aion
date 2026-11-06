@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 547016395.7980926
+typ T0 = C0(str) | C1([Result], unit)
+fn d0 : (((bool) -> [bool] &{x1}), unit) -> str = false

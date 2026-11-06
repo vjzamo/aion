@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : () -> Result<bool> &{io, x1} = #abff0395
+fn d1 : () -> bool &{io, x1} = -"comilla\"?"
+fn d2 : () -> bool &{io, x1} = #6080d991

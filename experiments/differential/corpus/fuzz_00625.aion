@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ac9d6d1d4314b31dfaf3758eaf334ed3 (add)
+typ T0 = C0 | C1
+fn d0 : (i64) -> bool &{x1} = ()
+fn d1 : () -> i64 &{io, x1} = ()
+fn d2 : (([bool], i64), [i64]) -> (() -> str) &{x1} = [if (y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -984319647099 {#b2009d24} else {-834030852169 != ()}, q(#1c075294, [(), $1, -894468709.6666584])]

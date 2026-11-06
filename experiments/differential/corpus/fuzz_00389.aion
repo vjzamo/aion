@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5188f33abd06c50742697cc95d8b6fb0 (add)
+@cap {io, x1}
+fn d0 : ([Result], bool) -> [unit] &{io, x1} = match m(()) <= true {case "hola mundo" -> -#2ae3886a, case Ok() -> [(false, -812888893726), (x) -> $1, false]}
+fn d1 : () -> f64 &{io, x1} = [false, if () {4362600.394881368} else {"linea\\n?"}]
+fn d2 : (i64, unit) -> f64 &{io, x1} = ""

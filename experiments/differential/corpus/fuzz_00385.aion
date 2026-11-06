@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9f191e236207b86d0d554a589ab25a10 (add)
+@cap {net}
+fn d0 : (Result<bool>) -> Arbol<Result<bool>> &{io, x1} = false
+fn d1 : () -> bool &{io, x1} = (x, x) -> true

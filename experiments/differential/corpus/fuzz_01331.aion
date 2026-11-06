@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ceac582aa3ea98f85651ed28ed9c2f0b (add)
+@cap {net, x1}
+@meta "linea\\n?"
+typ T0 = C0(f64)
+typ T1 = C0(Par) | C1
+fn d0 : (((((bool) -> str)) -> i64 &{io, x1}), unit) -> unit &{x1} = 493321477.57288074
+fn d1 : (f64, [unit]) -> unit = #ed3924c7

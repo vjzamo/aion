@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0aed7056d853eb032b2cd03b02099fbc (add)
+@cap {net, x1}
+typ T0 = C0((str, [str], f64), Par) | C1(str, str)
+fn d0 : ((() -> bool)) -> (unit, f64) = [[], Q, if () {()} else {(zz9) -> x}]
+fn d1 : () -> (() -> bool &{x1}) &{io} = match zz9 {case Nada() -> ()}
+fn d2 : (i64, str) -> f64 &{io, x1} = (match true {case false -> match "linea\\n?" {case 263993990102 -> 872388481301}}, #20f1260d, ())

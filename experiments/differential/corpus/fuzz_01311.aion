@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+typ T0 = C0
+fn d0 : (Arbol<f64>, unit) -> Result = ()
+fn d1 : () -> [Arbol<i64>] = 460801740.35098696

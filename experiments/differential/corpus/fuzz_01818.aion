@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6b96a2a01d3c8d7d94c12b3a81020dd7 (add)
+@cap {io, net}
+@meta {}
+typ T0 = C0(bool) | C1((f64) -> [i64] &{x1}, f64)
+fn d0 : (Result, unit) -> (() -> Arbol<bool> &{net}) &{io, x1} = match if if "tab\\t?" {$1} else {"ñandú ✓"} {($3, zz9)} else {$2} {case Nada() -> -(839598272118 && 353779693895)}
+fn d1 : (i64) -> (() -> [i64] &{net}) &{io, x1} = (zz9, zz9) -> 11678013618

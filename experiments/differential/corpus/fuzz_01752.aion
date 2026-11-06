@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f5bd8539a4d8148b1602f96ccfe3921d (add)
+fn d0 : (unit, Par<Result<unit>>) -> ((unit) -> unit &{io, net}, Result<i64>, str) = "hola mundo"

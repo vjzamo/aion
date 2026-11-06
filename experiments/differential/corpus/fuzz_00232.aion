@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta "0x00"
+fn d0 : (bool) -> ((f64, i64), (bool, bool), (f64) -> i64 &{net}) = -618419304.0249817
+fn d1 : ((() -> [f64]), f64) -> Result<Par> &{x1} = let %1 = #3ee0dc59 in -563092061.5329514

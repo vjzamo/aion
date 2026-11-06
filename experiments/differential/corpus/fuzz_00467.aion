@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":-701250719.6791269}
+typ T0 = C0
+typ T1 = C0
+fn d0 : ((() -> [bool])) -> str &{io, x1} = "linea\\n?"
+fn d1 : (i64) -> str = 634068716826
+fn d2 : (bool, bool) -> bool &{io} = (match () {case _ -> x, case -651225146522 -> Q}, z($2, $3)) && campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa * "0x00" > -735259684778

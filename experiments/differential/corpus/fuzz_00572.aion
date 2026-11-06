@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b89dd30a340d2f158401d97cf971fd81 (add)
+@cap {io, x1}
+@meta "tab\\t?"
+fn d0 : () -> i64 = if () || ((y_2, zz9) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) {match -1085788312695 {case _ -> () == "0x00"}} else {(Q, Q) -> [campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]}
+fn d1 : (bool, ((unit) -> [bool] &{io, x1})) -> [[i64]] = ()
+fn d2 : () -> str = match z(1001144267763) {case (x, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> (), case _ -> $1 == ($1, zz9, ())}

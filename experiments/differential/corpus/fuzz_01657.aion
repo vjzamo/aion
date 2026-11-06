@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c2d25226d0b6c29bf180c48c04fbe497 (add)
+@cap {io, net, x1}
+typ T0 = C0 | C1((f64) -> f64 &{io, net})
+fn d0 : (((f64, unit, str), bool, i64), str) -> unit = (let %2 = $1 in #274cd8f6, [match false {case true -> true}, match $2 {case zz9 -> -518882173081}, if $3 {()} else {$2}], -136298943.835155)

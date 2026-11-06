@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4c511e3283f836432ab77d472ed12fb5 (add)
+@cap {io, net, x1}
+typ T0 = C0(unit, bool) | C1(([str], [i64]))
+typ T1 = C0(str, str) | C1
+fn d0 : (i64, unit) -> i64 = match 833854940.4330652 {case Err() -> "tab\\t?", case Err() -> Q}

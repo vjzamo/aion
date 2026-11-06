@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4cf90c3e49397820c0366c1a9c783932 (add)
+@cap {io, net, x1}
+@meta "a"
+fn d0 : () -> bool = #b98932f5
+fn d1 : (f64, [(unit) -> i64 &{io, x1}]) -> Par = 735062529.6606438
+fn d2 : ((() -> (str, f64))) -> (unit, Par<f64>) = if (-$1, false, match "comilla\"?" {case true -> $1}) {$1} else {(y_2, Q) -> (Q, x) -> ()}

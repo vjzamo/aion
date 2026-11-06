@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4e948c07b6d8bab788acfefabea8c87a (add)
+@meta []
+fn d0 : ([str], i64) -> [i64] = false
+fn d1 : (str) -> unit &{io, x1} = (x, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 605409388.7092409

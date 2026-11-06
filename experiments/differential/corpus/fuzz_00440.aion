@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a6b71eb580f24579d0eb19a136ca07ed (add)
+@cap {io, net, x1}
+typ T0 = C0([str])
+fn d0 : ((unit, f64)) -> ((str) -> (bool, i64, i64) &{io, x1}) &{io, x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : () -> Par &{x1} = 161698067.51429248
+fn d2 : (unit, unit) -> unit &{io, x1} = match 751178913127 {case "a" -> () != -138181776672}

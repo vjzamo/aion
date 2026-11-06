@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #58e16286390246f93e8ac062ec1cfccb (add)
+@meta {"k0":false}
+typ T0 = C0(Result<() -> f64>, [Result])
+fn d0 : (i64, Result<str>) -> (() -> f64) &{x1} = -25423913.052854657
+fn d1 : (i64) -> (bool, () -> f64, i64) &{x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

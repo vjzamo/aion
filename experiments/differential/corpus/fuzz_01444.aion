@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3cb71f7e18e86f176af3dfe687ab2e36 (add)
+@meta 187784217.77604413
+typ T0 = C0(unit)
+fn d0 : () -> bool &{io} = "a" < ()
+fn d1 : (Result, (() -> [unit] &{io, net})) -> [Arbol] &{io, x1} = (-[104951590902, -453070384412], f([$3, x], if y_2 {-951756948940} else {()}), if "ñandú ✓" {k("a")} else {false})

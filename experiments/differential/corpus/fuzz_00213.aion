@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #550d5b240ba6f7e4f4c8028af6389eed (add)
+@cap {io}
+typ T0 = C0(bool) | C1(f64, Arbol)
+fn d0 : (((unit) -> (str, unit, bool) &{x1}), f64) -> [str] &{io, x1} = 776269447443
+fn d1 : (((bool) -> ((unit) -> i64 &{io, net}) &{x1}), [f64]) -> f64 &{io, x1} = -(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa + -156318858.39541626)

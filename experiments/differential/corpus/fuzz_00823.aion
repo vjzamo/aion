@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4d7e4adea7e6d2077d7b89756c017374 (add)
+@cap {net, x1}
+@meta "linea\\n?"
+typ T0 = C0(str, i64) | C1(bool)
+fn d0 : ([(f64, f64, unit)], (unit, (bool, i64, bool), f64)) -> i64 &{io, x1} = let %2 = "hola mundo" in false

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f6e91dd837d8eea37b92552affb9c7d9 (add)
+typ T0 = C0 | C1(unit, (f64) -> [bool] &{io, x1})
+fn d0 : () -> (Par, str, str) &{io, x1} = 1049929797338

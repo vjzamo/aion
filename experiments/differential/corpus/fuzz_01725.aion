@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [true,[null]]
+@meta "hola mundo"
+typ T0 = C0
+typ T1 = C0(() -> i64, unit) | C1
+fn d0 : ((str, Par<bool>), f64) -> [(str, i64)] &{io, x1} = true
+fn d1 : () -> [unit] &{io} = q(605578490.1555061, 992227494.6156204)
+fn d2 : () -> i64 &{io, x1} = match () {case Ok() -> #cac55e6b}

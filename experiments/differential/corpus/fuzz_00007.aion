@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4de95d31f2b52a6359c67fb647021cf1 (add)
+@meta -267805000.56740797
+@meta false
+typ T0 = C0
+fn d0 : () -> (((str, unit, i64)) -> str &{io, net}) &{io, x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1a497862c7cd13f07f29e33212f0d293 (add)
+fn d0 : ((((bool, f64, f64)) -> i64 &{io, x1})) -> Arbol = -155559081484
+fn d1 : () -> unit &{x1} = let %3 = (match -"linea\\n?" {case _ -> match Q {case 133014680339 -> "linea\\n?", case true -> zz9}}) in if Q {$3 + true} else {let %3 = $3 in false}

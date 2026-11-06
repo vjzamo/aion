@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #cd60fd74b74e9d2508604c52dcedd498 (add)
+@meta [{"k0":423385010.37490225,"k1":true,"k2":13610088.989177227}]
+typ T0 = C0(f64, bool)
+fn d0 : ([[unit]]) -> (() -> ((bool) -> str &{io}) &{io, x1}) &{io, x1} = () - ([415893336.9282372, Q] <= ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $3))

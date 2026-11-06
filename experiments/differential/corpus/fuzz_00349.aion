@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2629aae82c5a8f61b170168a50c0864e (add)
+@cap {x1}
+typ T0 = C0(i64, f64)
+fn d0 : (((f64) -> Par &{x1})) -> str = let %2 = -(if () {$3} else {"a"}) in #c06d9234

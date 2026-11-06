@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+typ T0 = C0(Par)
+typ T1 = C0 | C1(unit, f64)
+fn d0 : () -> Par<(bool, bool)> = 915774834.461997
+fn d1 : () -> [f64] &{io, x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d2 : ([bool], str) -> (([bool]) -> (str, bool) &{net}) &{io, x1} = 894800459.5129769

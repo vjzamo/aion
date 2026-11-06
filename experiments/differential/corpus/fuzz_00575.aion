@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6650d76214f6e23aaed204c9ea74f6c2 (add)
+@cap {io, net}
+typ T0 = C0([str])
+typ T1 = C0(() -> str, str)
+fn d0 : (f64) -> unit = if if () > true {-606886055.2156816} else {match x {case -293147837.1645713 -> y_2, case true -> $3}} {((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> false, "ñandú ✓")} else {g(-152215897.3966403, (x, -62574470603, $2))}
+fn d1 : () -> Arbol<() -> f64 &{x1}> &{x1} = 135933213.99874258
+fn d2 : (str, (() -> unit &{net}, str)) -> unit = let %3 = #a7ea37cf in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

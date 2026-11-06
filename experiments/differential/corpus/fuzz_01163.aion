@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+typ T0 = C0
+fn d0 : () -> (() -> f64 &{net, x1}, (str, unit), [bool]) = 43852432.41088021
+fn d1 : (unit) -> str &{io, x1} = #eab53505
+fn d2 : (i64, bool) -> bool &{io, x1} = ()

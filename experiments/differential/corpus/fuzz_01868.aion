@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta []
+@meta "linea\\n?"
+fn d0 : ((() -> f64 &{x1}), Arbol) -> ((bool, f64), bool, unit) = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> ()
+fn d1 : () -> (str, i64, str) &{io, x1} = false >= zz9

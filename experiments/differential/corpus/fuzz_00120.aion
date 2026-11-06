@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7b2f35748923cbb1723f531fbe4c4607 (add)
+@meta 945565770489
+fn d0 : (str) -> bool &{io, x1} = if false {() + (let %3 = () in 577135553642)} else {[]}
+fn d1 : (str, unit) -> i64 = z()

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3a1a0ed7eef570a2d89b4330ed077085 (add)
+@meta "tab\\t?"
+@meta 926145071042
+typ T0 = C0(Result, [str]) | C1
+typ T1 = C0
+fn d0 : (bool) -> unit &{x1} = (y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> f()
+fn d1 : (f64) -> str = () != "ñandú ✓"

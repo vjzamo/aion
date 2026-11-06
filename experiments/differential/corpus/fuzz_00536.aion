@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta {}
+@meta false
+fn d0 : ((i64, [str], bool), i64) -> i64 &{io} = $2

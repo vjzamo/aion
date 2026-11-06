@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : ([[f64]]) -> str = true
+fn d1 : () -> unit &{io} = k("0x00", #32bee0ac)

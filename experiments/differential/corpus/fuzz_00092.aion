@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta true
+typ T0 = C0(Result) | C1((((i64) -> str)) -> (() -> f64 &{net, x1}), () -> (f64, i64) &{net})
+fn d0 : (f64) -> (f64, unit) = (-"0x00", Q, $3)

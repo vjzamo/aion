@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4add37e7a2eba052259d4969e808eb92 (add)
+fn d0 : (i64, Result<bool>) -> str &{io, x1} = 304540296137
+fn d1 : () -> [Arbol<str>] = ()
+fn d2 : ((i64, i64), f64) -> i64 = (x, zz9) -> (let %2 = zz9 in (), match -393730171901 {case false -> 430562546273}, -true)

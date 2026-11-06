@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #034a36a8368635d0636615b95f6eacac (add)
+@cap {net}
+fn d0 : ((str, Par<bool>)) -> str &{io, x1} = true

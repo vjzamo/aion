@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #02e4271969fc3edf9bd3c4f3463d8aec (add)
+@meta true
+fn d0 : () -> ((i64, f64), (f64, f64), (bool, unit, bool)) = -962050303637

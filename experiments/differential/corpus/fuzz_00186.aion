@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4a902e715009503469e99016e59702aa (add)
+@cap {io}
+@meta "ñandú ✓"
+typ T0 = C0
+typ T1 = C0(str) | C1(f64)
+fn d0 : (i64, Result<i64>) -> i64 &{io, x1} = false
+fn d1 : () -> [i64] &{io, x1} = "linea\\n?"

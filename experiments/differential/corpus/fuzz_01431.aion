@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #06e8306037e19937423fa77ddd28dc3d (add)
+@cap {net, x1}
+typ T0 = C0(Result, Result) | C1
+fn d0 : () -> [Result<bool>] &{io} = (168281544.78072333, 90506670806, m())
+fn d1 : (((Par<i64>) -> [str] &{net})) -> i64 = -882926804817
+fn d2 : ([bool], Result<f64>) -> ((bool, str, i64), bool, (i64) -> i64 &{x1}) &{x1} = -((Q, true), [()], (Q) -> "linea\\n?")

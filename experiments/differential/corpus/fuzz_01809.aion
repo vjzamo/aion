@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c44e8d08286ef39d62861c9db9da3ff1 (add)
+@meta -208299795.9642707
+@meta "a"
+typ T0 = C0(str)
+typ T1 = C0((unit, bool)) | C1([unit], unit)
+fn d0 : (i64, f64) -> str &{x1} = #0070c488

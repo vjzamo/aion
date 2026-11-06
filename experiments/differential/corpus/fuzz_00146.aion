@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #db2a5f418673735ec5839c1a53bfbb64 (add)
+@cap {io, net, x1}
+fn d0 : () -> (f64, Arbol) &{io, x1} = w(zz9)

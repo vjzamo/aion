@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #906b7ab101e77a505000e88a613a728e (add)
+@cap {io, net}
+@meta false
+fn d0 : () -> bool &{x1} = $3

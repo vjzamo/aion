@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 916538684.2846031
+@meta "comilla\"?"
+typ T0 = C0
+typ T1 = C0 | C1(bool, Par)
+fn d0 : (str) -> unit &{io, x1} = let %1 = -(231029159339, zz9) in let %2 = () in -449274165155
+fn d1 : (((bool) -> bool &{net}), bool) -> ((f64) -> i64) &{io, x1} = "ñandú ✓"
+fn d2 : (f64, [(bool, i64)]) -> Par<() -> bool &{net}> &{io} = ""

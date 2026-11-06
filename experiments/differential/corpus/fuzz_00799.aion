@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta 708831918.3068569
+fn d0 : ([Result<i64>]) -> bool &{io, x1} = Q
+fn d1 : (Result<[bool]>, f64) -> bool = $3

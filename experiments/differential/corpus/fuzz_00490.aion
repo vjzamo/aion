@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta -494070230260
+@meta [-107463877.91747475,[-25149484.744630933,null],[-365424484.6508845,false,null]]
+typ T0 = C0(() -> str &{io, net}) | C1(unit, (i64) -> bool)
+fn d0 : (unit) -> Par<i64> = 549277568614
+fn d1 : (bool, i64) -> i64 = let %3 = $1 in match z($1) {case -530659253.9881172 -> -648377352.0656822, case false -> true}

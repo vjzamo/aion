@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #35eb0ec8ec689ecebcd58c81883a2b1c (add)
+@meta [-559834136.327323,["comilla\"?",true]]
+fn d0 : (unit, Par) -> (str, bool) &{io} = -((-553407357463, (), -502884337478), 117092309967)
+fn d1 : (f64) -> i64 &{x1} = [1046066931566, if if 775225645691 {$2} else {()} {q()} else {zz9}]
+fn d2 : (unit) -> i64 &{io, x1} = match match if y_2 {"ñandú ✓"} else {-442030124204} {case x -> if 847820981469 {"ñandú ✓"} else {830128562299}} {case Nada(-333429227.9241302, "ñandú ✓") -> "a"}

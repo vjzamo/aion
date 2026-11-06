@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bfad23e8f8a4cb407bd3c9f2a4bb8b84 (add)
+@cap {io, x1}
+@meta true
+@meta 524299934608
+fn d0 : (unit, unit) -> f64 &{io, x1} = #3c999a36

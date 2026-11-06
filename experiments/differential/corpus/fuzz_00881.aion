@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [{"k0":null,"k1":"ñandú ✓","k2":null}]
+@meta -7739067586
+typ T0 = C0([[bool]]) | C1
+fn d0 : ([i64], bool) -> f64 &{x1} = [if (zz9, Q) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {#683a5d24} else {(818448521.8653214, -501960556529)}, let %3 = (let %2 = "comilla\"?" in ()) in "linea\\n?", (f(y_2), false, #f7522702)]

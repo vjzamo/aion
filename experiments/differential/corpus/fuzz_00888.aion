@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #97443197767293077a2b14ff3a9301bb (add)
+@meta -822358580.730566
+typ T0 = C0(f64, f64) | C1(str, () -> Result)
+fn d0 : ((Result, f64), (unit, f64)) -> [Result<str>] &{io, x1} = match #a96cbbc3 {case zz9 -> (Q) -> $2}
+fn d1 : (bool) -> Arbol &{io} = 443134167.9438393
+fn d2 : (bool) -> Result<[f64]> &{io, x1} = 173337376.30349326

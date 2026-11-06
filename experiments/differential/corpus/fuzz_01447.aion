@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : () -> (unit, () -> str, f64) &{x1} = false
+fn d1 : () -> Par<unit> &{io, x1} = match y_2 {case "0x00" -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}

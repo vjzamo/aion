@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c491d6131a1864a219d21cadad8260a3 (add)
+@cap {io, x1}
+fn d0 : (i64, (() -> unit &{net, x1})) -> [bool] &{x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : (f64) -> (() -> ((i64) -> str &{io, x1})) &{io} = []

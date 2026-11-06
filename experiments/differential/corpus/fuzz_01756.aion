@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #65f2fc602b9992421be3d435cd33c53b (add)
+@cap {net}
+@meta -713442253.1469166
+typ T0 = C0(([i64], f64, unit))
+typ T1 = C0(f64, bool) | C1(unit)
+fn d0 : () -> str &{io, x1} = ((zz9) -> #0b234745) - (if match () {case -44511530426 -> ()} {193943584.61726832} else {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> 344059806199})
+fn d1 : () -> unit &{x1} = [-#e7ab1f1a]

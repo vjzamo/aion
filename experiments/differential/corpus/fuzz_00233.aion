@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #48d5218734e4f81c6c969e8e420ee910 (add)
+@cap {io, net, x1}
+@meta 644595717.8389218
+fn d0 : (f64) -> [f64] &{io} = k()
+fn d1 : () -> (Par, (str, i64)) &{io, x1} = ($3, -42380522447, false) * (let %3 = false / zz9 in -982093767.4372994)
+fn d2 : ((Result, unit, str), unit) -> (unit, (str) -> unit &{x1}) &{x1} = ()

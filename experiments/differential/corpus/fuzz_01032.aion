@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #708fdfec4b55c14b3b982a4dc3dfc33d (add)
+@cap {io, x1}
+typ T0 = C0(((i64) -> i64 &{io}, i64))
+fn d0 : (f64, str) -> f64 &{x1} = match $3 {case 442922408.32464075 -> zz9}
+fn d1 : () -> [[f64]] &{io} = (x, Q) -> if #86e0ec62 {((), -364896447.6858642, 666158507.4784517)} else {""}
+fn d2 : ((() -> i64), (() -> f64)) -> str &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> #ea974404

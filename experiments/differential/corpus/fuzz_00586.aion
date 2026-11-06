@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #abd27c9e7e4f0950958873b9cb17aab1 (add)
+@cap {io, x1}
+@meta -351979583925
+@meta [false,261114305735,-1098092607467]
+fn d0 : (str) -> (bool, bool) &{io} = 503124575653
+fn d1 : (f64, Par<i64>) -> f64 &{x1} = if () {(-121311742544, false)} else {502442157673}

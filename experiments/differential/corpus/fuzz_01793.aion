@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (Par<() -> unit &{net, x1}>, i64) -> (bool, f64, (f64, bool, str)) &{io, x1} = 441777597.13620806

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta 106651323.40211177
+fn d0 : () -> Arbol &{io, x1} = 68836028.82094193

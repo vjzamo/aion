@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1b6a16ddf79caf2ebaa6c963beedea96 (add)
+@cap {net}
+@meta {"k0":"0x00","k1":{"k0":""}}
+@meta [-59434440.88395667]
+typ T0 = C0(Result, bool) | C1(Arbol, [(bool) -> bool &{io, x1}])
+fn d0 : () -> i64 &{io, x1} = v(false)
+fn d1 : () -> str &{x1} = p(219437367.88383198)
+fn d2 : () -> str = let %2 = () == (y_2, 834032365321, "tab\\t?") in "ñandú ✓"

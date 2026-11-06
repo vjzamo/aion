@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "comilla\"?"
+fn d0 : (unit, str) -> [unit] = []
+fn d1 : (((i64) -> str &{x1}, (str, f64), str), i64) -> i64 &{x1} = $3
+fn d2 : () -> str = "a"

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7d4e5ac50f5ef24ad1340f8f5bc67a82 (add)
+@cap {net}
+@meta {"k0":{"k0":"ñandú ✓","k1":null},"k1":true,"k2":-346945560804}
+fn d0 : (((f64) -> Par<bool> &{io, x1})) -> [f64] &{io} = -379416472.22608113
+fn d1 : () -> (([f64]) -> str &{net}) = ""

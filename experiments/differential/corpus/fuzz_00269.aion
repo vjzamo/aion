@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta false
+@meta false
+fn d0 : () -> (() -> unit &{net}, i64, str) &{x1} = ()
+fn d1 : ((bool, str, [str]), str) -> f64 &{io, x1} = n([if "linea\\n?" {$1} else {$3}], v($1, ()))
+fn d2 : (unit) -> (() -> str) &{io} = -true

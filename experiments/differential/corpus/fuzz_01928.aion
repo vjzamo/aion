@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6e260f1f6f11fb1c8fcf17b622b45dd7 (add)
+@meta [-98858841101,-894288596849]
+fn d0 : () -> str = [-578568933007]
+fn d1 : () -> unit = 182229043.76239872
+fn d2 : () -> Result<str> = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -#07795d68

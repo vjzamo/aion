@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8656a450d1514c6fc5aa81375b41a151 (add)
+@cap {io, net, x1}
+@meta -772216071.1718316
+@meta ["hola mundo",-846601222195,"tab\\t?"]
+typ T0 = C0(Par, i64)
+fn d0 : () -> [(bool) -> unit &{io, x1}] &{io, x1} = g((#cc1cc8b6, 121587147849), #a3320ac3)

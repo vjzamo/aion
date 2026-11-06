@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta {}
+fn d0 : () -> str &{io, x1} = (let %2 = true in 141916466731, ())
+fn d1 : (((unit) -> (bool, bool) &{net, x1})) -> bool &{io} = z()
+fn d2 : (unit) -> f64 &{io, x1} = -432443287.25196016

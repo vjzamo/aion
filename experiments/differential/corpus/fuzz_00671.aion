@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e0e18fb7c6e0ab8dc78a61c6905ee104 (add)
+@meta false
+typ T0 = C0
+fn d0 : ((unit, i64, unit)) -> f64 = ["0x00", true, -$2]

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f936b444f23d3645df59d0a6d9b87d68 (add)
+@cap {net, x1}
+typ T0 = C0 | C1
+typ T1 = C0
+fn d0 : (i64) -> Par<(str, i64, f64)> &{io, x1} = (zz9, Q) -> [y_2, (zz9, y_2) -> "linea\\n?"]
+fn d1 : () -> f64 &{x1} = ($1, 923890989.0130529)

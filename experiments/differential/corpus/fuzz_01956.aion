@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+@meta "linea\\n?"
+fn d0 : ((() -> unit &{io})) -> (() -> Arbol) = if let %2 = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> "0x00") in let %2 = false in () {-(if 699862689182 {false} else {false})} else {"a"}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5e337d305e90f14291ba0ecb2732a115 (add)
+@meta "linea\\n?"
+fn d0 : ((() -> f64 &{net}), (() -> ((bool) -> bool &{io}))) -> unit = #94987415
+fn d1 : (unit, unit) -> (bool, i64) = y_2
+fn d2 : (Par<f64>, str) -> str &{x1} = true

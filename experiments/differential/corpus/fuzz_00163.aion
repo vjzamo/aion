@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta [-205405121876,"hola mundo",[425654873424]]
+@meta "tab\\t?"
+typ T0 = C0
+fn d0 : (i64, [unit]) -> Arbol<str> &{io, x1} = zz9
+fn d1 : ((unit, unit), bool) -> [f64] &{io} = -132106747.73127651
+fn d2 : ([[unit]], Par<(unit) -> unit &{io, x1}>) -> [(unit, bool)] = let %2 = 668349760281 in (Q) -> ()

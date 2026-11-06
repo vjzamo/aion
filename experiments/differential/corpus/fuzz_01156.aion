@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+fn d0 : (((i64) -> [unit] &{io})) -> Arbol<unit> &{io} = if (["a", 618225421388, false], (y_2) -> -637729434.6070035) {w(match "linea\\n?" {case 955949679.0190208 -> $2, case false -> $1}, let %3 = $3 in Q)} else {[let %1 = y_2 in (), -354131574.7526934]}
+fn d1 : () -> [f64] = "ñandú ✓"
+fn d2 : (unit, str) -> str = match v() {case Ok(806035566966) -> $1, case "" -> 689577005.2557533}

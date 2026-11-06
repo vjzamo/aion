@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9cea1d8c04c624eddddcd62dedc9354d (add)
+@cap {io, net, x1}
+fn d0 : (bool) -> unit &{x1} = let %3 = (match let %1 = () in "0x00" {case Q -> 655023225249 || $2}) in zz9
+fn d1 : ([f64]) -> [str] &{io} = false && f()
+fn d2 : (str) -> (str, Par, (unit, f64, i64)) = ()

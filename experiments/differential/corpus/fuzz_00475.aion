@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b6bb39f940df4db93b156dd8126ac11e (add)
+@cap {io, net, x1}
+fn d0 : (str) -> i64 &{io, x1} = -569896234.9312842
+fn d1 : () -> f64 = match 121162230264 {case -80965476769 -> let %2 = -"tab\\t?" in "hola mundo" <= -141515913026}

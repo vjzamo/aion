@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d338438b655db7b1cd174f583cdbe6e5 (add)
+@cap {io, x1}
+fn d0 : () -> bool &{io, x1} = -p()
+fn d1 : () -> [str] &{io, x1} = $2
+fn d2 : (((f64) -> ((str) -> f64) &{io, x1})) -> bool &{x1} = (-617569002.8954172, (x) -> "ñandú ✓")

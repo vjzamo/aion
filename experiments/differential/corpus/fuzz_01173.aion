@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta {"k0":[null,120315293.78145957],"k1":[null]}
+@meta "ñandú ✓"
+typ T0 = C0 | C1
+fn d0 : () -> Par &{io, x1} = 756155638862
+fn d1 : () -> i64 &{io} = 704065361679
+fn d2 : () -> i64 &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> [($3, ()), #52567d5a]

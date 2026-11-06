@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a7dd60a409a52f304d65b7f562e96bfd (add)
+@cap {net}
+typ T0 = C0([f64], f64) | C1
+fn d0 : () -> bool = false
+fn d1 : () -> bool &{io, x1} = []
+fn d2 : () -> Arbol &{io} = match $1 {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> if -619945909743 {(-217304001707, ())} else {[129099634724, $3, -224770816320]}}

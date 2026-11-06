@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4a714c92c86b3b085de40b81cd5d3aac (add)
+@cap {io, net, x1}
+@meta true
+@meta false
+typ T0 = C0(((f64, i64, f64)) -> (bool, str, unit)) | C1(Result<f64>, [unit])
+fn d0 : (f64, f64) -> [unit] &{x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : (str) -> unit &{x1} = ()

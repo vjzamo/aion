@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta "linea\\n?"
+@meta -598057847823
+fn d0 : ((i64, f64, (i64, bool, i64))) -> unit = if "hola mundo" {let %3 = false in $3} else {((Q) -> -982894390.396865) >= (match true {case "0x00" -> $1, case "linea\\n?" -> "linea\\n?"})}
+fn d1 : () -> str = let %3 = $3 in ()

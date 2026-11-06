@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta 651323993.8262827
+typ T0 = C0 | C1((str) -> [bool])
+fn d0 : (((Par<bool>) -> Par &{net}), Arbol) -> [Result] &{io, x1} = [273603402382]

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : () -> [str] &{x1} = let %3 = [if -431334270.2980616 {$1} else {987438415.7072453}] in y_2
+fn d1 : () -> (unit, unit, (i64, f64, f64)) = match -zz9 {case _ -> let %2 = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa in if -357500843.6241343 {$1} else {y_2}}
+fn d2 : () -> (() -> (() -> unit &{x1})) &{io} = 135709440527

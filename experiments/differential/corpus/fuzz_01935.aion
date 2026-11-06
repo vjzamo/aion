@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(unit, unit)
+typ T1 = C0(i64) | C1
+fn d0 : (str, str) -> unit &{x1} = ((x, zz9) -> 922063934450) < ((), ())

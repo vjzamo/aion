@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b7eaab4738ff765f35d5135d4df69e4b (add)
+typ T0 = C0(() -> bool &{io, net}, i64)
+typ T1 = C0(() -> Par<str> &{net})
+fn d0 : (bool) -> unit &{io, x1} = "0x00"
+fn d1 : () -> unit = #f3fb0495
+fn d2 : (bool) -> bool &{io} = false

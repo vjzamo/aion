@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+fn d0 : (f64) -> unit &{io, x1} = -252278938.89985657

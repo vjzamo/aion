@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta "a"
+@meta {"k0":false,"k1":"hola mundo"}
+typ T0 = C0(bool, str) | C1([f64], (str, [f64], f64))
+typ T1 = C0(unit) | C1
+fn d0 : ([Par], bool) -> unit &{io} = false
+fn d1 : ([Result<str>]) -> [Par<bool>] &{io, x1} = #1d0cc1e2
+fn d2 : ([unit]) -> f64 = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $3

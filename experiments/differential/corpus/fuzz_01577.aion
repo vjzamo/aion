@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta true
+@meta "linea\\n?"
+typ T0 = C0(str) | C1(Arbol<bool>, bool)
+fn d0 : () -> (((bool, bool)) -> str &{io, x1}) = v((if 809733808663 {-783955263.5146476} else {791663292.4914074}) / -980711101.3721017, -579252344.6959301)
+fn d1 : () -> bool &{io, x1} = 711058360.5493057
+fn d2 : (f64) -> bool &{io, x1} = $3

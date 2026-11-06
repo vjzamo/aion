@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e53b142d8ac59c1cc8b1928e245c472f (add)
+@meta {"k0":[],"k1":922879647104}
+fn d0 : () -> str = "comilla\"?"
+fn d1 : () -> i64 &{x1} = (y_2, zz9) -> g(-505647958037)
+fn d2 : () -> f64 = -290906908.636142

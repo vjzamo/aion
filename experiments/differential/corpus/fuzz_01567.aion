@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #32e342e61da503bc377ae55c4f469fac (add)
+@cap {io, net, x1}
+fn d0 : () -> (([str]) -> f64 &{net, x1}) &{io, x1} = -n(if "a" {$1} else {()})

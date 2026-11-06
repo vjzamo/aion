@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+@meta 73826964414
+typ T0 = C0(str, (str) -> bool) | C1(bool)
+fn d0 : () -> Result &{io, x1} = false
+fn d1 : (Result, Arbol) -> (unit, [str]) &{io} = (zz9) -> -("" - "ñandú ✓")
+fn d2 : (i64, i64) -> unit &{io, x1} = (zz9, x) -> x

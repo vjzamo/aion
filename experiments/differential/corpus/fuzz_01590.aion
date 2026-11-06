@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta -370233620464
+@meta false
+fn d0 : ((() -> [unit]), unit) -> (() -> f64 &{io, net}) = [w(y_2, #d7f7d7e6), (), false >= x]
+fn d1 : (f64) -> [f64] = let %3 = 987652564872 in "linea\\n?"
+fn d2 : (f64) -> ((str) -> (() -> f64) &{io, net}) &{io} = ()

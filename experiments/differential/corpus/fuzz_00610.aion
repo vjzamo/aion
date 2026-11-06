@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta ""
+@meta {"k0":"hola mundo","k1":"linea\\n?"}
+typ T0 = C0
+typ T1 = C0(unit, bool) | C1(unit)
+fn d0 : () -> Par<[i64]> = #8692b4b5
+fn d1 : (str) -> str &{io} = Q
+fn d2 : (str, bool) -> (f64, unit) &{x1} = let %2 = -940673057776 in []

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bff2c64070be72969516318f0095a2d7 (add)
+@cap {io}
+@meta 903540403886
+@meta []
+fn d0 : ([bool]) -> [bool] &{io} = #d37ec5c2

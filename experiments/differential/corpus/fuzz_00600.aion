@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #28dd70fb17272a5a759c39f2cfe71867 (add)
+@cap {net}
+@meta false
+@meta true
+typ T0 = C0(f64)
+fn d0 : (unit, unit) -> str = ()
+fn d1 : (i64, [[i64]]) -> [i64] &{x1} = match [#0dceed0e] {case -649906962338 -> #54426a8f >= ((x) -> -526861010277), case ("0x00", -349352481.4295566) -> if -() {((), 790811332643)} else {973431455.0776713}}
+fn d2 : (bool) -> Arbol &{io, x1} = x > -()

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #61892ca62c6684509c9128e563f392b6 (add)
+typ T0 = C0([bool], unit)
+fn d0 : ((Arbol<str>, unit, bool), i64) -> Result &{io} = #a0aa4eae
+fn d1 : () -> unit &{x1} = -Q <= -412452059701

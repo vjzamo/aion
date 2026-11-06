@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2a068ea5c8ac2b1ce0e9e824347fcd6e (add)
+@cap {net}
+@meta -1008450468554
+@meta ["0x00"]
+typ T0 = C0(bool, () -> unit &{io, net}) | C1
+fn d0 : (bool) -> [[f64]] &{io, x1} = ((zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> z(553804866257, Q), #23be0c55)

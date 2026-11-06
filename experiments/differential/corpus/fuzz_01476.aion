@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 388795125.4114244
+@meta {}
+fn d0 : (str) -> str &{io, x1} = match let %3 = false in (y_2, y_2) -> y_2 {case 953783194.3678553 -> v(272454880.6067991)}
+fn d1 : (unit, (f64, bool)) -> Par<bool> &{io, x1} = 200723618.6744833
+fn d2 : (bool, ((str, i64, str), unit, str)) -> Result<unit> &{io} = -113011826882

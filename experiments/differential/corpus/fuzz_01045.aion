@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta "ñandú ✓"
+@meta {}
+fn d0 : () -> str = y_2

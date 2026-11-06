@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+typ T0 = C0(f64) | C1(i64, str)
+typ T1 = C0(((str, f64), (unit) -> i64 &{io, x1}), [str]) | C1(i64, (unit) -> bool &{io, x1})
+fn d0 : (unit, ((f64) -> str)) -> i64 &{io, x1} = (x) -> true
+fn d1 : () -> str &{io, x1} = (x) -> "hola mundo"
+fn d2 : ([unit]) -> unit &{io} = match #836ad2d1 {case "ñandú ✓" -> k("comilla\"?", campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) && true, case -999472663.3854458 -> [-474369401971, -630419514559, let %3 = "a" in $3]}

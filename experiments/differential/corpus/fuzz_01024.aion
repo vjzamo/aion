@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta "ñandú ✓"
+@meta "a"
+typ T0 = C0
+typ T1 = C0(bool, i64)
+fn d0 : (unit, f64) -> (Par, bool, Par) &{io} = "0x00"

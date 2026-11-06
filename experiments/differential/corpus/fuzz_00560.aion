@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d538076d953da4a8887680195e1d6751 (add)
+@cap {io, net, x1}
+@meta [3455334580,646443659689,[]]
+@meta {}
+typ T0 = C0(bool, f64) | C1([() -> str])
+typ T1 = C0
+fn d0 : () -> (() -> bool &{io, x1}) &{io} = "linea\\n?"
+fn d1 : () -> (() -> str) &{x1} = (53614545454, false)
+fn d2 : (Arbol<() -> unit>) -> str = -400366861552

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta 63561565.63468838
+typ T0 = C0
+typ T1 = C0(i64)
+fn d0 : () -> [[str]] &{io, x1} = ([w()], if (y_2, true, true) {y_2} else {(false, 298397244.3115971, -47609972051)})

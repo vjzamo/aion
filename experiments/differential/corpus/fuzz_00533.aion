@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f8d52e4f9c04e6de43d3e4557aa493fd (add)
+@cap {io, net}
+@meta ["hola mundo"]
+@meta []
+typ T0 = C0
+fn d0 : () -> unit = -597629217458

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #aa7f262dfc32e8feaa90716db1094c73 (add)
+@cap {x1}
+@meta 599305655435
+@meta {"k0":false,"k1":-612066008.1075262,"k2":10594953945}
+typ T0 = C0([i64]) | C1(str, f64)
+typ T1 = C0(unit)
+fn d0 : () -> bool = k([$3, $1])
+fn d1 : ((() -> str &{io})) -> bool &{io, x1} = if 603695531.3272154 {$2} else {#f7bde673}

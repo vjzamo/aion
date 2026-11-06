@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d1a071a00bfce188e265d8f0b9c41c12 (add)
+@cap {io, net, x1}
+@meta false
+typ T0 = C0(() -> unit, [[f64]]) | C1((unit, f64, f64), str)
+fn d0 : (i64, bool) -> str &{io, x1} = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> p()) != (match $3 {case 207913987069 -> #1ea5ac03, case true -> (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 476835317764})

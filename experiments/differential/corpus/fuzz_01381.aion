@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ce1c34d5758f5bf6a75b7ff345c34495 (add)
+@cap {io, net, x1}
+@meta false
+@meta -815994886.1416008
+fn d0 : (f64, ((((f64) -> str &{io, net})) -> i64)) -> [unit] &{x1} = y_2

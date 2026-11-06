@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : (unit) -> unit &{x1} = (w(), "linea\\n?", ("0x00", zz9))

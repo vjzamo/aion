@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7f443dbe5afd48407925c5ee96c0c955 (add)
+@cap {io, net, x1}
+fn d0 : () -> unit = true
+fn d1 : ((Arbol<unit>, (i64, f64)), Arbol) -> ((Result<bool>) -> Par<bool> &{io}) = (zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> let %1 = "linea\\n?" in #c05a612b

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7c024dd1b8f46446de4a2865eb1e7d77 (add)
+typ T0 = C0([() -> str]) | C1(Par<unit>)
+fn d0 : (unit) -> bool &{x1} = $1
+fn d1 : (bool) -> ((unit) -> str &{net, x1}, unit, i64) = -162089630.82935512
+fn d2 : () -> bool = $3

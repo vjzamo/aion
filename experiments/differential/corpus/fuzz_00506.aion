@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #13c314d1f6a99e0b3b400d26b6d56972 (add)
+@meta false
+@meta [true,-321198481.7881237]
+fn d0 : (bool) -> str &{x1} = let %2 = ((zz9, x) -> let %3 = false in 120048895.64485765) in (-943731843858, $3, ((), "linea\\n?", 591593847870))

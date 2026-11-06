@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta {"k0":606560001572}
+@meta -245400074877
+fn d0 : (f64) -> Result = if $3 && x > $3 {#58de75e1} else {((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> -88584021088) - "comilla\"?"}

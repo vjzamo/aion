@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6f4314eecd9e66420e40b381d664a4e9 (add)
+@cap {net, x1}
+@meta 238117629767
+@meta "ñandú ✓"
+fn d0 : (i64, unit) -> bool &{io, x1} = let %1 = (if Q {(Q) -> $1} else {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}) in $1
+fn d1 : (((f64) -> Result<f64> &{io})) -> [f64] &{x1} = []

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 924972743.8152511
+fn d0 : ([unit], [Arbol]) -> f64 &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> $1
+fn d1 : (unit, (() -> [bool] &{net, x1})) -> Par<(str, unit, bool)> &{io, x1} = $3

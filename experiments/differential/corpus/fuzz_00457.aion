@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta -839523246.3995752
+@meta [{"k0":false,"k1":false,"k2":null},true,true]
+typ T0 = C0
+typ T1 = C0(Arbol) | C1(i64)
+fn d0 : (unit) -> [unit] &{io, x1} = -735062591.9090725
+fn d1 : ((((unit, str)) -> Arbol<str> &{x1})) -> f64 &{io} = if zz9 {m(914423546.6966197) != -249326565.8616109} else {-#ab48d081}

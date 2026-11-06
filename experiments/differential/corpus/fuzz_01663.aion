@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b5b8d1e64b56ff3fdb17c1dc06a2a603 (add)
+@cap {io, net, x1}
+fn d0 : () -> (Result, str, [bool]) = $2
+fn d1 : () -> i64 &{x1} = let %1 = [y_2, let %3 = 606825624097 in -341006942660] in if $2 >= false {489263906414} else {"a"}
+fn d2 : () -> ((i64) -> (f64, unit, str) &{net}) = ()

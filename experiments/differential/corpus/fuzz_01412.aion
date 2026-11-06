@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #186377e692031b5695afb451d4f47713 (add)
+@cap {io, net, x1}
+@meta ["tab\\t?"]
+typ T0 = C0 | C1(unit)
+typ T1 = C0(str)
+fn d0 : (([unit], bool, (unit) -> i64 &{io, net})) -> f64 = Q

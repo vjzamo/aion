@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta []
+typ T0 = C0(Result<bool>) | C1(() -> unit)
+typ T1 = C0(Par<str>, [[str]])
+fn d0 : ((((() -> str &{x1})) -> ((f64) -> i64 &{x1})), ((Par<unit>) -> (str, unit))) -> f64 &{x1} = -((zz9, zz9) -> true)
+fn d1 : (f64) -> unit = let %3 = (if false {$1} else {$3}, (), $2) in match 963992516707 {case 536337127.42614174 -> k("tab\\t?")}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta ["tab\\t?",860094172.0776112]
+fn d0 : () -> Par<unit> &{io, x1} = #dfcd360f
+fn d1 : () -> str &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 925741843954
+fn d2 : (((unit) -> bool, () -> bool &{net}), unit) -> (() -> unit &{io}) &{x1} = ()

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #502afbc1ce90bb1033013a29dce542cf (add)
+@cap {io, x1}
+@meta false
+@meta {}
+typ T0 = C0
+fn d0 : () -> i64 = "linea\\n?"

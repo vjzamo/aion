@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta [[387241191.1112509,558689504.6662567],-627954051511]
+@meta "hola mundo"
+typ T0 = C0(str, str) | C1(bool)
+fn d0 : ((i64, f64, () -> bool), (f64, unit, [i64])) -> str = match ["linea\\n?"] {case ("tab\\t?", false) -> ((y_2, Q) -> x, 61512355385, -411205982.5011916)}

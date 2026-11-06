@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 157482599.60489392
+typ T0 = C0((unit) -> [bool]) | C1
+typ T1 = C0(str) | C1((i64, bool), Result)
+fn d0 : () -> i64 &{x1} = (match match 949915757.9592421 {case 15205389227 -> (), case y_2 -> 63653902.05242896} {case zz9 -> #da0b34ae, case "" -> false}, 67543698639, f($1))
+fn d1 : () -> [(unit, bool)] = v((), if () {#c3658e0a} else {()})

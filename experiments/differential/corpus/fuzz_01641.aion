@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta {}
+typ T0 = C0(() -> str &{net}) | C1(([unit], (f64, str, i64), unit))
+fn d0 : (i64) -> unit &{io, x1} = ((zz9) -> -930143393.341206, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 803738251.0089521)
+fn d1 : (str, i64) -> [[i64]] = -$2

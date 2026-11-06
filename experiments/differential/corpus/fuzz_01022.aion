@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0ba67b0a13f919c280528c3ce5f4ce13 (add)
+@cap {x1}
+@meta "comilla\"?"
+fn d0 : () -> ((i64) -> ((bool) -> bool &{net}) &{x1}) &{io, x1} = 82356118.89822817
+fn d1 : () -> [Result] &{io, x1} = true
+fn d2 : () -> Par &{io, x1} = if $3 {n($3, ()) >= 230374512.93168783} else {()}

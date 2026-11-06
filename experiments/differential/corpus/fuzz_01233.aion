@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fafb1d4cc0468adc295efca2080ead24 (add)
+@cap {net}
+@meta 406258935.59118533
+typ T0 = C0
+typ T1 = C0(bool, ((() -> bool)) -> bool &{io, net})
+fn d0 : (Arbol, [str]) -> [[str]] &{x1} = p("tab\\t?" >= -928760939447, (true, [()]))
+fn d1 : ([Arbol], f64) -> f64 &{io, x1} = Q

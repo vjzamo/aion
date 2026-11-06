@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":"ñandú ✓","k1":544495711917,"k2":"ñandú ✓"}
+@meta [-695837193.671623]
+fn d0 : (i64) -> bool &{io} = 645784776517

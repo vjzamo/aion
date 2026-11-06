@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [true,[true]]
+@meta [false,{"k0":231880496209}]
+fn d0 : (f64, i64) -> f64 &{x1} = 965685575.5428061
+fn d1 : (((unit) -> str, (str, f64)), i64) -> (() -> unit) &{x1} = g([])

@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #780132b5531cb51f528d6d88bcbff630 (add)
+@cap {net}
+@meta false
+@meta false
+typ T0 = C0(i64, f64)
+typ T1 = C0(bool)
+fn d0 : (i64) -> Arbol<f64> &{io, x1} = let %2 = 876375869189 in ()
+fn d1 : ([Result<i64>]) -> f64 = if () {841750678.1955452} else {[campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, "a"]}
+fn d2 : () -> Arbol<Arbol> = -$3

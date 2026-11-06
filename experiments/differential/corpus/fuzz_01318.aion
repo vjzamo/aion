@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta [[null,null]]
+@meta -45341199760
+fn d0 : () -> bool = x / ((x, x) -> -17848123.88352704)
+fn d1 : ((str, f64, (i64) -> i64 &{io, net})) -> ((bool) -> str &{net, x1}) &{io} = h(x, 325022439.7012961)
+fn d2 : () -> unit &{io, x1} = (($2, -906003894723) != "ñandú ✓", n(y_2))

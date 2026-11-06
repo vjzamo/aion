@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #17e77c4a3fd73face59abb224b6ecab7 (add)
+@cap {net}
+@meta [false,896516791345]
+@meta 1734457.4210393429
+typ T0 = C0
+fn d0 : (f64, ((unit) -> f64)) -> bool = $2
+fn d1 : (i64, [bool]) -> f64 &{io} = match if $1 {-628929415.9823196} else {-200100092835} {case "linea\\n?" -> $1}
+fn d2 : (Arbol) -> i64 = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

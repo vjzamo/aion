@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3e5fe7fc8177a38c5b99c84d6bf33b63 (add)
+@cap {net}
+@meta "tab\\t?"
+fn d0 : () -> i64 = [p([$3, "comilla\"?"], (y_2, Q) -> 123550073.1152556), if $3 {[$2, "hola mundo", ()]} else {-908261501.841048}]
+fn d1 : (str, Result) -> Arbol<unit> = #2e6b6ed3

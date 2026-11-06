@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6b25685980b95d0fbe63a73905b483e4 (add)
+@meta {"k0":-1054298363623}
+@meta [true,{"k0":null,"k1":"a","k2":"0x00"}]
+typ T0 = C0(Arbol) | C1(str)
+typ T1 = C0(unit) | C1(unit, bool)
+fn d0 : ([() -> str]) -> str = 660348507302

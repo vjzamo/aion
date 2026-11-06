@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #10bf3ac8ef750a31e69025838c1195a8 (add)
+@cap {io, x1}
+@meta ""
+fn d0 : (bool) -> str = (x) -> -410461319002
+fn d1 : (bool) -> ([str], i64, str) = #d058acd4

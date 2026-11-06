@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #141ccdcb84acca0378d40738fdf8ad60 (add)
+@meta {"k0":["a"],"k1":[],"k2":-1066109829961}
+typ T0 = C0
+typ T1 = C0([[str]]) | C1(unit, i64)
+fn d0 : (unit) -> f64 &{x1} = false
+fn d1 : () -> str = if "ñandú ✓" {match match () {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> false, case false -> $2} {case "comilla\"?" -> match x {case Q -> (), case _ -> y_2}}} else {let %2 = "linea\\n?" in () && y_2}

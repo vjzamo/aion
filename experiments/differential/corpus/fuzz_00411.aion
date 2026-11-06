@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+typ T0 = C0 | C1(i64)
+typ T1 = C0 | C1((Arbol, unit, () -> str))
+fn d0 : (Par<bool>) -> ((bool) -> Arbol<bool> &{x1}) &{io, x1} = k(-550957183027)

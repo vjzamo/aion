@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #797aea1186e0da689d808d9fe3214d89 (add)
+@meta "a"
+@meta {"k0":"linea\\n?","k1":11083577.065285563,"k2":{}}
+typ T0 = C0(unit)
+fn d0 : ([Result], Arbol) -> unit = ([false || Q, "hola mundo", false], -449649553350)
+fn d1 : (unit, ((i64, f64, unit), () -> i64, str)) -> [unit] &{io} = Q

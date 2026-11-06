@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "tab\\t?"
+typ T0 = C0(unit, [(f64, unit)]) | C1([str], Result<unit>)
+typ T1 = C0(bool) | C1
+fn d0 : (unit, unit) -> ((Par) -> (f64, unit, f64)) = $2
+fn d1 : () -> bool &{x1} = $1

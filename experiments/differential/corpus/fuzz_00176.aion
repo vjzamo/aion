@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #23bac1f58d3e5f0d462ef0e0ad2a849a (add)
+@meta "a"
+@meta []
+typ T0 = C0(Arbol<[bool]>, () -> i64 &{x1}) | C1(bool)
+fn d0 : (Arbol) -> unit &{io, x1} = (let %2 = -$2 in -246703244098) == (let %2 = "linea\\n?" in -170966076.1395868)
+fn d1 : (f64) -> Par<Par> &{io} = true

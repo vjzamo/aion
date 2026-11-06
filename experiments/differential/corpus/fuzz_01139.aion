@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7d5f57258db40451ff5e8e4a697b3c13 (add)
+fn d0 : (bool) -> i64 &{io, x1} = match false {case false -> false, case Err(Q, true) -> -702661315633}

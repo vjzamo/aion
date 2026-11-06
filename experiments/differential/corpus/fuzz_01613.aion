@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+fn d0 : () -> (() -> i64 &{io, x1}) &{io, x1} = let %3 = ((false, -320867415.53281415), true) in ()

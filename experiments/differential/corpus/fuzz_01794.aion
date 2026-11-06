@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : () -> str &{io} = let %1 = -994317626782 in 495682189.5281775

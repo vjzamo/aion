@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+@meta 39966668398
+fn d0 : (f64, Arbol<(f64, f64, f64)>) -> unit &{io, x1} = match -(() >= 625309120.4629364) {case ("tab\\t?", "hola mundo") -> () && -true, case -507845105217 -> v()}

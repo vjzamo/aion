@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta "ñandú ✓"
+fn d0 : ((() -> (unit, f64, f64) &{io, x1})) -> unit = if (zz9) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"hola mundo"} else {let %3 = (if $2 {105585099994} else {false}) in p($1)}
+fn d1 : (((str) -> (() -> unit &{io, net}))) -> i64 = $2 <= ((x) -> true)
+fn d2 : (unit) -> Result<() -> f64> &{io, x1} = #20aab3f1

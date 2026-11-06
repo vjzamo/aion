@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta 93972207702
+@meta -354273415365
+typ T0 = C0([unit]) | C1(i64)
+fn d0 : (unit, str) -> unit &{io, x1} = x / "a"
+fn d1 : (Result<[str]>, bool) -> Par &{io} = ()
+fn d2 : ([unit]) -> Result<i64> &{io, x1} = -293694047521 != 418514493.18311286

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #41c0162c2ff2ee97dfb05bfe98d6f428 (add)
+@cap {net}
+@meta false
+typ T0 = C0(str, unit)
+typ T1 = C0((((unit) -> f64 &{io, net})) -> str &{x1}) | C1(Result<[unit]>, bool)
+fn d0 : (unit) -> ((unit) -> i64 &{io, net}) &{x1} = $2

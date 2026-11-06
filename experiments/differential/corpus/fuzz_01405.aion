@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -387191443.7841251
+typ T0 = C0
+typ T1 = C0
+fn d0 : (((i64) -> ((bool) -> str) &{net})) -> (f64, i64) &{x1} = ()
+fn d1 : (unit, Par) -> ((Par) -> bool &{x1}) &{x1} = ((), w([289382863.9764192, true, 622334526630], y_2), x)

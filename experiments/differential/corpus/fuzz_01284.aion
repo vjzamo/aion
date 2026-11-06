@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #19b7fc812cd6542bee45d0c49f0f2e91 (add)
+@meta [416230080.54807115,948075161657]
+@meta -424153380.4495386
+fn d0 : (f64, (() -> (() -> str &{net, x1}) &{io, net})) -> ([bool], Result<bool>) &{x1} = false
+fn d1 : ([f64]) -> str &{x1} = zz9
+fn d2 : () -> unit &{x1} = -781853701356

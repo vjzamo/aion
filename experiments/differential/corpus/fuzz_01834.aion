@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 315910885.8165145
+@meta []
+typ T0 = C0
+typ T1 = C0 | C1
+fn d0 : ([(bool, str, f64)], str) -> str &{x1} = let %3 = ((x, zz9) -> #2a67632d) in [true]
+fn d1 : () -> i64 &{io, x1} = $2
+fn d2 : (i64) -> unit = ()

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : () -> bool &{io, x1} = true
+fn d1 : (i64) -> (str, [unit], Result) = (if (zz9) -> -951120419.3067988 {let %3 = -339277936662 in "comilla\"?"} else {()}) == #fe379e3f

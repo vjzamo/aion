@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #94ce9029af049a47f9f72e8b7adae34d (add)
+@cap {io, net, x1}
+@meta "ñandú ✓"
+typ T0 = C0(() -> Result &{net, x1})
+fn d0 : () -> ((f64, bool, bool), () -> f64 &{io, net}, f64) = ("a", #89b3ac6a)

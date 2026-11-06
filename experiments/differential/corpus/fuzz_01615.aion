@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bb3bc3c5250916c156deb43a8ab4fe4c (add)
+typ T0 = C0(i64, unit) | C1
+fn d0 : (i64, bool) -> ((unit) -> unit &{io}, bool) = 35004480057
+fn d1 : (unit, bool) -> ((f64) -> Par<unit> &{x1}) = ((Q, zz9) -> match $1 {case "ñandú ✓" -> ()}) != y_2
+fn d2 : () -> str = if p(x, "0x00") == (match "tab\\t?" {case 667768447893 -> y_2}) {match (Q) -> -99631959.57040644 {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> []}} else {zz9}

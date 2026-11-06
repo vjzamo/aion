@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e81ad6cf3b371a4397739a8f8eaffff4 (add)
+@cap {io, net}
+typ T0 = C0 | C1
+typ T1 = C0(((i64, str, unit), Par<unit>), str) | C1(str)
+fn d0 : (bool, str) -> bool &{io} = "linea\\n?"
+fn d1 : (bool) -> ([str], bool, i64) = let %1 = $1 in -684053166243
+fn d2 : ([(bool, bool, unit)]) -> unit = ""

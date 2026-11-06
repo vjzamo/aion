@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta 522086247705
+fn d0 : (Par, unit) -> Par<f64> &{x1} = Q
+fn d1 : () -> ((f64) -> str &{io}) &{io, x1} = "hola mundo"
+fn d2 : ((((i64, bool, unit)) -> bool &{io, net})) -> (str, Arbol, [f64]) &{x1} = [(x) -> (y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa), #afa9f1e1, ()]

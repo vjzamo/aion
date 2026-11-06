@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #24a0b16b9f821ebc8c2a3df1ace6b9a8 (add)
+@cap {io, net}
+typ T0 = C0(i64)
+typ T1 = C0(Par) | C1([f64])
+fn d0 : (str) -> unit = ((x) -> [(), $2]) * k()
+fn d1 : (Par) -> Result<bool> = "ñandú ✓"

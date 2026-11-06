@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #36c8664369b2fb498667a3b50f3de3ce (add)
+@meta {}
+@meta 549991486.2790885
+typ T0 = C0
+typ T1 = C0(bool)
+fn d0 : () -> bool &{io, x1} = (Q) -> 693322541286

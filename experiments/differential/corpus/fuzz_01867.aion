@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #db8e2b4306e984b0b90b97d22e564b1d (add)
+@cap {io, x1}
+@meta [-979004143796,{},243260561.0403607]
+typ T0 = C0((Par) -> ((unit) -> i64) &{net}, unit) | C1(f64, f64)
+typ T1 = C0(Par, unit) | C1(i64)
+fn d0 : () -> Result<(i64) -> f64 &{io}> = let %3 = h() in (Q, zz9) -> $2 - zz9

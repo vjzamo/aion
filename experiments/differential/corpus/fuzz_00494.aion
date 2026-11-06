@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+fn d0 : () -> bool &{io, x1} = if -(match false {case 393939262582 -> $1}) {let %2 = -false in if 517623210.5859418 {x} else {()}} else {#44308cfc}

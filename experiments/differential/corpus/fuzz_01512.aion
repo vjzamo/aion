@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0([bool]) | C1(str, str)
+fn d0 : (str) -> Arbol<bool> &{io} = -true
+fn d1 : (Par, str) -> Arbol<str> = (#9927ddd0, (let %1 = false in (), ($2, true)))
+fn d2 : () -> str &{x1} = $3

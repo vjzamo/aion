@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #24079859f5f534e4b98d41769bc34034 (add)
+@meta {"k0":true,"k1":"comilla\"?","k2":[false,"",287141368636]}
+fn d0 : () -> Arbol = #69628e68
+fn d1 : () -> Arbol &{x1} = -573747659.973441
+fn d2 : () -> i64 = false

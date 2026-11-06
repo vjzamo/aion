@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 776608104758
+typ T0 = C0
+typ T1 = C0([Par])
+fn d0 : () -> bool &{io} = []

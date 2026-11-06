@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #eafa99ec012e7faff249bdb91b5c06db (add)
+typ T0 = C0(f64, [unit])
+fn d0 : () -> i64 = ((), (Q, ((), 816000214.9209421, zz9), $1))
+fn d1 : ((Result, unit, bool)) -> str &{io, x1} = -campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

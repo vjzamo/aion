@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dfba121ab8d68759ff7ba8832984becb (add)
+@meta [{"k0":691400426.4214623,"k1":"","k2":null},["ñandú ✓","comilla\"?",null]]
+typ T0 = C0([[bool]])
+typ T1 = C0(i64, i64)
+fn d0 : () -> bool = #5ab918cd
+fn d1 : (((str) -> str), str) -> str &{x1} = "comilla\"?"
+fn d2 : () -> f64 = $2

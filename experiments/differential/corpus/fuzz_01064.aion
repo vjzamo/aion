@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta {"k0":[197178985.35108495],"k1":"ñandú ✓"}
+typ T0 = C0((f64) -> bool &{io}) | C1(bool, f64)
+fn d0 : () -> i64 &{x1} = $1
+fn d1 : (str) -> bool &{io, x1} = -65154992641

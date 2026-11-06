@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7531aaf66f605ab8d4eba9c19e678caa (add)
+@cap {io, net}
+@meta [[false,true,"0x00"]]
+fn d0 : (((i64) -> str &{io, net}, Par), Par<(bool, f64)>) -> Par &{io, x1} = true
+fn d1 : (i64, f64) -> f64 &{x1} = "ñandú ✓"

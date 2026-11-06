@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8d4a999b8b6b11b85a34a54435d8a6bc (add)
+@cap {io, net, x1}
+@meta {"k0":{"k0":-852414147.8635352},"k1":"hola mundo","k2":436721281698}
+@meta {"k0":false}
+fn d0 : ((() -> Par<f64> &{x1}), str) -> (() -> str) &{io, x1} = let %2 = -790921290578 in #ddc450fb
+fn d1 : ([i64]) -> str &{io, x1} = ($2, #0d94f12b, -325971887943)
+fn d2 : ((bool, (i64) -> bool, (bool, i64, str))) -> f64 &{io, x1} = (if -"tab\\t?" {k(1033885197312, ())} else {(-138382575.71893013, (), "linea\\n?")}) >= $3

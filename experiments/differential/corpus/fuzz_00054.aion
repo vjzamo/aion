@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta ""
+@meta {}
+fn d0 : ((() -> [i64])) -> str &{io} = -389488826687

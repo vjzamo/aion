@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [-865398112025,[]]
+@meta {"k0":[]}
+fn d0 : (Par<Arbol<f64>>) -> Arbol<() -> i64 &{x1}> &{io, x1} = $1

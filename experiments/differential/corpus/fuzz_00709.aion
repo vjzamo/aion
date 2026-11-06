@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta -467340761023
+typ T0 = C0(Result, Result) | C1(str)
+typ T1 = C0([(unit) -> i64])
+fn d0 : (unit, ((i64) -> f64)) -> Par = (y_2) -> match #de4833bb {case Q -> if "linea\\n?" {false} else {-878369502.907993}, case zz9 -> if -281457241005 {()} else {"0x00"}}

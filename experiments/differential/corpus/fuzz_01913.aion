@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #08b562ad33fd90372828b7ee94bb4f0a (add)
+@cap {net, x1}
+@meta false
+typ T0 = C0
+fn d0 : (Arbol<unit>, Result<unit>) -> (() -> Result &{io}) = p()

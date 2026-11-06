@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta 477947680678
+fn d0 : (unit, i64) -> Result<Result<unit>> &{io} = -(let %3 = $3 in "ñandú ✓")
+fn d1 : (Result<Result<bool>>) -> i64 = -428555089.49990284

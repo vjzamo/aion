@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5964b578618a8a0489435fea537595f9 (add)
+@cap {net}
+@meta ["tab\\t?",1066339101285]
+@meta "tab\\t?"
+typ T0 = C0 | C1(bool, ([bool]) -> Result<unit>)
+fn d0 : () -> f64 = "ñandú ✓"

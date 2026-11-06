@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #16df894931c6490c45a40ef65c1b3b92 (add)
+@cap {x1}
+fn d0 : (bool) -> str &{io, x1} = [[false], (false > "linea\\n?") / (208481604.68900537, true, $1), 378813894211]

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8200d02ee52fbcf116da47a88126113a (add)
+@cap {io}
+@meta -714375070.0279971
+@meta 997499787260
+typ T0 = C0((str) -> i64 &{io, x1}, str) | C1(bool, (str, f64))
+typ T1 = C0([i64], str)
+fn d0 : (unit) -> str &{x1} = x
+fn d1 : (unit, Result<[bool]>) -> i64 &{io, x1} = let %3 = y_2 in [k($3), -382518870.1020644]

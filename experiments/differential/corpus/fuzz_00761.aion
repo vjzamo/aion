@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c743673633cc539bf9b2e0eb34666116 (add)
+@meta 244383640306
+@meta false
+typ T0 = C0((f64, [i64], f64), bool) | C1(bool, bool)
+fn d0 : () -> [f64] &{io, x1} = $3
+fn d1 : ([[f64]]) -> bool &{x1} = "ñandú ✓"
+fn d2 : (Par, str) -> unit &{io, x1} = (true, let %3 = ["linea\\n?", true] in (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> y_2, if -() {"a"} else {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, zz9) -> 755967575.82568})

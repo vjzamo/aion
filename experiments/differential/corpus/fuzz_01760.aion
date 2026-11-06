@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6449a077ae7063559254968777073d2b (add)
+@cap {net}
+typ T0 = C0
+fn d0 : ((bool, i64)) -> unit = #9e00183d
+fn d1 : (str) -> str &{x1} = if false {true} else {919573145266}

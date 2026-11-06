@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #aa52aec94baf60debfc996aa18d22344 (add)
+@cap {io, net, x1}
+@meta -830979425139
+typ T0 = C0([[str]], unit)
+typ T1 = C0
+fn d0 : (((f64) -> Par &{net, x1})) -> Result &{x1} = -(if (zz9) -> true {(zz9) -> ()} else {[x, -238792146711]})
+fn d1 : (str) -> f64 &{io, x1} = -[] < 190833213285
+fn d2 : (Arbol<Par>, f64) -> bool &{io, x1} = "hola mundo"

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [[null,358876064.2372508,true]]
+@meta {"k0":-701566585.3436941,"k1":false}
+typ T0 = C0 | C1(([bool]) -> str, () -> ((str) -> unit &{io}) &{io, x1})
+typ T1 = C0(Result<[str]>, f64)
+fn d0 : ([f64]) -> str = match "hola mundo" {case _ -> (), case "a" -> (let %1 = $2 in false, #71f68747, if "ñandú ✓" {zz9} else {-598941268259})}

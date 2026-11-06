@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta true
+fn d0 : () -> [unit] &{io} = false
+fn d1 : (unit, [unit]) -> f64 = -$1 > ["a"]

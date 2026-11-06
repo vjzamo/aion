@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+typ T0 = C0
+fn d0 : ([[i64]]) -> f64 &{io, x1} = false
+fn d1 : () -> (Result<f64>, (str) -> i64 &{io}, Arbol) &{io} = let %2 = () in 674780474.747083

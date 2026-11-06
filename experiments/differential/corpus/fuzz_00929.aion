@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 479395014595
+@meta -275768758.87738025
+typ T0 = C0([f64]) | C1
+typ T1 = C0((unit) -> Result<bool> &{net}, [Par])
+fn d0 : (str) -> [str] &{io, x1} = [false, (), -(match true {case 129965732625 -> -10471667.816898823, case -650114365976 -> zz9})]
+fn d1 : ([bool], (() -> Par<bool>)) -> Par &{io} = -((Q) -> "a")

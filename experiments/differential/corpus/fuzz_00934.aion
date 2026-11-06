@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+fn d0 : (bool) -> i64 &{x1} = -202351030.52124548
+fn d1 : () -> unit = match 815090752.8314784 {case true -> [$2], case _ -> match [] {case "hola mundo" -> ((), campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 821571716.7077198)}}
+fn d2 : () -> (unit, (str) -> i64 &{net}, (i64) -> bool) = ()

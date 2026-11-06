@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5f29b6e68834dac53dd4ed348bfd574a (add)
+@meta {"k0":309020673164,"k1":{"k0":-449771595.9781581,"k1":754731508.4352288}}
+@meta [{},[131316623.54116583,null,"linea\\n?"],-884583734028]
+typ T0 = C0((f64, unit), f64)
+fn d0 : ([bool]) -> Result<(i64) -> unit> &{x1} = x
+fn d1 : () -> f64 &{io, x1} = $3

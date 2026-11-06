@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta "0x00"
+@meta []
+typ T0 = C0
+typ T1 = C0
+fn d0 : (Result<f64>, i64) -> (() -> f64 &{io, x1}) = 699540430.9943643
+fn d1 : (bool) -> [i64] &{io, x1} = "linea\\n?"
+fn d2 : (i64, ((Arbol) -> i64 &{net, x1})) -> ((i64) -> [bool]) = []

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+fn d0 : (i64) -> unit &{io, x1} = if #c8447e46 {let %3 = () in -83938899.57530057} else {$1}

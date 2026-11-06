@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9201c8b0d24ae2939feeffc5d5b01e67 (add)
+@cap {net}
+@meta {}
+@meta 565546322.8408415
+fn d0 : ([f64]) -> [i64] &{io, x1} = []
+fn d1 : (Par<(unit, unit)>) -> bool &{io, x1} = -161563801.95828497
+fn d2 : (bool, unit) -> i64 &{io} = [(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "tab\\t?", 753989229.0220647] == "linea\\n?"

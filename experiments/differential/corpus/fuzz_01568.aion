@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #858f15f7cbf07d652fa60ff66f79e4fa (add)
+@cap {x1}
+@meta "ñandú ✓"
+fn d0 : () -> i64 &{io, x1} = [match Q {case "linea\\n?" -> -x}, -213544699743]

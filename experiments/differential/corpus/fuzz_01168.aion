@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta []
+typ T0 = C0(str)
+fn d0 : (str, bool) -> unit &{io, x1} = #e8ed3fbd
+fn d1 : () -> unit &{x1} = -(match if "tab\\t?" {()} else {x} {case x -> 530897102657})

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #09d9b209ef622ded39a6176d599500bf (add)
+@meta "ñandú ✓"
+@meta "hola mundo"
+typ T0 = C0([bool], i64)
+fn d0 : (f64, unit) -> i64 = match 635047642.964505 - (match -943592740908 {case zz9 -> $2, case -346539015312 -> $3}) {case (x, y_2) -> ((), -746007287.6074781, let %3 = 68542596923 in true)}
+fn d1 : () -> (unit, (bool, bool, str), [f64]) &{io, x1} = 242709161.95991278
+fn d2 : (i64) -> bool &{io} = #150656f6

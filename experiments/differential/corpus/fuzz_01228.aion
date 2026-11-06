@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #de98ae7760f15223a20ea3cd3fb49839 (add)
+@cap {x1}
+@meta 630632115.1566372
+typ T0 = C0 | C1(str)
+fn d0 : (bool) -> Result<bool> &{io} = -(match 729635216.6585605 {case 350146363.87095714 -> $1})
+fn d1 : () -> bool &{io, x1} = let %2 = -"linea\\n?" in let %3 = ((), "0x00", -211683677.37687242) in (x) -> zz9
+fn d2 : (Par, bool) -> f64 &{io} = q(match $3 {case y_2 -> ((), true, -208026131.7295791)}, 156352954.80313587)

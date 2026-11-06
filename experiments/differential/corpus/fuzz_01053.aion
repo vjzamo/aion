@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2972f1c6e18f06865857ff7a3a0f4949 (add)
+@cap {io, net, x1}
+fn d0 : (f64) -> Par &{io} = false
+fn d1 : (bool) -> bool &{io, x1} = if let %1 = [919650875.3300085, "ñandú ✓", ""] in 266731596443 {$2} else {#9547c87a == 61228005617}
+fn d2 : (Arbol, Result<(i64) -> f64 &{io}>) -> i64 = 582481140.8612626

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #44f80dd837254ed71b39ad0c365450f2 (add)
+@cap {io, x1}
+@meta 716225286673
+fn d0 : (str, bool) -> f64 &{io, x1} = if -(match $1 {case "tab\\t?" -> true}) {(y_2) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {if $1 {Q} else {()}}
+fn d1 : () -> i64 = #ee8c596b
+fn d2 : () -> [i64] = -498248026414

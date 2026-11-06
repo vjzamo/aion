@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0(i64) | C1((unit, (f64, unit, f64), (unit, str)))
+typ T1 = C0(i64) | C1(i64)
+fn d0 : ([Arbol]) -> Arbol<str> &{io} = (210473566.5611807, -551813572.2748019)
+fn d1 : () -> bool = if [match false {case "linea\\n?" -> false}, -468221845.2666551] {-205451140.4584744} else {match n((), campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) {case _ -> [Q, -339545111.8642061]}}
+fn d2 : (f64) -> (() -> Result) = -((y_2) -> $3)

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":[true,null],"k1":true,"k2":{"k0":112712166.0535438}}
+typ T0 = C0(([str], i64), Result<() -> bool>)
+fn d0 : (Par<bool>, f64) -> unit &{io, x1} = ""
+fn d1 : () -> bool &{io, x1} = false

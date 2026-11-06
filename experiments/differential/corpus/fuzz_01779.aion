@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7158b138a800fc63125e737bd5decd53 (add)
+@meta [false]
+@meta 1014624953185
+fn d0 : (Par<(unit, i64)>, [(str, f64, bool)]) -> ((unit) -> bool) &{io, x1} = y_2

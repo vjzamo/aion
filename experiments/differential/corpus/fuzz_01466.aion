@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c2fa52191fdfc1d6f80a573b27a64b46 (add)
+@cap {io}
+typ T0 = C0(f64)
+fn d0 : () -> str &{io} = "a"
+fn d1 : (unit, (unit, (str, str))) -> unit &{io} = match #b3618196 {case true -> $3}
+fn d2 : (i64, unit) -> (unit, str) &{io, x1} = ([h(true)], 1083056885684)

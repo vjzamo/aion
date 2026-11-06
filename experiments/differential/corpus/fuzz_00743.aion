@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ac77ef02c813b66e1d4ee3b42d571248 (add)
+@cap {io, net}
+fn d0 : (unit, bool) -> i64 &{x1} = match "a" {case _ -> -((), -176230475.36424875, $1)}
+fn d1 : ([Par<bool>], (str, unit)) -> [Arbol] &{x1} = y_2
+fn d2 : (((unit) -> [f64] &{net, x1})) -> str &{x1} = -636066342.0641885

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta []
+@meta 182800201.26717353
+fn d0 : ((unit, () -> str &{net}, [f64]), Par<[str]>) -> unit &{io, x1} = if #e748d5d0 {(zz9) -> #b7ff52c5} else {p()}
+fn d1 : () -> (() -> i64 &{net, x1}) &{io} = #0945400d
+fn d2 : (((bool) -> i64 &{net})) -> (([f64]) -> Arbol<bool> &{x1}) &{io} = true

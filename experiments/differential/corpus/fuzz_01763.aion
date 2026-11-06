@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #994974c82de624ed113fd32e7c7b420a (add)
+@meta false
+@meta -427158969.88429415
+fn d0 : ([unit], bool) -> i64 &{io} = #c8292107
+fn d1 : () -> unit &{io} = if g() {false} else {if -888424631872 {236989133154} else {if -615028337427 {732567816.8480392} else {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}}}
+fn d2 : () -> Par = 777804015666

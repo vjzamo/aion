@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #36491d28cf939b9baf72ee7753d6e570 (add)
+@meta false
+@meta true
+typ T0 = C0
+fn d0 : () -> i64 &{io} = ["a" && 88085310830, -686285591828, -194027069987] && zz9
+fn d1 : ((() -> i64 &{x1}), unit) -> [f64] &{io} = (y_2) -> -y_2

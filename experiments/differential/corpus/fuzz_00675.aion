@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":false,"k1":-916616013434}
+@meta "hola mundo"
+typ T0 = C0((i64) -> Result &{x1})
+typ T1 = C0
+fn d0 : (str) -> str &{io, x1} = (#75a194b4, ())
+fn d1 : (((bool) -> i64), str) -> [unit] = ()
+fn d2 : () -> unit = let %1 = ((x) -> -"a") in "0x00"

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+fn d0 : ([unit], [f64]) -> bool &{x1} = $2
+fn d1 : ([i64], Par<i64>) -> Par<Par> = z([() && $2, [], let %2 = 613383540258 in $3])

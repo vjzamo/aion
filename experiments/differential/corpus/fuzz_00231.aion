@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta {}
+@meta [["0x00"],950951707.4927576,false]
+fn d0 : (unit) -> f64 &{io} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> if match true {case y_2 -> "ñandú ✓"} {$1} else {$1}
+fn d1 : (bool, str) -> bool &{io, x1} = $1
+fn d2 : ([(f64) -> unit &{x1}]) -> bool = -(let %1 = $2 in h(-401290360.7988187, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa))

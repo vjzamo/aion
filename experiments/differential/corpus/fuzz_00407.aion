@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4b39dd89e2ff889dc4d5a8a73559bd16 (add)
+@meta [-186883858.54298413]
+@meta {"k0":false,"k1":false}
+typ T0 = C0
+typ T1 = C0
+fn d0 : ((([bool]) -> str &{io, net})) -> i64 &{io, x1} = -false
+fn d1 : (Result<() -> f64 &{net}>, i64) -> (() -> i64 &{io, net}) = match let %3 = (if -474732578345 {$1} else {927098854923}) in -420235618624 {case true -> #35675b0b}

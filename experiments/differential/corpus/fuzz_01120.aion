@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1ec3a14e057db63482a278e9d5d8d1dd (add)
+@cap {io}
+fn d0 : (i64, [str]) -> bool &{io, x1} = #890468ee
+fn d1 : ([unit]) -> [i64] = (Q, Q) -> Q
+fn d2 : (Result<(f64) -> unit>, (() -> unit &{io, net}, Par)) -> bool &{x1} = let %2 = (match () {case -142749521723 -> () != 592523260104}) in let %3 = -455324004.1997988 in let %3 = "" in 285917279.8763318

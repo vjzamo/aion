@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9d3739a407d5dc5924ddc5045ee59b05 (add)
+@meta 17996156.68261075
+typ T0 = C0 | C1
+fn d0 : () -> [bool] = [h(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)] >= zz9

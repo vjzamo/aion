@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : ((f64, str, bool)) -> (bool, [unit], unit) = match f(k()) {case "ñandú ✓" -> (zz9, y_2) -> ((), $2), case "linea\\n?" -> (-657831820.7948655, $1, ()) && #69c4b55a}
+fn d1 : (unit, ((unit) -> (() -> bool &{io, x1}) &{io})) -> (([str]) -> unit) &{io, x1} = [[match () {case -230052464.02517796 -> 600966386.3266611, case _ -> -36289481699}, -778819457.6695597], (x, zz9) -> if "" {"0x00"} else {()}, x]

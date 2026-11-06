@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {}
+typ T0 = C0
+typ T1 = C0(bool) | C1
+fn d0 : () -> str = #972b6019
+fn d1 : (Par<(bool, f64)>, unit) -> [Arbol<bool>] &{io, x1} = h([let %3 = () in 588071416.4392223, $3, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa])
+fn d2 : () -> i64 = match (let %2 = () in false, (), "ñandú ✓") {case true -> match [false, -312969822.56624675, true] {case "ñandú ✓" -> match () {case "0x00" -> 809951842.6782365}, case 960110162325 -> ($2, $1, 649530458819)}, case true -> (Q, 133397338.70577097, [])}

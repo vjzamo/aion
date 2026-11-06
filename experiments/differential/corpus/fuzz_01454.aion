@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fdd559d84f8ff2e4408b27245d2ef938 (add)
+@cap {io, net}
+typ T0 = C0(Result, (str, () -> i64 &{io, net}, (bool, bool, bool)))
+fn d0 : (Arbol, str) -> i64 = ()
+fn d1 : (Result) -> str &{io, x1} = $1

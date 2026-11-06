@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #47cd4591524569804e8034818d0d2151 (add)
+@cap {io, net, x1}
+@meta "tab\\t?"
+fn d0 : (f64, str) -> (bool, [f64], f64) &{io, x1} = -306799278.1516496
+fn d1 : (str, ((Result) -> Result<str> &{net, x1})) -> unit &{io, x1} = false - x
+fn d2 : () -> (unit, i64, unit) = 746995321.5938427

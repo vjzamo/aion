@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [true,{"k0":54639181.2422173,"k1":false,"k2":true},-220479599.21977234]
+typ T0 = C0 | C1
+fn d0 : (i64) -> unit &{io} = ()
+fn d1 : (Arbol<() -> unit &{io}>, [bool]) -> str &{io} = $3

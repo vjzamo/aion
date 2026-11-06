@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9512af468cfc172fea844c433fb2841e (add)
+@cap {io, net, x1}
+@meta true
+typ T0 = C0(unit, ((() -> str)) -> (str, bool, i64) &{io, net}) | C1(str, bool)
+typ T1 = C0(f64, [unit])
+fn d0 : (f64, ((f64) -> unit &{x1}, i64)) -> [(f64) -> i64 &{net, x1}] &{x1} = ()
+fn d1 : (Result<(bool, unit)>) -> str &{io, x1} = (-363570191.58183193, let %1 = "" in 862196067115, (-193357263.4866525, 337499623879)) || x

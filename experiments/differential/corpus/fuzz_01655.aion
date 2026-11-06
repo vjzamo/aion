@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "ñandú ✓"
+@meta {"k0":-422014105.6621214,"k1":-901879020.2735842}
+fn d0 : (f64) -> bool &{io, x1} = [-505467933.9086594, zz9, false]
+fn d1 : () -> Arbol<bool> = 142530799.43931198
+fn d2 : () -> (((unit, i64)) -> f64 &{io, x1}) &{io} = w()

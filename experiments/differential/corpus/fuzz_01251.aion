@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #623c92c0ecb094c7cba4fd8904d41516 (add)
+typ T0 = C0 | C1
+fn d0 : (bool) -> i64 &{io, x1} = 239817154.59861922
+fn d1 : () -> bool &{io} = [q(#bbeabc7f), let %3 = -true in match -777636963.7231522 {case y_2 -> "hola mundo"}]
+fn d2 : ((((() -> bool)) -> [f64] &{net})) -> ([unit], unit, i64) &{io, x1} = if () {false - (Q, "")} else {zz9}

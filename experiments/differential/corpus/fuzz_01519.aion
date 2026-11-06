@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0((Result, str, i64))
+fn d0 : (Par<i64>) -> str = "ñandú ✓"

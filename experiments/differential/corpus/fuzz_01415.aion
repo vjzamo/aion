@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #371687ffd8e04c816e6a53698e108f98 (add)
+@cap {io, net}
+typ T0 = C0
+fn d0 : (str, str) -> [() -> str &{io}] &{x1} = 175556422.1318779
+fn d1 : ((() -> [i64] &{net})) -> Result<unit> = [false] / -159632385688
+fn d2 : () -> Arbol &{io, x1} = -(if (x, x) -> -610748168.6608183 {($2, 287661668.3186102, 1556582.5175749063)} else {z("a", 606068024.9768722)})

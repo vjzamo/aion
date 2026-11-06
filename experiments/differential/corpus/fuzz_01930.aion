@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta 638000940406
+typ T0 = C0
+fn d0 : (Arbol) -> (bool, (i64, f64)) = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> (let %2 = Q in 359742593.5992782, $3 * $1, -47819986.87150681)
+fn d1 : (i64, i64) -> (() -> (unit, f64, unit) &{net}) &{x1} = ((x, y_2) -> zz9) < -#76843202

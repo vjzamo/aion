@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(bool) | C1([unit])
+typ T1 = C0(bool) | C1((f64) -> f64 &{io, x1}, Result<f64>)
+fn d0 : ((i64, Result, f64)) -> unit = (Q, $3)
+fn d1 : () -> [str] &{io} = let %2 = -(if () {$1} else {true}) in 46691478.781517744
+fn d2 : ((f64, i64)) -> (() -> unit &{x1}) &{io, x1} = k(match [] {case 712798307353 -> -426755061475, case "comilla\"?" -> false}, 91754639364)

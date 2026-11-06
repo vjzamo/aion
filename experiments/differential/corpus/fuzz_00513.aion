@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e767e43345abe44088cf8e6390b5261a (add)
+@cap {io, net}
+fn d0 : () -> unit &{io, x1} = (match -980946250.9481095 {case false -> "tab\\t?", case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> $1}, -359558694037, $1)

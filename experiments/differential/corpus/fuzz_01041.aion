@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta {"k0":true}
+typ T0 = C0
+fn d0 : ((() -> unit &{net}), f64) -> f64 &{io, x1} = let %2 = -n(y_2) in true
+fn d1 : () -> [f64] = y_2
+fn d2 : (unit) -> [i64] &{x1} = -((y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> #6542fd5b)

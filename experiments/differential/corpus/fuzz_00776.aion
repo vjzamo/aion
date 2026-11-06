@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta [-822323709929]
+@meta {}
+typ T0 = C0
+fn d0 : (((bool) -> (f64, i64) &{io, x1})) -> (() -> Arbol &{x1}) = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa * ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "") >= "comilla\"?"

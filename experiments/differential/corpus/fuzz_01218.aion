@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3b4aa8d9ec189396f2a0f96c0eb0d552 (add)
+@cap {io, net, x1}
+@meta [true,314465085.5381198,["comilla\"?",-950589629.1042039,"0x00"]]
+@meta true
+fn d0 : (bool, i64) -> str &{io} = 120827834853
+fn d1 : (i64) -> i64 &{io, x1} = x
+fn d2 : () -> unit = ("a", -558070060.5299107)

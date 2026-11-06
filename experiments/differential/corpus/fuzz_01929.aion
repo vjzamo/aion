@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [-810570957635,[],"0x00"]
+typ T0 = C0(f64)
+fn d0 : (bool) -> Par<Result> &{io, x1} = let %3 = () in $2
+fn d1 : (i64) -> bool = ""
+fn d2 : () -> (str, Par<str>) = match 262332349598 {case Err(_, true) -> 827224964484, case Err() -> -[Q, 344158819.85910964]}

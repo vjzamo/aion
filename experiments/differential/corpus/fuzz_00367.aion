@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #49c1c8665957648a32f3266a74b5cf3e (add)
+typ T0 = C0(i64, ((f64, f64), f64, unit)) | C1
+typ T1 = C0
+fn d0 : ([(unit, str)]) -> bool &{x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

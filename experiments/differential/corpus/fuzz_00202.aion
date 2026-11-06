@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4b957d21f5874d7ad245ab4d40004fe9 (add)
+fn d0 : (bool, ((((unit) -> unit &{net})) -> f64 &{net, x1})) -> f64 &{io, x1} = match m(if campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {217514830951} else {false}, $2) {case "hola mundo" -> -(match "ñandú ✓" {case "ñandú ✓" -> -12610414.23023057, case "0x00" -> -54231195.11363578})}
+fn d1 : (i64, ((Arbol) -> [i64])) -> (((bool, unit)) -> f64) = if -265927837.45920026 {true} else {#81b49e0b || x}

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta false
+typ T0 = C0(bool, unit)
+typ T1 = C0(f64) | C1(unit)
+fn d0 : (f64) -> (f64, [str], Result<i64>) &{io} = "0x00"
+fn d1 : ((() -> i64 &{io, net}), [i64]) -> f64 &{x1} = "linea\\n?"
+fn d2 : (((f64) -> i64 &{io}, Arbol<str>), bool) -> bool = (Q, Q) -> $3

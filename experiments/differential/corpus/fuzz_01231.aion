@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {}
+@meta []
+typ T0 = C0(Par<i64>, str) | C1(bool, (str) -> ((str) -> f64 &{net, x1}) &{io, net})
+typ T1 = C0 | C1
+fn d0 : () -> i64 &{x1} = $2

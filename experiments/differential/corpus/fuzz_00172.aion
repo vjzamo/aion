@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0
+fn d0 : () -> bool = if if g($3) {match 168309739381 {case true -> $1}} else {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> false} {if true {h(299875152645, $1)} else {let %3 = 637173195.2403293 in y_2}} else {"linea\\n?"}
+fn d1 : ((((str, i64)) -> str &{net}), str) -> i64 &{x1} = match 378706793593 {case -372469897142 -> (let %2 = () in -209885145046, #7a74b681), case y_2 -> $1}
+fn d2 : (unit) -> [i64] &{x1} = -383251502.6322061

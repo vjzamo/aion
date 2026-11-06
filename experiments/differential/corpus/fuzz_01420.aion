@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #20234e6eb6fb49200a4ce374233a03a3 (add)
+@cap {io, net, x1}
+@meta "hola mundo"
+fn d0 : (i64, [str]) -> str &{io, x1} = (Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $1
+fn d1 : (f64, (unit, [i64], [i64])) -> str &{x1} = let %2 = $3 in [$3 != $1, if () {()} else {-882479783195}, (-143802948125, "tab\\t?")]
+fn d2 : () -> unit = ()

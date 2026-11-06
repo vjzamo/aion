@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta -300093497.1244538
+@meta [[-291956148.99083316,346319522220,115488785375]]
+fn d0 : () -> ((Result) -> i64 &{net, x1}) &{x1} = ()
+fn d1 : (Par, (() -> bool)) -> [i64] &{io, x1} = "0x00"

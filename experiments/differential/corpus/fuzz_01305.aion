@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "tab\\t?"
+@meta -286061015.77856076
+fn d0 : () -> unit &{x1} = (336245555.44116473, ())

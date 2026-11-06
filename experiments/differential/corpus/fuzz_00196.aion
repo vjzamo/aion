@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #52ad0df846bb878349106874819c294d (add)
+@cap {io, net, x1}
+fn d0 : (bool) -> unit = let %2 = [let %3 = 414753949329 in 240532815135, let %2 = y_2 in false] in ()

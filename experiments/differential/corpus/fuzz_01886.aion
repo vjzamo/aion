@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+fn d0 : ((() -> (unit, i64, str) &{io, x1})) -> ((unit, unit, i64), Arbol<unit>, unit) &{io, x1} = true
+fn d1 : () -> unit &{io, x1} = $3

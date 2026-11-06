@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 947774286.1216688
+fn d0 : () -> unit = 290256731345
+fn d1 : (str) -> str &{io, x1} = let %2 = () in (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $1
+fn d2 : () -> str &{io, x1} = "hola mundo"

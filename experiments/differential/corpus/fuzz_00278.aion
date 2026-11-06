@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta -836043589.8036544
+typ T0 = C0(bool)
+fn d0 : ((() -> str &{io, net})) -> (([str]) -> f64 &{x1}) &{io} = (781602343.8028979, match () {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> if false {()} else {zz9}, case -212139820.88611162 -> if () {-132065201699} else {"ñandú ✓"}}, $2)
+fn d1 : () -> unit &{io, x1} = $2

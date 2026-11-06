@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #84a483b44cc7d4497557307336d67eb7 (add)
+@cap {io}
+@meta {}
+@meta 273978937371
+typ T0 = C0((unit) -> (bool, unit, i64) &{x1})
+typ T1 = C0(i64, Arbol<(unit) -> f64 &{net, x1}>) | C1(((str, i64), () -> bool &{io, x1}, [i64]))
+fn d0 : () -> [f64] &{io, x1} = (z(#e4b9f46c), #60aadc14, #b4dcbb6d)
+fn d1 : () -> str &{io} = match () {case (_, "0x00") -> $3, case _ -> true}
+fn d2 : ([() -> bool &{net}]) -> (f64, (str) -> bool &{io, net}, i64) &{io} = $2 / [[(), zz9, $3], p(x, "0x00"), ()]

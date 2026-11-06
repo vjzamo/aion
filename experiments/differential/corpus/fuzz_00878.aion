@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 470397876.5049701
+fn d0 : () -> [i64] = true
+fn d1 : (unit, unit) -> i64 = v()

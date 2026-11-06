@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta 127014200.67370915
+@meta {"k0":-664797296719,"k1":"ñandú ✓","k2":[]}
+typ T0 = C0(Arbol<(str, f64)>, f64)
+fn d0 : (f64) -> f64 &{io} = [(true, ("0x00", $2, $3), (x, zz9) -> -367161410890)]

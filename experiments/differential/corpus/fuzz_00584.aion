@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+fn d0 : (f64) -> f64 = ()
+fn d1 : () -> bool &{io, x1} = $2
+fn d2 : (unit, unit) -> ([i64], str, (bool) -> bool) = -(if y_2 > () {w(-601883750627)} else {true})

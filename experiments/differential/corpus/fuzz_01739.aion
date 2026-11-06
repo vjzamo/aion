@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3e00af0dd54b4b228a33495ba050ccf5 (add)
+@meta true
+typ T0 = C0
+typ T1 = C0(f64, bool)
+fn d0 : (i64, str) -> bool &{io, x1} = p(if -zz9 {n(zz9, ())} else {(Q, -1078346007130, 31966413169)}, ())
+fn d1 : (unit) -> (() -> str &{io, net}) &{io} = (-(zz9, zz9, -614551289.9083589), let %1 = true in (), [-674738446.6855104])
+fn d2 : (i64, [f64]) -> i64 = ($1, (x) -> (), false)

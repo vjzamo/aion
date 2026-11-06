@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e175513474d7f1b3b01f84d41cdaaaa6 (add)
+@cap {io, net}
+fn d0 : ((((f64, i64)) -> (unit, unit, bool) &{io, x1}), unit) -> [(f64) -> str] &{io, x1} = match 745601147486 {case -973552001.6069925 -> if "ñandú ✓" {""} else {$1}}
+fn d1 : (((bool, f64), [unit], unit), (((bool, str, f64)) -> bool &{net, x1})) -> f64 &{io, x1} = -""

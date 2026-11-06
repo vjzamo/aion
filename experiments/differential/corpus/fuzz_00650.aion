@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3903afaca1365382ccd484e6e29c5745 (add)
+@meta {}
+typ T0 = C0
+fn d0 : ((str, str), bool) -> unit &{io} = $3
+fn d1 : ([str], str) -> ((str) -> str &{x1}) &{io, x1} = [q((x, y_2) -> false, (zz9) -> -357311650333), $3]
+fn d2 : () -> (((() -> bool &{x1})) -> str) = ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> 1048197720363, "a", #08aea0c6)

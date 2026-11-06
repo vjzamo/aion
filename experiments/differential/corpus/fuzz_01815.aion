@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d27e5bc5ae49dc0e8b1a5ecef80cbf9b (add)
+@cap {net, x1}
+@meta false
+@meta -579785686.1577048
+typ T0 = C0([Arbol<i64>]) | C1(f64, f64)
+typ T1 = C0 | C1(str)
+fn d0 : (Arbol<str>, ((((bool) -> unit &{io, x1})) -> [i64] &{io, net})) -> Result &{io, x1} = n(let %3 = -586154450.3268628 in -431247820971, false)
+fn d1 : (unit, [str]) -> i64 = g((-717124143432, "ñandú ✓", 20883276.834026814)) < (match -558576015393 {case true -> true, case 702425685.4549878 -> (x, "comilla\"?", "linea\\n?")})

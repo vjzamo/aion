@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8abc45c1010d2f95c95f9bd5a24ed97d (add)
+@cap {io, net}
+typ T0 = C0(i64)
+fn d0 : () -> (() -> i64, (f64) -> f64, f64) &{io, x1} = #6d3134da
+fn d1 : () -> (() -> str) &{x1} = (x, zz9) -> true
+fn d2 : () -> [Par] = -365097625.8900622

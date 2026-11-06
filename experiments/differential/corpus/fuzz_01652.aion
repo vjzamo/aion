@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 167563521931
+typ T0 = C0(Arbol<f64>, unit)
+fn d0 : (Result<Result<str>>) -> [(unit) -> str &{io}] = true
+fn d1 : ((i64, [unit], () -> bool &{io, x1}), [unit]) -> unit = (x) -> false
+fn d2 : () -> [str] = -288777016.0870886

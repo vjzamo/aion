@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8dac2082672483eab80a996d58fc636d (add)
+fn d0 : (f64) -> Par<bool> &{io, x1} = let %1 = () - -170154455.08206618 in true

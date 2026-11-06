@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0cd2183e6ba8ef5f23ec512be9fb66d6 (add)
+@cap {io, x1}
+typ T0 = C0
+fn d0 : (Arbol<Arbol>, [Par<f64>]) -> unit &{io, x1} = ""
+fn d1 : (((bool, unit, bool), i64)) -> f64 = 636861055428
+fn d2 : ((f64, [bool]), f64) -> str = [true, (y_2) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]

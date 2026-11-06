@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta "ñandú ✓"
+@meta "a"
+fn d0 : ((i64, () -> str &{net}), Result<Arbol>) -> str &{io, x1} = "comilla\"?"
+fn d1 : () -> ((str, f64), str) &{io, x1} = $2
+fn d2 : () -> ((bool) -> Arbol<bool>) = n(if (x) -> "a" {#ee0a24c7} else {$1}, #35d77673)

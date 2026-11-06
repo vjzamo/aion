@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #eb76e7abb010a58a5e07ecd733316d03 (add)
+@cap {net}
+@meta {"k0":"ñandú ✓","k1":true}
+typ T0 = C0([bool], Arbol<f64>)
+typ T1 = C0
+fn d0 : (Result<unit>, ([bool], f64, bool)) -> unit &{io, x1} = #2b8796cb
+fn d1 : (f64) -> str = true

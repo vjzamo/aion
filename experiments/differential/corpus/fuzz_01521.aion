@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+fn d0 : (i64) -> i64 &{x1} = (x) -> 338695787565
+fn d1 : () -> bool = z($2)

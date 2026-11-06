@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta -674640660.4617679
+fn d0 : (((bool, bool, i64), [bool], i64)) -> (Arbol<i64>, Result<bool>, bool) = [-721671220.4185569 == zz9 > (), -k(), (Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> true]

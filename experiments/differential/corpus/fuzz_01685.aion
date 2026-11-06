@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0fcd77210b7a429b5eb2da7b881d846f (add)
+@cap {net, x1}
+fn d0 : (unit) -> Result &{io, x1} = [match 553666745.5782561 {case 359925218.3322153 -> -311757707.91401565}, match 817896943.9177656 {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> $2}]

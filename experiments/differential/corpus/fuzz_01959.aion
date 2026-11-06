@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #193e1ba9247e5e9b03c60207fd10b0c3 (add)
+@cap {io, net, x1}
+@meta ["linea\\n?",{"k0":-802275578.7728046}]
+@meta "tab\\t?"
+fn d0 : () -> i64 &{x1} = -639698582108
+fn d1 : () -> f64 &{io, x1} = g(match () {case -683036144.176575 -> "a"}, $1)
+fn d2 : () -> str = Q

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta ""
+fn d0 : (((unit) -> f64 &{io}, bool)) -> (unit, [f64]) &{io, x1} = -805136438.8474042
+fn d1 : () -> (unit, i64) &{io} = let %2 = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa in $3
+fn d2 : (bool, (i64, unit)) -> (() -> f64 &{net, x1}, [unit]) &{io, x1} = (($2, zz9), $2, #4b59e406)

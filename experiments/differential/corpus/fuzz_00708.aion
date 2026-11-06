@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0 | C1(str, Arbol<(str, f64, unit)>)
+fn d0 : ([(unit, i64, str)], Arbol) -> unit = ((Q) -> match "0x00" {case -180208052934 -> -901271300.9309574, case _ -> 516908826.3195996}) < (if m() {()} else {z("tab\\t?")})
+fn d1 : ((str, (i64, unit, unit)), bool) -> ((i64, i64, str), str) &{io} = if #f3b04fba {(zz9, Q) -> $3} else {-true}
+fn d2 : () -> (() -> (i64, bool) &{io}) &{io, x1} = true

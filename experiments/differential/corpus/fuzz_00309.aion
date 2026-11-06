@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ac325cfa35bc81c8f1ea863d8754b921 (add)
+fn d0 : (bool, str) -> [f64] &{io} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #26db8056d40133a91bef9eddccfebb36 (add)
+@meta [false]
+@meta []
+typ T0 = C0(Result, bool) | C1
+fn d0 : () -> Par &{io, x1} = match (false, false) < (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 692278049.5447187, "hola mundo") {case -69878240182 -> ([], [true, 350126416.7647648])}
+fn d1 : (f64) -> (f64, str, unit) &{io} = match (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> #fa25b3eb {case y_2 -> zz9}
+fn d2 : (i64, f64) -> [[str]] &{io} = -558141933381

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (bool, unit) -> (() -> unit &{x1}) &{io} = if () {874677506.3152266} else {let %1 = #5009244f in 1070046621182}
+fn d1 : ([(str, f64, str)]) -> bool &{io} = 155879500974
+fn d2 : (bool) -> Par &{io} = "linea\\n?"

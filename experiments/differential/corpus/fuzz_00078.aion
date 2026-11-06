@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dae368589d219b31424f3f6ca9945143 (add)
+@cap {net}
+@meta {"k0":874526197.4115305}
+@meta true
+typ T0 = C0(bool, () -> Result &{io, net}) | C1(bool)
+fn d0 : () -> unit = false * 396187135435
+fn d1 : () -> [f64] = -760052797.2328557

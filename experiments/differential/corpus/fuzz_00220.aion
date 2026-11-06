@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d9719c8f798fe9256daf8db1e091dc45 (add)
+@cap {io}
+@meta 700338049077
+@meta true
+typ T0 = C0([bool], Par)
+typ T1 = C0(Par) | C1([bool])
+fn d0 : (Result, unit) -> ([bool], str) &{io} = [-"ñandú ✓"]
+fn d1 : () -> bool &{io} = -905290710.1608429
+fn d2 : (str, unit) -> unit = ((y_2, zz9) -> $2) * p((Q) -> "")

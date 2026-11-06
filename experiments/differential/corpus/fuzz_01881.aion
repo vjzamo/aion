@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bea72a88fe9d9802c582fdd81e9a56f0 (add)
+@cap {io, x1}
+fn d0 : ([(i64, f64)], str) -> unit &{io, x1} = g()
+fn d1 : (((bool) -> (() -> bool))) -> (() -> Par) &{io} = if -211119732822 {n(-586451205.0009785, y_2)} else {z([])}
+fn d2 : () -> unit &{io, x1} = "comilla\"?"

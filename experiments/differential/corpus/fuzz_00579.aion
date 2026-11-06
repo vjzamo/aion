@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #472bdef55bf99827bc21252757528332 (add)
+@cap {io, net, x1}
+typ T0 = C0
+typ T1 = C0(i64)
+fn d0 : ([(bool) -> unit &{io}], bool) -> i64 &{io} = z(([], match $2 {case false -> 306483426536}))
+fn d1 : (unit, (([unit]) -> unit &{net, x1})) -> i64 &{io, x1} = match (y_2) -> u() {case true -> 1076042842152, case x -> ((Q, zz9) -> 502972117431) == "a"}

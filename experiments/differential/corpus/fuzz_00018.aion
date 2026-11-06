@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #592bae6db8c44b1546c7eef6f11791b4 (add)
+@cap {net, x1}
+@meta 211942880.48268628
+@meta "tab\\t?"
+typ T0 = C0(bool, ([i64], () -> unit &{net, x1}, Arbol<bool>)) | C1(() -> (i64, i64, f64) &{io}, f64)
+typ T1 = C0 | C1
+fn d0 : () -> unit &{io} = "ñandú ✓"

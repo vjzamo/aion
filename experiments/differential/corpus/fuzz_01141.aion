@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta "comilla\"?"
+@meta true
+fn d0 : () -> ((Result) -> (f64, bool, str) &{x1}) &{io} = match -129985108903 {case _ -> let %1 = z("ñandú ✓") in ($3, -929434273200), case 542039153803 -> false}
+fn d1 : (([str], (unit, i64, unit), [i64]), f64) -> unit &{io, x1} = (match 434569814344 {case y_2 -> $3}) * (match $3 {case 763982160004 -> $2}, 638213176953 <= true, -424405559046)

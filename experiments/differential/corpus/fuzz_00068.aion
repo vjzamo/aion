@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+typ T0 = C0(unit, unit) | C1([() -> bool &{io, x1}], i64)
+typ T1 = C0(f64, i64)
+fn d0 : (unit) -> bool &{io, x1} = if h(if x {511315548.01530147} else {-887264172.9908925}, 118166567.8415389) {(match $3 {case _ -> "ñandú ✓"}, #3831d1bc, "linea\\n?" - ())} else {g(u($3, ()), h(Q))}
+fn d1 : () -> i64 = [campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, match (zz9) -> -859967121.7525387 {case x -> false, case zz9 -> x}]
+fn d2 : (bool) -> str = match (-1063615292275, true > 988808089540, ()) {case "comilla\"?" -> -(-950395800.8773714 >= -105446360271), case false -> false}

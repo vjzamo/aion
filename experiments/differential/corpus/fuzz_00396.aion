@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [false,[-789489827.0590447,"a"],{"k0":true,"k1":""}]
+@meta -649550933.5442575
+typ T0 = C0
+fn d0 : () -> str &{io, x1} = false
+fn d1 : () -> str &{io} = #bded96f1

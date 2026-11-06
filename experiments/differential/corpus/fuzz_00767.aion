@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #eebb11ab15be28fbc87910b28e6e8f64 (add)
+@cap {io, net, x1}
+@meta [{},55014059518,"hola mundo"]
+@meta [-205282505049,-572055188446,["linea\\n?",null,null]]
+fn d0 : ((((i64, str)) -> Result<unit>), str) -> Par<bool> = false
+fn d1 : ((i64, f64, i64), [str]) -> ((bool) -> (str, f64) &{io}) &{io, x1} = -(match #3ee34f45 {case "" -> #efa3b3c6, case true -> $2})
+fn d2 : ((() -> (str, str, unit)), unit) -> [str] = true

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ca74820813bf95d980a7801b4cc11b0e (add)
+@meta [true,true,false]
+@meta true
+typ T0 = C0 | C1((i64, bool), ([unit], unit))
+typ T1 = C0(((bool, str)) -> ((unit) -> bool) &{io, net}, i64) | C1(f64, str)
+fn d0 : (f64, f64) -> Arbol &{io, x1} = if y_2 {508026034.6164601} else {-() <= ()}
+fn d1 : () -> Arbol = -381642985.479192
+fn d2 : ((unit, f64)) -> ((f64, f64), Arbol, (str, bool, unit)) &{io, x1} = h()

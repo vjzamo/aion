@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3392d24f4f2536cb535482b479ec2753 (add)
+@cap {x1}
+@meta -756358304517
+typ T0 = C0(str) | C1(i64)
+typ T1 = C0
+fn d0 : (((unit) -> ((bool) -> unit)), Par<(i64, f64, i64)>) -> i64 &{io} = "hola mundo"
+fn d1 : (str) -> [[bool]] = if (u(false, Q), "a", false) {if y_2 {944728660.8263307} else {["tab\\t?", ()]}} else {$1}

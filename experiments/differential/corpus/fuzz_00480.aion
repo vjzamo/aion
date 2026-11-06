@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "hola mundo"
+fn d0 : (bool) -> Arbol &{io, x1} = x
+fn d1 : (Result) -> f64 &{x1} = ()
+fn d2 : ([unit]) -> bool &{io, x1} = q(y_2)

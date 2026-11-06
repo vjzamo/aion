@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -474665631.11536366
+typ T0 = C0(() -> f64 &{x1}, unit)
+typ T1 = C0
+fn d0 : (unit, i64) -> [unit] &{io, x1} = match (let %2 = false in -479619254809) <= ($2, -1040774159414, $2) {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> 688624097112}
+fn d1 : (f64) -> i64 = (zz9) -> ()
+fn d2 : (str, str) -> str = $2

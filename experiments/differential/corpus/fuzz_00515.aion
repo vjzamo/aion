@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+typ T0 = C0(f64, unit)
+fn d0 : (((bool) -> str &{x1})) -> (str, bool, str) &{io} = (y_2) -> let %2 = [-919992171634, -612851186403] in [$1]
+fn d1 : (unit, ((f64) -> (() -> f64 &{io, net}) &{io, net})) -> i64 &{io} = 978508609402
+fn d2 : () -> [[f64]] &{io, x1} = #9de1ac60

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta -342928315.2163342
+fn d0 : () -> [i64] &{io} = #35995cac
+fn d1 : (f64) -> i64 &{io} = (Q, y_2) -> false
+fn d2 : () -> Arbol &{io, x1} = if "comilla\"?" {#f2c2bf7a} else {506248358.88306594}

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta -417146855386
+@meta false
+typ T0 = C0
+fn d0 : (([bool], f64, (i64, f64, str)), bool) -> ([f64], str, () -> bool &{net}) &{x1} = (false >= (if campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {Q} else {-775592973235}), (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> 73131004665)

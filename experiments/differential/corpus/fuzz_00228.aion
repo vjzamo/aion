@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #81b1c5999c9c49d0f29130023fb75d78 (add)
+@meta -657166708445
+fn d0 : (([i64], [unit])) -> f64 &{x1} = () + ((zz9) -> $3)
+fn d1 : ((unit, unit), [(bool, unit, bool)]) -> ((Par) -> f64 &{net, x1}) &{io, x1} = ()

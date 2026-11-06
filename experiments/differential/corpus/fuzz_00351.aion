@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+@meta false
+fn d0 : () -> ((Par<f64>) -> i64 &{x1}) = #33fd6f44
+fn d1 : (bool, unit) -> unit &{io, x1} = (-162731516655, if if "a" {false} else {458039613.6167443} {395065736432} else {-"ñandú ✓"}, if () {244041232.28777814} else {n("tab\\t?")})

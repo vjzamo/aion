@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a9460cf631dd0271e4653a8d5f081391 (add)
+@cap {net, x1}
+fn d0 : (str) -> Arbol<f64> &{io} = (#cb0ffec4, -719446914.4149489)
+fn d1 : ([(str) -> unit &{net}], [[i64]]) -> (unit, unit, Result) &{io, x1} = [h(if () {-864637824.4439144} else {true})]
+fn d2 : () -> str = ()

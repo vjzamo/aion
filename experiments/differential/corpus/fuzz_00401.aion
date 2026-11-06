@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c199c5af220dcf2f7eded08983613591 (add)
+@cap {io}
+fn d0 : () -> Par &{io, x1} = #2c86f9f5
+fn d1 : ((() -> bool &{io, net}, [bool], str), unit) -> Par<Par<str>> &{x1} = q(false)
+fn d2 : ([(bool, i64)], str) -> Result = #c4537822

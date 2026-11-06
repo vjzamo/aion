@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #241a47386e07d0c726e7d973f9941a1c (add)
+@meta -340549337463
+typ T0 = C0 | C1((i64) -> str, Result<i64>)
+fn d0 : (i64) -> f64 &{x1} = ()

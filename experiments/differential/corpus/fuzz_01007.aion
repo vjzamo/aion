@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #851496749af35acb437f40901138d61f (add)
+@cap {io, x1}
+@meta true
+@meta -302723475806
+typ T0 = C0 | C1
+fn d0 : ([Arbol], (unit, (str) -> str &{x1})) -> i64 &{io, x1} = ((), ($3, 173749243.99967742) * true)
+fn d1 : () -> Arbol = ($1, u($1), match let %2 = x in "0x00" {case _ -> $1, case zz9 -> 979590927700})
+fn d2 : (i64, (() -> f64 &{net, x1})) -> (() -> str &{net, x1}) = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2c2c2c6ad8945f96a664a1ce6f14efcd (add)
+typ T0 = C0(f64, unit) | C1
+fn d0 : () -> f64 &{io, x1} = p("comilla\"?", "a" * () >= ((x) -> 1061970661836))
+fn d1 : () -> i64 &{io, x1} = "comilla\"?"

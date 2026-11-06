@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #adc4e4b776d07f1e53e2d1de51ec3da9 (add)
+@cap {io, net, x1}
+typ T0 = C0 | C1
+fn d0 : (i64) -> (unit, [f64]) &{x1} = let %3 = (let %2 = x in $1, $2) in #a74d65ed
+fn d1 : ([str], f64) -> (f64, Par<unit>, bool) &{io, x1} = [(zz9) -> #a96eee3a, y_2, x]
+fn d2 : (Arbol) -> i64 = #387d2328

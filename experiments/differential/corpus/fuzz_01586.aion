@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #97fcdc751d5c48aef163e5efa0b7393f (add)
+@cap {x1}
+fn d0 : (((str) -> unit &{io}, i64, (unit) -> str)) -> (((unit, i64, f64)) -> i64 &{net}) &{io, x1} = ()
+fn d1 : () -> str &{io, x1} = match $3 {case "comilla\"?" -> if zz9 {let %3 = 157303139793 in ""} else {$2}, case Ok(false, -733260638228) -> -(-228051710677 >= false)}
+fn d2 : () -> (() -> str &{io, net}) = $1

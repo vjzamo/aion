@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8b09b212e778084215f7a9debe22f05e (add)
+@cap {net, x1}
+@meta ""
+fn d0 : (Arbol) -> str = let %2 = (if let %3 = y_2 in -967021342.7487379 {"comilla\"?"} else {-true}) in match "0x00" {case _ -> let %3 = -94959709.25543642 in $2}
+fn d1 : () -> (bool, str, str) &{io, x1} = f()

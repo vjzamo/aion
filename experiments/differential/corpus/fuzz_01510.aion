@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1bbd53647359d5e400dc474ec02bc77a (add)
+typ T0 = C0
+fn d0 : ((f64, f64, f64)) -> f64 = x
+fn d1 : ([[i64]]) -> unit &{x1} = (x, y_2) -> let %3 = (if $1 {"0x00"} else {"0x00"}) in ($3, 105645380.56138778, 419547318.6343701)

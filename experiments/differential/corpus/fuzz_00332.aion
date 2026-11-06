@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta [-747039942.9703734]
+fn d0 : (unit) -> bool &{io} = 581726237.9815896
+fn d1 : (unit, bool) -> str &{io, x1} = ()

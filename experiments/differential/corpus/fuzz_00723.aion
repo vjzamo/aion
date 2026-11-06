@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5dbdfb9d8283ef06e53b63b1cd006b82 (add)
+@cap {x1}
+@meta [""]
+fn d0 : ((() -> bool &{net})) -> ((bool, i64), Arbol<str>, (unit) -> unit &{io, net}) = k(651107654816)
+fn d1 : () -> (() -> str &{x1}) &{io} = ["a", match -505993937712 - -546911617.8207889 {case 96647798.46277642 -> if true {$3} else {""}}]
+fn d2 : (bool) -> unit = true

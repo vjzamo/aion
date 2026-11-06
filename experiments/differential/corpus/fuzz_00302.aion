@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7f746d4f73af71b338590d4593541994 (add)
+@meta 809687665.9293382
+@meta {"k0":544506437287,"k1":[],"k2":{"k0":"ñandú ✓"}}
+fn d0 : ((() -> unit &{io}), [str]) -> i64 &{io, x1} = let %2 = #bc1a28e3 in $2 && (-576632376.0949559, "ñandú ✓")
+fn d1 : () -> str &{io} = "linea\\n?"
+fn d2 : ((() -> str &{io, x1}), Par) -> bool = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

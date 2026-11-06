@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2b3e948dab5fabf57769ed2eefbf73eb (add)
+@cap {io, x1}
+typ T0 = C0(((i64, bool), (i64) -> str &{x1})) | C1
+typ T1 = C0(str, bool)
+fn d0 : () -> (() -> [i64] &{io, net}) &{io, x1} = $3
+fn d1 : (unit, f64) -> i64 &{io, x1} = "linea\\n?"

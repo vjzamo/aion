@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [true,318512195.1813712]
+typ T0 = C0(((f64) -> f64 &{net, x1}, f64), unit)
+fn d0 : () -> (() -> Result<str> &{net, x1}) = 623445774.9104483
+fn d1 : ((f64, [i64])) -> bool &{x1} = h(#4b04204b)

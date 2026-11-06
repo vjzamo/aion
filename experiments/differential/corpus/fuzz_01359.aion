@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "0x00"
+fn d0 : (str, (() -> unit &{net, x1})) -> (Par, Par, f64) &{io, x1} = -848951600904

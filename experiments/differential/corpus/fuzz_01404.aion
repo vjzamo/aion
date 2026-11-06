@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+typ T0 = C0 | C1(i64, (Result, str))
+fn d0 : (bool, (() -> unit &{net, x1})) -> unit &{x1} = let %2 = -853304816.6640116 in #15a04bc7

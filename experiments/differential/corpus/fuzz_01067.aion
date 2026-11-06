@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [[true]]
+@meta 328101654146
+typ T0 = C0(() -> str &{x1}, ((bool, unit, unit)) -> str &{io, net}) | C1
+fn d0 : (str) -> [[bool]] = let %3 = g(x) <= f($3) in #bc30324e

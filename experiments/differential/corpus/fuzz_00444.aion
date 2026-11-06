@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #06200ea54ecad10b87626f608a8b76df (add)
+@cap {io, net, x1}
+@meta true
+@meta "hola mundo"
+fn d0 : (str, bool) -> bool &{io, x1} = y_2

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8b35af0871ab12b29f4d2750b912eb60 (add)
+@cap {io, x1}
+@meta true
+@meta -333865207.8111652
+fn d0 : () -> ((f64) -> unit &{net}) &{x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : (f64, str) -> f64 &{x1} = (x, x) -> 353876237.86182857
+fn d2 : (str) -> f64 &{x1} = 723521981889

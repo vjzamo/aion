@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta []
+@meta 138994145.524271
+fn d0 : () -> str &{io, x1} = 235105274068

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f431ec968f5abd40ba743069cec3000c (add)
+@cap {io, net}
+fn d0 : ((unit, str)) -> [(unit) -> unit &{net, x1}] &{io, x1} = (match q(false) {case "comilla\"?" -> ((), (), true)}) == ((x, x) -> 58072124652)
+fn d1 : (unit) -> str = 444028487890
+fn d2 : (f64) -> Par &{x1} = #f4d73ded

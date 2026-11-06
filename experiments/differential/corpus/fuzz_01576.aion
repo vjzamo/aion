@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta "0x00"
+@meta {"k0":[null,null,null]}
+fn d0 : ([(f64, i64)]) -> unit &{io, x1} = match ([-418565835837, $1, true], [(), "linea\\n?"]) {case false -> true}
+fn d1 : () -> (unit, bool) = w("linea\\n?", $3) < h(-491424787087, 708361446212) < (#f326f2b9 && v(()))
+fn d2 : (bool) -> bool &{x1} = m(#267b6a3f)

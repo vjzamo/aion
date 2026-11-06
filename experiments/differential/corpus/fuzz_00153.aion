@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta ["hola mundo",890135700717]
+fn d0 : ([[i64]]) -> bool &{io} = false
+fn d1 : () -> i64 &{io, x1} = #ec195e47
+fn d2 : (bool) -> (((f64, i64)) -> (unit, bool) &{net, x1}) = (zz9) -> 286493553577

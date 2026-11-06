@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #33bae69381a9778bbf31c69991376131 (add)
+@meta "linea\\n?"
+fn d0 : (bool) -> str &{x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

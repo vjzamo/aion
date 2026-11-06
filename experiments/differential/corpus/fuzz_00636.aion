@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta "comilla\"?"
+fn d0 : () -> ((str, bool), (str) -> i64) &{io, x1} = false
+fn d1 : (Arbol<Par>) -> f64 = (y_2) -> [(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> $3]

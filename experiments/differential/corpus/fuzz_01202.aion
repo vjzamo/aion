@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {}
+typ T0 = C0(str, Par<unit>) | C1
+typ T1 = C0(f64)
+fn d0 : ([(i64) -> f64 &{net, x1}]) -> (f64, f64) = $1
+fn d1 : () -> f64 = if "linea\\n?" {#67465e8c} else {[523659042555]}
+fn d2 : () -> ([bool], str, Result<str>) = -$3

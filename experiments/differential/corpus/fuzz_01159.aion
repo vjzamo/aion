@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f65d595bdd93de7295d2a4d70972d783 (add)
+@cap {io}
+fn d0 : ([bool], [[bool]]) -> Result<unit> &{x1} = 829973981.4075933

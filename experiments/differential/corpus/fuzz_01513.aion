@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #84fa223650bd4f43998a91109f3da8ed (add)
+@meta {}
+typ T0 = C0(Par<bool>)
+fn d0 : (bool) -> str = false / -900990452.0993302

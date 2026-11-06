@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+typ T0 = C0(unit)
+typ T1 = C0(bool, (bool, unit)) | C1((str, i64, unit))
+fn d0 : (str) -> i64 &{io} = let %2 = Q in if if campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {1012060440019} else {"ñandú ✓"} {if $1 {-390991214738} else {()}} else {"ñandú ✓"}
+fn d1 : (((Result<bool>) -> str), (i64, () -> f64 &{net})) -> i64 &{x1} = m(())
+fn d2 : (str, f64) -> bool &{io, x1} = (let %2 = #d9ad7c16 in "comilla\"?" - -919768030409, let %1 = -62707471597 in if -691682878189 {$1} else {true}, match (y_2) -> -316788757048 {case "0x00" -> if 845508583253 {true} else {"0x00"}})

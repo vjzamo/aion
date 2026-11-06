@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #093fa6558dabd208575181231b5c593a (add)
+@meta "linea\\n?"
+@meta "ñandú ✓"
+typ T0 = C0(bool, bool) | C1((i64) -> f64, () -> i64 &{x1})
+fn d0 : (unit) -> f64 = if y_2 {if u((), ()) {Q / ()} else {if -323246880.3712214 {""} else {531658284.72725797}}} else {false}
+fn d1 : (str, (() -> i64 &{io, net}, i64)) -> f64 &{io} = let %1 = (match match true {case "0x00" -> -614266832.0856402, case 689968595.3909028 -> true} {case "a" -> match $3 {case -391027776.24360824 -> true, case Q -> ()}}) in (let %2 = $3 in zz9) || zz9
+fn d2 : (unit, (str, f64, (f64, i64, bool))) -> bool &{io, x1} = let %1 = (match (false, false, Q) {case _ -> (-974402387837, (), -950595450571)}) in (Q, x) -> if "tab\\t?" {-725256901760} else {-649961871726}

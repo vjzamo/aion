@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #69583380fab31c5d07208b075bd38eba (add)
+@cap {io, net}
+fn d0 : (str, [Par]) -> Arbol = $3
+fn d1 : ([(unit, i64, bool)], bool) -> [() -> str &{io}] = if y_2 {true} else {if -830127575573 {let %2 = zz9 in zz9} else {-"0x00"}}
+fn d2 : () -> str &{io} = (match m($1) {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Q) -> $2}) >= (((x) -> -10021970973) || (match zz9 {case -78875114161 -> (), case -739729797933 -> 693810707.9444771}))

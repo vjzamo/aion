@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2ffd65d8b7713673976e5fcce4a8eea2 (add)
+@cap {io, x1}
+typ T0 = C0(bool, Result<bool>)
+typ T1 = C0(((bool, str, bool), [bool], unit), unit) | C1
+fn d0 : (Arbol) -> f64 &{io, x1} = [(-757087166.9606367, -()), #b31dc528, []]
+fn d1 : (bool) -> bool &{io} = n(-(if $3 {x} else {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}))
+fn d2 : () -> unit = $2

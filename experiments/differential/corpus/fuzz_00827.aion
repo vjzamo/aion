@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1a6f15c943a25af67fbf028869f69b41 (add)
+@cap {io, net}
+typ T0 = C0(Arbol) | C1(unit, bool)
+fn d0 : ((() -> str &{net, x1}, bool, Result), [f64]) -> unit = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+fn d0 : (bool, bool) -> [f64] &{io, x1} = (let %2 = (let %2 = () in y_2) in let %3 = "" in (), -(match "ñandú ✓" {case 45842517970 -> true, case 885585453.912658 -> ""}), zz9)
+fn d1 : () -> str &{io, x1} = true
+fn d2 : (unit) -> str = 1001030366585

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ea0db87a2848805e7c73ca470a9e76e0 (add)
+@cap {net, x1}
+@meta ""
+typ T0 = C0
+fn d0 : () -> i64 = match -191207684.46764696 {case (129466500.00125432, Q) -> f()}
+fn d1 : ([bool], ((Result<str>) -> (bool, f64, bool) &{x1})) -> (() -> str &{io}) = match #f742e2f2 {case (false, 845562127722) -> [], case false -> 722218722948}

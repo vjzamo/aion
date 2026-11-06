@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [-119120983.80487907,-528446983181,""]
+fn d0 : ([Arbol<bool>]) -> [(f64) -> bool &{net}] &{x1} = -()
+fn d1 : ([bool]) -> str &{x1} = (807936539.066277, (#44d4fa36, $2, let %3 = () in true))
+fn d2 : () -> f64 &{io, x1} = "0x00"

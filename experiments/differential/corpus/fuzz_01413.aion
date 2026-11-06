@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta false
+typ T0 = C0([(f64, f64, f64)])
+typ T1 = C0(i64)
+fn d0 : (i64, f64) -> unit &{io, x1} = zz9
+fn d1 : (i64, (f64, bool)) -> bool &{io, x1} = v((-903548998149 == true, (-180005868581, -476191594797, -620195846032), campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa))
+fn d2 : ((f64, i64)) -> str = true

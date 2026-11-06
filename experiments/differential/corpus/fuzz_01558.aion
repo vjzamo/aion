@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #db70df97dbd661a7ad6841bd13450081 (add)
+@cap {net}
+typ T0 = C0(bool) | C1(str, f64)
+fn d0 : (Arbol<str>, Par<f64>) -> i64 = if $2 {h()} else {zz9}

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta {"k0":-263276890.08738875,"k1":397323568566,"k2":"0x00"}
+@meta []
+typ T0 = C0
+fn d0 : ((str, () -> bool &{io, x1}, bool)) -> f64 = u(match x {case 153408270.6012087 -> if "tab\\t?" {Q} else {925066360993}})
+fn d1 : (unit) -> i64 &{io, x1} = "linea\\n?"

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #74f99a01e8f34d370193cef4ce2cde4d (add)
+@cap {x1}
+@meta -817941816508
+fn d0 : (unit, [[i64]]) -> str &{io, x1} = -829856589204

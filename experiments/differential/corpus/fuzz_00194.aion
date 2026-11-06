@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta "comilla\"?"
+@meta -1050065763726
+typ T0 = C0
+fn d0 : (unit, ([str], (f64, unit))) -> str &{x1} = true
+fn d1 : ([bool], str) -> unit &{io, x1} = -(if -767292248756 {false} else {249086109.51068997}, -917397225.2024323)
+fn d2 : (bool, str) -> Result<[str]> &{io, x1} = let %3 = $1 in "tab\\t?"

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta "a"
+fn d0 : (Arbol<Par>) -> bool &{io, x1} = #e420faa5
+fn d1 : (i64) -> Result<[str]> &{io, x1} = $1 && 845569017.987293
+fn d2 : () -> [f64] = [let %1 = (zz9, ()) in -false]

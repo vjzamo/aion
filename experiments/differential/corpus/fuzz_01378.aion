@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta ["hola mundo"]
+@meta false
+fn d0 : () -> [Arbol] &{io, x1} = x
+fn d1 : (i64, unit) -> str = -212707898338 <= [-()]

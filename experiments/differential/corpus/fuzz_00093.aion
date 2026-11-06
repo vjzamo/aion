@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+typ T0 = C0 | C1((str, (str, bool, bool)))
+fn d0 : () -> f64 &{io, x1} = #9dfe102c
+fn d1 : () -> bool = match (-(), let %2 = $2 in x, [$1]) {case zz9 -> "0x00"}
+fn d2 : (f64) -> i64 &{io} = x

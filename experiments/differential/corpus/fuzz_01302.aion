@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -289619593.83825314
+@meta 908641779.486927
+fn d0 : (bool, [i64]) -> unit = let %2 = (match $2 {case _ -> 786926217.8428268 == $3, case "linea\\n?" -> 396433929940}) in v(-845388608.664404, "ñandú ✓") == (let %3 = true in 705219153442)
+fn d1 : (unit, (i64, Arbol<str>)) -> bool &{x1} = #b0328c39
+fn d2 : (str) -> i64 &{io} = k()

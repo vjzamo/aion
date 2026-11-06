@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2d685d75fac64b47f87fe77abbbf44ad (add)
+fn d0 : (str, Result) -> i64 &{io, x1} = let %2 = -851866050.6218162 != true in $3
+fn d1 : () -> f64 = [n()]
+fn d2 : (bool) -> Par<bool> &{io, x1} = ""

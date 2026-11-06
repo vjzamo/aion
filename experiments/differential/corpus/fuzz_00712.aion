@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+@meta 961902002196
+typ T0 = C0(i64) | C1
+fn d0 : () -> Arbol<Arbol<f64>> = (if #5cd72be8 {let %1 = zz9 in $1} else {"0x00"}, if () {z()} else {-220436478.4815625})
+fn d1 : (i64) -> unit = [[()], -(-$2), q(match () {case true -> (), case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> "linea\\n?"}, -371501026106)]
+fn d2 : ((() -> i64)) -> [str] = -189934809305

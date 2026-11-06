@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(((bool, f64)) -> f64 &{x1}, [f64]) | C1
+fn d0 : () -> unit &{io} = let %2 = ($2, false, if 148486700.76449633 {"comilla\"?"} else {937997541392}) in match 1088610412357 && "comilla\"?" {case -125247902.83068693 -> 778062875274 + y_2}

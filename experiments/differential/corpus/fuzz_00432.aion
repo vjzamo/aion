@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta {"k0":false}
+fn d0 : () -> bool = -(-($1, y_2))
+fn d1 : (Par, (() -> (bool, f64) &{x1})) -> f64 = if $1 {-307390557.69839084} else {-(match -452029655811 {case -925073976.0859481 -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, case -252206804.31415427 -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa})}
+fn d2 : () -> ((str) -> unit &{net, x1}) &{io} = false

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f3abc280d935d4d1cafded81d9f0684f (add)
+@cap {x1}
+@meta 840732618.5805461
+typ T0 = C0
+typ T1 = C0((str, bool, unit))
+fn d0 : ((() -> bool, i64)) -> unit &{io, x1} = (y_2, x) -> -(if 433811067.5908003 {false} else {"tab\\t?"})
+fn d1 : () -> str &{io} = #9b216323
+fn d2 : (Result, f64) -> f64 &{io} = true

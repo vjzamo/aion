@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta -806089961500
+@meta {"k0":"a","k1":"hola mundo","k2":465211919.7980182}
+fn d0 : () -> f64 &{io, x1} = [if [x, "comilla\"?"] {528981806.3957515} else {$2}]
+fn d1 : (f64, bool) -> (f64, [f64], i64) &{x1} = match let %1 = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa in -true {case Ok() -> -$1, case _ -> if [zz9, 860983988.9389057, ()] {#9cda51fa} else {match true {case false -> "hola mundo", case y_2 -> 866487343.9616218}}}

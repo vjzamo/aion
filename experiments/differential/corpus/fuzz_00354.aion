@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #148d578e00cd98b4a46bc76cd992d7f4 (add)
+fn d0 : () -> i64 &{io, x1} = [("a" && (), match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case -550112632404 -> (), case _ -> ()})]
+fn d1 : (Arbol) -> i64 &{io, x1} = "linea\\n?"
+fn d2 : (str, f64) -> bool &{io} = "a"

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #586093ebad92910d73c5bebab5006a77 (add)
+@cap {io}
+typ T0 = C0(() -> (unit, str, bool))
+fn d0 : () -> str &{io, x1} = "" * $3
+fn d1 : (i64) -> i64 &{x1} = -((x, Q) -> "ñandú ✓")

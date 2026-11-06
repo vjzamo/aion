@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta 303374934.24590015
+fn d0 : (i64, (f64, i64, i64)) -> (unit, unit, bool) &{io} = #1bf10d8d
+fn d1 : (str) -> bool = let %2 = p([750156190.1440926, true]) in (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "hola mundo"

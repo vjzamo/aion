@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 561291143642
+@meta "tab\\t?"
+fn d0 : (f64, f64) -> bool &{x1} = Q

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+fn d0 : (Result<unit>, unit) -> ((str, str, unit), f64) = $3

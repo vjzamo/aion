@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dd65392817fb902eb6cb9edb2aa56671 (add)
+@cap {io, net, x1}
+typ T0 = C0([bool])
+typ T1 = C0(f64, Result)
+fn d0 : () -> unit &{io, x1} = if q(-971356681146) {(506323031586 <= true, -218721419.89457238, if "ñandú ✓" {$2} else {true})} else {(Q, y_2) -> let %1 = 551332165148 in ()}

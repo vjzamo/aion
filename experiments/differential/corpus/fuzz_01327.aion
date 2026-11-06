@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0([Arbol<f64>], ((unit, unit), (i64) -> bool))
+typ T1 = C0([(str) -> str &{net}], [str]) | C1
+fn d0 : (bool, (i64, f64, Result<i64>)) -> str = if f(true, if 163040110.5142796 {$3} else {y_2}) {if 956382152.4035254 {let %1 = zz9 in "0x00"} else {[$3]}} else {if x > 95932773027 {let %3 = "ñandú ✓" in ()} else {let %3 = true in "a"}}
+fn d1 : () -> Result<Result<f64>> &{io, x1} = (match [campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] {case zz9 -> match "a" {case 38000442602 -> (), case true -> ()}, case 882559282059 -> "linea\\n?"}, (Q) -> match -19402210.507659674 {case _ -> -728320244.6382306}, #c732cde8)

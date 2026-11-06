@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a099e2521c955b80c92007f657fbd690 (add)
+@meta 526142988.8978143
+@meta -228517476613
+fn d0 : (bool, (() -> Arbol &{net, x1})) -> f64 &{io, x1} = ()
+fn d1 : (bool, str) -> str &{io, x1} = Q
+fn d2 : (unit) -> Result<[i64]> = [(), [564114939694, [], "tab\\t?"]]

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [false]
+@meta "hola mundo"
+fn d0 : () -> Arbol<(bool) -> bool &{io}> = Q
+fn d1 : (str, unit) -> i64 &{io, x1} = -$3

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -522226369.55515164
+@meta -782307332915
+typ T0 = C0(i64)
+typ T1 = C0([[str]], ((f64, unit, unit), unit)) | C1(Par, () -> bool &{x1})
+fn d0 : (str, (bool, (unit, unit, unit), unit)) -> ((i64) -> unit &{io, x1}, f64) = []
+fn d1 : () -> i64 &{io, x1} = 863342642.3437402

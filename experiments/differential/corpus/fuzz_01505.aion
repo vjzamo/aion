@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta []
+@meta "hola mundo"
+typ T0 = C0
+typ T1 = C0(f64, () -> (bool, i64) &{net, x1}) | C1(((i64, bool, unit)) -> bool &{x1})
+fn d0 : ((() -> Arbol<bool>), Par<() -> f64 &{io, net}>) -> unit &{x1} = Q

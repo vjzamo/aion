@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 476308677.78662205
+@meta "linea\\n?"
+typ T0 = C0(unit, unit) | C1((i64) -> Par &{net, x1}, i64)
+fn d0 : (str, unit) -> ((i64) -> f64) &{io} = -$2
+fn d1 : (i64, i64) -> Result &{x1} = g("0x00", if -471207272.5912422 - -514796950670 {((), -577904388161)} else {["hola mundo", true]})
+fn d2 : () -> unit = -true

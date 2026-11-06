@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #865aa56b9a6a68bfb599d850a0aaf609 (add)
+@cap {io, net, x1}
+@meta true
+typ T0 = C0 | C1
+fn d0 : () -> (() -> [i64] &{net, x1}) = m((), -160882218526)

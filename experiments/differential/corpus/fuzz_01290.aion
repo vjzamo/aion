@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e9969e0a28a454bf5a8cacded3c21a90 (add)
+@cap {io}
+typ T0 = C0(f64)
+typ T1 = C0((bool, str), ((f64, str, unit), i64, f64)) | C1([i64], i64)
+fn d0 : () -> bool &{x1} = -394118970810
+fn d1 : (str, (((i64, i64)) -> (str, f64))) -> unit &{x1} = (y_2, x) -> (match true {case 644139508799 -> false, case _ -> $1}) - (757093330998 < "a")

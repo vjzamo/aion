@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2ea347a5037826402df303adcedf7d1e (add)
+@cap {io, net, x1}
+@meta ""
+@meta -207383508105
+typ T0 = C0(() -> Par<str> &{io, net}, (Arbol<f64>, f64, () -> f64 &{net}))
+fn d0 : (unit, unit) -> i64 = let %2 = #126118de in -507051736870

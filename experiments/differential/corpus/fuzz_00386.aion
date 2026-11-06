@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #799262434697f4d1a1fe43d95ac31319 (add)
+@cap {net}
+@meta ""
+@meta "0x00"
+fn d0 : () -> ((bool, i64, f64), f64) &{io, x1} = (true, match "hola mundo" {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> 808296567.7623787, case -242629966511 -> true}, $1) < zz9
+fn d1 : (bool, [(i64) -> unit &{x1}]) -> bool &{io} = true
+fn d2 : () -> (f64, () -> unit &{io}, (i64) -> bool &{io, net}) &{io, x1} = ()

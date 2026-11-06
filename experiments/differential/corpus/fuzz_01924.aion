@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(i64, str)
+typ T1 = C0(Par)
+fn d0 : ([(f64, str)]) -> [f64] &{x1} = if match if $3 {$3} else {x} {case -171526635.8288523 -> [], case "comilla\"?" -> if $2 {false} else {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}} {"hola mundo"} else {()}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8720ddde9485dab51e7427069002ddf5 (add)
+@cap {x1}
+@meta []
+fn d0 : (unit) -> ((unit) -> unit &{x1}, i64, [str]) &{io, x1} = "hola mundo"
+fn d1 : (i64) -> i64 &{io, x1} = match 391977507.4669516 {case _ -> h(m(y_2)), case _ -> (let %2 = () in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, [y_2, 703884552511])}

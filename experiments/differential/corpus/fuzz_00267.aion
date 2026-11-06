@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8522611bef11fb4db32e1f880ee411a2 (add)
+typ T0 = C0(str, (i64, (str, str, bool)))
+fn d0 : (str) -> [unit] &{io} = -455899124.1114596
+fn d1 : (((Par<f64>) -> (str, unit, bool) &{net})) -> i64 &{io, x1} = -601820470.079138

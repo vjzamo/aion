@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ed52c00025d4a5eed19efc96b45b902b (add)
+@cap {io, x1}
+fn d0 : (f64, str) -> Arbol &{io, x1} = if (match "a" {case 804817694.5688455 -> ()}, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) {(-119819642.10422146, (x) -> true)} else {match -859275425.5981394 {case 674882350595 -> match "tab\\t?" {case true -> ()}}}
+fn d1 : (str, f64) -> str &{io, x1} = x

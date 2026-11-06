@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2a2a61b0390cdf64242ccfc39cb4e99a (add)
+@cap {io, net, x1}
+@meta false
+typ T0 = C0(i64)
+typ T1 = C0(Par<str>, [Result<f64>])
+fn d0 : () -> (Arbol, (f64, bool, i64)) &{io, x1} = (p(m(), 853602336641), if () - -852417014757 {match () {case true -> (), case false -> true}} else {-713317665723})
+fn d1 : () -> unit &{io} = -(-())
+fn d2 : ((() -> f64), (Arbol, () -> str &{io, net})) -> f64 = -63777951.83388233 + -128063400194

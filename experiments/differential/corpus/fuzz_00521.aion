@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+typ T0 = C0
+typ T1 = C0(str) | C1(unit)
+fn d0 : ([(f64, bool)], bool) -> f64 &{io, x1} = 186342130.6956079
+fn d1 : (f64, unit) -> str &{x1} = w(-425891274294, [(zz9, y_2) -> 283819264173])
+fn d2 : () -> bool &{io, x1} = -193039913.62903464

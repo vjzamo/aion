@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b46ef176e95bad3141d18e93195bc332 (add)
+@cap {io}
+typ T0 = C0(i64, Arbol<[i64]>)
+typ T1 = C0(((str) -> str &{io}, (unit, unit, f64))) | C1(Result, str)
+fn d0 : () -> str &{io} = -$1
+fn d1 : () -> (unit, Par<unit>, [f64]) &{x1} = y_2
+fn d2 : () -> (Par<str>, unit, str) = true

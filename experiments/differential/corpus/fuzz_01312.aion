@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #79f4d6b18d3106c7c66d0417a46f6941 (add)
+@cap {io, net, x1}
+@meta {"k0":"ñandú ✓"}
+@meta "linea\\n?"
+fn d0 : () -> str = (let %1 = (if $3 {$3} else {false}) in true) || (if Q {$1} else {let %1 = Q in "linea\\n?"})
+fn d1 : () -> Par<() -> bool &{x1}> = ()

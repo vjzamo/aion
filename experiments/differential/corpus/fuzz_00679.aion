@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta {}
+@meta false
+fn d0 : (i64) -> f64 &{io, x1} = "linea\\n?"
+fn d1 : (((i64) -> (str, f64))) -> (() -> f64 &{x1}) &{io} = let %1 = Q in -856888808760

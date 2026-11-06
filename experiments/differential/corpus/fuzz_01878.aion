@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #76562a921f815d1b8d9a3db9d7234d03 (add)
+@cap {io, net}
+@meta true
+@meta {}
+fn d0 : ((() -> [i64] &{io})) -> [i64] &{io, x1} = (zz9, Q) -> w([526899207.14769673, -898540051.3957866], #bb8baed8)
+fn d1 : ([Par]) -> Par<str> &{io, x1} = -(match -419486163586 {case _ -> let %3 = -489403706.28206575 in 655174366.6764979, case 177186018819 -> $1})

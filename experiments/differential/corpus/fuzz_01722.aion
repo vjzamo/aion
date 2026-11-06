@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta 643437830.7967811
+typ T0 = C0(unit)
+typ T1 = C0((Par<bool>, bool, (str, bool))) | C1(str)
+fn d0 : () -> [Arbol] &{io, x1} = -255760061761
+fn d1 : () -> unit &{io} = (y_2, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, -"linea\\n?", (true, true)))

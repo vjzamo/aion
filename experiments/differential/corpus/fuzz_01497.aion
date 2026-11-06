@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8684539fc7cd8dea507a79a0976c7070 (add)
+@cap {io, net}
+@meta -695152869.8497438
+@meta [["tab\\t?","ñandú ✓",700944957808]]
+fn d0 : ((f64, [i64])) -> i64 &{io} = (if h() {(289052963427, ())} else {"ñandú ✓"}, -287638941.609941, $3)
+fn d1 : () -> (() -> unit) &{x1} = ($3, (let %2 = 275404341.85421777 in (), 438012530623 * 975109103754, match false {case y_2 -> "a", case 900329437269 -> $3}))
+fn d2 : (i64, (Arbol, bool, bool)) -> [bool] &{io} = $1

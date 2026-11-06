@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta false
+typ T0 = C0(unit) | C1((f64) -> unit &{io, net}, [Par])
+typ T1 = C0(unit) | C1(i64, Result)
+fn d0 : (str, unit) -> (str, i64) &{io, x1} = [#e9e4b76c - 416151896354, let %1 = $3 <= "hola mundo" in let %1 = zz9 in zz9, f()]
+fn d1 : () -> f64 = -(-$1)
+fn d2 : ((() -> i64)) -> Par<f64> &{io, x1} = if let %3 = 296306289736 - () in 548069971370 / () {"linea\\n?"} else {match true {case 597347281.9823737 -> y_2}}

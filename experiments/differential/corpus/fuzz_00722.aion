@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0([str])
+fn d0 : ((Result, i64, Par)) -> f64 &{x1} = if let %2 = n() in "ñandú ✓" {y_2} else {#62a06331}

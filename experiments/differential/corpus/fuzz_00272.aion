@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8cb7a5b6ead71cc9caf8f55a76823101 (add)
+@cap {io, net, x1}
+fn d0 : () -> f64 = if k(match -948330457682 {case _ -> 441360959.3567493, case -283706144142 -> ()}, match $2 {case y_2 -> $2, case y_2 -> ()}) {922155354673} else {$1}
+fn d1 : ((() -> str &{io}), [[bool]]) -> [bool] &{x1} = (match x {case _ -> $3, case _ -> $2}) - (match true {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> -788701419.4855433, case y_2 -> 837252639680}) != (if true {(y_2, zz9) -> y_2} else {-$3})

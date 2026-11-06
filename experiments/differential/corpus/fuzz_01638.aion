@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 561901427.222507
+@meta {}
+fn d0 : (f64) -> Arbol &{io} = ()
+fn d1 : ([f64]) -> unit &{x1} = true
+fn d2 : () -> i64 = []

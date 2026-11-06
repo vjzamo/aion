@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta {}
+@meta -395276640.53526413
+fn d0 : (i64, i64) -> bool = (Q) -> if #8d5bb5dd {-"linea\\n?"} else {campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}

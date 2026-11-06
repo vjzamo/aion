@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #48098045a685e8ecf4d3a52029268fe8 (add)
+@cap {io, net}
+@meta -608691274011
+fn d0 : (Result<(f64, unit, bool)>, Result<i64>) -> ((((i64) -> unit &{io, net})) -> str &{io}) = match let %2 = ((y_2) -> "comilla\"?") in -517087759.38215566 {case -790559041964 -> ()}
+fn d1 : (Result, str) -> unit = #fff6af86

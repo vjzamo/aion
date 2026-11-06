@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta {"k0":-591483829445,"k1":{"k0":null,"k1":372817024.02258086}}
+typ T0 = C0(unit)
+fn d0 : (unit, unit) -> i64 &{io, x1} = [-((zz9) -> -336424900.4717175), true <= 649359615.7410145]

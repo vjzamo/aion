@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 700724022083
+@meta -650651729.6003482
+typ T0 = C0((str, i64, bool)) | C1
+typ T1 = C0((str, (unit, i64)))
+fn d0 : () -> i64 &{io, x1} = (Q, zz9) -> v([-354882668212, -21411573097], let %1 = 869467583.2249703 in true)

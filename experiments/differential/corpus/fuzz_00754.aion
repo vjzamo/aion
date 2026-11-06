@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5c54ecdba6f2352c3d15c1ff1055fb6e (add)
+@cap {io}
+@meta -129240720127
+@meta {"k0":"0x00","k1":true,"k2":[924291543.4641807]}
+fn d0 : (((str) -> ((bool) -> str &{io, net}) &{io}), [Par]) -> (() -> i64 &{net}) &{io} = #ec510913

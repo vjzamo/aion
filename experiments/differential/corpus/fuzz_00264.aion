@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta [true]
+typ T0 = C0(((f64, i64), unit, str), (unit) -> Result)
+typ T1 = C0
+fn d0 : (unit) -> unit &{io} = match let %1 = -765782003089 in let %3 = Q in -484377188.58531344 {case 10010290.227487683 -> [-(), #f8aa6540], case zz9 -> [$1]}
+fn d1 : (bool) -> str &{io} = ((), -915907219298)
+fn d2 : (f64, bool) -> unit = v()

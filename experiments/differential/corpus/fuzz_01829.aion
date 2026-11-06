@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3aa654e0c485286a10b7aa860a6a3478 (add)
+@cap {x1}
+@meta -50895860.85261023
+typ T0 = C0(unit)
+typ T1 = C0(f64)
+fn d0 : () -> Arbol<unit> &{io} = $2

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta {"k0":{"k0":null,"k1":-890252806.9178581,"k2":null}}
+@meta -950938863.7994475
+fn d0 : () -> (bool, (i64, f64)) = -(let %1 = 824886013077 in if 377889165778 {$3} else {$2})

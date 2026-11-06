@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #69f4fa9c89b93dce863226ad1f9f0dd0 (add)
+@cap {io, net}
+fn d0 : () -> Arbol &{io, x1} = () + 158835137049
+fn d1 : (str) -> bool = -1051740684692 < -((zz9, x) -> $1)

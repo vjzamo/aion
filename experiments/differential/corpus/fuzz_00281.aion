@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9953a24159d49645746b7ff7790544d9 (add)
+@cap {io, net, x1}
+@meta true
+typ T0 = C0(bool) | C1
+fn d0 : (i64) -> [[bool]] &{x1} = #590d07a5 != (if "" {[]} else {-false})

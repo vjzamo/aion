@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #970b003396837c6451d454edaf1f7cf4 (add)
+@cap {io, x1}
+@meta -877414572164
+@meta -795946900.4593147
+typ T0 = C0 | C1(() -> (bool, unit) &{io})
+fn d0 : () -> f64 = p(let %1 = 828225997.1736554 in (true, zz9))
+fn d1 : (bool) -> [i64] = [let %1 = -923554711744 && "tab\\t?" in p()]

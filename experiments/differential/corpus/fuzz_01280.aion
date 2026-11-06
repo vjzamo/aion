@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [{"k0":"comilla\"?","k1":false,"k2":true},[]]
+@meta "0x00"
+typ T0 = C0(() -> bool &{io}) | C1
+fn d0 : ((([f64]) -> f64), unit) -> ((unit) -> i64 &{x1}) &{io} = let %3 = (match () {case "linea\\n?" -> if true {906118705388} else {false}}) in (Q, zz9) -> 36036682756 || "ñandú ✓"
+fn d1 : (unit, unit) -> ((f64) -> ((unit) -> bool) &{net, x1}) = ($2, zz9)
+fn d2 : (bool, (f64, () -> i64 &{x1})) -> str = 44802874417

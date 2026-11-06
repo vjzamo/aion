@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta true
+fn d0 : (bool) -> i64 = let %2 = (if $3 {zz9} else {#e32c8d2a}) in ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, x) -> true, y_2, 817955176.0199062)

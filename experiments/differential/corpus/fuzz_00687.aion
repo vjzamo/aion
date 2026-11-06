@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(str, () -> i64) | C1
+fn d0 : (bool, [str]) -> str &{io} = #d9344acd

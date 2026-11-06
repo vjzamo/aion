@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+typ T0 = C0(bool, [(str) -> unit &{net, x1}])
+typ T1 = C0((bool, i64))
+fn d0 : (Arbol<(str, bool)>) -> f64 = 976157547247

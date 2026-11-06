@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9ddac5b3a747d70acdcaa6073b9ebd9b (add)
+@cap {net}
+typ T0 = C0(Par) | C1
+typ T1 = C0
+fn d0 : () -> (() -> str &{io}) = $2 || $3
+fn d1 : () -> [bool] = let %3 = [] in (if Q {-392368191797} else {""}, #589a3b05, ())
+fn d2 : () -> bool = (y_2) -> if true {"ñandú ✓"} else {$2}

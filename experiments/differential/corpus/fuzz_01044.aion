@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #5aac0ba24268b74313a88dbd6b3f76b5 (add)
+@cap {io, net, x1}
+@meta {"k0":{"k0":863003775.3333402,"k1":368906536656,"k2":null},"k1":true,"k2":"0x00"}
+typ T0 = C0(Arbol, Par<str>)
+fn d0 : (Par<Result<i64>>) -> unit &{io} = -(match -340429608.54887736 == $3 {case "0x00" -> let %2 = 1537240.452870369 in 104636742.6226883})

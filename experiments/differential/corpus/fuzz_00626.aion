@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+typ T0 = C0(() -> str &{net}, Par<i64>)
+fn d0 : ((() -> (bool, unit, str) &{io})) -> i64 &{x1} = let %2 = 318898202.0249803 in y_2
+fn d1 : (str, bool) -> bool = -754283724.4866456
+fn d2 : (bool) -> unit = match (y_2, Q) -> -429255666.83548295 {case -796093052555 -> "comilla\"?", case -857887696.2765822 -> "linea\\n?"}

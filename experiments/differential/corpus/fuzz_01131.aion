@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9b0d7d37c723aa70ff757028504c5eeb (add)
+@cap {net, x1}
+@meta {"k0":true}
+@meta -575600170.6739948
+typ T0 = C0 | C1
+fn d0 : (Arbol, unit) -> f64 = let %2 = x in 498043989864 || #2a1f827a

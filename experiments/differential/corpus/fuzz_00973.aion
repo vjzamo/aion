@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #56e6612fb7d0d686cf35ff2510fccc14 (add)
+@meta -794540978.0437403
+@meta 505974556.4560156
+typ T0 = C0(Par<unit>) | C1(unit, unit)
+fn d0 : (bool) -> Par<unit> &{io} = match -86014919406 {case Err(398022260.0776706) -> y_2, case Err(_) -> false}
+fn d1 : (bool) -> f64 &{x1} = (if (399110484141, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) {Q} else {z()}) >= ((Q) -> if -141535857.53301883 {-35314428498} else {-487932814.08523995})

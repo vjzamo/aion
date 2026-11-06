@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+typ T0 = C0 | C1([() -> i64])
+typ T1 = C0
+fn d0 : (str) -> unit &{io, x1} = [-797203793.3449283, match "linea\\n?" {case true -> ()}]
+fn d1 : (f64) -> bool &{x1} = let %1 = () in match let %3 = $3 in -443770158.17397547 {case false -> ($2, 532668110.4453082)}

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4e39c8ed36d8e47a5d83fc6215ff7a67 (add)
+@cap {net}
+@meta "hola mundo"
+@meta -416379623.8335929
+fn d0 : () -> i64 &{x1} = (match -"0x00" {case "tab\\t?" -> ()}, ())
+fn d1 : (str, str) -> Par<[i64]> &{io, x1} = (k(300604089142), let %3 = (if 74180900.76262116 {()} else {215402313486}) in false)

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #23ce135677f2e089a4fb3b25ed5da96c (add)
+fn d0 : () -> str = p(-(776914434.5330334, false, -991327911699), if x {422809540856} else {let %1 = () in ()})
+fn d1 : () -> i64 &{io, x1} = let %1 = (let %2 = ($2, 127125289.14163733) in (x, y_2) -> ()) in match (zz9) -> false {case 827682428146 -> let %1 = x in -911594976.6842495, case -475720869410 -> if y_2 {Q} else {()}}

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #145ebadb08f6fdfdc2674053ca2fab73 (add)
+@cap {net}
+typ T0 = C0(Arbol<str>) | C1
+fn d0 : (bool, f64) -> str = ()
+fn d1 : () -> ((str) -> Par<str>) &{x1} = match u(true) {case (910153834.5539153, _) -> Q, case Err() -> (match -794693204.470698 {case _ -> false, case -140879111192 -> 97880960.85749221}) > p()}
+fn d2 : (i64) -> [() -> f64] = match #55381c9c {case Nada() -> match x {case "0x00" -> v(961580300.0338776, zz9), case false -> 303187310.1388304}}

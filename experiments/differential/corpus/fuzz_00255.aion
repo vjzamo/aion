@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d1bb583510d20e8ec7ce02abbfa74eb8 (add)
+@cap {x1}
+@meta {"k0":{"k0":null,"k1":"a"},"k1":{"k0":-698442614.5174187,"k1":null},"k2":{"k0":"0x00","k1":false}}
+@meta [-499518605.79840755,[365301251.23761463,null]]
+fn d0 : ((() -> f64)) -> str &{io, x1} = 615054650178
+fn d1 : () -> Par = true
+fn d2 : () -> unit &{io, x1} = [(false, -557346447.0646839, #385bd782)]

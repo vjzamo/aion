@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fe2e6697cb1156f424e3bc2201c77bf0 (add)
+@cap {io}
+@meta []
+@meta [-247809187280,[true,null,null]]
+fn d0 : () -> i64 = $1
+fn d1 : () -> (Result<unit>, [f64], bool) &{io} = -620588542535
+fn d2 : (bool) -> str &{x1} = match false {case -250493728.0928614 -> h() && false}

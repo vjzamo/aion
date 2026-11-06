@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+fn d0 : (bool) -> Result &{io, x1} = [(x, y_2) -> (zz9, Q) -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]

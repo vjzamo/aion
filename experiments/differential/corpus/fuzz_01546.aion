@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4e733258311d437e3b5382487396446f (add)
+@meta {"k0":[null,-736353615.8858408,true],"k1":[false,472483556704],"k2":-439852274572}
+@meta true
+typ T0 = C0 | C1
+typ T1 = C0
+fn d0 : (bool) -> unit &{io, x1} = "linea\\n?"
+fn d1 : () -> (bool, bool) &{x1} = -737169774.2945821 - $1

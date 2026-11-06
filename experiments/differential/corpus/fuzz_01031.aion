@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":"0x00"}
+@meta true
+typ T0 = C0(str) | C1(Result<Par<i64>>)
+fn d0 : (f64, str) -> ((bool) -> bool &{io, net}) &{io} = (x, zz9) -> p()
+fn d1 : () -> (unit, i64) &{io, x1} = -402069555.10578096
+fn d2 : (i64) -> bool = (match x {case true -> -545355849002, case 921519594.317651 -> -438703608187}, ([705989569277], ["tab\\t?", 627246248.17854], 417898833.43785834), x)

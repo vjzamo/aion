@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 151074440.13140368
+fn d0 : (bool, (() -> unit &{io}, (str, unit, bool), bool)) -> (str, i64, (f64, bool, str)) &{io} = -n(match "" {case _ -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa})
+fn d1 : () -> [() -> i64 &{x1}] = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #246676a6becea41ccbf6fca3b94d5b1b (add)
+typ T0 = C0 | C1
+fn d0 : () -> (unit, [str], str) &{io, x1} = -454373172874

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3e9c0270555a1aaa13893fa96e331f81 (add)
+@cap {net, x1}
+@meta [-904979522014]
+typ T0 = C0(f64) | C1(str)
+fn d0 : () -> bool &{io, x1} = ("ñandú ✓", (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> [-199943842.4299116], k([false]))
+fn d1 : (str) -> [(i64) -> bool &{net}] &{io} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

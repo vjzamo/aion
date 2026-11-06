@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9099a73dea58c827c50bbefa714a0234 (add)
+@cap {io, net, x1}
+@meta 753947262.1558323
+@meta ["tab\\t?",-531908683163]
+fn d0 : () -> (Arbol<i64>, i64) &{io} = k(#88e8f2f7, $2)
+fn d1 : () -> bool &{io} = (y_2, x) -> "tab\\t?"
+fn d2 : (str) -> i64 &{io} = $1

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f49a383242c582e3e3fd3251c852f0d4 (add)
+@cap {io, net, x1}
+@meta ["",1006495777623]
+@meta -11665072192
+fn d0 : (bool) -> i64 &{io, x1} = -402431772.75685096
+fn d1 : () -> [(bool) -> f64] &{io} = -1024145454320

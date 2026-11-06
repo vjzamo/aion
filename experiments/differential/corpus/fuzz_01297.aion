@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8c3447b530c38e70c2257f79ecbcd936 (add)
+@cap {io, net, x1}
+@meta 533867051988
+typ T0 = C0
+fn d0 : () -> str = "0x00"
+fn d1 : (str, (() -> [bool] &{x1})) -> [str] &{io, x1} = 963125249.7506988

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c2ff408900de8ed0df94e9301aad73c4 (add)
+@cap {x1}
+@meta 282532020808
+typ T0 = C0
+typ T1 = C0
+fn d0 : () -> Result = match zz9 {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> ()}
+fn d1 : ((f64, (bool, str, str)), Par<unit>) -> str = 379171362.47915816
+fn d2 : (unit) -> f64 = true

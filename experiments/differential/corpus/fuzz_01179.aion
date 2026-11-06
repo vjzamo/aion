@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : () -> bool &{io} = if f() {let %1 = true in false} else {$1}

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #83341b5b3c94181f697eea6eb49a6f6e (add)
+@cap {io}
+@meta -689818816.3621024
+@meta 514203750.42643
+typ T0 = C0([i64]) | C1
+fn d0 : (f64) -> f64 &{io} = match "linea\\n?" {case false -> #ce7530c4}
+fn d1 : ([bool]) -> bool &{io, x1} = match () {case "0x00" -> let %1 = [false] in $1}

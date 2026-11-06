@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3e71630439838a759cc1778a9ab54714 (add)
+@cap {x1}
+@meta "comilla\"?"
+@meta -105286314729
+fn d0 : (bool) -> (str, () -> f64 &{io, x1}) &{io, x1} = let %1 = [(Q, Q) -> "comilla\"?", -54545331.689631104, -844698321227] in $3
+fn d1 : ((() -> bool &{io, net})) -> (() -> i64) &{io, x1} = $3

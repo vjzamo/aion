@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #95e35a04965a974a34378a3a857be2bb (add)
+@cap {io, net, x1}
+@meta [-1078808271153]
+@meta ""
+typ T0 = C0(Result)
+typ T1 = C0 | C1
+fn d0 : (i64, [bool]) -> (unit, (bool) -> bool, str) = Q
+fn d1 : ([() -> str &{net}], i64) -> i64 &{io} = let %3 = (if zz9 {-204557767235} else {["comilla\"?", campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]}) in x
+fn d2 : () -> i64 &{io, x1} = 647220982119

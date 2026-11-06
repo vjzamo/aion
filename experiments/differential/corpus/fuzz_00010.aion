@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e5ee7ed7234e7ec5b295d6a773f9d3eb (add)
+fn d0 : (str, [[i64]]) -> f64 &{io, x1} = #273ac987

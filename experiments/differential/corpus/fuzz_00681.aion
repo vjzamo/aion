@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta ["linea\\n?",682899357.4297225,"ñandú ✓"]
+@meta {"k0":{},"k1":true,"k2":false}
+fn d0 : (i64, str) -> str = -w(let %2 = 111344428.8883748 in "hola mundo")

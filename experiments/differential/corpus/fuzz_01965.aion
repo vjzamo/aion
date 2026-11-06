@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b38fbe7963369a338e7bd9d38f3febd4 (add)
+@meta {"k0":{"k0":749826518683,"k1":-614810101967},"k1":-610565751502}
+@meta {}
+typ T0 = C0(str)
+typ T1 = C0(i64) | C1(bool, str)
+fn d0 : ((() -> i64 &{io, x1}, Result<i64>, unit), (((() -> f64 &{x1})) -> (i64, unit) &{io, net})) -> str = v($2, -755054399.50912)
+fn d1 : (bool) -> unit &{io, x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d2 : (i64) -> (() -> (i64, i64) &{net, x1}) &{io, x1} = #a933af24

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "tab\\t?"
+typ T0 = C0 | C1(() -> i64)
+typ T1 = C0 | C1(unit, str)
+fn d0 : ([bool], f64) -> i64 = (false * (-626123648248, $2), ($3, 139458271.84966707) != (), #8bb1b231)

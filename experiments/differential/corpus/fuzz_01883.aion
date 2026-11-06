@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6575c835bc5106e9f7ae7ea699b394b4 (add)
+typ T0 = C0(str)
+typ T1 = C0(f64, i64)
+fn d0 : () -> bool &{x1} = Q
+fn d1 : () -> f64 = p(((x) -> "0x00") || ((), true), (match $3 {case false -> $1, case 76537681416 -> "hola mundo"}) > [-216377242188, false, false])

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #99552e7afd12a8629dabedf0e9def43e (add)
+@cap {io, net, x1}
+@meta "tab\\t?"
+@meta ""
+typ T0 = C0(() -> Par<bool> &{io})
+fn d0 : (unit, (() -> str &{net})) -> i64 = let %3 = (if k(-4452086.377333164, "ñandú ✓") {n(())} else {-"a"}) in (x, let %2 = 383048568646 in "0x00")
+fn d1 : () -> f64 &{io, x1} = -326425618017

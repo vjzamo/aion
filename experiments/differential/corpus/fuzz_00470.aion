@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1550cb5f9a51d66174ccf9810f2f4a53 (add)
+@cap {net, x1}
+@meta []
+typ T0 = C0 | C1
+typ T1 = C0((((bool) -> f64 &{net, x1})) -> (() -> f64 &{net, x1}), (str, [i64])) | C1([[unit]])
+fn d0 : (unit, bool) -> Par = -$1

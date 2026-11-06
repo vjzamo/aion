@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #08f9b1189ca135983a97a577404002d5 (add)
+@cap {net, x1}
+@meta "hola mundo"
+typ T0 = C0 | C1(((() -> bool)) -> Result<unit> &{io, x1})
+fn d0 : (((str) -> bool), [f64]) -> unit &{io, x1} = 185957718.4265213 * p(-449886756277, (y_2) -> $2)
+fn d1 : (str, unit) -> (() -> [unit] &{net}) = "tab\\t?"

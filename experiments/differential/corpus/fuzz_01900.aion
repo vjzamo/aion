@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #723d46ae01fab8585d3b40df62a0ce71 (add)
+@cap {io, net}
+@meta [{"k0":null,"k1":null},"a"]
+@meta 379784710.5344889
+fn d0 : (Result<f64>) -> Result &{io} = ()
+fn d1 : () -> (str, f64) &{x1} = (y_2, Q) -> #aad79700
+fn d2 : () -> i64 &{x1} = 1006836429793

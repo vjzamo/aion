@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+@meta [false,true,[649169773.3556356]]
+fn d0 : () -> (Par<i64>, Result) &{io} = []
+fn d1 : (str) -> bool = $2
+fn d2 : ((() -> i64), ((str, i64, unit), unit)) -> Result<f64> &{io, x1} = match -975460301.8701793 {case (-926272150.6953504, _) -> -((x, y_2) -> $1), case "tab\\t?" -> -()}

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #706532fd4c9fd5d852a7923303be7d52 (add)
+@cap {io}
+@meta "linea\\n?"
+typ T0 = C0 | C1(() -> f64, () -> bool &{io, x1})
+fn d0 : () -> (Arbol, i64, i64) &{io} = #d1a3d4e2
+fn d1 : (bool) -> unit &{io} = x
+fn d2 : (Result<() -> unit &{io}>, str) -> (() -> (bool, unit, bool)) = -(("0x00", zz9) <= $2)

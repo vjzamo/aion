@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta -160200469.0408529
+typ T0 = C0(bool)
+typ T1 = C0 | C1(Par<i64>, i64)
+fn d0 : (i64) -> i64 = -710030800.1437268

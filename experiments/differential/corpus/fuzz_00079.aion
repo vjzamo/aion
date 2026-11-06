@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta 78549405254
+@meta [true]
+fn d0 : (Arbol, i64) -> f64 &{io, x1} = if let %2 = "linea\\n?" in "0x00" {[$3, -552356199.4400277, -false]} else {true}
+fn d1 : (((i64) -> i64), Result) -> (unit, Arbol, i64) &{io} = #6be44588
+fn d2 : () -> (() -> [i64]) = -#105811ca

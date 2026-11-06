@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+fn d0 : () -> (() -> [str]) = -720333403030
+fn d1 : (str) -> [f64] &{io} = "0x00"
+fn d2 : ([(i64, f64)]) -> str = $2

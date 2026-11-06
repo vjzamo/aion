@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -140132537.96671462
+@meta 325569984986
+fn d0 : (str, bool) -> (() -> [str] &{io}) &{x1} = [y_2]

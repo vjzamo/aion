@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1914df0e7dfc1702c5b4a305619a6ce7 (add)
+@cap {io, net, x1}
+fn d0 : ((() -> Par &{io, net})) -> ((unit) -> f64 &{net, x1}) &{io} = false
+fn d1 : ([f64], ((Arbol<f64>) -> Par)) -> i64 = true

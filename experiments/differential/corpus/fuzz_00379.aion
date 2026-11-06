@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0 | C1
+fn d0 : (str) -> Par &{io} = 446042707666
+fn d1 : () -> Par = "ñandú ✓"

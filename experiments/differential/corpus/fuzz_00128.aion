@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #252ce5e09dad7a0a9a16279d97b21345 (add)
+@cap {io, net, x1}
+typ T0 = C0([f64], i64) | C1(i64, Arbol<[unit]>)
+fn d0 : () -> (() -> f64 &{net}) = (x, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> if ((), (), ()) {$3} else {-$2}

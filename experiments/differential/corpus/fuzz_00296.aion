@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d5084bd0abdeba852742facbd85fac77 (add)
+@meta true
+typ T0 = C0(([i64], f64, [bool]))
+fn d0 : () -> Result &{x1} = $3
+fn d1 : ([str], bool) -> bool &{io, x1} = false
+fn d2 : (unit) -> Result<unit> = (Q) -> (722667224442, if 566287192275 {false} else {$3}, false)

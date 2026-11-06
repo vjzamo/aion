@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta false
+fn d0 : () -> bool &{io, x1} = $1 < #e7a99958

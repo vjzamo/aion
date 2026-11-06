@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(unit) | C1
+fn d0 : (Result<(str, unit)>) -> (f64, i64) &{io, x1} = $3
+fn d1 : (((str, f64), (str) -> unit &{net}), [bool]) -> i64 &{x1} = -725070825034

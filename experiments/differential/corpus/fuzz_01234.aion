@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8d76b8761bc4d7d35669eb246d9bb233 (add)
+@cap {io, net, x1}
+@meta [-522091552.70978135,{},false]
+typ T0 = C0(str)
+fn d0 : (f64, Result<unit>) -> bool &{x1} = 667157222224
+fn d1 : () -> unit &{x1} = $2
+fn d2 : () -> unit &{io, x1} = let %1 = $1 in let %2 = -989097390.4052447 in (Q, zz9) -> $1

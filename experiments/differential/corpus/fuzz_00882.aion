@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [true,{"k0":true,"k1":false}]
+typ T0 = C0(i64) | C1(Par<unit>)
+fn d0 : ((i64, Par<bool>, i64)) -> ((i64) -> i64 &{io, x1}) = (-888520677.8485531, -993664683999)
+fn d1 : (i64, i64) -> [str] &{io, x1} = #790358ad

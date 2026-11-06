@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #75e530d31be960d963ecfbe71ad1c1a2 (add)
+@cap {io}
+typ T0 = C0([[str]], Arbol<(str, bool, f64)>) | C1
+fn d0 : () -> f64 &{x1} = let %2 = $2 in let %3 = 741441432299 in match $2 {case 244262172.652627 -> 933951043325}
+fn d1 : () -> (i64, f64) = "tab\\t?"

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8cdae054e3951c1efd823b6914e31d3d (add)
+@cap {io, net, x1}
+@meta {}
+fn d0 : () -> Par = -$1
+fn d1 : ((([str]) -> str &{net})) -> Arbol<bool> &{x1} = z(((), -446456781.0177704, ())) >= (if $2 - false {246215436.413702} else {-605345194.3146279})
+fn d2 : () -> i64 &{io, x1} = "ñandú ✓"

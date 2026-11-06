@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1ee5ba0eb2b2152a81b385d5634a55e1 (add)
+@cap {io, net}
+@meta {}
+@meta [1048180070902]
+fn d0 : () -> bool = if match u(145940715627) {case -70225388.78036916 -> u()} {240798017349} else {983491639.4036729}

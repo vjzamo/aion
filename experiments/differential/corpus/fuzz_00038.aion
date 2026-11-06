@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #749dc5ac61bbf12eb1ca9854d2b2885c (add)
+@meta -727037590.6656187
+@meta 228175605192
+fn d0 : () -> i64 = match (y_2) -> 312988901967 {case x -> x}

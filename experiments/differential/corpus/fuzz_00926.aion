@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta ["a"]
+@meta 840641849143
+fn d0 : () -> (() -> (() -> f64) &{io, net}) &{x1} = -((y_2, "tab\\t?") == (880669521677, 192238518712))

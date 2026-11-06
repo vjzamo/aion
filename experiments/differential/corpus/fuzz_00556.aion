@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #54f3f0ba92897f8bd173f1cac4251f48 (add)
+@meta false
+fn d0 : (([i64], i64)) -> [f64] &{io, x1} = true
+fn d1 : (bool, i64) -> i64 = zz9
+fn d2 : ((((bool, bool, unit)) -> str &{io})) -> ((unit) -> unit &{net}) &{io, x1} = #ea401d03

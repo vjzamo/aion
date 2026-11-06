@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a6698a30865b5da76d976b3998aafc05 (add)
+@cap {net, x1}
+@meta {}
+@meta {}
+typ T0 = C0(unit) | C1
+fn d0 : (f64, i64) -> i64 &{io, x1} = if #d5380cc6 {match [] {case -125192030844 -> -true}} else {-890120739.8172599}

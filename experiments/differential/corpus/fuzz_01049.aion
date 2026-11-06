@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #eaad25337a30e58d43e96b8af8e83d30 (add)
+typ T0 = C0(bool)
+fn d0 : () -> ((str, str), (bool) -> str &{net, x1}) = true

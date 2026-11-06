@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta {"k0":452866041492,"k1":"hola mundo"}
+@meta "0x00"
+fn d0 : ((() -> (unit, unit, bool) &{io}), ((str) -> ((i64) -> bool))) -> unit &{io, x1} = if let %2 = () >= true in y_2 {$3} else {w(Q)}

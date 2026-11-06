@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 167446583397
+@meta 363359954229
+typ T0 = C0(() -> i64 &{net}, bool)
+typ T1 = C0(unit)
+fn d0 : () -> (() -> f64) &{io, x1} = -((match 302351389033 {case "ñandú ✓" -> false, case "linea\\n?" -> false}) || -847530881.6510334 < false)
+fn d1 : ([unit]) -> Result<(i64, bool)> &{io, x1} = (if -526005766.63774246 {$1} else {(zz9, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -542532998470}, [match -558693126.1652801 {case x -> -930226259.0047157}, ["tab\\t?", -872154106938, true], "linea\\n?"], n(-814790274.1675516))
+fn d2 : (bool, Arbol) -> i64 = [Q == $1, true]

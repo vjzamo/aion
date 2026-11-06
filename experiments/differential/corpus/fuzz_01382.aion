@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c00fc61ab7e7b51e790770e407b4970a (add)
+@cap {net, x1}
+@meta "hola mundo"
+fn d0 : () -> f64 &{io} = []
+fn d1 : (str, f64) -> (() -> (() -> i64 &{net, x1}) &{net}) &{x1} = match match -620374870.6997018 {case "a" -> [], case false -> [224360610122, ()]} {case 461840972.9884989 -> let %1 = "comilla\"?" in $3}
+fn d2 : () -> str &{io} = match $2 {case Q -> (zz9) -> -false}

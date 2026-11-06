@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4a4084f328916b2903ec2b0b41effb8d (add)
+@cap {io, net, x1}
+@meta "hola mundo"
+@meta {}
+typ T0 = C0
+fn d0 : (([unit], (bool, f64), f64)) -> (unit, Par<bool>) &{x1} = (x) -> -946503982.4289681
+fn d1 : (str, i64) -> [f64] = match (("linea\\n?", $1, zz9), -(), -897663182.0191803) {case Ok() -> -941386483686, case -1030061934967 -> let %2 = [(), 132411727185, false] in false}
+fn d2 : (i64) -> bool &{x1} = x

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [{},[]]
+@meta "a"
+fn d0 : (i64) -> (f64, (bool, f64)) &{io, x1} = true
+fn d1 : (i64, bool) -> i64 &{io} = let %1 = -zz9 in #c281bc64
+fn d2 : (((str) -> f64), (() -> bool, str, Result<str>)) -> f64 = false

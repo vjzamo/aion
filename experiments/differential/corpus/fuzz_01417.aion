@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+fn d0 : (bool) -> f64 &{io, x1} = (x, zz9) -> 920900001162
+fn d1 : (bool) -> bool &{io, x1} = if match () {case _ -> (y_2, ()), case -47128577.61463857 -> -true} {true} else {y_2}

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+@meta -221992317437
+fn d0 : () -> f64 &{io, x1} = #03dfbb7d
+fn d1 : () -> Par<() -> f64 &{io, net}> &{io, x1} = [[]]
+fn d2 : () -> ([f64], (i64) -> bool) = v("hola mundo")

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #38c8b73e66458e679178e083ecf3d98b (add)
+@cap {net, x1}
+@meta true
+fn d0 : ([bool]) -> i64 = "0x00"
+fn d1 : (str, Par) -> f64 = 301878690.98305106 && 306611918758
+fn d2 : ([unit], [str]) -> [(unit, str, bool)] &{x1} = let %1 = (match -() {case "comilla\"?" -> 208597217373}) in "0x00"

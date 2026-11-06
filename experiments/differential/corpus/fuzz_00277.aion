@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -701988266.3644521
+typ T0 = C0((() -> bool &{x1}, i64), i64) | C1
+typ T1 = C0(Arbol)
+fn d0 : ((str, i64)) -> bool &{io, x1} = match $3 + (if -344555429327 {true} else {Q}) {case 529065088852 -> (let %2 = zz9 in 561664204379, let %3 = 579240101.4145181 in y_2, true)}
+fn d1 : () -> [(unit, str, i64)] &{io, x1} = match 248050215.367769 {case true -> -[Q, -766401712924, $3]}
+fn d2 : (str) -> Par = "ñandú ✓"

@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #1bae88a576906ce6ebaf8d5e8fa25dac (add)
+@cap {net}
+@meta ""
+typ T0 = C0 | C1(() -> [bool] &{net, x1})
+fn d0 : (i64) -> str = h(((), (), $1))
+fn d1 : ((() -> (bool, bool))) -> (Par, () -> str, str) &{x1} = false
+fn d2 : (i64) -> str &{io, x1} = false

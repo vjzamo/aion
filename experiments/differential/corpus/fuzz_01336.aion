@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta false
+typ T0 = C0
+typ T1 = C0(bool) | C1(((bool) -> unit, f64), unit)
+fn d0 : () -> [[f64]] &{x1} = (zz9, x) -> ""
+fn d1 : (f64) -> str &{io, x1} = if #98db448c {-969135482.1584705} else {()}
+fn d2 : () -> i64 &{io} = $3

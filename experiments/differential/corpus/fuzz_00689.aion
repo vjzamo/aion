@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -436506755944
+@meta false
+typ T0 = C0(unit, () -> ((f64) -> unit) &{io, x1})
+typ T1 = C0(unit, ([str]) -> bool)
+fn d0 : () -> Result &{io, x1} = ()

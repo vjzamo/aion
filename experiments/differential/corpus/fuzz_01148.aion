@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #bc027f034b0f802b3a41463ba2ca0b52 (add)
+@cap {net}
+fn d0 : () -> bool &{io, x1} = u(["tab\\t?", [328147283.50878024, -1053777303281]])
+fn d1 : (f64) -> [unit] &{io, x1} = (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> (-285608582.6379528, -(), campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)

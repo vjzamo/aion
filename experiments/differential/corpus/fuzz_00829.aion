@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta {"k0":{"k0":"tab\\t?","k1":null,"k2":null}}
+fn d0 : () -> unit &{io, x1} = #3beda81d
+fn d1 : () -> str &{io} = "ñandú ✓"
+fn d2 : ([str]) -> str &{io, x1} = -498451573176

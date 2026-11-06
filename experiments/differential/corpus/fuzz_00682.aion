@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #04cd8e30b3f1f039bd716e82476dac51 (add)
+@cap {io, net}
+@meta false
+fn d0 : (i64, f64) -> (bool, () -> f64) &{x1} = [[#a06f9b29], [[Q, Q, -1044205930947], match true {case 760460751657 -> ()}], false]
+fn d1 : (bool, bool) -> Result<(bool, f64)> = (let %3 = (match true {case -760444911699 -> $2, case -485500312.2991812 -> zz9}) in false) > y_2
+fn d2 : (bool) -> Arbol<str> &{io, x1} = (Q, y_2) -> -129023854260

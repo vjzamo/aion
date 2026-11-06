@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #dab1cdebb804fcaf41a72484a38bcf68 (add)
+@cap {io, x1}
+@meta 88199289785
+fn d0 : () -> [unit] &{io} = if -(if -354199768.00399876 {-75296142557} else {$1}) {x} else {(y_2, Q) -> () || $3}
+fn d1 : () -> unit &{io, x1} = zz9
+fn d2 : (f64) -> Result &{io, x1} = true

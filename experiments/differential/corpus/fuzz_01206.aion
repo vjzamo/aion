@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8683c1bc6a199c0d7278f86f2ac4ef8e (add)
+@cap {net, x1}
+@meta [[1096255506123,null],true,-679428364.256569]
+typ T0 = C0(str) | C1(Result, str)
+typ T1 = C0(i64, () -> i64 &{io})
+fn d0 : () -> str &{x1} = $1
+fn d1 : ([unit], (([unit]) -> i64 &{io, x1})) -> Result &{x1} = false
+fn d2 : (str) -> Par<f64> &{io, x1} = match #9c57af08 {case (true, zz9) -> -349708065361, case 1045892538261 -> Q}

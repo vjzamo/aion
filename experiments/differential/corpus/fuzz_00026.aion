@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #afaaf47022361c6d48d946a6e7f314e8 (add)
+@meta 54689106941
+typ T0 = C0
+typ T1 = C0(() -> Par &{net, x1})
+fn d0 : (bool) -> bool &{io, x1} = if let %3 = "comilla\"?" in match -618558730183 {case -693204837072 -> -356508749823, case y_2 -> false} {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -908655821.0491571} else {"comilla\"?"}
+fn d1 : ([unit]) -> (str, Par) &{io} = m((if -266392617.33732367 {Q} else {-568516136801}, true))

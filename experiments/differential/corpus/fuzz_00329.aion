@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #71cc9491c23c305a56f0b95ccf4b588d (add)
+@cap {net, x1}
+@meta false
+typ T0 = C0(str)
+fn d0 : (Arbol) -> f64 = #8da50273
+fn d1 : (str) -> unit &{io} = $3
+fn d2 : ((() -> (unit, str) &{io}), bool) -> f64 &{io} = (Q) -> (let %2 = () in true, -320038592975, -139265675875)

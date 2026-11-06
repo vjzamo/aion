@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #30c63526f2bb248e341ddf86980e0a34 (add)
+@cap {io, x1}
+fn d0 : () -> unit = y_2
+fn d1 : () -> unit = match -"" {case (Q, "hola mundo") -> "0x00", case 661642780670 -> -383870605.83209133}

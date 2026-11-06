@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #348db8be854102113a32add4c2fa3d0a (add)
+@cap {net, x1}
+@meta false
+typ T0 = C0(i64, (bool) -> (i64, bool, unit) &{net})
+fn d0 : ((() -> bool &{io, x1})) -> i64 &{x1} = true
+fn d1 : (bool) -> bool = if -($2, $2) {609319463.2155952} else {"comilla\"?"}

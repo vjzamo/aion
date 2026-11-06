@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+@meta true
+fn d0 : (unit) -> Result = (-f(true), -65147450.40544832, (y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> m((), ()))
+fn d1 : () -> Result &{io, x1} = g(Q, if (zz9) -> true {-650606720272} else {-false})

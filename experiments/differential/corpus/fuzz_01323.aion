@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #33d32774f62d5c31332dc6b5886a70d6 (add)
+@cap {x1}
+typ T0 = C0([(unit) -> unit &{io, net}])
+typ T1 = C0(i64)
+fn d0 : (((unit) -> [f64])) -> i64 &{io, x1} = if m((Q, y_2) -> ()) {h(match -612034489971 {case x -> x})} else {[(), $3, (340519271285, "a", ())]}
+fn d1 : ([f64], unit) -> (() -> f64, (i64, bool)) &{io} = "tab\\t?"
+fn d2 : () -> unit &{x1} = match m(("", true, ""), match () {case 312471332629 -> -1234483.7711548805}) {case -333796973142 -> 278778697.53266406, case Err() -> w(false, false)}

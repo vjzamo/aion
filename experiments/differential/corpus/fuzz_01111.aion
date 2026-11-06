@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e2fb88b41c48e595e1957062c918b111 (add)
+@cap {io, net, x1}
+@meta true
+typ T0 = C0(str) | C1(unit, ((f64) -> i64 &{io}, unit))
+fn d0 : (bool) -> bool = 372399535967
+fn d1 : (i64) -> (() -> str &{io}) &{x1} = [let %1 = "comilla\"?" in -604628058458, ((), "", () < 286581901075), "0x00"]

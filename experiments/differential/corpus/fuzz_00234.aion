@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net, x1}
+@meta false
+@meta "hola mundo"
+fn d0 : () -> [f64] = #a031e740
+fn d1 : (f64, f64) -> f64 = v()

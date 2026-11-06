@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d45a817a7c48c177bd4b5ab1e4eab058 (add)
+@meta -395675463.85013723
+@meta -819379708399
+typ T0 = C0(bool, unit)
+typ T1 = C0
+fn d0 : () -> bool = g(Q, if g($1) {()} else {(-853031486.8546575, (), $3)})
+fn d1 : (Result<str>, unit) -> Result<(bool, i64)> &{io} = y_2
+fn d2 : ([Arbol<f64>], f64) -> i64 &{x1} = x

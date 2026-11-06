@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2f01c1b41e9021f500e18fbf46de866c (add)
+@meta "ñandú ✓"
+typ T0 = C0
+fn d0 : () -> f64 = if z(x, (439324691.8079977, -586683476757)) {Q + "tab\\t?"} else {let %2 = () in (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> Q}
+fn d1 : () -> Arbol<[unit]> = g(true, if () {""} else {-464081140.5660348})

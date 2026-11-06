@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta [true,-596171371783]
+fn d0 : ((() -> str)) -> unit &{io, x1} = true
+fn d1 : (str) -> str &{io, x1} = false
+fn d2 : (Par<Result<unit>>, Par<() -> str &{io}>) -> unit = ($2, $3)

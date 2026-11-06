@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta false
+typ T0 = C0
+fn d0 : () -> f64 = m()
+fn d1 : ((() -> f64 &{net, x1})) -> f64 &{io} = -284468252486

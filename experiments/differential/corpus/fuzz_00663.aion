@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #00efd189b78e672e0e4ce5f5c9ffe248 (add)
+@cap {io, net, x1}
+@meta 696344193731
+@meta [[],true,false]
+typ T0 = C0(bool) | C1(bool, Result<bool>)
+typ T1 = C0
+fn d0 : () -> bool &{io, x1} = [#1b76a8e1, -((zz9, x) -> 16349837.22683382), if -x {p()} else {300850018.65256643}]
+fn d1 : () -> Result &{io, x1} = y_2
+fn d2 : (((unit, str), Arbol<unit>), [f64]) -> (i64, (i64, str, i64), i64) &{x1} = zz9

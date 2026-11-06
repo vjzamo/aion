@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta {"k0":"tab\\t?","k1":556844826362,"k2":172589400108}
+@meta 29618615344
+fn d0 : () -> f64 = ()

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c6c65bb9379205f8e8b39020188df30d (add)
+@cap {net}
+@meta ""
+@meta 882685002283
+fn d0 : (unit) -> unit = match ((zz9, y_2) -> $1, "linea\\n?") {case Err(706502756453, _) -> "0x00", case zz9 -> f()}

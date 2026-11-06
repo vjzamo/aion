@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0c7245414d00c3b9763867c4fddac563 (add)
+@cap {io}
+typ T0 = C0 | C1(((f64) -> bool &{io, net}, Result<str>, [unit]), [[bool]])
+typ T1 = C0 | C1
+fn d0 : ((i64, Par, str)) -> i64 &{io} = -239469703.60249734 > $1
+fn d1 : ((() -> f64, (bool) -> f64 &{io}, bool), [[i64]]) -> (i64, (i64, bool, f64), str) = if match 870138551543 {case "hola mundo" -> ("", x, $1)} {(Q) -> n(-255232431.83208847)} else {-$2}
+fn d2 : (Par<Par<bool>>, f64) -> f64 = w(true)

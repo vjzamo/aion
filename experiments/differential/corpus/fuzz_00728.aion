@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta {"k0":"hola mundo","k1":"comilla\"?","k2":559143686537}
+typ T0 = C0(bool) | C1
+typ T1 = C0(i64, (Par<i64>, i64, (i64) -> i64 &{io, net}))
+fn d0 : () -> [[unit]] &{io, x1} = match true {case Ok() -> -414940440.0570638}

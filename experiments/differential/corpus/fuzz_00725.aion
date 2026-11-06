@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b70c556567bf5f1ba453c4cbf6104f13 (add)
+@cap {x1}
+@meta true
+fn d0 : (((unit) -> (() -> unit &{io, x1}) &{x1}), bool) -> bool = let %2 = [] in true
+fn d1 : (((f64) -> i64 &{net, x1}, i64, f64)) -> Arbol<str> = if () {-"a"} else {k()}

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta -669961576720
+fn d0 : (f64) -> i64 &{io} = match 552944017072 {case 669841406466 -> 689681643941, case true -> -476365470.7334721}
+fn d1 : (unit, Arbol<unit>) -> Arbol &{io, x1} = #49d09d74

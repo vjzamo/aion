@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta 395027935.4390428
+@meta {"k0":{"k0":null,"k1":"tab\\t?","k2":true}}
+typ T0 = C0 | C1(f64)
+fn d0 : () -> Arbol<str> &{io, x1} = campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : ([unit]) -> Result<unit> &{x1} = ((y_2, y_2) -> $3, [(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> (), true], #d9cfa255)

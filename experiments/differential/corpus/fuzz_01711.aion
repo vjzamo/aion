@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9ce214e1ece34339e52bfe7dfa5bdc2d (add)
+@cap {io, net, x1}
+@meta -10419907.662383199
+typ T0 = C0(f64, Arbol) | C1
+typ T1 = C0((() -> f64 &{x1}, [unit], Par<bool>))
+fn d0 : () -> f64 &{x1} = z(y_2, ())

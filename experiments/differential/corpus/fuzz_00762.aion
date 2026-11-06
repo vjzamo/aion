@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -601552818.4484054
+fn d0 : (str) -> ((((str) -> i64 &{x1})) -> str &{io, x1}) &{io} = $3
+fn d1 : ([Arbol<i64>]) -> f64 &{io, x1} = [match q(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, -904207472940) {case false -> false}, ["hola mundo"], match -926099602.2895806 {case false -> $2, case false -> #8f5a5504}]

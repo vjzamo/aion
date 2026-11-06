@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0((bool) -> [str] &{io, net}, (bool, (unit) -> f64 &{io, x1}))
+fn d0 : (f64) -> (Arbol<bool>, str, bool) = -(match () {case true -> if "tab\\t?" {()} else {"comilla\"?"}, case 212596846.8866496 -> let %1 = true in Q})
+fn d1 : (((unit) -> bool), f64) -> i64 = let %2 = (match "comilla\"?" {case 609843040.1840506 -> -867548769562 - x}) in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d2 : (str) -> f64 = (y_2) -> Q

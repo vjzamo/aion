@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [{"k0":61397838244},[-837671178.4224222,null,null],550907858.8902097]
+@meta [false,-360600424.5829905]
+typ T0 = C0(bool) | C1(([i64]) -> ((f64) -> bool &{io, x1}) &{io}, [[f64]])
+fn d0 : ([str], f64) -> (() -> [f64] &{io}) &{io, x1} = "tab\\t?"

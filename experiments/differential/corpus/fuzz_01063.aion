@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #3ff1c3ad67507ce1e60a18c230a616ed (add)
+@cap {io, net, x1}
+typ T0 = C0(f64, unit) | C1(unit)
+typ T1 = C0(f64, str)
+fn d0 : () -> unit = -689399164.4640021
+fn d1 : (Par) -> Arbol<unit> = y_2

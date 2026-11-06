@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta 682848251.5219975
+fn d0 : () -> f64 &{x1} = [$2, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> true]
+fn d1 : (str, Result) -> (() -> Arbol &{io, net}) &{io, x1} = ()

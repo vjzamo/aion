@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #488139043ca75f8d6b0812ab4ff85638 (add)
+@cap {x1}
+@meta {"k0":-333583464.669925,"k1":"tab\\t?"}
+@meta true
+fn d0 : () -> [[str]] &{io, x1} = ()
+fn d1 : (str) -> str &{x1} = let %3 = $3 in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d2 : (unit) -> (bool, [bool], i64) &{x1} = $2

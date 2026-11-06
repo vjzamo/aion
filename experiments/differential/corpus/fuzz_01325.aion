@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0ac8a43c1c2269ea638bfb82daf9e862 (add)
+@cap {net}
+@meta 305043962.9883568
+fn d0 : (bool, str) -> [str] = x

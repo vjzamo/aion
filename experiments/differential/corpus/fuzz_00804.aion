@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta [{"k0":null,"k1":null,"k2":"comilla\"?"},-94750094997,"linea\\n?"]
+@meta {}
+typ T0 = C0(bool, Par<str>)
+fn d0 : (unit) -> Par &{x1} = (Q) -> false
+fn d1 : ((Arbol<f64>, Result<i64>, i64), unit) -> (() -> i64 &{net, x1}) &{io, x1} = (#1f27d585, n())
+fn d2 : (bool, f64) -> unit = (let %3 = x in Q) >= () <= -()

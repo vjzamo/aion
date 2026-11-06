@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d7fcc51b30c5f6cdc4edb9c85f5de7e4 (add)
+@cap {io, net, x1}
+@meta false
+@meta {"k0":999454135242,"k1":[true],"k2":false}
+typ T0 = C0
+fn d0 : (str) -> i64 &{io} = match $2 {case "hola mundo" -> [match "" {case x -> -398952510.2522968}], case Nada() -> "a"}
+fn d1 : ((() -> i64 &{io, net}), unit) -> unit = 1088739580917
+fn d2 : (str, [unit]) -> str = (911441230444 - (match -1026589045479 {case "ñandú ✓" -> "0x00"}), if k(true) {g(-216354861.66971016, 243588308093)} else {()})

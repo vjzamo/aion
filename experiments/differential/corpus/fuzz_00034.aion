@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta false
+@meta 381595468712
+typ T0 = C0 | C1(f64)
+typ T1 = C0 | C1([f64])
+fn d0 : (i64) -> i64 &{x1} = (Q, Q) -> ()
+fn d1 : (unit) -> unit &{x1} = [667829182145]
+fn d2 : () -> (unit, str, bool) &{io, x1} = []

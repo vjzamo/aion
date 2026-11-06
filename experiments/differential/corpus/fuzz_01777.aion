@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c13da9696db606914b56dd08343195c5 (add)
+@cap {net, x1}
+@meta "linea\\n?"
+typ T0 = C0(unit)
+fn d0 : () -> [Arbol<unit>] &{io, x1} = let %3 = true in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fn d1 : (f64) -> f64 &{io, x1} = p(-#2bc8e5db, let %3 = -385858410689 in -81233707.84745228)

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta {"k0":"tab\\t?","k1":-396897416722}
+@meta true
+typ T0 = C0(i64, [unit]) | C1(Arbol<i64>, (str) -> i64 &{x1})
+typ T1 = C0(f64, bool)
+fn d0 : (bool) -> bool &{io, x1} = (match $2 {case _ -> let %2 = false in (), case "" -> #83a4bd4a}, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "tab\\t?", -(let %1 = 967714727.3084188 in $3))
+fn d1 : ((() -> f64 &{io, net}), bool) -> str &{io, x1} = if match "hola mundo" {case false -> match campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}} {(match false {case true -> $1}, 220699928397)} else {(-(), 1093699227872 / -864155629.6219543, [(), $3])}

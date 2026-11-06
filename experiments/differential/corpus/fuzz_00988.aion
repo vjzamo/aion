@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #0286df71bf8556399088a25310ae1303 (add)
+@meta {"k0":[null]}
+@meta 1019874074754
+fn d0 : (bool, ((str, i64), f64)) -> i64 &{x1} = true

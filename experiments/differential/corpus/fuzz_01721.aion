@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta "tab\\t?"
+@meta -841351217345
+typ T0 = C0(unit) | C1(i64, (Arbol<i64>, (bool, i64, unit), bool))
+typ T1 = C0(bool, unit)
+fn d0 : (i64, f64) -> [i64] = let %1 = -600258503584 in Q
+fn d1 : (([bool], unit), f64) -> i64 &{x1} = ([$1, -414415758289], ((x) -> $3) > ((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, y_2) -> true), $3)

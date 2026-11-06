@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #4f6eaedc904b98ada82fc301669818d6 (add)
+@cap {net, x1}
+@meta 924471491906
+typ T0 = C0 | C1((unit, i64))
+fn d0 : () -> Result &{io} = let %1 = 913205565.6902151 in (zz9) -> if "0x00" {y_2} else {true}
+fn d1 : (i64, Arbol<unit>) -> i64 = false

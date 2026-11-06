@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta true
+typ T0 = C0((str) -> (i64, unit, f64) &{x1}, str) | C1(unit, (str, i64))
+typ T1 = C0((str, (str) -> str &{io}), Arbol)
+fn d0 : ((Result<bool>, unit, bool)) -> f64 = ()
+fn d1 : (Result, [f64]) -> bool &{io} = ((y_2, x) -> zz9) >= (match 711793483643 {case _ -> g(), case -67582649740 -> if 559098370796 {false} else {""}})

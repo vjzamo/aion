@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #446799a460fe6448a0e7a37fd31ae6a2 (add)
+@cap {io, net, x1}
+@meta 113171388.17346358
+@meta 564143998.941829
+typ T0 = C0([i64])
+fn d0 : () -> [() -> str &{net, x1}] &{x1} = if () > ((Q) -> 926766140250) {-g()} else {let %3 = $3 in [62462192.66741896, 710992454942, $2]}

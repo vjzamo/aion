@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta 440455440501
+fn d0 : (i64) -> unit &{x1} = if k() {-[]} else {(y_2, match false {case _ -> ()}, (x) -> true)}
+fn d1 : () -> bool &{io, x1} = h()
+fn d2 : () -> bool = [x, "hola mundo", [#4f2b4fc7, zz9]]

@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta {"k0":"linea\\n?","k1":"tab\\t?","k2":-508772271.8598875}
+@meta 523798071.18232965
+typ T0 = C0(i64)
+fn d0 : (unit) -> bool &{x1} = (Q) -> -155705792.48567224
+fn d1 : (str) -> bool = (match "0x00" {case y_2 -> #420b69c0}) >= #b99f0df3
+fn d2 : (f64, Par) -> (() -> str) = -408924388894

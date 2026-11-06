@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #d27c61c9e41350b2171130127f5eccce (add)
+@meta "0x00"
+typ T0 = C0(Par, [(f64, bool)]) | C1((i64, bool))
+fn d0 : (str, bool) -> (() -> f64) = false

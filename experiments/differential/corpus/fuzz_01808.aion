@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta "0x00"
+typ T0 = C0((unit, bool, i64))
+fn d0 : ((str, bool), unit) -> ([str], bool) &{io, x1} = (let %3 = () in () == -491203121689) / (-839805849.1308242 - (-905704859.9341342 == true))
+fn d1 : ((((() -> f64 &{io, x1})) -> (unit, i64, str))) -> (bool, [f64], bool) = [match [(), y_2, 377319492.2594631] {case _ -> ""}, -(match 90218707935 {case "0x00" -> y_2})]
+fn d2 : () -> Result<(bool, bool)> &{io, x1} = if () {-zz9} else {-629156584003}

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta {"k0":{"k0":-623500833309,"k1":46479555.67536676,"k2":false},"k1":[994896702744]}
+fn d0 : (str) -> (i64, Par, Result) &{x1} = if -629973357359 {#507f56ab} else {((), "hola mundo")}

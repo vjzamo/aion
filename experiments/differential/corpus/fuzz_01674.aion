@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2d4cb425c67107da047ff96d5a783b98 (add)
+@cap {io, net, x1}
+@meta -365689138.96650267
+@meta ""
+typ T0 = C0(bool)
+typ T1 = C0 | C1(str, ([i64], i64))
+fn d0 : () -> str = #2a52ea93
+fn d1 : (unit, [f64]) -> f64 &{io, x1} = if 890496483464 {()} else {() * ($3, $2)}
+fn d2 : ([[bool]]) -> (() -> unit &{io, net}) = "hola mundo"

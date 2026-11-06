@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta []
+typ T0 = C0
+fn d0 : () -> Arbol &{io, x1} = v((), 707601566.7099321)
+fn d1 : (Result) -> Arbol<unit> = "ñandú ✓"
+fn d2 : ((str, bool, f64)) -> [(bool, i64)] &{io} = if #705b2a70 {$1 + campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} else {(Q, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> "a"}

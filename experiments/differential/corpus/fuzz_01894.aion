@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #a868e93105ae2e4aa09f51b7573ebed5 (add)
+@meta "tab\\t?"
+@meta false
+fn d0 : () -> [str] &{x1} = ()
+fn d1 : () -> Arbol<f64> &{io, x1} = ()
+fn d2 : (((((unit) -> unit &{x1})) -> Arbol)) -> [Arbol<f64>] &{io, x1} = true

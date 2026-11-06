@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #7f0219b4b0cb258ee62685f895f24fb8 (add)
+@cap {x1}
+@meta {"k0":{"k0":"ñandú ✓"}}
+@meta 443932866.1408553
+fn d0 : ((() -> bool &{io, net})) -> f64 &{io} = (x * (let %1 = false in zz9), let %1 = ((y_2, Q) -> ()) in zz9, 754380580.391793 <= -$3)
+fn d1 : ([(bool) -> bool &{net, x1}], [f64]) -> i64 &{io, x1} = zz9
+fn d2 : (bool) -> ((bool) -> unit) = ()

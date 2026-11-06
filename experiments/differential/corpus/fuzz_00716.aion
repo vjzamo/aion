@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta {"k0":{"k0":null},"k1":-236589450.37692726}
+typ T0 = C0(() -> str)
+fn d0 : () -> Arbol<str> &{io} = (zz9) -> $1
+fn d1 : (Par<Par>) -> f64 = let %2 = -813775822.7837617 || -462354959238 in u(true)

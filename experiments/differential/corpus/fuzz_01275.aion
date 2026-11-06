@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0
+fn d0 : (bool, str) -> [() -> str &{net, x1}] &{io, x1} = let %2 = $2 in y_2
+fn d1 : () -> bool = #d7163c33 > (let %1 = () in -Q)
+fn d2 : (f64, unit) -> unit &{io, x1} = ($1, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta {}
+@meta [{"k0":-68541446194,"k1":null,"k2":886409593613}]
+fn d0 : (f64) -> (unit, bool, f64) = ()
+fn d1 : (bool) -> f64 &{io, x1} = (true >= (456207616.05029035 || false), 1027438360472, (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, [], (x) -> "comilla\"?"))

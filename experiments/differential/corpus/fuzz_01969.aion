@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #8aaafc092455f4d664f918e103f331ca (add)
+@cap {io, net, x1}
+@meta ["hola mundo"]
+typ T0 = C0
+fn d0 : () -> str &{io, x1} = -793688934639

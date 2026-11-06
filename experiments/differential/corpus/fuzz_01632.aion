@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #82ffe08c4be61542d5ae596a2be28e3c (add)
+@cap {io}
+fn d0 : (i64) -> str &{io, x1} = 875495048722

@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #ddf6d213ff080406bf6359f6a6f7b1ba (add)
+@meta true
+typ T0 = C0([bool], (str, f64, Arbol<str>))
+fn d0 : (i64) -> str &{io, x1} = "hola mundo"

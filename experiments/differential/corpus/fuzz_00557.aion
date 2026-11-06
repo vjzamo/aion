@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #c7e45e86932473454b22d56a44cbffed (add)
+@cap {x1}
+@meta 740632910767
+@meta {"k0":"tab\\t?"}
+fn d0 : ((str, (unit, str), i64), f64) -> (() -> ((bool) -> i64)) = let %2 = (if [91036759.88698816, 689691930348] {if () {x} else {-580812629.8017389}} else {(campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> $1}) in ((), y_2) > m(148590225871)

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta {"k0":-927933609666}
+@meta "ñandú ✓"
+fn d0 : ([Arbol<str>], (() -> [unit] &{io, x1})) -> Result &{io, x1} = -201549641835
+fn d1 : () -> Result = -((match 226675823.8236885 {case _ -> 332207151846, case false -> -642792248.5540483}) && true)

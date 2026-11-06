@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta [623741280.9985332,878108828.2307532]
+@meta [true]
+typ T0 = C0((unit, unit)) | C1
+typ T1 = C0([bool], ((bool, bool, bool), bool, (str, unit)))
+fn d0 : (str, Result) -> Result<[f64]> &{io} = match ((-1037084441783, x, $2), (359231533.94910955, -922363197.5932583, 824418046.3588302)) {case -419446401.4564692 -> true}
+fn d1 : (Arbol, unit) -> (((bool, str, str)) -> [i64] &{net}) = #e14bc967

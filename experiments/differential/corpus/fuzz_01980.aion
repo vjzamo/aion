@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta [false,-283497184.69514835]
+typ T0 = C0(i64)
+fn d0 : ((Result<bool>, unit, () -> i64 &{io, x1})) -> bool &{x1} = match match if () {()} else {368109752.555274} {case _ -> "a"} {case (524763527.66935444, 800537982533) -> "comilla\"?"}

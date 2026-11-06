@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0((() -> i64, Result)) | C1
+typ T1 = C0(Arbol<i64>, str) | C1(i64, Arbol<(i64) -> str &{io}>)
+fn d0 : (Par<(str, f64, str)>, (str, str, unit)) -> unit = (y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> (zz9, 255059546972, $2) <= $2
+fn d1 : () -> Result = -26895385.955504537
+fn d2 : (unit, [f64]) -> unit &{x1} = ()

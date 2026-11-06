@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net}
+@meta {"k0":[],"k1":{"k0":"a"}}
+typ T0 = C0(i64)
+fn d0 : () -> [i64] &{io, x1} = 410064134.82577276
+fn d1 : (str, bool) -> Par<Par<i64>> &{io} = ()

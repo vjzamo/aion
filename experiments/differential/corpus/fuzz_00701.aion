@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {net}
+@meta [-812979824.7859441,false]
+@meta 62185491.54224789
+fn d0 : (([bool], str), bool) -> unit = (Q) -> false
+fn d1 : ([() -> str &{io, x1}], unit) -> unit = h(match 57969267.14843416 + 343011168.73125863 {case Q -> "linea\\n?", case false -> m()})
+fn d2 : (Par, f64) -> f64 &{io} = z()

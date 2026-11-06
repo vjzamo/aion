@@ -1,0 +1,6 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 92140933.84102082
+typ T0 = C0(bool, Par)
+fn d0 : ([unit]) -> unit &{x1} = 680578095.095217

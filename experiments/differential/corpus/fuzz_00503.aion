@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta true
+@meta {"k0":[866729520.602072,null,-1059792244887]}
+fn d0 : (f64, ((bool) -> ((bool) -> f64) &{io, net})) -> [[str]] = "a"
+fn d1 : (Arbol<f64>) -> unit = ""

@@ -1,0 +1,5 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #fea5a0616545c1672f83220129645b2c (add)
+@meta [["0x00",-96995968.97946489]]
+fn d0 : (str) -> [bool] &{io} = []

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #75a54ea575d35b827dc14c53d8781dc2 (add)
+@cap {net, x1}
+@meta 193435227595
+@meta 742239143.5141783
+fn d0 : (unit, (i64, str, unit)) -> unit = -26235412688
+fn d1 : (unit) -> (() -> ((str) -> f64 &{io, x1}) &{io, x1}) &{io} = ([304031742.7893002] || (zz9, $2, 690205623.2477505)) * $3

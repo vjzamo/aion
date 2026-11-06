@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta []
+typ T0 = C0(unit, i64)
+typ T1 = C0([Arbol], str) | C1(i64, () -> [unit])
+fn d0 : (((Result) -> str &{net})) -> str = q(false, ()) <= 878139195.6887362

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta {"k0":{}}
+typ T0 = C0(f64) | C1
+typ T1 = C0(str, f64)
+fn d0 : () -> unit &{x1} = false

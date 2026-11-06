@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta -852045509744
+@meta {}
+typ T0 = C0(str, (f64, unit, (i64) -> bool &{io, net})) | C1
+fn d0 : (f64, unit) -> str &{io} = $1
+fn d1 : ((unit, bool)) -> bool &{io, x1} = ($3, (856758665.5272923, match $2 {case _ -> "a"}, -x), "tab\\t?")

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #9b7d8c75c1bf4d8c53a318e48c5a0ac6 (add)
+@cap {io, x1}
+typ T0 = C0([i64], [Arbol])
+fn d0 : (unit, ([unit], (bool, str, f64))) -> str &{io, x1} = let %2 = $2 in "linea\\n?"
+fn d1 : () -> i64 &{io, x1} = (Q) -> -y_2
+fn d2 : (i64) -> f64 = false

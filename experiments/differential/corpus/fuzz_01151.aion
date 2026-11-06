@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+typ T0 = C0(i64, Par)
+fn d0 : ((() -> bool &{io})) -> i64 &{io, x1} = if "linea\\n?" {"hola mundo"} else {y_2}
+fn d1 : (bool, bool) -> f64 &{io, x1} = h()
+fn d2 : (unit, str) -> [() -> unit &{io, x1}] &{io, x1} = $2

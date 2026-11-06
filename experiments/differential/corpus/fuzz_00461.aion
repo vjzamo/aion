@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io}
+@meta [false,862264762.5823181]
+@meta 323218614.2262697
+fn d0 : () -> i64 = y_2
+fn d1 : ((((bool, bool, unit)) -> f64 &{net})) -> [i64] &{io} = 669458683879
+fn d2 : () -> f64 = -879068332013

@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #6b57d876b98b5a9cf833bd9f7e9ad3b3 (add)
+@cap {net}
+@meta "ñandú ✓"
+@meta ""
+fn d0 : (Arbol) -> unit &{io, x1} = true
+fn d1 : () -> f64 = 800648076.0101292

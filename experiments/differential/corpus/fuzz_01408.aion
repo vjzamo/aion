@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #b52fc158cd0e059ca7120c411f89700d (add)
+@cap {x1}
+@meta true
+@meta {}
+typ T0 = C0
+typ T1 = C0(f64, (str, str, unit))
+fn d0 : (str) -> bool &{x1} = if -851093531.5205828 {q()} else {$3}
+fn d1 : () -> Par<[bool]> &{io, x1} = 320343917.97400665

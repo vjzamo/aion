@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, x1}
+@meta false
+typ T0 = C0
+fn d0 : () -> unit &{io, x1} = match g() {case _ -> if $2 {match 524495199449 {case 702199441.8662965 -> -258027135003}} else {let %1 = "comilla\"?" in campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}, case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> (campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> (x, Q) -> ""}
+fn d1 : ((Arbol, Arbol, [str]), Result<f64>) -> Result<i64> &{io, x1} = (564895707.3711069, [], ($2 || $1) + ("", (), ()))

@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2ab226d480c5551c6abf4bdc9c459f1f (add)
+@cap {net}
+typ T0 = C0(unit) | C1(unit, [unit])
+fn d0 : () -> (unit, str, Arbol) &{x1} = (Q) -> (false > (), match $1 {case 376544921431 -> 587509789924}, -948417470.2145407)
+fn d1 : (Arbol<str>, unit) -> str &{io} = -971300539.1200922

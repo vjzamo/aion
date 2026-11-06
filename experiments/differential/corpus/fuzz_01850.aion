@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #409049dab63b0698999d5fd84492d537 (add)
+@cap {io, net, x1}
+@meta "hola mundo"
+typ T0 = C0(Result, str)
+typ T1 = C0([str]) | C1(Result<Arbol<str>>, unit)
+fn d0 : () -> unit &{x1} = match g($3) {case y_2 -> if -"0x00" {(803870776.2245014, false)} else {if () {y_2} else {true}}, case _ -> (match () {case x -> (), case y_2 -> -52561126.90399456}) != [$1, y_2]}
+fn d1 : () -> Par<() -> i64 &{x1}> = match #f07368e9 {case 459173682.3241701 -> ([], true)}
+fn d2 : (unit) -> [f64] &{io, x1} = let %2 = false in v()

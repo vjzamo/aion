@@ -1,0 +1,9 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #f7e99498c115246f33d68d273eab2aae (add)
+@cap {io, net, x1}
+@meta true
+@meta {"k0":{"k0":"linea\\n?","k1":null,"k2":-718523836.7647564}}
+fn d0 : (str) -> Arbol<f64> = match match ((), "0x00") {case -963450300726 -> [true]} {case (434060260.26152897, -434545997450) -> -(false == y_2)}
+fn d1 : ((Arbol, bool)) -> unit &{io, x1} = (#bd616bc9, (p(false), (245202072.17454004, 68890641282), -715452080006))
+fn d2 : () -> (() -> str) = -1093315571616

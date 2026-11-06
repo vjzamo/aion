@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #14f3f2440c26f9d11d5c4e26aeaf067e (add)
+@cap {net}
+fn d0 : (str, f64) -> f64 &{io, x1} = Q
+fn d1 : (f64, str) -> bool = ((match $3 {case 955606309526 -> "hola mundo"}, false != 167585582.646343), u() + "comilla\"?", $1)
+fn d2 : (str) -> Par = (match 401753763449 {case _ -> ("tab\\t?", $1, y_2), case _ -> $2}) >= "comilla\"?"

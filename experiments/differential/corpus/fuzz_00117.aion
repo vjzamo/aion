@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #e8a609c4255a04563c1299938a822afa (add)
+@meta -730554023.8528063
+typ T0 = C0([(str, i64)])
+typ T1 = C0(i64, () -> bool &{io}) | C1(i64, bool)
+fn d0 : (Result<[i64]>) -> bool &{x1} = match -(match 252232497.58147264 {case 520946429017 -> $1, case false -> "ñandú ✓"}) {case campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> #e5f281eb}
+fn d1 : ([bool], i64) -> bool &{io} = "linea\\n?"

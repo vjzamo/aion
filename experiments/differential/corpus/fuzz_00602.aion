@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {x1}
+@meta -837951912552
+fn d0 : (((unit, unit, unit), unit)) -> (Arbol<bool>, f64) &{io, x1} = ()
+fn d1 : (Par<[i64]>) -> i64 &{io, x1} = -771443943876
+fn d2 : (Par, [Result]) -> [[i64]] &{io, x1} = [-958694266911]

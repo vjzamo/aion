@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta true
+@meta "tab\\t?"
+typ T0 = C0(unit, (unit) -> Result<f64>) | C1
+fn d0 : (([bool], bool, f64), i64) -> str &{io, x1} = false
+fn d1 : ((Result<bool>, str), (() -> unit, str)) -> (() -> i64 &{io, x1}) &{io} = -(match x {case x -> ()})
+fn d2 : ([Par]) -> bool &{io} = if () {980867074.3559163} else {(y_2, campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> [$1, 700152767.6106586]}

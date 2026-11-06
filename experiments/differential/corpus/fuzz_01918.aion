@@ -1,0 +1,7 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 #2b9e91451ac914c09c80c677aa20e473 (add)
+@meta 1090411516129
+fn d0 : (unit) -> f64 = $2
+fn d1 : () -> bool = false
+fn d2 : (((f64) -> unit &{io})) -> i64 = (-408179794.62842095, -((campo_largo_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) -> -95121073614), (y_2) -> u())

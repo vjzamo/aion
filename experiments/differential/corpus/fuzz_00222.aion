@@ -1,0 +1,10 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@meta 3633533.0275678635
+@meta -156767572795
+typ T0 = C0(i64, (str, unit, str))
+typ T1 = C0(str) | C1(unit, bool)
+fn d0 : () -> [bool] = $3
+fn d1 : ((unit, (f64, i64)), [(i64, f64)]) -> (f64, [f64]) &{io, x1} = zz9
+fn d2 : ((() -> i64 &{io, x1})) -> ((i64) -> (str, bool, bool) &{net}) = $1

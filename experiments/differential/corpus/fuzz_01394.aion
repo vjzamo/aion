@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "comilla\"?"
+@meta "hola mundo"
+fn d0 : ((f64, i64, [str])) -> unit = match "tab\\t?" {case x -> #b4c280ed}
+fn d1 : (bool) -> [i64] = zz9 && (if let %1 = true in 790519769.7570026 {if $3 {true} else {642582084.1726682}} else {if () {true} else {662128469.9774961}})

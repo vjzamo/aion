@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/fuzz
+@use std/core@1 (add)
+@cap {io, net, x1}
+@meta "linea\\n?"
+@meta {"k0":{},"k1":{"k0":null,"k1":null},"k2":550921692.7817185}
+fn d0 : (bool, [i64]) -> bool &{io, x1} = #bd07ea58 == q(#1884c497, -600459735.4750733)
+fn d1 : (f64, bool) -> unit &{io} = 255237877985
