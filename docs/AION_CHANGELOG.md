@@ -1,5 +1,47 @@
 # AION_CHANGELOG
 
+## 2026-11-06 — Sesión 16 — FASE 5.4: auditoría de disponibilidad + runbook de activación
+- Credenciales re-verificadas: NINGUNA (sin revelar valores). Congelación intacta, suite 144.
+- `docs/AION_PHASE_5_4_REPORT.md`: **runbook de activación completo** — tabla proveedor/variable/endpoint, comandos exactos de activación y lanzamiento por experimento, condiciones GATE D de E5, cómo verificar que una corrida fue REAL (usage provider-first + sha + coste), cómo reanudar por celda.
+- Sin modificaciones adicionales del harness (§7: nada que no aporte valor directo a la campaña).
+- NOTA DE AUDITORÍA (reparación): las entradas de las sesiones 11–15 se perdieron del fichero por deriva de cwd en las actualizaciones (el git add -A posterior commiteó la reversión). Reconstruidas íntegras en esta entrada.
+
+## 2026-11-06 — Sesión 15 — FASE 5.3: WAITING_CREDENTIAL (informe breve de bloqueo)
+- Estado verificado: tag intacto, suite 144, credenciales NINGUNA → **campaña no ejecutable; cero corridas de modelos; cero resultados fabricados**.
+- Defecto de harness corregido (justificado §2): auto-resume no lanzaba E2 ni E4-model — cableados y verificados (E2 selfcheck PASS, E4 corpus PASS, preflight PASS, suite 144).
+- Informe breve: `docs/AION_PHASE_5_3_REPORT.md` — bloqueo único: 1 variable de entorno del promotor; comando de reanudación documentado.
+
+## 2026-11-06 — Sesión 14 — FASE 5.2: preparación completada, corridas con modelos BLOQUEADAS
+### Añadido
+- **diffutil.py**: parser+aplicador de diffs unificados (brazo diff de E3) — round-trip 6/6 con los cambios de E3, parches corruptos rechazados.
+- **run_e2.py modo modelo completo**: prompts por representación, parsing objetivo, contabilidad, reanudación.
+- **aggregate.py**: CSV resumen + matriz de ratios AION/Python (sin filas fabricadas si no hay corridas).
+- **AION_PHASE_5_2_REPORT.md**: gates INCONCLUSO (honesto), bloqueo único documentado, comando exacto de reanudación.
+- F4 auditoría refinado: detección perezosa de @mod duplicado.
+
+## 2026-11-06 — Sesión 13 — orden del promotor: auto-reanudación + AION_MEMORY_RESEARCH
+### Añadido
+- **Auto-reanudación E1–E5**: `experiments/e15/auto_resume.py` (--check/--run/--watch) con preflight de integridad (tag congelado intacto, lenguaje sin cambios, suite 144, mocks del adaptador) → estado actual WAITING_CREDENTIAL.
+- **`docs/AION_MEMORY_RESEARCH.md`**: estudio independiente (sin implementar en AION CORE) de reducción de RAM/VRAM/latencia, fundado en SOTA con fuentes. Propuesta AION-MEMORY gated: solo tras GATE D; idea propia [X]: contenido del módulo como clave de caché de prefijos multiagente.
+- Congelación verificada por segunda vez: `aion-v0.4.0-exp` → `a5cd854`, cero diffs.
+
+## 2026-11-06 — Sesión 12 — FASE 5.1: validación de infraestructura con modelos reales
+### Añadido (experimentos/e15/)
+- **Compatibilidad de adaptadores verificada contra servidor HTTP mock** (3/3): petición/headers/payload, parsing provider-first, coste, trazabilidad sha, 401 trazable.
+- **Reanudación de campañas**: celdas completas se saltan al re-ejecutar.
+- **E2 implementado**: protocolo de comprensión con gradadores 100% objetivos — PASS.
+- **E5 aplicador de deltas**: emisor→receptor sin contexto compartido verificado END-TO-END — PASS.
+- **`AION_PHASE_5_REAL_WORLD_REPORT.md`**: parada en credencial.
+
+### Ejecución detenida (§2 del mandato)
+CERO credenciales `AION_E1_*` → E1–E5 con modelos no se ejecutan ni se simulan.
+
+## 2026-11-06 — Sesión 11 — AUDITORÍA TÉCNICA INDEPENDIENTE
+- Informe completo: `docs/AION_AUDIT_INDEPENDENT.md` — **VEREDICTO: NO ACEPTADO como terminado** (TRL≈4); aceptado como prototipo FASE 4 + FASE 3 formalizada.
+- **5 defectos encontrados y corregidos** (tests de regresión, suite 144): D-1 ciclos/auto-import RecursionError (CRÍTICA) · D-2 std/core@99 sin verificar · D-3 recursión profunda crash→trampa limpia (Python) · D-4 @mod duplicado · D-5 divergencia IEEE fdiv Python/Rust.
+- **D-6 detectado**: registry.json fantasma (nunca commiteado) — resuelto en `a5cd854`.
+- Batería adversarial permanente: `tests/test_audit_adversarial.py` (13 tests).
+
 ## 2026-11-06 — Sesión 10 — ciclo 9: conformance semántica plena Python↔Rust
 ### Añadido
 - **Puerto Rust completo**: typechecker HM (unificación, schemes, efectos≡capacidades, recursión, instanciación) + intérprete (closures Rc, presupuestos, gates de capacidad, `agent_eval` con evaluador hijo, 30 builtins) — `src/check.rs` + `src/interp.rs`.
