@@ -1,0 +1,66 @@
+{
+  "experiment": "E3-offline",
+  "rows": [
+    {
+      "cid": "C1-añadir",
+      "kind": "añadir funcionalidad",
+      "regen_bytes": 497,
+      "diff_bytes": 255,
+      "delta_bytes": 447,
+      "defs_unchanged": 5,
+      "delta_vs_regen": 0.899,
+      "delta_vs_diff": 1.753
+    },
+    {
+      "cid": "C2-condición",
+      "kind": "cambiar condición",
+      "regen_bytes": 387,
+      "diff_bytes": 305,
+      "delta_bytes": 188,
+      "defs_unchanged": 4,
+      "delta_vs_regen": 0.486,
+      "delta_vs_diff": 0.616
+    },
+    {
+      "cid": "C3-api",
+      "kind": "modificar API",
+      "regen_bytes": 404,
+      "diff_bytes": 408,
+      "delta_bytes": 497,
+      "defs_unchanged": 3,
+      "delta_vs_regen": 1.23,
+      "delta_vs_diff": 1.218
+    },
+    {
+      "cid": "C4-algoritmo",
+      "kind": "cambiar algoritmo",
+      "regen_bytes": 411,
+      "diff_bytes": 304,
+      "delta_bytes": 211,
+      "defs_unchanged": 4,
+      "delta_vs_regen": 0.513,
+      "delta_vs_diff": 0.694
+    },
+    {
+      "cid": "C5-dependencia",
+      "kind": "sustituir dependencia",
+      "regen_bytes": 491,
+      "diff_bytes": 613,
+      "delta_bytes": 577,
+      "defs_unchanged": 4,
+      "delta_vs_regen": 1.175,
+      "delta_vs_diff": 0.941
+    },
+    {
+      "cid": "C6-permisos",
+      "kind": "política de permisos",
+      "regen_bytes": 461,
+      "diff_bytes": 455,
+      "delta_bytes": 227,
+      "defs_unchanged": 5,
+      "delta_vs_regen": 0.492,
+      "delta_vs_diff": 0.499
+    }
+  ],
+  "note": "payloads mecánicos deterministas; la parte con modelo (aplicación correcta del cambio) requiere credenciales y es E3-model"
+}

@@ -1,0 +1,95 @@
+{
+  "experiment": "E5-dry-run",
+  "roles": [
+    "architect",
+    "developer",
+    "reviewer",
+    "tester",
+    "integrator"
+  ],
+  "modes": [
+    "A-prose",
+    "B-python-refs",
+    "C-json",
+    "D-aion-t",
+    "E-aion-refs",
+    "F-aion-deltas"
+  ],
+  "scenario": [
+    {
+      "step": "create",
+      "artifact": "ex/collections v1",
+      "task_desc": "Crear el módulo con square, squares, evens, total, upto (spec E0)."
+    },
+    {
+      "step": "modify",
+      "artifact": "ex/collections v2",
+      "task_desc": "Cambiar evens para múltiplos de 3."
+    },
+    {
+      "step": "extend",
+      "artifact": "ex/collections v3",
+      "task_desc": "Añadir cube/cubes."
+    }
+  ],
+  "payloads": [
+    {
+      "mode": "A-prose",
+      "transfers_bytes": [
+        999,
+        500,
+        600
+      ],
+      "total_bytes": 2099
+    },
+    {
+      "mode": "B-python-refs",
+      "transfers_bytes": [
+        719,
+        719,
+        829
+      ],
+      "total_bytes": 2267
+    },
+    {
+      "mode": "C-json",
+      "transfers_bytes": [
+        719,
+        719,
+        829
+      ],
+      "total_bytes": 2267
+    },
+    {
+      "mode": "D-aion-t",
+      "transfers_bytes": [
+        565,
+        565,
+        665
+      ],
+      "total_bytes": 1795
+    },
+    {
+      "mode": "E-aion-refs",
+      "transfers_bytes": [
+        565,
+        320,
+        400
+      ],
+      "total_bytes": 1285
+    },
+    {
+      "mode": "F-aion-deltas",
+      "transfers_bytes": [
+        565,
+        188,
+        447
+      ],
+      "total_bytes": 1200
+    }
+  ],
+  "best_mode_by_bytes": "F-aion-deltas",
+  "verdict": "DRY-RUN (sin resultados de modelos)",
+  "note": "bytes ≈ tokens es un PROXY declarado (§9 del mandato): una referencia por hash solo ahorra si el receptor NO reprocessa el documento completo; la verificación con modelos es E5-real",
+  "date": "2026-11-06T22:24:19"
+}

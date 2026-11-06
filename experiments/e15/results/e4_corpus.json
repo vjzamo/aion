@@ -1,0 +1,28 @@
+{
+  "experiment": "E4-corpus-verify",
+  "rows": [
+    {
+      "did": "E4-logic-clamp",
+      "cls": "lógica",
+      "reproduces": true,
+      "diag_detail": "got 10",
+      "reference_fix_passes": true
+    },
+    {
+      "did": "E4-runtime-div",
+      "cls": "runtime",
+      "reproduces": true,
+      "diag_detail": "trap div_by_zero",
+      "reference_fix_passes": true
+    },
+    {
+      "did": "E4-regresion-abs",
+      "cls": "regresión",
+      "reproduces": true,
+      "diag_detail": "got -5",
+      "reference_fix_passes": true
+    }
+  ],
+  "verdict": "PASS",
+  "note": "brazos de diagnóstico con modelo: requieren credenciales"
+}

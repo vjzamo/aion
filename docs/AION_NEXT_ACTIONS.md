@@ -5,6 +5,9 @@
 ## ESTADO: cola offline cerrada tras 7 ciclos (sesiones 3–10)
 Programa offline ejecutado y medido: ADR-011/012/013, dial fino por modelo, suites S1/S2/S3, D v0.2 con firmas, E0 v5 multi-fabricante (5 tokenizadores), E4-offline, **P1+P3 demostradas mecánicamente en Lean (FASE 3 completa)**, E6 revalidado tras cada cambio.
 
+## FASE 5 (ACTIVA — orden del promotor)
+Infraestructura E1–E5 lista y congelada (`aion-v0.4.0-exp`). Único bloqueante: credenciales de modelos (una variable de entorno basta; ver `AION_EXPERIMENTS_E1_E5.md`). Sin credenciales no se ejecuta ni se simula NADA.
+
 ## Único camino con valor científico restante: desbloquear FASE 5
 **Acceso a modelos** para E1–E5 (decide G1.3 — relevos multiagente, deltas, mantenimiento multi-sesión):
 1. **API comercial** con structured outputs (clave del usuario), o

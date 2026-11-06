@@ -1,6 +1,7 @@
 # AION_CURRENT_STATE
 
-> Última actualización: **2026-11-06, sesión 10** (ciclo 9: conformance semántica plena Python↔Rust — PASS 31/31).
+> Última actualización: **2026-11-06, sesión 11 — FASE 5 iniciada** (congelación `aion-v0.4.0-exp`; infraestructura E1–E5 lista; D-6 verificado resuelto).
+> Auditoría independiente: `AION_AUDIT_INDEPENDENT.md` — veredicto NO ACEPTADO como terminado; 5 defectos corregidos; D-6 resuelto y verificado en la inspección de FASE 5.
 
 ## Dónde estamos
 - FASE 1–2: ✅ · **FASE 3: ✅ COMPLETA** (P1 y P3 mecánicas en Lean, P2 evidencia 700k, P4/P5 argumentadas) · FASE 4: ✅ · FASE 5: 🟡 (E1–E5 bloqueados por acceso a modelos).

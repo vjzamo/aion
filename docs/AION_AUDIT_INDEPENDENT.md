@@ -46,7 +46,7 @@
 | D-3 | Recursión profunda con presupuesto grande → crash por pila del host | ALTA | **CORREGIDO en Python** (`stack_overflow` limpio; test A05). **Rust: NO corregible sin trampolín/WASM** (stack overflow nativo) — documentado como riesgo |
 | D-4 | `@mod` duplicado entre fuentes aceptado silenciosamente | ALTA | **CORREGIDO** (detección perezosa en carga; test A04) |
 | D-5 | **Divergencia semántica Python/Rust**: `fdiv(1.0, 0.0)` trapeaba en Python y daba `+inf` en Rust (IEEE) | MEDIA | **CORREGIDO** (alineado a IEEE en Python; test A06) |
-| D-6 | `registry.json` declarado en CHANGELOG/CURRENT_STATE pero **ausente del repositorio** (nunca se commiteó) | MEDIA (deriva documental) | **PENDIENTE**: regenerar con `tools/mint_registry.py` y commitear |
+| D-6 | `registry.json` declarado en CHANGELOG/CURRENT_STATE pero **ausente del repositorio** (nunca se commiteó); también `tools/mint_registry.py` era fantasma (D-6b) | MEDIA (deriva documental) | **RESUELTO tras emitir el informe**: tool creado, registry regenerado, frescura verificada y commiteado (`a5cd854`) — verificación del comité en la inspección de FASE 5 |
 | D-7 | Conteo de programas en docs (29) ≠ realidad (32 ficheros .aion) | BAJA | Documentado |
 | D-8 | Claves @meta duplicadas: última gana silenciosamente | BAJA | Documentado (test A12) |
 
@@ -84,7 +84,7 @@ Coste estático de tokens mayor que Python; coste fijo de canonicidad dominante 
 ## J. Mejoras imprescindibles (priorizadas)
 
 1. **[BLOQUEANTE] E1–E5 con modelos reales** (requiere clave API o vLLM local) — sin esto, la tesis central de AION sigue sin demostrar y el gate G1 no puede evaluarse.
-2. Regenerar y commitear `registry.json` (D-6).
+2. ~~Regenerar y commitear `registry.json` (D-6)~~ RESUELTO (`a5cd854`, verificado en FASE 5).
 3. Prueba mecánica de P2 (equivalencia T↔B) en Lean.
 4. Trampolín/WASM para recursión profunda en Rust (D-3 restante).
 5. Exhaustividad de `match` estática.
