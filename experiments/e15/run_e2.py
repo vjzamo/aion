@@ -114,3 +114,80 @@ def selfcheck():
 
 if __name__ == "__main__":
     selfcheck()
+
+
+def build_e2_prompts(aion_text: str, py_text: str, qs):
+    """Prompts por representación: mismo programa, mismas preguntas, formato de respuesta fijo."""
+    fmt = ("Responde EXACTAMENTE con estas líneas:\n"
+           + "\n".join(f"RESULT: <valor>" for _ in [q for q in qs if q["q"] == "predict"])
+           + "\nDEPS: <nombres separados por comas>\nINV: <letra>")
+    prog_aion = f"PROGRAMA (lenguaje AION):\n{aion_text}"
+    prog_py = f"PROGRAMA (Python):\n{py_text}"
+    qtext = "\n".join(
+        f"- Si {q['q']}==predict: ¿qué devuelve {q['args']}?" if q["q"] == "predict"
+        else "- Lista las funciones/operaciones que llama directamente la función principal (DEPS)")
+    return prog_aion + "\n\n" + qtext + "\n\n" + fmt, prog_py + "\n\n" + qtext + "\n\n" + fmt
+
+
+def run_model(models, reps=3):
+    """E2 con modelos reales: AION-T vs Python en las 6 tareas de E1."""
+    from providers import get_provider
+    from aioncore.interp import Program, Evaluator
+    from aioncore.parser import parse
+    import time as _t
+
+    raw = Path(__file__).parent / "results" / "e2_model_raw.jsonl"
+    raw.parent.mkdir(exist_ok=True)
+    done = set()
+    if raw.exists():
+        for line in raw.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                done.add((r["model"], r["tid"], r["rep"]))
+    with raw.open("a", encoding="utf-8") as fh:
+        for model in models:
+            prov = get_provider(model)
+            if not prov.available:
+                print(f"OMITIDO {prov.name} (sin credencial {prov.env_var})")
+                continue
+            for t in TASKS:
+                m = parse(t.aion_ref)
+                progname = m.name
+                prog = Program({progname: t.aion_ref})
+                store = prog.load(progname)
+                ev = Evaluator(prog, store)
+                d = next(d for d in store.module.defs if d.name == task_entry(t))
+                deps = set()
+                call_graph(d.body, deps)
+                qs = ([{"q": "predict", "args": a, "key": exp} for a, exp in t.hidden_tests]
+                      + [{"q": "deps", "key": sorted(deps)}])
+                aion_text = __import__("aioncore.ast", fromlist=["module"]).module(m)
+                paion, ppy = build_e2_prompts(aion_text, t.py_ref, qs)
+                for rep in range(reps):
+                    for rep_lang, prompt in (("aion-t", paion), ("python", ppy)):
+                        if (prov.model, t.tid, f"{rep_lang}#{rep}") in done:
+                            continue
+                        c = prov.complete(
+                            "Eres un analista experto. Lee el programa y responde SOLO "
+                            "con las líneas de respuesta solicitadas.", prompt,
+                            max_tokens=1024, temperature=0.0)
+                        scored = [grade_answer(q, c.text) for q in qs]
+                        fh.write(json.dumps({
+                            "provider": prov.name, "model": prov.model, "tid": t.tid,
+                            "rep_lang": rep_lang, "rep": rep,
+                            "accuracy": sum(scored) / len(scored),
+                            "n_questions": len(scored),
+                            "tokens_in": c.tokens_in, "tokens_out": c.tokens_out,
+                            "latency_s": round(c.latency_s, 3), "cost_usd": c.cost_usd,
+                            "ok": c.ok, "error": c.error,
+                            "ts": _t.strftime("%Y-%m-%dT%H:%M:%S")}, ensure_ascii=False) + "\n")
+                        fh.flush()
+    print("E2-model: registros en", raw)
+
+
+def task_entry(t):
+    return t.entry
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--model":
+    run_model(sys.argv[2:])
