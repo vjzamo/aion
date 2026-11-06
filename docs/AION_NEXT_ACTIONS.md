@@ -6,7 +6,10 @@
 Programa offline ejecutado y medido: ADR-011/012/013, dial fino por modelo, suites S1/S2/S3, D v0.2 con firmas, E0 v5 multi-fabricante (5 tokenizadores), E4-offline, **P1+P3 demostradas mecánicamente en Lean (FASE 3 completa)**, E6 revalidado tras cada cambio.
 
 ## FASE 5 (ACTIVA — orden del promotor)
-Infraestructura E1–E5 lista y congelada (`aion-v0.4.0-exp`). Único bloqueante: credenciales de modelos (una variable de entorno basta; ver `AION_EXPERIMENTS_E1_E5.md`). Sin credenciales no se ejecuta ni se simula NADA.
+Infraestructura E1–E5 lista y congelada (`aion-v0.4.0-exp`). **Auto-reanudación lista**: `experiments/e15/auto_resume.py --watch` lanza la campaña en cuanto exista credencial (preflight de integridad incluido; estado actual WAITING_CREDENTIAL). Único bloqueante: credenciales de modelos (una variable de entorno basta; ver `AION_EXPERIMENTS_E1_E5.md`). Sin credenciales no se ejecuta ni se simula NADA.
+
+## AION-MEMORY (propuesta — NO INICIADA sin autorización expresa)
+`docs/AION_MEMORY_RESEARCH.md`: estudio independiente de reducción de RAM/VRAM/latencia por optimización automática (PagedAttention, prefix caching, KV cuantizada, speculative decoding, constrained decoding). Conclusión del estudio: el stack de serving es maduro; la palanca propia de AION es la reducción de tokens (se demuestra en E1–E5); la idea distintiva registrada [X] es "contenido del módulo como clave de caché de prefijos multiagente". Gate de entrada propuesto: GATE D.
 
 ## Único camino con valor científico restante: desbloquear FASE 5
 **Acceso a modelos** para E1–E5 (decide G1.3 — relevos multiagente, deltas, mantenimiento multi-sesión):

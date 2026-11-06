@@ -1,6 +1,7 @@
 # AION_CURRENT_STATE
 
-> Última actualización: **2026-11-06, sesión 11 — FASE 5 iniciada** (congelación `aion-v0.4.0-exp`; infraestructura E1–E5 lista; D-6 verificado resuelto).
+> Última actualización: **2026-11-06, sesión 12 — FASE 5.1** (adaptadores verificados vs mock, reanudación automática lista, E2 protocolo, E5 delta-apply PASS, AION_MEMORY_RESEARCH.md).
+> Auto-reanudación: `experiments/e15/auto_resume.py --run|--watch|--check` — preflight PASS (lenguaje intacto, 144 tests, mocks); estado actual: WAITING_CREDENTIAL.
 > Auditoría independiente: `AION_AUDIT_INDEPENDENT.md` — veredicto NO ACEPTADO como terminado; 5 defectos corregidos; D-6 resuelto y verificado en la inspección de FASE 5.
 
 ## Dónde estamos
