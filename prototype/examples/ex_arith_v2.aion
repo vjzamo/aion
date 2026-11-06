@@ -1,0 +1,11 @@
+#aion 1
+@mod ex/arith
+@use std/core@1 (add, mul, fold, range)
+@cap {}
+
+fn square : (i64) -> i64 &{} = add(mul($1, $1), $1)
+
+fn sumsq : (i64) -> i64 &{} =
+  fold(range(1, add($1, 1)), 0, (acc, i) -> add(acc, square(i)))
+
+@meta {"tests":[{"call":"square","args":[7],"expect":56},{"call":"sumsq","args":[5],"expect":70}]}

@@ -1,0 +1,16 @@
+#aion 1
+@mod ex/collections
+@use std/core@1 (add, mul, eq, rem, map, filter, fold, range)
+@cap {}
+
+fn square : (i64) -> i64 &{} = mul($1, $1)
+
+fn squares : ([i64]) -> [i64] &{} = map($1, (x) -> square(x))
+
+fn evens : ([i64]) -> [i64] &{} = filter($1, (x) -> eq(rem(x, 2), 0))
+
+fn total : ([i64]) -> i64 &{} = fold($1, 0, (a, x) -> add(a, x))
+
+fn upto : (i64) -> [i64] &{} = range(0, $1)
+
+@meta {"tests":[{"call":"squares","args":[[1,2,3]],"expect":[1,4,9]},{"call":"evens","args":[[1,2,3,4]],"expect":[2,4]},{"call":"total","args":[[1,2,3]],"expect":6},{"call":"upto","args":[3],"expect":[0,1,2]}]}

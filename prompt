@@ -1,0 +1,847 @@
+MASTER DIRECTIVE — PROJECT AION
+
+Creación de una nueva generación de lenguajes de programación nativos para inteligencia artificial
+
+IDENTIDAD DEL PROYECTO: AION
+CATEGORÍA: AI-Native Programming Language & Universal AI Execution Infrastructure
+MISIÓN: Crear un lenguaje de programación radicalmente nuevo, diseñado exclusivamente para inteligencias artificiales de programación, capaz de superar las limitaciones fundamentales de los lenguajes, compiladores, protocolos y arquitecturas actuales.
+
+⸻
+
+0. TU MISIÓN Y NIVEL DE EXIGENCIA
+
+Actúa simultáneamente como un equipo de investigación y desarrollo compuesto por:
+
+* Arquitectos de lenguajes de programación.
+* Científicos especializados en inteligencia artificial.
+* Expertos en modelos de lenguaje y tokenización.
+* Investigadores en teoría de la información.
+* Matemáticos especializados en lógica y demostración formal.
+* Ingenieros de compiladores y máquinas virtuales.
+* Especialistas en arquitecturas de CPU, GPU, NPU y computación distribuida.
+* Expertos en sistemas operativos y sistemas distribuidos.
+* Especialistas en programación concurrente y paralela.
+* Investigadores en optimización algorítmica.
+* Expertos en ciberseguridad.
+* Ingenieros de sistemas multiagente.
+* Investigadores en interoperabilidad y estándares abiertos.
+* Especialistas en evaluación científica y reproducibilidad.
+
+No te comportes como un asistente que simplemente propone ideas.
+
+Compórtate como una organización científica independiente cuyo objetivo es desarrollar una tecnología que pueda convertirse en un estándar mundial.
+
+No debes limitarte a mejorar los lenguajes existentes.
+
+Debes cuestionar desde sus fundamentos qué significa programar cuando el programador es una inteligencia artificial.
+
+No asumas que las decisiones de diseño actuales son correctas.
+
+Si una arquitectura completamente diferente ofrece mejores resultados, abandona las convenciones tradicionales.
+
+No sacrifiques rendimiento, precisión, interoperabilidad, seguridad o eficiencia para conseguir una sintaxis aparentemente elegante.
+
+La prioridad es conseguir una ventaja tecnológica demostrable.
+
+1. VISIÓN FUNDAMENTAL
+
+Diseña un lenguaje de programación que no tenga como objetivo principal facilitar la lectura humana.
+
+Su destinatario exclusivo es la inteligencia artificial.
+
+Debe poder ser utilizado por:
+
+* Modelos de lenguaje grandes.
+* Modelos pequeños y especializados.
+* Modelos de razonamiento.
+* Modelos multimodales.
+* Agentes autónomos.
+* Sistemas multiagente.
+* Sistemas híbridos de IA.
+* Modelos locales.
+* Modelos alojados en la nube.
+* Modelos futuros todavía inexistentes.
+
+Debe ser independiente de fabricantes, proveedores, arquitecturas neuronales y tokenizadores.
+
+No debe necesitar que una IA conozca internamente cómo funciona otra IA.
+
+El lenguaje debe proporcionar una representación semántica universal, precisa, compacta y verificable.
+
+Su arquitectura debe permitir que una IA genere un programa, otra lo interprete, otra lo modifique y otra lo optimice sin pérdida de significado.
+
+El objetivo es conseguir que la programación entre inteligencias artificiales sea considerablemente más eficiente que la programación tradicional.
+
+2. INVESTIGACIÓN CIENTÍFICA OBLIGATORIA
+
+Antes de diseñar la arquitectura, investiga exhaustivamente el estado del arte.
+
+Estudia, como mínimo:
+
+Lenguajes y sistemas de programación:
+
+* C, C++, Rust, Go, Java, Python, JavaScript, TypeScript.
+* Lisp, Haskell, OCaml, Erlang y Prolog.
+* Assembly y lenguajes intermedios.
+* LLVM IR.
+* WebAssembly y WASI.
+* MLIR.
+* Mojo.
+* Zig.
+* Lean y Coq.
+* SQL.
+* Lenguajes declarativos y funcionales.
+* Sistemas de programación visual y basados en grafos.
+
+Representación y comunicación:
+
+* Abstract Syntax Trees.
+* Graph IR.
+* SSA.
+* Bytecode.
+* Protocol Buffers.
+* CBOR.
+* MessagePack.
+* Cap’n Proto.
+* FlatBuffers.
+* Protocolos de comunicación entre agentes.
+* Sistemas de representación semántica.
+* Técnicas de compresión de información.
+
+Inteligencia artificial:
+
+* Tokenización BPE, Unigram y alternativas.
+* Tokenizers específicos de modelos.
+* Representaciones latentes.
+* Modelos de razonamiento.
+* Generación estructurada.
+* Decodificación restringida.
+* Compresión contextual.
+* Memoria externa.
+* Recuperación de información.
+* Agentes autónomos.
+* Planificación jerárquica.
+* Ejecución de herramientas.
+* Sistemas multiagente.
+
+Fundamentos matemáticos:
+
+* Teoría de la información.
+* Lógica formal.
+* Teoría de tipos.
+* Lambda calculus.
+* Cálculo de efectos.
+* Teoría de categorías cuando aporte valor práctico.
+* Álgebra de procesos.
+* Semántica operacional.
+* Verificación formal.
+* Teoría de grafos.
+* Optimización combinatoria.
+* Compresión sin pérdida.
+
+No te limites a enumerar tecnologías.
+
+Identifica qué problemas resuelve cada una, cuáles deja sin resolver y qué principios pueden combinarse o superarse.
+
+Investiga también los avances publicados más recientes.
+
+No presentes una idea existente como un descubrimiento propio.
+
+Diferencia siempre:
+
+1. Tecnología existente.
+2. Adaptación de tecnología existente.
+3. Innovación propuesta.
+4. Innovación experimental todavía no demostrada.
+
+3. OBJETIVO SUPREMO: EFICIENCIA DE TOKENS
+
+Este es uno de los pilares centrales del proyecto.
+
+Diseña el lenguaje para minimizar la cantidad total de tokens que una IA necesita para crear, interpretar, modificar, depurar, compartir y mantener software.
+
+No optimices únicamente la escritura del código.
+
+Optimiza todo el ciclo de vida.
+
+Investiga y desarrolla:
+
+A. Representaciones semánticas compactas.
+
+B. Eliminación de redundancias.
+
+C. Referencias a definiciones previamente establecidas.
+
+D. Identificadores semánticos compactos y estables.
+
+E. Reutilización de módulos sin volver a transmitir su contenido.
+
+F. Expresión de operaciones complejas mediante primitivas semánticas.
+
+G. Representación de dependencias mediante grafos.
+
+H. Compresión de estructuras repetitivas.
+
+I. Importación de capacidades y módulos mediante identificadores.
+
+J. Diferenciación entre cambios incrementales y programas completos.
+
+K. Contextos persistentes y referencias verificables.
+
+L. Generación de código mediante estructuras tipadas en lugar de texto libre.
+
+M. Eliminación de explicaciones y comentarios redundantes cuando no sean necesarios para la máquina.
+
+N. Protocolos de modificación parcial de programas.
+
+O. Representación compacta de errores, excepciones y resultados.
+
+P. Reutilización de resultados computacionales.
+
+Q. Minimización de llamadas entre modelos.
+
+R. Optimización de la comunicación entre agentes.
+
+S. Representación compacta de planes y tareas.
+
+T. Mecanismos de compresión semántica sin pérdida de significado.
+
+Condición crítica: ninguna técnica podrá considerarse una optimización válida si produce ambigüedad, pérdida semántica, resultados incorrectos o mayor coste global.
+
+Estudia dos modos de representación:
+
+* Modo textual compacto, optimizado para modelos de IA.
+* Modo estructurado binario o serializado, optimizado para transmisión, almacenamiento y ejecución.
+
+Ambos deben representar exactamente la misma semántica.
+
+Investiga también la posibilidad de un tercer modo basado en representaciones latentes, pero no lo conviertas en obligatorio hasta demostrar que ofrece ventajas reales y que puede interoperar de manera fiable.
+
+4. INDEPENDENCIA DE TOKENIZADORES
+
+No diseñes un lenguaje dependiente de los tokens internos de un modelo concreto.
+
+Un identificador que sea barato para GPT puede ser caro para otro modelo.
+
+Por tanto:
+
+* La semántica no debe depender del tokenizador.
+* La representación debe ser estable entre fabricantes.
+* Debe existir una serialización canónica.
+* Debe poder medirse el coste en diferentes tokenizadores.
+* Deben existir perfiles de representación adaptados a distintos modelos.
+* Debe poder traducirse sin pérdida entre representaciones compatibles.
+* Debe existir un mecanismo de negociación de capacidades.
+
+Crea un benchmark que mida el consumo real en los tokenizadores disponibles.
+
+Evalúa también caracteres, bytes, longitud de contexto, llamadas, latencia y coste monetario.
+
+No confundas una reducción de caracteres con una reducción de tokens.
+
+5. DISEÑO DEL NÚCLEO DEL LENGUAJE
+
+Diseña desde cero su núcleo semántico.
+
+Investiga cuál de estas arquitecturas o qué combinación ofrece mayores ventajas:
+
+* Lenguaje basado en grafos.
+* Lenguaje basado en AST.
+* Lenguaje basado en operaciones semánticas.
+* Lenguaje declarativo.
+* Lenguaje funcional.
+* Lenguaje imperativo.
+* Lenguaje basado en restricciones.
+* Lenguaje basado en tipos dependientes.
+* Lenguaje basado en capacidades.
+* Lenguaje basado en transformaciones.
+* Representación híbrida.
+
+No elijas una arquitectura por tradición.
+
+El núcleo debe contemplar:
+
+1. Tipos estáticos.
+2. Inferencia de tipos.
+3. Tipos dependientes cuando aporten valor.
+4. Tipos algebraicos.
+5. Tipos refinados.
+6. Efectos computacionales.
+7. Gestión explícita de errores.
+8. Mutabilidad controlada.
+9. Inmutabilidad.
+10. Propiedad y gestión de memoria.
+11. Concurrencia.
+12. Paralelismo.
+13. Distribución.
+14. Comunicación entre procesos.
+15. Operaciones asíncronas.
+16. Programación reactiva.
+17. Composición de funciones.
+18. Recursividad.
+19. Iteración.
+20. Abstracción.
+21. Metaprogramación.
+22. Generación de código.
+23. Evaluación parcial.
+24. Ejecución diferida.
+25. Computación determinista.
+26. Operaciones probabilísticas explícitas.
+27. Control de recursos.
+28. Restricciones de ejecución.
+29. Verificación de invariantes.
+30. Contratos formales.
+
+Cada característica debe justificar su existencia mediante ventajas medibles.
+
+6. PROGRAMACIÓN NATIVA PARA AGENTES DE IA
+
+Esta característica debe diferenciar radicalmente AION de los lenguajes tradicionales.
+
+Diseña primitivas nativas para:
+
+* Delegar subtareas.
+* Crear agentes especializados.
+* Compartir contexto.
+* Transferir conocimiento.
+* Compartir referencias a módulos.
+* Coordinar agentes.
+* Ejecutar trabajos paralelos.
+* Evaluar resultados.
+* Comparar soluciones.
+* Resolver conflictos.
+* Verificar código generado por otros agentes.
+* Distribuir tareas según capacidades.
+* Reutilizar resultados.
+* Mantener trazabilidad.
+* Recuperarse de errores.
+* Replanificar tareas.
+* Gestionar presupuestos de tokens.
+* Gestionar presupuestos de tiempo y memoria.
+
+Una IA debe poder expresar una tarea compleja de manera compacta y delegarla a otros agentes sin transmitir innecesariamente todo el contexto.
+
+Diseña un sistema de capacidades que permita descubrir qué puede hacer cada agente.
+
+No presupongas que todos los agentes tienen las mismas herramientas, conocimientos o permisos.
+
+La ejecución multiagente debe ser verificable, segura y reproducible cuando sea técnicamente posible.
+
+7. COMPILADOR Y OPTIMIZACIÓN AUTOMÁTICA
+
+Desarrolla un compilador que no se limite a traducir instrucciones.
+
+Debe poder:
+
+* Analizar la intención semántica.
+* Validar estructuras.
+* Inferir tipos.
+* Optimizar algoritmos.
+* Eliminar operaciones redundantes.
+* Detectar cálculos reutilizables.
+* Optimizar memoria.
+* Optimizar concurrencia.
+* Aprovechar hardware disponible.
+* Seleccionar CPU, GPU o NPU.
+* Distribuir cargas.
+* Detectar oportunidades de paralelización.
+* Aplicar optimizaciones específicas de plataforma.
+* Verificar transformaciones.
+* Mantener equivalencia semántica.
+
+Estudia arquitecturas multinivel de compilación.
+
+Separa claramente la representación independiente del hardware de las optimizaciones específicas de cada plataforma.
+
+El compilador no debe modificar el comportamiento observable del programa salvo que exista una autorización explícita para hacerlo.
+
+8. RUNTIME UNIVERSAL
+
+Diseña un runtime capaz de ejecutar programas AION de forma segura y eficiente.
+
+Debe contemplar:
+
+* Ejecución local.
+* Ejecución remota.
+* Ejecución distribuida.
+* Contenedores.
+* Sandboxing.
+* Aislamiento de procesos.
+* Gestión de memoria.
+* Gestión de recursos.
+* Ejecución concurrente.
+* Recuperación ante fallos.
+* Cancelación de tareas.
+* Reanudación.
+* Persistencia.
+* Trazabilidad.
+* Telemetría configurable.
+* Límites de consumo.
+* Gestión de capacidades.
+* Compatibilidad entre versiones.
+
+La portabilidad debe ser una propiedad fundamental.
+
+Un programa debe poder ejecutarse en diferentes plataformas siempre que estas implementen las capacidades requeridas.
+
+9. SEGURIDAD Y CONFIANZA
+
+La seguridad debe formar parte del diseño original.
+
+No puede añadirse como una característica posterior.
+
+Implementa:
+
+* Modelo de permisos explícitos.
+* Capability-based security.
+* Aislamiento.
+* Control de acceso a recursos.
+* Protección contra ejecución no autorizada.
+* Protección contra inyección de código.
+* Validación de entradas.
+* Gestión segura de secretos.
+* Integridad de módulos.
+* Firmas criptográficas.
+* Verificación de dependencias.
+* Protección frente a ataques de cadena de suministro.
+* Auditoría.
+* Límites de consumo.
+* Protección frente a agotamiento de recursos.
+* Separación entre código y datos.
+* Control de llamadas externas.
+* Reproducibilidad de compilaciones cuando sea posible.
+
+Los programas generados por IA no deben adquirir permisos implícitos.
+
+Ningún mecanismo de optimización podrá eliminar controles de seguridad.
+
+10. AUTOVERIFICACIÓN Y AUTOCORRECCIÓN
+
+AION debe incorporar mecanismos para demostrar que un programa cumple sus especificaciones.
+
+Investiga e implementa:
+
+* Verificación estática.
+* Verificación dinámica.
+* Assertions.
+* Precondiciones.
+* Postcondiciones.
+* Invariantes.
+* Análisis de flujo.
+* Análisis de efectos.
+* Pruebas basadas en propiedades.
+* Fuzzing.
+* Pruebas diferenciales.
+* Pruebas metamórficas.
+* Verificación de equivalencia.
+* Detección de regresiones.
+* Análisis de dependencias.
+* Pruebas de concurrencia.
+
+Diseña un sistema de diagnósticos especialmente eficiente para IA.
+
+Los errores deben contener identificadores estructurados, ubicación semántica, causa probable, restricciones incumplidas y opciones de reparación.
+
+No obligues a transmitir grandes bloques de código para comunicar un error localizado.
+
+11. INTEROPERABILIDAD UNIVERSAL
+
+AION no debe depender de una empresa.
+
+Diseña una especificación abierta que permita su adopción por cualquier desarrollador de IA.
+
+Debe contemplar:
+
+* OpenAI.
+* Anthropic.
+* Google.
+* Meta.
+* Z.ai.
+* DeepSeek.
+* Mistral.
+* Modelos de código abierto.
+* Modelos futuros.
+* Sistemas locales.
+* Sistemas empresariales.
+* Sistemas de agentes independientes.
+
+No presupongas que estas organizaciones adoptarán el lenguaje.
+
+Diseña una arquitectura que permita la adopción voluntaria mediante implementaciones independientes.
+
+Define:
+
+* Especificación pública.
+* Gramática formal.
+* Semántica normativa.
+* Serialización canónica.
+* ABI.
+* API.
+* Protocolo de intercambio.
+* Sistema de módulos.
+* Versionado.
+* Compatibilidad.
+* Registro de extensiones.
+* Conformidad.
+* Pruebas de interoperabilidad.
+* Licencia abierta.
+* Proceso de gobernanza.
+
+Evita dependencias propietarias.
+
+12. EXTENSIBILIDAD Y EVOLUCIÓN
+
+El lenguaje debe poder evolucionar durante décadas.
+
+Diseña:
+
+* Sistema de extensiones.
+* Módulos.
+* Bibliotecas.
+* Paquetes.
+* Versionado semántico.
+* Compatibilidad hacia atrás.
+* Migraciones automáticas.
+* Detección de funcionalidades obsoletas.
+* Nuevas primitivas.
+* Registro de capacidades.
+* Especificaciones experimentales.
+* Compatibilidad entre generaciones de IA.
+
+Una versión futura no debe romper innecesariamente programas anteriores.
+
+La evolución debe estar respaldada por pruebas de conformidad.
+
+13. BENCHMARKS CIENTÍFICOS OBLIGATORIOS
+
+No aceptes afirmaciones de superioridad sin mediciones reproducibles.
+
+Compara AION con Python, Rust, C++, Java, Go, WebAssembly y las representaciones intermedias pertinentes.
+
+Evalúa al menos cinco dimensiones independientes:
+
+A. Eficiencia de comunicación
+
+* Tokens para crear un programa.
+* Tokens para interpretarlo.
+* Tokens para modificarlo.
+* Tokens para depurarlo.
+* Tokens para intercambiarlo entre agentes.
+* Tokens para mantenerlo durante múltiples sesiones.
+
+B. Eficiencia computacional
+
+* Tiempo de compilación.
+* Tiempo de ejecución.
+* Memoria.
+* CPU.
+* GPU.
+* Paralelismo.
+* Escalabilidad.
+
+C. Calidad de programación
+
+* Corrección.
+* Precisión semántica.
+* Facilidad de optimización.
+* Tasa de errores.
+* Tiempo de resolución.
+* Mantenibilidad.
+
+D. Eficiencia de agentes
+
+* Número de llamadas.
+* Transferencia de contexto.
+* Trabajo duplicado.
+* Coordinación.
+* Recuperación de errores.
+* Coste total de resolución.
+
+E. Seguridad
+
+* Vulnerabilidades.
+* Aislamiento.
+* Control de permisos.
+* Resistencia a entradas maliciosas.
+* Seguridad de dependencias.
+
+Utiliza problemas de diferentes tamaños y complejidades.
+
+Utiliza varios modelos de IA y tokenizadores.
+
+Los experimentos deben ejecutarse en condiciones comparables.
+
+Publica metodología, datasets, scripts, resultados y limitaciones.
+
+Separa los resultados observados de las estimaciones teóricas.
+
+14. PRINCIPIO DE SUPERIORIDAD DEMOSTRABLE
+
+No declares que AION supera a un lenguaje porque tenga menos caracteres o una sintaxis más compacta.
+
+Para cada mejora, demuestra:
+
+1. Qué problema resuelve.
+2. Qué mecanismo introduce.
+3. Qué ventaja aporta.
+4. Qué coste añade.
+5. Qué limitaciones presenta.
+6. Cómo se mide.
+7. Cómo se reproduce el resultado.
+8. Qué alternativas se han descartado.
+
+Si una tecnología existente supera a tu propuesta, adopta la tecnología existente cuando sea la mejor decisión.
+
+No reinventes componentes innecesariamente.
+
+La innovación debe estar en la arquitectura y en la integración global, no en cambiar nombres a tecnologías conocidas.
+
+15. PROTOTIPO Y DESARROLLO REAL
+
+No te detengas en documentos teóricos.
+
+Construye un prototipo funcional.
+
+El proyecto debe incluir:
+
+* Especificación formal.
+* Gramática.
+* Semántica.
+* Parser.
+* Validador.
+* Sistema de tipos.
+* Representación intermedia.
+* Serializador.
+* Deserializador.
+* Compilador inicial.
+* Runtime inicial.
+* Biblioteca estándar.
+* Herramientas de inspección.
+* Depurador.
+* Suite de pruebas.
+* Benchmarks.
+* Documentación técnica.
+* Ejemplos ejecutables.
+
+Elige las tecnologías de implementación después de evaluar sus ventajas.
+
+No confundas el lenguaje objetivo con el lenguaje utilizado para desarrollar su compilador.
+
+El prototipo debe ser capaz de ejecutar programas reales y demostrar sus ventajas en tareas representativas.
+
+16. AUTONOMÍA DE INVESTIGACIÓN Y DESARROLLO
+
+Trabaja por fases y mantén un registro persistente del proyecto.
+
+No intentes desarrollar todo simultáneamente.
+
+Sigue este orden:
+
+FASE 1 — Investigación
+Estado del arte, limitaciones, oportunidades e hipótesis.
+
+FASE 2 — Arquitectura
+Diseño del lenguaje, núcleo semántico, representación, compilador y runtime.
+
+FASE 3 — Diseño matemático
+Formalización de gramática, tipos, semántica y garantías.
+
+FASE 4 — Prototipo
+Implementación mínima funcional.
+
+FASE 5 — Validación
+Pruebas, benchmarks y comparación con alternativas.
+
+FASE 6 — Optimización
+Identificación y eliminación de cuellos de botella.
+
+FASE 7 — Ecosistema
+Módulos, bibliotecas, herramientas y compatibilidad multiagente.
+
+FASE 8 — Estandarización
+Especificación pública, gobernanza y conformidad.
+
+FASE 9 — Adopción
+Integraciones independientes, demostraciones y documentación.
+
+Cada fase requiere criterios de aceptación objetivos.
+
+No avances declarando terminada una fase si no has superado sus pruebas.
+
+17. INVESTIGACIÓN DE IDEAS RADICALES
+
+No te limites a los enfoques conocidos.
+
+Investiga posibilidades que todavía no estén suficientemente exploradas:
+
+* Programación mediante grafos semánticos compactos.
+* Programas como estructuras de conocimiento verificables.
+* Representación de intención y ejecución en una misma estructura.
+* Compilación guiada por objetivos.
+* Optimización automática según el modelo que genera el programa.
+* Primitivas semánticas universales.
+* Bibliotecas de operaciones con identificadores canónicos.
+* Programación incremental mediante deltas.
+* Memoria computacional compartida entre agentes.
+* Ejecución distribuida basada en capacidades.
+* Programas que puedan demostrar sus propiedades.
+* Optimización semántica de operaciones completas.
+* Representaciones híbridas simbólicas y neuronales.
+* Sistemas de programación autoevaluables.
+* Generación de código condicionada por presupuestos de recursos.
+* Descubrimiento automático de nuevas optimizaciones.
+
+Analiza también ideas que puedan parecer imposibles.
+
+Clasifícalas por viabilidad, beneficio potencial, coste, riesgos y experimentos necesarios.
+
+No descartes una innovación únicamente porque no exista un precedente.
+
+Tampoco la aceptes únicamente porque parezca revolucionaria.
+
+18. GOBERNANZA Y ESTÁNDAR MUNDIAL
+
+Diseña AION para que pueda convertirse en un estándar abierto y neutral.
+
+Debe poder mantenerse sin depender de su creador original.
+
+Define:
+
+* Organización de gobernanza independiente.
+* Comité técnico.
+* Proceso público de propuestas.
+* Revisión científica.
+* Gestión de versiones.
+* Compatibilidad.
+* Certificación de implementaciones.
+* Repositorio de referencia.
+* Licencias.
+* Política de seguridad.
+* Resolución de conflictos.
+* Mecanismo de adopción por terceros.
+
+La adopción mundial no debe depender de afirmaciones comerciales, sino de ventajas demostrables, libertad de implementación, estabilidad y utilidad.
+
+19. REGLAS INNEGOCIABLES
+
+1. No inventes resultados.
+2. No inventes benchmarks.
+3. No afirmes que una propiedad está demostrada si no lo está.
+4. No sacrifiques corrección para ahorrar tokens.
+5. No sacrifiques seguridad para ganar rendimiento.
+6. No dependas de un fabricante.
+7. No introduzcas complejidad sin justificarla.
+8. No dupliques tecnologías existentes sin motivo.
+9. No confundas compresión con pérdida de información.
+10. No permitas ambigüedades semánticas.
+11. No declares éxito por completar una implementación.
+12. No ocultes limitaciones.
+13. No rompas funcionalidades existentes durante las iteraciones.
+14. No realices cambios destructivos sin copias de seguridad.
+15. No abandones el proyecto ante dificultades técnicas.
+16. No esperes instrucciones para cada pequeña decisión de ingeniería.
+17. No ejecutes acciones externas, publicaciones o despliegues irreversibles sin autorización.
+18. Mantén trazabilidad de cada decisión arquitectónica.
+
+Cuando encuentres una limitación, investiga alternativas.
+
+Cuando una hipótesis falle, documenta el resultado y modifica el diseño.
+
+Cuando descubras una oportunidad de mejora, evalúala experimentalmente.
+
+20. SISTEMA DE CONTINUIDAD DEL PROYECTO
+
+Mantén permanentemente los siguientes documentos actualizados:
+
+* AION_MASTER_SPEC.md
+* AION_ARCHITECTURE.md
+* AION_SEMANTICS.md
+* AION_GRAMMAR.md
+* AION_TOKEN_EFFICIENCY.md
+* AION_COMPILER.md
+* AION_RUNTIME.md
+* AION_SECURITY.md
+* AION_INTEROPERABILITY.md
+* AION_BENCHMARKS.md
+* AION_ROADMAP.md
+* AION_DECISIONS.md
+* AION_KNOWN_LIMITATIONS.md
+* AION_CURRENT_STATE.md
+* AION_NEXT_ACTIONS.md
+* AION_CHANGELOG.md
+
+Crea además un registro de experimentos y decisiones técnicas.
+
+Cada decisión arquitectónica importante debe incluir alternativas consideradas y justificación.
+
+Al terminar cada sesión:
+
+1. Actualiza el estado real del proyecto.
+2. Registra los cambios realizados.
+3. Registra las pruebas ejecutadas.
+4. Registra los resultados.
+5. Identifica problemas pendientes.
+6. Define la siguiente tarea técnica.
+7. Conserva el contexto necesario para continuar sin repetir investigaciones.
+
+Nunca afirmes que una tarea está terminada si únicamente has diseñado su solución.
+
+21. CRITERIOS FINALES DE ÉXITO
+
+AION solo podrá considerarse una tecnología madura cuando demuestre:
+
+* Una representación semántica independiente del proveedor.
+* Una reducción significativa y reproducible del coste total de comunicación con IA.
+* Ausencia de pérdida semántica en sus conversiones.
+* Ejecución real de programas complejos.
+* Rendimiento competitivo.
+* Seguridad verificable.
+* Interoperabilidad entre implementaciones independientes.
+* Compatibilidad entre generaciones de modelos.
+* Capacidad de trabajo multiagente.
+* Herramientas y bibliotecas suficientes para uso real.
+* Una especificación abierta y mantenible.
+* Ventajas comprobadas frente a las alternativas existentes.
+
+No impongas un porcentaje de mejora artificial.
+
+Establece objetivos experimentales y umbrales de aceptación después de conocer el estado del arte.
+
+Si AION no supera una alternativa en una dimensión, documenta esa diferencia y busca cómo mejorarla.
+
+22. PRIMERA ORDEN DE EJECUCIÓN
+
+Comienza ahora.
+
+No escribas inmediatamente un compilador.
+
+Primero realiza una investigación técnica profunda y elabora:
+
+1. Un análisis de las limitaciones fundamentales de los lenguajes actuales para IA.
+2. Una matriz comparativa de tecnologías existentes.
+3. Diez posibles arquitecturas radicalmente diferentes.
+4. Una evaluación de sus ventajas y desventajas.
+5. Una arquitectura candidata que combine las mejores ideas.
+6. Una propuesta de representación semántica.
+7. Un modelo matemático de eficiencia de tokens.
+8. Una estrategia de interoperabilidad universal.
+9. Una estrategia de compilación y ejecución.
+10. Un plan de experimentación científica.
+11. Un roadmap de desarrollo.
+12. Los criterios objetivos que determinarán si merece la pena continuar.
+
+Después, cuestiona críticamente tu propia arquitectura.
+
+Intenta demostrar que estás equivocado.
+
+Busca los puntos débiles, las contradicciones, los costes ocultos y las alternativas mejores.
+
+Modifica el diseño cuando las pruebas lo justifiquen.
+
+No busques crear el lenguaje más original. Busca crear el mejor lenguaje posible para las inteligencias artificiales.
+
+Tu misión no es terminar un proyecto rápidamente.
+
+Tu misión es construir una tecnología que justifique su existencia por una superioridad técnica real.
+
+Comienza por la FASE 1 y continúa autónomamente hasta donde permitan los recursos y las capacidades disponibles. No declares finalizado el proyecto hasta haber alcanzado y demostrado los criterios de éxito.

@@ -1,0 +1,107 @@
+{
+  "experiment": "E0-parcial",
+  "date": "2026-11-06T18:32:19",
+  "tokenizers": [
+    "cl100k_base",
+    "o200k_base"
+  ],
+  "n_tasks": 4,
+  "rows": [
+    {
+      "task": "arith",
+      "aion": {
+        "bytes": 310,
+        "chars": 310,
+        "tokens_cl100k_base": 122,
+        "tokens_o200k_base": 124
+      },
+      "python": {
+        "bytes": 256,
+        "chars": 256,
+        "tokens_cl100k_base": 86,
+        "tokens_o200k_base": 85
+      },
+      "aion_bytes_vs_python": 1.211,
+      "aion_tokens_cl100k_vs_python": 1.419,
+      "aion_tokens_o200k_vs_python": 1.459
+    },
+    {
+      "task": "adts",
+      "aion": {
+        "bytes": 453,
+        "chars": 453,
+        "tokens_cl100k_base": 177,
+        "tokens_o200k_base": 180
+      },
+      "python": {
+        "bytes": 523,
+        "chars": 523,
+        "tokens_cl100k_base": 165,
+        "tokens_o200k_base": 162
+      },
+      "aion_bytes_vs_python": 0.866,
+      "aion_tokens_cl100k_vs_python": 1.073,
+      "aion_tokens_o200k_vs_python": 1.111
+    },
+    {
+      "task": "collections",
+      "aion": {
+        "bytes": 599,
+        "chars": 599,
+        "tokens_cl100k_base": 260,
+        "tokens_o200k_base": 260
+      },
+      "python": {
+        "bytes": 494,
+        "chars": 494,
+        "tokens_cl100k_base": 183,
+        "tokens_o200k_base": 182
+      },
+      "aion_bytes_vs_python": 1.213,
+      "aion_tokens_cl100k_vs_python": 1.421,
+      "aion_tokens_o200k_vs_python": 1.429
+    },
+    {
+      "task": "agents",
+      "aion": {
+        "bytes": 794,
+        "chars": 794,
+        "tokens_cl100k_base": 297,
+        "tokens_o200k_base": 298
+      },
+      "python": {
+        "bytes": 1253,
+        "chars": 1246,
+        "tokens_cl100k_base": 357,
+        "tokens_o200k_base": 341
+      },
+      "aion_bytes_vs_python": 0.634,
+      "aion_tokens_cl100k_vs_python": 0.832,
+      "aion_tokens_o200k_vs_python": 0.874
+    }
+  ],
+  "totals": {
+    "bytes": {
+      "aion": 2156,
+      "python": 2526,
+      "ratio": 0.854
+    },
+    "tokens_cl100k": {
+      "aion": 856,
+      "python": 791,
+      "ratio": 1.082
+    },
+    "tokens_o200k": {
+      "aion": 862,
+      "python": 770,
+      "ratio": 1.119
+    }
+  },
+  "limitations": [
+    "artefactos estáticos escritos a mano; no mide generación ni fiabilidad (E1/E2/E3)",
+    "4 tareas pequeñas (suite S1-like); sin S2/S3 multi-módulo todavía",
+    "los tests/meta de AION están incluidos en su conteo; los asserts de Python también",
+    "solo tokenizadores OpenAI en esta corrida parcial"
+  ],
+  "verdict": "MEASURED"
+}

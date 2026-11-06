@@ -1,0 +1,28 @@
+#aion 1
+@mod ex/agents
+@use std/core@1 (add, mul, fold, range, agent_eval, Ok, Err)
+@cap {agent}
+
+fn partial : (i64, i64) -> i64 &{} =
+  fold(range($1, $2), 0, (a, x) -> add(a, mul(x, x)))
+
+fn spin : (i64) -> i64 &{} = spin($1)
+
+fn delegate : (i64) -> i64 &{agent} =
+  let l = agent_eval("partial", [0, $1], 100000) in
+  let r = agent_eval("partial", [$1, add($1, $1)], 100000) in
+  match l {
+    case Ok(a) -> match r {
+      case Ok(b) -> add(a, b),
+      case Err(e) -> 0
+    },
+    case Err(e) -> 0
+  }
+
+fn spincheck : (i64) -> bool &{agent} =
+  match agent_eval("spin", [1], 1000) {
+    case Ok(v) -> false,
+    case Err(e) -> true
+  }
+
+@meta {"tests":[{"call":"partial","args":[0,4],"expect":14},{"call":"delegate","args":[5],"expect":285},{"call":"spincheck","args":[0],"expect":true}]}

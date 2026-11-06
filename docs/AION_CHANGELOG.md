@@ -1,0 +1,37 @@
+# AION_CHANGELOG
+
+## 2026-11-06 — Sesión 2 — M0–M3 completados, M4 parcial
+### Añadido
+- **Prototipo `prototype/aion-core` v0.1** (Python): CBOR canónico (RFC 8949, floats f64 estrictos), AST S + impresor canónico T, lexer/parser (descenso recursivo, retroceso ≤1), typechecker HM con efectos≡capacidades e igualdad estricta de efectos, intérprete con gas y gates de capacidad, serialización B + SHA-256 de definiciones/módulos, motor de deltas D (diff/apply/verificación), capa agentiva P local (`agent_eval` con presupuesto), registro minteado por tooling (`mint_registry.py` → `registry.json`).
+- 5 programas de ejemplo ejecutando con tests meta: ex_arith (+v2 para deltas), ex_adts, ex_collections, ex_agents (delegación+budget+spincheck).
+- Suite de conformance: **30/30 PASS** (incluye: denegación de capacidad estática y runtime, hash_mismatch, unknown_import_name, hash refs, overflow/div0, presupuesto, deltas con verificación del receptor).
+- Documentación M1/M2: `AION_GRAMMAR.md` (EBNF implementada + reglas canónicas), `AION_SEMANTICS.md` v0.2 (esquema B), `AION_PROTOCOL.md` (D/P v0.1), `AION_FORMAL_SEMANTICS.md` (operacional + tipado + P1–P5 con estado honesto).
+- Experimentos: E6 fuzzing — **500.000 iteraciones PASS, 0 fallos**; E0-parcial — mediciones reales (bytes 0,85× / tokens 1,08×–1,12× vs Python en 4 tareas pequeñas) con lectura honesta.
+- ADRs: 002a (Python prototipo), 008 (GC host), 009 (linealidad aplazada), 010 (numéricos/unicode).
+
+### Corregido (hallazgos del fuzzing E6 antes del PASS)
+Literales negativos (plegado canónico), unescape de cadenas, tuplas de 1 elemento no expresables, TVars sueltos no expresables, anidación de tipos función (agrupación), patrones constructores nulos (`Err()`), precedencia del unario tras la corrección, canonicidad de B (ordenación estructural).
+
+### Resultados clave
+- E6: equivalencia canónica T↔B verificada empíricamente a escala (registro en AION_BENCHMARKS).
+- E0: **H1 falla en el subconjunto medido** (más tokens que Python en tareas pequeñas) — la hipótesis de valor se mantiene en H3 (relevos/deltas), aún sin medir con modelos. Bloqueante de acceso a modelos registrado.
+
+### Pendiente
+E1–E5 (acceso a modelos) · pruebas formales P1/P3 · perfiles ADR-006 · sandbox WASM · suites S1–S3 ampliadas · git init.
+
+## 2026-11-06 — Sesión 1 — FASE 1 completada (M0)
+### Añadido
+- Estructura del proyecto: `docs/`, `fase1-investigacion/`, `estado-del-arte/`, `experiments/`.
+- Investigación web verificada: MoonBit, TOON (+arXiv 2603.03306), XGrammar/Outlines/llguidance, A2A→Linux Foundation, Unison 1.0 — `estado-del-arte/fuentes.md`.
+- FASE 1 completa: 12 entregables en `fase1-investigacion/`:
+  01 limitaciones (P1–P7 + paradoja de redundancia) · 02 matriz de tecnologías (con clasificación [E/A/I/X]) · 03 diez arquitecturas radicales evaluadas · 04 arquitectura candidata (7 capas, MVP acotado) · 05 representación semántica S/T/B/D + minting de hashes por herramientas · 06 modelo matemático de eficiencia (coste de ciclo de vida con fiabilidad; ATU; hipótesis H1–H6) · 07 interoperabilidad (capa de carga útil sobre MCP/A2A; cuña de adopción) · 08 compilación/ejecución (HIR multinivel + validación de traducción; runtime WASM) · 09 plan de experimentación E0–E7 (sin resultados) · 10 roadmap M0–M8 · 11 gates de continuidad G1–G4 con criterios de cancelación · 12 autocrítica A1–A10 (cambios integrados).
+- Sistema de continuidad: 16 documentos en `docs/` (incluye ADRs 001–007, limitaciones conocidas, estado, próximas acciones).
+
+### Decisiones
+ADRs 001–007 adoptados (ver `docs/AION_DECISIONS.md`).
+
+### Pruebas ejecutadas
+Ninguna (FASE 1 documental; la aceptación de M0 es la existencia/coherencia de los entregables).
+
+### Pendiente
+FASE 2 (gramática EBNF, esquema CBOR, D/P v0.1) — ver `docs/AION_NEXT_ACTIONS.md`.

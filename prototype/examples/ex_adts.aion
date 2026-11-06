@@ -1,0 +1,16 @@
+#aion 1
+@mod ex/adts
+@use std/core@1 (fadd, fmul)
+@cap {}
+
+typ Shape = Circle(f64) | Rect(f64, f64)
+
+fn area : (Shape) -> f64 &{} =
+  match $1 {
+    case Circle(r) -> fmul(r, r),
+    case Rect(w, h) -> fmul(w, h)
+  }
+
+fn total : (Shape, Shape) -> f64 &{} = fadd(area($1), area($2))
+
+@meta {"tests":[{"call":"area","args":[{"$c":["Circle",[3.0]]}],"expect":9.0},{"call":"total","args":[{"$c":["Circle",[3.0]]},{"$c":["Rect",[2.0,5.0]]}],"expect":19.0}]}
