@@ -96,10 +96,25 @@ class Program:
         self.sources = dict(sources)
         self.stores = {}
         self.defhash_index = {}
+        self._loading: list = []  # F1 (auditoría): pila para detectar ciclos de import
+        # F4 (auditoría): detección PEREZOSA de @mod duplicado — solo si dos claves
+        # distintas con el mismo @mod llegan a CARGARSE (un directorio puede contener
+        # variantes que nunca co-existen, p. ej. ex_arith y ex_arith_v2)
+        self._modname_to_key: dict = {}
 
     def load(self, name: str) -> ModuleStore:
         if name in self.stores:
             return self.stores[name]
+        if name in self._loading:
+            raise CheckError("circular_import",
+                             f"ciclo de importación: {name} está en carga", name)
+        self._loading.append(name)
+        try:
+            return self._load_dispatch(name)
+        finally:
+            self._loading.pop()
+
+    def _load_dispatch(self, name: str) -> ModuleStore:
         if name == STD_MODULE:
             store = self._build_std()
         elif name in self.sources:
@@ -114,7 +129,21 @@ class Program:
         mod = parse(self.sources[name])
         if mod.name != name:
             raise CheckError("module_name_mismatch", f"@mod {mod.name} != clave {name!r}", name)
+        if mod.name in self._modname_to_key and self._modname_to_key[mod.name] != name:
+            raise CheckError("duplicate_module",
+                             f"@mod {mod.name} cargado por dos fuentes: "
+                             f"{self._modname_to_key[mod.name]!r} y {name!r}", name)
+        self._modname_to_key[mod.name] = name
         for im in mod.imports:
+            # F2 (auditoría): versión de std/core verificada si se declara
+            if im.mod == STD_MODULE and im.ver is not None and im.ver != STD_VER:
+                raise CheckError("version_mismatch",
+                                 f"std/core@{im.ver} solicitado; disponible @{STD_VER}",
+                                 name, repairs=[f"usa @use std/core@{STD_VER}"])
+            if im.mod in self._loading:
+                raise CheckError("circular_import",
+                                 f"ciclo de importación: {im.mod} está en carga",
+                                 name, repairs=["elimina la dependencia circular"])
             self.load(im.mod)
         def_types, resolved = check_module_resolve(mod, self)
         store = ModuleStore()
@@ -216,7 +245,12 @@ class Evaluator:
         body = store.def_bodies.get(name)
         if body is None:
             raise AionError("unknown_def", name)
-        return self.eval(body, Env(), {i + 1: v for i, v in enumerate(args)}, store)
+        try:
+            return self.eval(body, Env(), {i + 1: v for i, v in enumerate(args)}, store)
+        except RecursionError:
+            # F3 (auditoría): la pila del host se agota antes que el presupuesto
+            # → trampa limpia etiquetada (limitación documentada del prototipo)
+            raise AionError("stack_overflow") from None
 
     # -- evaluación
     def eval(self, t: A.Term, env: Env, pos: dict, store: ModuleStore):

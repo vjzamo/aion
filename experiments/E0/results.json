@@ -1,6 +1,6 @@
 {
   "experiment": "E0-parcial",
-  "date": "2026-11-06T20:50:09",
+  "date": "2026-11-06T21:32:04",
   "tokenizers": [
     "cl100k_base",
     "o200k_base",

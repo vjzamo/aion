@@ -118,6 +118,9 @@ pub struct Program {
     pub stores: HashMap<String, ModStore>,
     pub sources: HashMap<String, String>,
     pub builtins: HashMap<String, Scheme>,
+    // F1/F2/F4 (auditoría): pila de carga, versiones, y detección perezosa de @mod duplicado
+    pub loading: std::cell::RefCell<Vec<String>>,
+    pub modname_to_key: std::cell::RefCell<HashMap<String, String>>,
 }
 
 fn resolve_named(ctx: &Ctx, t: &Ty) -> Result<RTy, String> {
@@ -158,6 +161,16 @@ impl Program {
         if self.stores.contains_key(name) {
             return Ok(());
         }
+        if self.loading.borrow().iter().any(|x| x == name) {
+            return Err(format!("[circular_import] ciclo de importación: {} está en carga", name));
+        }
+        self.loading.borrow_mut().push(name.to_string());
+        let out = self._load_dispatch(name);
+        self.loading.borrow_mut().pop();
+        out
+    }
+
+    fn _load_dispatch(&mut self, name: &str) -> Result<(), String> {
         if name == "std/core" {
             let def_types = self.builtins.clone();
             let mut ctors = HashMap::new();
@@ -210,7 +223,29 @@ impl Program {
         if module.name != name {
             return Err(format!("@mod {} != clave {:?}", module.name, name));
         }
+        if let Some(k) = self.modname_to_key.borrow().get(&module.name) {
+            if k != name {
+                return Err(format!(
+                    "[duplicate_module] @mod {} cargado por dos fuentes: {:?} y {:?}",
+                    module.name, k, name
+                ));
+            }
+        }
+        self.modname_to_key
+            .borrow_mut()
+            .insert(module.name.clone(), name.to_string());
         for im in &module.imports {
+            // F2 (auditoría): versión de std/core verificada si se declara
+            if im.module == "std/core" {
+                if let Some(v) = im.ver {
+                    if v != 1 {
+                        return Err(format!(
+                            "[version_mismatch] std/core@{} solicitado; disponible @1",
+                            v
+                        ));
+                    }
+                }
+            }
             self.load(&im.module)?;
         }
         // construir contexto

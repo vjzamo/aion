@@ -1,10 +1,10 @@
 {
   "experiment": "differential-python-rust",
   "n_files": 2032,
-  "duration_s": 3.7,
+  "duration_s": 3.8,
   "mismatches": [],
   "n_mismatches": 0,
   "verdict": "PASS",
-  "date": "2026-11-06T21:15:44",
+  "date": "2026-11-06T21:31:52",
   "note": "dos implementaciones independientes acuerdan T canónico byte-a-byte y hashes SHA-256"
 }

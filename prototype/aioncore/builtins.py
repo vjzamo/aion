@@ -85,7 +85,7 @@ IMPLS = {
     "fadd": lambda ev, st, xs: xs[0] + xs[1],
     "fsub": lambda ev, st, xs: xs[0] - xs[1],
     "fmul": lambda ev, st, xs: xs[0] * xs[1],
-    "fdiv": lambda ev, st, xs: xs[0] / xs[1],
+    "fdiv": lambda ev, st, xs: xs[0] / xs[1] if xs[1] != 0.0 else (float("inf") if xs[0] >= 0 else float("-inf")),  # IEEE (auditoría: alineado con Rust)
     "not": lambda ev, st, xs: not xs[0],
     "b_and": lambda ev, st, xs: xs[0] and xs[1],
     "b_or": lambda ev, st, xs: xs[0] or xs[1],

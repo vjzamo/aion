@@ -1605,6 +1605,8 @@ fn main() {
                 stores: HashMap::new(),
                 sources,
                 builtins: interp::builtin_schemes(),
+                loading: std::cell::RefCell::new(Vec::new()),
+                modname_to_key: std::cell::RefCell::new(HashMap::new()),
             };
             let m = parse_module(&txt).unwrap();
             if let Err(e) = prog.load(&m.name) {
