@@ -134,8 +134,17 @@ def run_campaign(models: list[str], reps: int, out_prefix: str):
     random.Random(2026).shuffle(queue)  # aleatorización del orden (§10)
     raw = RESULTS / f"{out_prefix}_raw.jsonl"
     raw.parent.mkdir(exist_ok=True)
+    # Reanudación (§2 del mandato): celdas ya completadas se saltan
+    done = set()
+    if raw.exists():
+        for line in raw.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                done.add((r["model"], r["task"], r["rep"], r["i"]))
     with raw.open("a", encoding="utf-8") as fh:
         for prov, t, rep, i in queue:
+            if (prov.model, t.tid, rep, i) in done:
+                continue
             system, user = build_prompt(t, rep)
             c = prov.complete(system, user, max_tokens=MAX_TOKENS, temperature=TEMP)
             if rep == "python":

@@ -30,10 +30,10 @@ fn upto : (i64) -> [i64] &{} = range(0, $1)
 '''
 
 BASE_TESTS = [
-    ("squares", [[1, 2, 3]], [1, 4, 9]),
+    ("squares", [[1, 2, 3]], [1, 4, 9]),   # un único argumento: la lista
     ("evens", [[1, 2, 3, 4]], [2, 4]),
     ("total", [[1, 2, 3]], 6),
-    ("upto", [[3]], [0, 1, 2]),
+    ("upto", [3], [0, 1, 2]),
 ]
 
 
