@@ -1,0 +1,22 @@
+#aion 1
+@mod ex/roman
+@use std/core@1 (sub, cat)
+@cap {}
+
+fn rom : (i64) -> str &{} =
+  if $1 >= 1000 { cat("M", rom(sub($1, 1000))) }
+  else { if $1 >= 900 { cat("CM", rom(sub($1, 900))) }
+  else { if $1 >= 500 { cat("D", rom(sub($1, 500))) }
+  else { if $1 >= 400 { cat("CD", rom(sub($1, 400))) }
+  else { if $1 >= 100 { cat("C", rom(sub($1, 100))) }
+  else { if $1 >= 90 { cat("XC", rom(sub($1, 90))) }
+  else { if $1 >= 50 { cat("L", rom(sub($1, 50))) }
+  else { if $1 >= 40 { cat("XL", rom(sub($1, 40))) }
+  else { if $1 >= 10 { cat("X", rom(sub($1, 10))) }
+  else { if $1 >= 9 { cat("IX", rom(sub($1, 9))) }
+  else { if $1 >= 5 { cat("V", rom(sub($1, 5))) }
+  else { if $1 >= 4 { cat("IV", rom(sub($1, 4))) }
+  else { if $1 >= 1 { cat("I", rom(sub($1, 1))) }
+  else { "" } } } } } } } } } } } } }
+
+@meta {"tests":[{"call":"rom","args":[2026],"expect":"MMXXVI"},{"call":"rom","args":[944],"expect":"CMXLIV"},{"call":"rom","args":[4],"expect":"IV"},{"call":"rom","args":[0],"expect":""}]}

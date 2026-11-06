@@ -3,20 +3,16 @@
 > Cola de trabajo priorizada. Se actualiza al final de cada sesión (prompt §20).
 
 ## Bloqueante principal (decisión del usuario necesaria)
-**Acceso a modelos** para E1–E5. Opciones:
-1. API comercial con structured outputs (clave del usuario).
-2. vLLM + XGrammar local (modelo abierto; requiere GPU/CPU).
-La hipótesis de valor de AION ya NO está en la compacidad estática (E0: 1,42× tokens peor que Python en 21 tareas) sino en H3: **relevos multiagente, deltas y mantenimiento multi-sesión**. Solo E3/E4 pueden decidir G1.
+**Acceso a modelos** para E1–E5: (1) API comercial con structured outputs, o (2) vLLM + XGrammar local. La evidencia actual concentra la hipótesis de valor en **G1.3: relevos multiagente + deltas + mantenimiento multi-sesión**. E0/E4-offline ya demostraron que el valor NO está en la compacidad estática de micro-tareas.
 
-## Trabajo no bloqueado (siguiente sesión, por prioridad)
-1. **Atacar la estructura fija** (respuesta de diseño a E0): 
-   a. Imports por capacidad implícita (omitir @use cuando el nombre es único en el universo de módulos cargados — verificación difiere al tooling) y medir el ahorro.
-   b. Anotaciones ligeras: firma solo en B/manifiesto, cuerpo autónomo en T con verificación diferida; comparar tokens.
-   c. Repetir E0 con las variantes → decidir si entran en la gramática v0.2 (ADR nuevo).
-2. **S2 (10 utilidades con tests)** para acercar el régimen de medición al real (módulos medianos donde el coste fijo se amortiza).
-3. **E4 offline acotado**: ciclo de modificación herramienta↔herramienta (sin modelo): parchear módulos vía deltas entre "agente emisor" y "receptor" simulados con el prototipo y medir bytes/tokens transferidos vs diff textual de Python (difflib) — primer dato real de H3b sin modelos.
-4. **M2 mecánico**: llevar P1 a Lean 4 (o aceptar formalmente el esbozo como estado final de FASE 3 — decidir).
-5. **Rust (ADR-002)**: puerto del lexer+CBOR cuando la gramática v0.2 se congele.
+## Estado del trabajo offline (esta cola queda CERRADA salvo nueva instrucción)
+Hecho y medido: suites S1/S2/S3, perfiles ADR-006, D v0.2 (subárbol+firmas), ADR-011 (−6,3%), análisis de cabecera, E4-offline, formalización P1–P5 con estados honestos, emit_grammar, git.
+
+## Restante offline (solo si el usuario lo pide antes que modelos)
+1. **v0.3 — parámetros nombrados** (`fn f(x: i64) -> i64`): ahorra tokens de anotación en fns con nombres cortos; ADR con medición E0 antes de adoptar.
+2. **S2 hasta 10 utilidades** (parser de expresiones simple, cola de prioridad con listas, etc.).
+3. **M2 mecánico**: P1 en Lean 4, o aceptación formal del esbozo como estado final de FASE 3.
+4. **Rust (ADR-002)**: puerto lexer+CBOR con la gramática v0.2 congelada.
 
 ## Regla vigente
-No ampliar más la superficie del lenguaje hasta decidir G1 con datos de modelos; priorizar lo que acerca E1–E5 o reduce el coste fijo medido.
+Toda ampliación del lenguaje requiere ADR con medición E0 antes/depués; prioridad absoluta a lo que desbloquea o aproxima E1–E5.

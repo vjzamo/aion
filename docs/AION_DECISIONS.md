@@ -54,5 +54,11 @@
 - **Decisión**: i64 estricto con trampas de overflow (sin envolver), división truncada hacia cero, f64 IEEE (NaN prohibido en B, ±inf permitido), floats T sin notación exponencial; identificadores ASCII + NFC pendiente de formalizar (v0.1 asume ASCII).
 - **Estado**: adoptado; la trampa de overflow es observable y testeada.
 
+## ADR-011 — Canonicidad ligera: omisión de `&{}` vacío y `@cap {}` vacío (T v0.2)
+- **Decisión**: el impresor canónico omite el conjunto de efectos vacío en anotaciones y la línea `@cap` vacía. El parseo ya aceptaba la ausencia (sin cambio de gramática). Los hashes (sobre B) no cambian.
+- **Alternativas**: (a) mantener explícitos (verboso sin información); (b) firmas con parámetros nombrados (cambio mayor, aplazado a v0.3); (c) imports implícitos (rechazado por ahora: ambigua la superficie verificada; se revisará con datos de E3).
+- **Justificación (medida)**: en las mismas 21 tareas de E0, tokens cl100k 2632→2466 (**−6,3%**) sin perder verificabilidad; suite 103/103 PASS. Defaults seguros y coherentes con ADR-007 (puro por defecto, sin capacidades por defecto).
+- **Estado**: adoptado 2026-11-06 (sesión 3).
+
 ## Decisiones pendientes (→ FASE 5/6)
 Perfiles de presentación (dial de redundancia ADR-006 sin implementar) · sandbox WASM real (ADR-003 pendiente de activar) · telemetría mínima · formato de snapshots · licencias definitivas · ruta semántica fina en errores (hash+nodo).

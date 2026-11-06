@@ -11,23 +11,21 @@
 - El fuzzing encontró y permitió corregir 6 clases reales de fallo de canonicidad antes del PASS (literales negativos, notación exponencial, tuplas de 1, TVars sueltos, anidación de tipos función, patrones nulos) — registro en CHANGELOG.
 - Estado formal: evidencia empírica; la prueba matemática sigue pendiente (P2 en `AION_FORMAL_SEMANTICS.md`).
 
-### E0 (parcial, ampliado) — línea base estática AION-T vs Python — ⚠️ resultado negativo en tokens
+### E0 (parcial, ampliado v2) — línea base estática AION-T vs Python — ⚠️ negativo en micro-tareas; amortización confirmada
 - Script: `experiments/E0/measure.py` · crudo: `experiments/E0/results.json` · tokenizadores: cl100k_base, o200k_base (tiktoken)
-- **21 tareas** (4 main + 17 S1 de funciones puras)
+- **25 tareas** (4 main + 17 S1 + 4 S2 medianas). AION medido sobre el **artefacto canónico impreso v0.2** (ADR-011).
 
-| Grupo | tokens cl100k (AION/Python) | bytes (AION/Python) |
+| Grupo | tokens cl100k (AION/Python) | Lectura |
 |---|---|---|
-| main (4 tareas, con primitivas agentivas) | **1,08×** | 0,85×… 1,21× (agents **0,63×**) |
-| S1 (17 micro-tareas puras) | **1,68×** | ~1,4–1,9× |
-| **Total 21 tareas** | **1,42×** | **1,23×** |
+| main (4, con primitivas agentivas) | **1,011×** | casi paridad con Python |
+| S1 (17 micro-tareas puras) | **1,576×** | estructura fija domina |
+| S2 (4 utilidades medianas) | **1,27–1,46×** (roman 1,27×) | **amortización confirmada** |
+| Total 25 | **1,344×** | mejora desde 1,42× pre-ADR-011 |
 
-**Lectura honesta (afinada con más datos)**:
-1. AION-T consume MÁS tokens que Python en artefactos estáticos de tareas pequeñas — H1 **falla** en este régimen (trampa del prompt §4: bytes ≠ tokens; los keywords de Python tokenizan con piezas altamente frecuentes).
-2. **Efecto de estructura fija**: en micro-tareas el coste fijo de canonicidad (manifiesto, @use con lista, anotación completa, @cap) domina (1,68×); en tareas con más carne y primitivas exclusivas el ratio baja (main 1,08×; agents 0,83× — única tarea donde AION gana, porque la delegación con presupuesto no existe en Python nativo).
-3. Consecuencia de diseño (registrada en NEXT_ACTIONS): el dial de redundancia/perfiles y la amortización de la estructura fija (imports por capacidad implícita, anotaciones más ligeras con verificación diferida) son ahora **prioridad de FASE 6**, no cosmética.
-4. La hipótesis de valor sigue intacta solo en H3 (relevos/deltas/multi-módulo) — no medible sin modelos (E1–E5). El gate G1.1 de `11-criterios-continuidad.md` hoy NO se superaría; G1.3 (relevos) es la decisión que importará.
-
-- Limitaciones registradas: artefactos escritos a mano (no mide generación ni fiabilidad — E1/E2/E3); solo tokenizadores OpenAI; asserts/meta incluidos en el conteo.
+**Hallazgos**:
+1. **ADR-011 medido**: en las mismas 21 tareas del ciclo anterior, tokens 2632→2466 (**−6,3%**) solo omitiendo `&{}`/`@cap{}` vacíos; main pasa de 1,082× a **1,011×**.
+2. **Participación de la cabecera** (coste fijo): 62% de los tokens en S1 · 46% en main · 34% en S2 → el ratio mejora monótonamente con el tamaño del módulo. **Consecuencia de uso**: los micro-módulos no son el régimen objetivo de AION; los módulos medianos/grandes sí (se documenta como guía, no como excusa).
+3. H1 sigue fallando en estático; la hipótesis de valor permanece en H3 (relevos/deltas) — pendiente de modelos (E1–E5). G1.1 no se superaría hoy; G1.3 decide.
 
 ### E4 (parcial, offline) — transferencia en modificación incremental — ⚠️ Python gana a escala pequeña
 - Script: `experiments/E4_offline/run.py` · crudo: `experiments/E4_offline/results.json` · sin modelo en el bucle (solo payload)

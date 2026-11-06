@@ -364,8 +364,9 @@ def type_(t: Type, paren: bool = False) -> str:
     if isinstance(t, TAdt):
         return t.name + ("<" + ", ".join(type_(a) for a in t.args) + ">" if t.args else "")
     if isinstance(t, TFun):
-        s = ("(" + ", ".join(type_(p, True) for p in t.params) + ") -> "
-             + type_(t.ret, True) + " &{" + ", ".join(sorted(t.effs)) + "}")
+        # ADR-011: el conjunto vacío de efectos se omite (defecto = puro)
+        effs = "" if not t.effs else " &{" + ", ".join(sorted(t.effs)) + "}"
+        s = "(" + ", ".join(type_(p, True) for p in t.params) + ") -> " + type_(t.ret, True) + effs
         return "(" + s + ")" if paren else s
     raise ValueError(t)
 
@@ -386,7 +387,9 @@ def module(m: Module) -> str:
             s += f" #{im.hash}"
         s += " (" + ", ".join(im.names) + ")"
         parts.append(s)
-    parts.append("@cap {" + ", ".join(sorted(m.caps)) + "}")
+    # ADR-011: @cap vacío se omite (defecto = sin capacidades)
+    if m.caps:
+        parts.append("@cap {" + ", ".join(sorted(m.caps)) + "}")
     for meta in m.meta:
         parts.append("@meta " + _meta_lit(meta))
     for td in m.types:

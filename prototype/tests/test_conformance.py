@@ -20,7 +20,8 @@ def src(name: str) -> str:
 
 EXAMPLES = ["ex_arith.aion", "ex_arith_v2.aion", "ex_adts.aion", "ex_collections.aion", "ex_agents.aion"]
 S1 = sorted(str(p.relative_to(EX)) for p in (EX / "s1").glob("*.aion"))
-ALL = EXAMPLES + S1
+S2 = sorted(str(p.relative_to(EX)) for p in (EX / "s2").glob("*.aion"))
+ALL = EXAMPLES + S1 + S2
 
 
 def src_rel(rel: str) -> str:
@@ -29,6 +30,11 @@ def src_rel(rel: str) -> str:
 
 @pytest.mark.parametrize("name", S1)
 def test_s1_task_parses_typechecks_and_meta_passes(name):
+    assert run_meta_tests(src_rel(name)) >= 2
+
+
+@pytest.mark.parametrize("name", S2)
+def test_s2_task_parses_typechecks_and_meta_passes(name):
     assert run_meta_tests(src_rel(name)) >= 2
 
 

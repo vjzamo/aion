@@ -1,0 +1,18 @@
+#aion 1
+@mod ex/sorti
+@use std/core@1 (concat, nth, tail, Ok, Err)
+@cap {}
+
+fn insert : (i64, [i64]) -> [i64] &{} =
+  match nth($2, 0) {
+    case Err(e) -> [$1],
+    case Ok(y) -> if $1 < y { concat([$1], $2) } else { concat([y], insert($1, tail($2))) }
+  }
+
+fn sorti : ([i64]) -> [i64] &{} =
+  match nth($1, 0) {
+    case Err(e) -> [],
+    case Ok(x) -> insert(x, sorti(tail($1)))
+  }
+
+@meta {"tests":[{"call":"sorti","args":[[3,1,2]],"expect":[1,2,3]},{"call":"sorti","args":[[]],"expect":[]},{"call":"sorti","args":[[5,1,4,2,3]],"expect":[1,2,3,4,5]}]}

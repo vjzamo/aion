@@ -1,0 +1,13 @@
+#aion 1
+@mod ex/fizzbuzz
+@use std/core@1 (add, eq, map, range, rem, itos)
+@cap {}
+
+fn fb1 : (i64) -> str &{} =
+  if eq(rem($1, 15), 0) { "FizzBuzz" }
+  else { if eq(rem($1, 3), 0) { "Fizz" }
+  else { if eq(rem($1, 5), 0) { "Buzz" } else { itos($1) } } }
+
+fn fizzbuzz : (i64) -> [str] &{} = map(range(1, add($1, 1)), (n) -> fb1(n))
+
+@meta {"tests":[{"call":"fizzbuzz","args":[5],"expect":["1","2","Fizz","4","Buzz"]},{"call":"fb1","args":[15],"expect":"FizzBuzz"}]}

@@ -1,5 +1,18 @@
 # AION_CHANGELOG
 
+## 2026-11-06 — Sesión 4 — ciclo 3: respuesta de diseño medida a E0
+### Añadido
+- **Suite S2** (4 utilidades medianas): sorti (ordenación por inserción con recursión sobre listas), bsearch (búsqueda binaria con let+match anidado), fizzbuzz (con itos), roman (13 ramas de umbral — caso de amortización). Referencias Python incluidas.
+- **Stdlib ampliada**: `tail : ([a]) -> [a]` (total: vacío → []) e `itos : (i64) -> str`.
+- **ADR-011 — canonicidad ligera v0.2**: el canónico omite `&{}` vacío y `@cap{}` vacío (defaults seguros). Medido: −6,3% tokens en las mismas 21 tareas; main 1,082×→1,011×; suite 103/103 PASS; hashes B inalterados.
+- **E0 v2**: 25 tareas sobre artefacto canónico impreso + análisis de participación de cabecera (62% S1 · 46% main · 34% S2) → hipótesis de amortización confirmada (S2 1,27–1,46×).
+
+### Corregido
+- Imports de `Ok`/`Err` en sorti/bsearch; llaves de cierre de roman (12 niveles de else).
+
+### Estado
+Suite **103/103 PASS**. Bloqueante intacto: acceso a modelos para E1–E5 (G1.3 decide). Siguientes acciones offline priorizadas en NEXT_ACTIONS (firmeza v0.3: parámetros nombrados — solo si E3 lo justifica).
+
 ## 2026-11-06 — Sesión 3 — ciclo 2 offline (suites, perfiles, D v0.2, S3, P1/P3)
 ### Añadido
 - **Suite S1 ampliada**: 17 tareas nuevas de funciones puras (absi, max2/min2, clamp, gcd, fib, powi, sumlist, revl, counttrue, anytrue, sumevens, rangesum, cat3, dup, axpy, countneg) con referencias Python y metas → conformance descubierta automáticamente.

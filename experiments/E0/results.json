@@ -1,20 +1,21 @@
 {
   "experiment": "E0-parcial",
-  "date": "2026-11-06T18:51:21",
+  "date": "2026-11-06T18:59:43",
   "tokenizers": [
     "cl100k_base",
     "o200k_base"
   ],
-  "n_tasks": 21,
+  "n_tasks": 25,
   "rows": [
     {
       "task": "arith",
       "group": "main",
       "aion": {
-        "bytes": 310,
-        "chars": 310,
-        "tokens_cl100k_base": 122,
-        "tokens_o200k_base": 124
+        "bytes": 289,
+        "chars": 289,
+        "tokens_cl100k_base": 114,
+        "tokens_o200k_base": 116,
+        "header_tok_cl100k_base": 57
       },
       "python": {
         "bytes": 256,
@@ -22,18 +23,19 @@
         "tokens_cl100k_base": 86,
         "tokens_o200k_base": 85
       },
-      "aion_bytes_vs_python": 1.211,
-      "aion_tokens_cl100k_vs_python": 1.419,
-      "aion_tokens_o200k_vs_python": 1.459
+      "aion_bytes_vs_python": 1.129,
+      "aion_tokens_cl100k_vs_python": 1.326,
+      "aion_tokens_o200k_vs_python": 1.365
     },
     {
       "task": "adts",
       "group": "main",
       "aion": {
-        "bytes": 453,
-        "chars": 453,
-        "tokens_cl100k_base": 177,
-        "tokens_o200k_base": 180
+        "bytes": 419,
+        "chars": 419,
+        "tokens_cl100k_base": 165,
+        "tokens_o200k_base": 168,
+        "header_tok_cl100k_base": 105
       },
       "python": {
         "bytes": 523,
@@ -41,18 +43,19 @@
         "tokens_cl100k_base": 165,
         "tokens_o200k_base": 162
       },
-      "aion_bytes_vs_python": 0.866,
-      "aion_tokens_cl100k_vs_python": 1.073,
-      "aion_tokens_o200k_vs_python": 1.111
+      "aion_bytes_vs_python": 0.801,
+      "aion_tokens_cl100k_vs_python": 1.0,
+      "aion_tokens_o200k_vs_python": 1.037
     },
     {
       "task": "collections",
       "group": "main",
       "aion": {
-        "bytes": 599,
-        "chars": 599,
-        "tokens_cl100k_base": 260,
-        "tokens_o200k_base": 260
+        "bytes": 565,
+        "chars": 565,
+        "tokens_cl100k_base": 247,
+        "tokens_o200k_base": 247,
+        "header_tok_cl100k_base": 123
       },
       "python": {
         "bytes": 494,
@@ -60,18 +63,19 @@
         "tokens_cl100k_base": 183,
         "tokens_o200k_base": 182
       },
-      "aion_bytes_vs_python": 1.213,
-      "aion_tokens_cl100k_vs_python": 1.421,
-      "aion_tokens_o200k_vs_python": 1.429
+      "aion_bytes_vs_python": 1.144,
+      "aion_tokens_cl100k_vs_python": 1.35,
+      "aion_tokens_o200k_vs_python": 1.357
     },
     {
       "task": "agents",
       "group": "main",
       "aion": {
-        "bytes": 794,
-        "chars": 794,
-        "tokens_cl100k_base": 297,
-        "tokens_o200k_base": 298
+        "bytes": 729,
+        "chars": 729,
+        "tokens_cl100k_base": 274,
+        "tokens_o200k_base": 275,
+        "header_tok_cl100k_base": 83
       },
       "python": {
         "bytes": 1253,
@@ -79,18 +83,19 @@
         "tokens_cl100k_base": 357,
         "tokens_o200k_base": 341
       },
-      "aion_bytes_vs_python": 0.634,
-      "aion_tokens_cl100k_vs_python": 0.832,
-      "aion_tokens_o200k_vs_python": 0.874
+      "aion_bytes_vs_python": 0.582,
+      "aion_tokens_cl100k_vs_python": 0.768,
+      "aion_tokens_o200k_vs_python": 0.806
     },
     {
       "task": "s1/absi",
       "group": "s1",
       "aion": {
-        "bytes": 211,
-        "chars": 211,
-        "tokens_cl100k_base": 87,
-        "tokens_o200k_base": 89
+        "bytes": 193,
+        "chars": 193,
+        "tokens_cl100k_base": 80,
+        "tokens_o200k_base": 82,
+        "header_tok_cl100k_base": 53
       },
       "python": {
         "bytes": 114,
@@ -98,18 +103,19 @@
         "tokens_cl100k_base": 45,
         "tokens_o200k_base": 45
       },
-      "aion_bytes_vs_python": 1.851,
-      "aion_tokens_cl100k_vs_python": 1.933,
-      "aion_tokens_o200k_vs_python": 1.978
+      "aion_bytes_vs_python": 1.693,
+      "aion_tokens_cl100k_vs_python": 1.778,
+      "aion_tokens_o200k_vs_python": 1.822
     },
     {
       "task": "s1/anytrue",
       "group": "s1",
       "aion": {
-        "bytes": 267,
-        "chars": 267,
-        "tokens_cl100k_base": 95,
-        "tokens_o200k_base": 96
+        "bytes": 253,
+        "chars": 253,
+        "tokens_cl100k_base": 90,
+        "tokens_o200k_base": 91,
+        "header_tok_cl100k_base": 62
       },
       "python": {
         "bytes": 196,
@@ -117,18 +123,19 @@
         "tokens_cl100k_base": 57,
         "tokens_o200k_base": 57
       },
-      "aion_bytes_vs_python": 1.362,
-      "aion_tokens_cl100k_vs_python": 1.667,
-      "aion_tokens_o200k_vs_python": 1.684
+      "aion_bytes_vs_python": 1.291,
+      "aion_tokens_cl100k_vs_python": 1.579,
+      "aion_tokens_o200k_vs_python": 1.596
     },
     {
       "task": "s1/axpy",
       "group": "s1",
       "aion": {
-        "bytes": 221,
-        "chars": 221,
-        "tokens_cl100k_base": 98,
-        "tokens_o200k_base": 99
+        "bytes": 207,
+        "chars": 207,
+        "tokens_cl100k_base": 93,
+        "tokens_o200k_base": 94,
+        "header_tok_cl100k_base": 63
       },
       "python": {
         "bytes": 123,
@@ -136,18 +143,19 @@
         "tokens_cl100k_base": 57,
         "tokens_o200k_base": 57
       },
-      "aion_bytes_vs_python": 1.797,
-      "aion_tokens_cl100k_vs_python": 1.719,
-      "aion_tokens_o200k_vs_python": 1.737
+      "aion_bytes_vs_python": 1.683,
+      "aion_tokens_cl100k_vs_python": 1.632,
+      "aion_tokens_o200k_vs_python": 1.649
     },
     {
       "task": "s1/cat3",
       "group": "s1",
       "aion": {
-        "bytes": 231,
-        "chars": 231,
-        "tokens_cl100k_base": 87,
-        "tokens_o200k_base": 91
+        "bytes": 217,
+        "chars": 217,
+        "tokens_cl100k_base": 82,
+        "tokens_o200k_base": 86,
+        "header_tok_cl100k_base": 57
       },
       "python": {
         "bytes": 138,
@@ -155,18 +163,19 @@
         "tokens_cl100k_base": 54,
         "tokens_o200k_base": 54
       },
-      "aion_bytes_vs_python": 1.674,
-      "aion_tokens_cl100k_vs_python": 1.611,
-      "aion_tokens_o200k_vs_python": 1.685
+      "aion_bytes_vs_python": 1.572,
+      "aion_tokens_cl100k_vs_python": 1.519,
+      "aion_tokens_o200k_vs_python": 1.593
     },
     {
       "task": "s1/clamp",
       "group": "s1",
       "aion": {
-        "bytes": 378,
-        "chars": 378,
-        "tokens_cl100k_base": 164,
-        "tokens_o200k_base": 168
+        "bytes": 346,
+        "chars": 346,
+        "tokens_cl100k_base": 151,
+        "tokens_o200k_base": 155,
+        "header_tok_cl100k_base": 65
       },
       "python": {
         "bytes": 209,
@@ -174,18 +183,19 @@
         "tokens_cl100k_base": 86,
         "tokens_o200k_base": 86
       },
-      "aion_bytes_vs_python": 1.809,
-      "aion_tokens_cl100k_vs_python": 1.907,
-      "aion_tokens_o200k_vs_python": 1.953
+      "aion_bytes_vs_python": 1.656,
+      "aion_tokens_cl100k_vs_python": 1.756,
+      "aion_tokens_o200k_vs_python": 1.802
     },
     {
       "task": "s1/countneg",
       "group": "s1",
       "aion": {
-        "bytes": 271,
-        "chars": 271,
-        "tokens_cl100k_base": 112,
-        "tokens_o200k_base": 113
+        "bytes": 251,
+        "chars": 251,
+        "tokens_cl100k_base": 105,
+        "tokens_o200k_base": 106,
+        "header_tok_cl100k_base": 64
       },
       "python": {
         "bytes": 194,
@@ -193,18 +203,19 @@
         "tokens_cl100k_base": 71,
         "tokens_o200k_base": 71
       },
-      "aion_bytes_vs_python": 1.397,
-      "aion_tokens_cl100k_vs_python": 1.577,
-      "aion_tokens_o200k_vs_python": 1.592
+      "aion_bytes_vs_python": 1.294,
+      "aion_tokens_cl100k_vs_python": 1.479,
+      "aion_tokens_o200k_vs_python": 1.493
     },
     {
       "task": "s1/counttrue",
       "group": "s1",
       "aion": {
-        "bytes": 287,
-        "chars": 287,
-        "tokens_cl100k_base": 105,
-        "tokens_o200k_base": 106
+        "bytes": 267,
+        "chars": 267,
+        "tokens_cl100k_base": 98,
+        "tokens_o200k_base": 99,
+        "header_tok_cl100k_base": 61
       },
       "python": {
         "bytes": 208,
@@ -212,18 +223,19 @@
         "tokens_cl100k_base": 65,
         "tokens_o200k_base": 65
       },
-      "aion_bytes_vs_python": 1.38,
-      "aion_tokens_cl100k_vs_python": 1.615,
-      "aion_tokens_o200k_vs_python": 1.631
+      "aion_bytes_vs_python": 1.284,
+      "aion_tokens_cl100k_vs_python": 1.508,
+      "aion_tokens_o200k_vs_python": 1.523
     },
     {
       "task": "s1/dup",
       "group": "s1",
       "aion": {
-        "bytes": 267,
-        "chars": 267,
-        "tokens_cl100k_base": 103,
-        "tokens_o200k_base": 104
+        "bytes": 251,
+        "chars": 251,
+        "tokens_cl100k_base": 97,
+        "tokens_o200k_base": 98,
+        "header_tok_cl100k_base": 59
       },
       "python": {
         "bytes": 173,
@@ -231,18 +243,19 @@
         "tokens_cl100k_base": 62,
         "tokens_o200k_base": 61
       },
-      "aion_bytes_vs_python": 1.543,
-      "aion_tokens_cl100k_vs_python": 1.661,
-      "aion_tokens_o200k_vs_python": 1.705
+      "aion_bytes_vs_python": 1.451,
+      "aion_tokens_cl100k_vs_python": 1.565,
+      "aion_tokens_o200k_vs_python": 1.607
     },
     {
       "task": "s1/fib",
       "group": "s1",
       "aion": {
-        "bytes": 280,
-        "chars": 280,
-        "tokens_cl100k_base": 111,
-        "tokens_o200k_base": 112
+        "bytes": 262,
+        "chars": 262,
+        "tokens_cl100k_base": 105,
+        "tokens_o200k_base": 106,
+        "header_tok_cl100k_base": 64
       },
       "python": {
         "bytes": 149,
@@ -250,18 +263,19 @@
         "tokens_cl100k_base": 60,
         "tokens_o200k_base": 60
       },
-      "aion_bytes_vs_python": 1.879,
-      "aion_tokens_cl100k_vs_python": 1.85,
-      "aion_tokens_o200k_vs_python": 1.867
+      "aion_bytes_vs_python": 1.758,
+      "aion_tokens_cl100k_vs_python": 1.75,
+      "aion_tokens_o200k_vs_python": 1.767
     },
     {
       "task": "s1/gcd",
       "group": "s1",
       "aion": {
-        "bytes": 238,
-        "chars": 238,
-        "tokens_cl100k_base": 101,
-        "tokens_o200k_base": 104
+        "bytes": 220,
+        "chars": 220,
+        "tokens_cl100k_base": 94,
+        "tokens_o200k_base": 98,
+        "header_tok_cl100k_base": 56
       },
       "python": {
         "bytes": 134,
@@ -269,18 +283,19 @@
         "tokens_cl100k_base": 54,
         "tokens_o200k_base": 54
       },
-      "aion_bytes_vs_python": 1.776,
-      "aion_tokens_cl100k_vs_python": 1.87,
-      "aion_tokens_o200k_vs_python": 1.926
+      "aion_bytes_vs_python": 1.642,
+      "aion_tokens_cl100k_vs_python": 1.741,
+      "aion_tokens_o200k_vs_python": 1.815
     },
     {
       "task": "s1/max2",
       "group": "s1",
       "aion": {
-        "bytes": 193,
-        "chars": 193,
-        "tokens_cl100k_base": 82,
-        "tokens_o200k_base": 83
+        "bytes": 175,
+        "chars": 175,
+        "tokens_cl100k_base": 75,
+        "tokens_o200k_base": 76,
+        "header_tok_cl100k_base": 47
       },
       "python": {
         "bytes": 121,
@@ -288,18 +303,19 @@
         "tokens_cl100k_base": 51,
         "tokens_o200k_base": 51
       },
-      "aion_bytes_vs_python": 1.595,
-      "aion_tokens_cl100k_vs_python": 1.608,
-      "aion_tokens_o200k_vs_python": 1.627
+      "aion_bytes_vs_python": 1.446,
+      "aion_tokens_cl100k_vs_python": 1.471,
+      "aion_tokens_o200k_vs_python": 1.49
     },
     {
       "task": "s1/min2",
       "group": "s1",
       "aion": {
-        "bytes": 193,
-        "chars": 193,
-        "tokens_cl100k_base": 82,
-        "tokens_o200k_base": 83
+        "bytes": 175,
+        "chars": 175,
+        "tokens_cl100k_base": 75,
+        "tokens_o200k_base": 76,
+        "header_tok_cl100k_base": 47
       },
       "python": {
         "bytes": 121,
@@ -307,18 +323,19 @@
         "tokens_cl100k_base": 51,
         "tokens_o200k_base": 51
       },
-      "aion_bytes_vs_python": 1.595,
-      "aion_tokens_cl100k_vs_python": 1.608,
-      "aion_tokens_o200k_vs_python": 1.627
+      "aion_bytes_vs_python": 1.446,
+      "aion_tokens_cl100k_vs_python": 1.471,
+      "aion_tokens_o200k_vs_python": 1.49
     },
     {
       "task": "s1/powi",
       "group": "s1",
       "aion": {
-        "bytes": 256,
-        "chars": 256,
-        "tokens_cl100k_base": 112,
-        "tokens_o200k_base": 113
+        "bytes": 238,
+        "chars": 238,
+        "tokens_cl100k_base": 106,
+        "tokens_o200k_base": 107,
+        "header_tok_cl100k_base": 61
       },
       "python": {
         "bytes": 143,
@@ -326,18 +343,19 @@
         "tokens_cl100k_base": 63,
         "tokens_o200k_base": 63
       },
-      "aion_bytes_vs_python": 1.79,
-      "aion_tokens_cl100k_vs_python": 1.778,
-      "aion_tokens_o200k_vs_python": 1.794
+      "aion_bytes_vs_python": 1.664,
+      "aion_tokens_cl100k_vs_python": 1.683,
+      "aion_tokens_o200k_vs_python": 1.698
     },
     {
       "task": "s1/rangesum",
       "group": "s1",
       "aion": {
-        "bytes": 259,
-        "chars": 259,
-        "tokens_cl100k_base": 103,
-        "tokens_o200k_base": 104
+        "bytes": 245,
+        "chars": 245,
+        "tokens_cl100k_base": 98,
+        "tokens_o200k_base": 99,
+        "header_tok_cl100k_base": 61
       },
       "python": {
         "bytes": 175,
@@ -345,18 +363,19 @@
         "tokens_cl100k_base": 65,
         "tokens_o200k_base": 65
       },
-      "aion_bytes_vs_python": 1.48,
-      "aion_tokens_cl100k_vs_python": 1.585,
-      "aion_tokens_o200k_vs_python": 1.6
+      "aion_bytes_vs_python": 1.4,
+      "aion_tokens_cl100k_vs_python": 1.508,
+      "aion_tokens_o200k_vs_python": 1.523
     },
     {
       "task": "s1/revl",
       "group": "s1",
       "aion": {
-        "bytes": 242,
-        "chars": 242,
-        "tokens_cl100k_base": 101,
-        "tokens_o200k_base": 101
+        "bytes": 228,
+        "chars": 228,
+        "tokens_cl100k_base": 96,
+        "tokens_o200k_base": 96,
+        "header_tok_cl100k_base": 65
       },
       "python": {
         "bytes": 171,
@@ -364,18 +383,19 @@
         "tokens_cl100k_base": 66,
         "tokens_o200k_base": 66
       },
-      "aion_bytes_vs_python": 1.415,
-      "aion_tokens_cl100k_vs_python": 1.53,
-      "aion_tokens_o200k_vs_python": 1.53
+      "aion_bytes_vs_python": 1.333,
+      "aion_tokens_cl100k_vs_python": 1.455,
+      "aion_tokens_o200k_vs_python": 1.455
     },
     {
       "task": "s1/sumevens",
       "group": "s1",
       "aion": {
-        "bytes": 296,
-        "chars": 296,
-        "tokens_cl100k_base": 133,
-        "tokens_o200k_base": 132
+        "bytes": 276,
+        "chars": 276,
+        "tokens_cl100k_base": 126,
+        "tokens_o200k_base": 125,
+        "header_tok_cl100k_base": 78
       },
       "python": {
         "bytes": 207,
@@ -383,18 +403,19 @@
         "tokens_cl100k_base": 85,
         "tokens_o200k_base": 85
       },
-      "aion_bytes_vs_python": 1.43,
-      "aion_tokens_cl100k_vs_python": 1.565,
-      "aion_tokens_o200k_vs_python": 1.553
+      "aion_bytes_vs_python": 1.333,
+      "aion_tokens_cl100k_vs_python": 1.482,
+      "aion_tokens_o200k_vs_python": 1.471
     },
     {
       "task": "s1/sumlist",
       "group": "s1",
       "aion": {
-        "bytes": 241,
-        "chars": 241,
-        "tokens_cl100k_base": 100,
-        "tokens_o200k_base": 101
+        "bytes": 227,
+        "chars": 227,
+        "tokens_cl100k_base": 95,
+        "tokens_o200k_base": 96,
+        "header_tok_cl100k_base": 65
       },
       "python": {
         "bytes": 170,
@@ -402,65 +423,146 @@
         "tokens_cl100k_base": 65,
         "tokens_o200k_base": 65
       },
-      "aion_bytes_vs_python": 1.418,
-      "aion_tokens_cl100k_vs_python": 1.538,
-      "aion_tokens_o200k_vs_python": 1.554
+      "aion_bytes_vs_python": 1.335,
+      "aion_tokens_cl100k_vs_python": 1.462,
+      "aion_tokens_o200k_vs_python": 1.477
+    },
+    {
+      "task": "s2/bsearch",
+      "group": "s2",
+      "aion": {
+        "bytes": 560,
+        "chars": 560,
+        "tokens_cl100k_base": 252,
+        "tokens_o200k_base": 255,
+        "header_tok_cl100k_base": 96
+      },
+      "python": {
+        "bytes": 411,
+        "chars": 411,
+        "tokens_cl100k_base": 173,
+        "tokens_o200k_base": 173
+      },
+      "aion_bytes_vs_python": 1.363,
+      "aion_tokens_cl100k_vs_python": 1.457,
+      "aion_tokens_o200k_vs_python": 1.474
+    },
+    {
+      "task": "s2/fizzbuzz",
+      "group": "s2",
+      "aion": {
+        "bytes": 428,
+        "chars": 428,
+        "tokens_cl100k_base": 179,
+        "tokens_o200k_base": 177,
+        "header_tok_cl100k_base": 75
+      },
+      "python": {
+        "bytes": 335,
+        "chars": 335,
+        "tokens_cl100k_base": 123,
+        "tokens_o200k_base": 123
+      },
+      "aion_bytes_vs_python": 1.278,
+      "aion_tokens_cl100k_vs_python": 1.455,
+      "aion_tokens_o200k_vs_python": 1.439
+    },
+    {
+      "task": "s2/roman",
+      "group": "s2",
+      "aion": {
+        "bytes": 899,
+        "chars": 899,
+        "tokens_cl100k_base": 386,
+        "tokens_o200k_base": 388,
+        "header_tok_cl100k_base": 80
+      },
+      "python": {
+        "bytes": 796,
+        "chars": 796,
+        "tokens_cl100k_base": 305,
+        "tokens_o200k_base": 305
+      },
+      "aion_bytes_vs_python": 1.129,
+      "aion_tokens_cl100k_vs_python": 1.266,
+      "aion_tokens_o200k_vs_python": 1.272
+    },
+    {
+      "task": "s2/sorti",
+      "group": "s2",
+      "aion": {
+        "bytes": 505,
+        "chars": 505,
+        "tokens_cl100k_base": 215,
+        "tokens_o200k_base": 213,
+        "header_tok_cl100k_base": 103
+      },
+      "python": {
+        "bytes": 378,
+        "chars": 378,
+        "tokens_cl100k_base": 154,
+        "tokens_o200k_base": 149
+      },
+      "aion_bytes_vs_python": 1.336,
+      "aion_tokens_cl100k_vs_python": 1.396,
+      "aion_tokens_o200k_vs_python": 1.43
     }
   ],
   "totals_main": {
     "bytes": {
-      "aion": 2156,
+      "aion": 2002,
       "python": 2526,
-      "ratio": 0.854
+      "ratio": 0.793
     },
     "tokens_cl100k": {
-      "aion": 856,
+      "aion": 800,
       "python": 791,
-      "ratio": 1.082
+      "ratio": 1.011
     },
     "tokens_o200k": {
-      "aion": 862,
+      "aion": 806,
       "python": 770,
-      "ratio": 1.119
+      "ratio": 1.047
     }
   },
   "totals_s1": {
     "bytes": {
-      "aion": 4331,
+      "aion": 4031,
       "python": 2746,
-      "ratio": 1.577
+      "ratio": 1.468
     },
     "tokens_cl100k": {
-      "aion": 1776,
+      "aion": 1666,
       "python": 1057,
-      "ratio": 1.68
+      "ratio": 1.576
     },
     "tokens_o200k": {
-      "aion": 1799,
+      "aion": 1690,
       "python": 1056,
-      "ratio": 1.704
+      "ratio": 1.6
     }
   },
   "totals_all": {
     "bytes": {
-      "aion": 6487,
-      "python": 5272,
-      "ratio": 1.23
+      "aion": 8425,
+      "python": 7192,
+      "ratio": 1.171
     },
     "tokens_cl100k": {
-      "aion": 2632,
-      "python": 1848,
-      "ratio": 1.424
+      "aion": 3498,
+      "python": 2603,
+      "ratio": 1.344
     },
     "tokens_o200k": {
-      "aion": 2661,
-      "python": 1826,
-      "ratio": 1.457
+      "aion": 3529,
+      "python": 2576,
+      "ratio": 1.37
     }
   },
   "limitations": [
-    "artefactos estáticos escritos a mano; no mide generación ni fiabilidad (E1/E2/E3)",
-    "21 tareas pequeñas (4 main + 17 s1); sin generación por modelos todavía",
+    "artefactos estáticos; no mide generación ni fiabilidad (E1/E2/E3)",
+    "25 tareas (4 main + 17 s1 + 4 s2); sin generación por modelos todavía",
+    "AION medido sobre el ARTEFACTO CANÓNICO impreso (v0.2, ADR-011: omite &{} y @cap{} vacíos)",
     "los tests/meta de AION están incluidos en su conteo; los asserts de Python también",
     "solo tokenizadores OpenAI en esta corrida parcial"
   ],

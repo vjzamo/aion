@@ -68,17 +68,18 @@ Pat        = "-" ( INT | FLOAT ) | INT | FLOAT | STR | "true" | "false"
            | "(" Pat { "," Pat } ")" ;                        (* tupla aridad ≥2 *)
 ```
 
-## 4. Reglas canónicas (normativas en v0.1)
+## 4. Reglas canónicas (normativas en v0.2)
 
 1. **Normalización S**: tras parsear, imports/types/defs/variantes se ordenan por nombre → igualdad estructural de S ⟺ igualdad semántica.
 2. **Hashes**: `def_hash = SHA-256(CBOR([type_b, term_b]))` (excluye nombre y meta); `module_hash = SHA-256(CBOR(module_b))` con B ordenado canónicamente (el orden del fuente no afecta hashes).
-3. **Pines de importación**: hash COMPLETO (64 hex); los refs cortos quedan reservados a tablas locales de documento.
-4. **Patrones constructor** siempre con paréntesis — `Err()` no `Err` (desambiguación con ligaduras).
-5. **Literales negativos** solo por plegado de `-literal` (no existe token negativo).
-6. **Sin tuplas de 1 elemento** (el paréntesis agrupa); sin `TVar` suelto en anotaciones (solo parámetros de `typ`).
-7. **Tipos función anidados** se imprimen agrupados: `((i64) -> i64 &{}) -> i64 &{}`.
-8. **Fns no son valores** en v0.1 (uso como valor → error estructurado `fn_requires_call`); referencia por hash `#hash(...)` produce ref aplicable.
-9. Los efectos del cuerpo deben coincidir EXACTAMENTE con los declarados (`effect_missing`/`effect_unused`) y ⊆ `@cap` del módulo (`missing_capability`).
+3. **ADR-011 (v0.2)**: el canónico **omite** el conjunto de efectos vacío (`&{}`) y la línea `@cap` vacía; la ausencia significa "puro" / "sin capacidades" (defaults seguros, coherentes con ADR-007). El parseo acepta ambas formas.
+4. **Pines de importación**: hash COMPLETO (64 hex); los refs cortos quedan reservados a tablas locales de documento.
+5. **Patrones constructor** siempre con paréntesis — `Err()` no `Err` (desambiguación con ligaduras).
+6. **Literales negativos** solo por plegado de `-literal` (no existe token negativo).
+7. **Sin tuplas de 1 elemento** (el paréntesis agrupa); sin `TVar` suelto en anotaciones (solo parámetros de `typ`).
+8. **Tipos función anidados** se imprimen agrupados: `((i64) -> i64) -> i64 &{}`.
+9. **Fns no son valores** en v0.1 (uso como valor → error estructurado `fn_requires_call`); referencia por hash `#hash(...)` produce ref aplicable.
+10. Los efectos del cuerpo deben coincidir EXACTAMENTE con los declarados (`effect_missing`/`effect_unused`) y ⊆ `@cap` del módulo (`missing_capability`).
 
 ## 5. Ejemplo canónico
 

@@ -22,11 +22,13 @@ PAIRS = [
     ("ex_collections.aion", "lists_ref.py"),
     ("ex_agents.aion", "agents.py"),
 ]
-# S1 ampliada: examples/s1/<t>.aion ↔ python_refs/s1/<t>.py
+# S1 y S2: examples/sX/<t>.aion ↔ python_refs/sX/<t>.py
 S1_DIR_AION = ROOT / "prototype" / "examples" / "s1"
+S2_DIR_AION = ROOT / "prototype" / "examples" / "s2"
 S1_DIR_PY = REFS / "s1"
-S1_PAIRS = [(f"s1/{p.stem}.aion", f"{p.stem}.py") for p in sorted(S1_DIR_AION.glob("*.aion"))]
-PAIRS += S1_PAIRS
+S2_DIR_PY = REFS / "s2"
+PAIRS += [(f"s1/{p.stem}.aion", f"{p.stem}.py") for p in sorted(S1_DIR_AION.glob("*.aion"))]
+PAIRS += [(f"s2/{p.stem}.aion", f"{p.stem}.py") for p in sorted(S2_DIR_AION.glob("*.aion"))]
 
 ENCODERS = {name: tiktoken.get_encoding(name) for name in ("cl100k_base", "o200k_base")}
 
@@ -40,14 +42,25 @@ def measure(text: str) -> dict:
 
 
 def main():
+    import sys
+    sys.path.insert(0, str(ROOT / "prototype"))
+    from aioncore.parser import parse
+    from aioncore import ast as A
+
     rows = []
     for aion_name, py_name in PAIRS:
-        a = measure((AION / aion_name).read_text(encoding="utf-8"))
-        py_path = (S1_DIR_PY / py_name) if aion_name.startswith("s1/") else (REFS / py_name)
+        raw = (AION / aion_name).read_text(encoding="utf-8")
+        canonical = A.module(parse(raw))  # artefacto canónico v0.2 (ADR-011: sin &{} / @cap{} vacíos)
+        a = measure(canonical)
+        # coste fijo: cabecera (#aion..@use/@cap) antes de la primera definición
+        head = canonical.split("\nfn ", 1)[0]
+        a["header_tok_cl100k_base"] = len(ENCODERS["cl100k_base"].encode(head))
+        py_path = (S2_DIR_PY / py_name) if aion_name.startswith("s2/") else (
+            (S1_DIR_PY / py_name) if aion_name.startswith("s1/") else (REFS / py_name))
         p = measure(py_path.read_text(encoding="utf-8"))
         rows.append({
             "task": aion_name.replace(".aion", "").replace("ex_", ""),
-            "group": "main" if not aion_name.startswith("s1/") else "s1",
+            "group": "main" if "/" not in aion_name else aion_name.split("/")[0],
             "aion": a,
             "python": p,
             "aion_bytes_vs_python": round(a["bytes"] / p["bytes"], 3),
@@ -72,8 +85,9 @@ def main():
         "totals_s1": with_ratio(tots([r for r in rows if r["group"] == "s1"])),
         "totals_all": with_ratio(tots(rows)),
         "limitations": [
-            "artefactos estáticos escritos a mano; no mide generación ni fiabilidad (E1/E2/E3)",
-            "21 tareas pequeñas (4 main + 17 s1); sin generación por modelos todavía",
+            "artefactos estáticos; no mide generación ni fiabilidad (E1/E2/E3)",
+            "25 tareas (4 main + 17 s1 + 4 s2); sin generación por modelos todavía",
+            "AION medido sobre el ARTEFACTO CANÓNICO impreso (v0.2, ADR-011: omite &{} y @cap{} vacíos)",
             "los tests/meta de AION están incluidos en su conteo; los asserts de Python también",
             "solo tokenizadores OpenAI en esta corrida parcial",
         ],
