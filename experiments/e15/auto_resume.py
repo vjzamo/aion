@@ -68,9 +68,12 @@ def run_available_campaign():
     r3 = subprocess.run([PY, "run_e3.py", "--model", *ready, "--reps", "3"],
                         capture_output=True, text=True, cwd=str(E15))
     state["e3_returncode"] = r3.returncode
-    r4 = subprocess.run([PY, "-c", "import run_e4, json; run_e4.verify_corpus()"],
+    r4 = subprocess.run([PY, "run_e4.py", "--model", *ready, "--reps", "3"],
                         capture_output=True, text=True, cwd=str(E15))
     state["e4_returncode"] = r4.returncode
+    r2 = subprocess.run([PY, "run_e2.py", "--model", *ready, "--reps", "3"],
+                        capture_output=True, text=True, cwd=str(E15))
+    state["e2_returncode"] = r2.returncode
     # E5-real queda bloqueado por diseño hasta E1: requiere aplicar deltas por el
     # modelo (aplicador tooling ya verificado en delta_apply.py).
     state["e5"] = "pendiente de E1 (GATE D)"

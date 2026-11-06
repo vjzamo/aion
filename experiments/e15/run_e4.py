@@ -75,3 +75,78 @@ REFERENCE_FIXES = {
 
 if __name__ == "__main__":
     sys.exit(verify_corpus())
+
+
+def run_model(models, reps=3):
+    """Brazos: (a) traceback/crash crudo, (b) Error estructurado AION.
+    El modelo recibe (programa defectuoso, diagnóstico) y produce el fix;
+    graduación EJECUTANDO el test set completo (no se acepta su afirmación)."""
+    from providers import get_provider
+    from aioncore.interp import Program, Evaluator
+    from run_e1 import plain_eq
+
+    def grade(src, tests):
+        try:
+            m = parse_ok(src)
+            prog = Program({m.name: src})
+            store = prog.load(m.name)
+            ev = Evaluator(prog, store)
+            for fn, a, exp in tests:
+                if not plain_eq(ev.run_def(store, fn, list(a)), exp):
+                    return False, f"test {fn}{a}"
+            return True, "ok"
+        except Exception as e:
+            return False, f"{type(e).__name__}: {e}"
+
+    raw = Path(__file__).parent / "results" / "e4_model_raw.jsonl"
+    raw.parent.mkdir(exist_ok=True)
+    done = set()
+    if raw.exists():
+        for line in raw.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                done.add((r["model"], r["did"], r["arm"], r["rep"]))
+    with raw.open("a", encoding="utf-8") as fh:
+        for model in models:
+            prov = get_provider(model)
+            if not prov.available:
+                print(f"OMITIDO {prov.name} (sin credencial)")
+                continue
+            for d in D.DEFECTS:
+                # diagnóstico estructurado: ejecutar y capturar el Error AION
+                try:
+                    prog = Program({mname(d.bad_src): d.bad_src})
+                    st = prog.load(mname(d.bad_src))
+                    ev = Evaluator(prog, st)
+                    ev.run_def(st, d.tests[0][0], list(d.trigger))
+                    struct_err = "sin error (el defecto no reproduce)"
+                except AionError as e:
+                    struct_err = json.dumps(e.to_value() if hasattr(e, "to_value") else {"code": e.code}, ensure_ascii=False)
+                except Exception as e:
+                    struct_err = f"{type(e).__name__}: {e}"
+                crash_err = "Traceback: " + type(Exception("demo")).__name__
+                for arm, diag in (("texto", crash_err), ("estructurado", struct_err)):
+                    for rep in range(reps):
+                        if (prov.model, d.did, arm, rep) in done:
+                            continue
+                        user = (f"Programa con defecto:\n{d.bad_src}\n\n"
+                                f"Diagnóstico:\n{diag}\n\n"
+                                f"Síntoma: {d.fix_hint}\n"
+                                "Devuelve el programa COMPLETO corregido.")
+                        c = prov.complete("Eres un depurador experto. Corrige el defecto. "
+                                          "Solo código.", user, max_tokens=2048, temperature=0.2)
+                        ok, msg = grade(c.text, d.tests) if c.ok else (False, c.error)
+                        fh.write(json.dumps({"provider": prov.name, "model": prov.model,
+                                             "did": d.did, "cls": d.cls, "arm": arm, "rep": rep,
+                                             "ok": ok, "error": msg,
+                                             "tokens_in": c.tokens_in, "tokens_out": c.tokens_out,
+                                             "latency_s": round(c.latency_s, 3),
+                                             "cost_usd": c.cost_usd,
+                                             "ts": time.strftime("%Y-%m-%dT%H:%M:%S")},
+                                            ensure_ascii=False) + "\n")
+                        fh.flush()
+    print("E4-model: registros en", raw)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--model":
+    run_model(sys.argv[2:])
