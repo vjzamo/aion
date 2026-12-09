@@ -1,7 +1,7 @@
 # AION ZERO — Arquitectura de consumo de tokens casi-cero (v0.5)
 
 > Mandato del promotor (2026-12-09): "El lenguaje de programación debe reducir casi a 0 el consumo de tokens al usar APIs de inteligencia artificial. Debe ser universalmente compatible."
-> Contrato: ADR-014. Núcleo v0.4 **congelado e intacto** (`aion-v0.4.0-exp` → `a5cd854`); ZERO es una **capa superior** (`aionzero/`) que reutiliza el núcleo verificado sin modificarlo. La campaña E1–E5 sigue reanudable cuando exista credencial.
+> Contrato: ADR-014. Núcleo v0.4 **congelado e intacto** (`aion-v0.4.0-exp` → `a5cd854`); ZERO es una **capa superior** (`aionzero/`) que reutiliza el núcleo verificado sin modificarlo. ~~La campaña E1–E5 sigue reanudable cuando exista credencial.~~ **ACTUALIZACIÓN 2026-12-09**: campaña ejecutada y cerrada; el "casi-cero" quedó **literalmente refutado por medición** (piso O(esquemas+delta); Z3, Z5 FAIL 32.8%, GATE D NO CUMPLE) — ver **ADR-015**. La arquitectura descrita aquí permanece vigente como capa operativa determinista verificada (Z1/Z2/Z4, relevo `zero_relay_verified`), pero no como vía de ahorro de tokens demostrado.
 
 ## 1. El problema que resuelve
 

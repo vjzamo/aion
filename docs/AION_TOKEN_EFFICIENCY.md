@@ -1,6 +1,6 @@
 # AION_TOKEN_EFFICIENCY
 
-> Estado: v0.1 — modelo definido en FASE 1, **sin resultados medidos todavía**. Fuente: `fase1-investigacion/06-modelo-eficiencia-tokens.md`. Resultados vivirán en `docs/AION_BENCHMARKS.md`.
+> Estado: v0.1 — modelo definido en FASE 1. **ACTUALIZACIÓN 2026-12-09 (campaña real cerrada)**: los resultados medidos existen y cierran la tesis de eficiencia-vs-Python para LLM generales — ver **ADR-015** (`AION_DECISIONS.md`), veredictos de gates en `AION_PHASE_5_4_REPORT.md` §5 y `AION_CHANGELOG.md` secciones IV–VIII. Fuente del modelo: `fase1-investigacion/06-modelo-eficiencia-tokens.md`.
 
 ## Qué se optimiza
 Coste de **ciclo de vida con fiabilidad**: `C = Σ_op Σ_m c_m(op) · E[n_op] (+ latencia + coste)` — los tokens de entrada+salida por operación multiplicados por intentos esperados, sobre crear/entender/verificar/modificar/depurar/transmitir/mantener. **No** se optimiza `tokens(programa)` aislado.

@@ -193,6 +193,6 @@ A **DESFAVORABLE** (estático pre-existente: 1.33–1.37×; Z3: generación 0.62
 
 ## 7. Siguiente acción recomendada
 1. **Rotar la clave nodeclub.ai** (fue expuesta en el chat el 2026-12-09 contra las reglas del proyecto; vive solo en `~/.bashrc`).
-2. **Replanteamiento estratégico (GATE E)**: la base de evidencia está COMPLETA y todos los gates están medidos (A desfavorable, B pierde, C sin ventaja, D no cumple, Z5 FAIL) — la decisión de rediseño de arquitectura corresponde al promotor. No se fuerza conclusión positiva.
+2. ~~Replanteamiento estratégico (GATE E)~~ ✅ **ADR-015 ADOPTADO 2026-12-09** (confirmado por el promotor en chat con "continúa" tras la recomendación explícita de la opción de reposicionamiento; procedencia registrada en el propio ADR y en changelog sección VIII): cierra la tesis de eficiencia-vs-Python para LLM generales y reposiciona AION hacia los activos verificados — `docs/AION_DECISIONS.md` (ADR-015).
 3. Limitación conocida documentada: `run_e3.py` sin reanudación por celda (re-ejecutar `auto_resume --run` duplicaría las 72 llamadas de E3); no corregido sin autorización.
 4. Re-evaluación E5-real sin llamadas: `python3 experiments/e15/run_e5.py --agg`.
