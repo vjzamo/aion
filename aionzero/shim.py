@@ -15,6 +15,7 @@ Protocolo estructural (contenido del último mensaje user, como JSON):
   {"call": {"name"|"hash": ..., "args": [...]}}  → ejecuta → {"value": ...}
   {"query": {"name"|"hash": ...}}         → esquema (nunca el cuerpo)
   {"list": true}                          → superficies disponibles
+  {"telemetry": true}                     → contadores de la sesión (changelog XIV)
 
 Cualquier contenido que no sea JSON estructural recibe un error honesto
 (`non_structural`): el shim no finge generación. Los errores de ops son
@@ -24,9 +25,13 @@ de transporte (body no-JSON) son HTTP 400.
 
 Ejecutar:
   python3 -m aionzero.shim --port 8765 [--base ruta_modulo.aion]
+                                 [--snapshot ruta.json] [--persist ruta.json]
+  --snapshot restaura el store al arrancar (excluyente con --base);
+  --persist guarda un snapshot tras cada lote {"ops":[...]} exitoso
+  (best-effort: si falla el IO, la respuesta ok lleva "persist_error").
 
 Tests (servidor local, sin red externa):
-  python3 -m pytest aionzero/test_shim.py -q
+  python3 -m pytest aionzero/test_shim.py aionzero/test_shim_snapshot.py -q
 """
 import argparse
 import json
@@ -37,17 +42,31 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from .store import HashStore
 from .ops import apply_ops
+from .snapshot import load_snapshot, save_snapshot_file
 
 MODEL_ID = "zero/store"
 
+# contadores de telemetría por sesión (changelog XIV, in-memory y honestos)
+_TELEMETRY_KEYS = ("requests", "ops_valid", "ops_invalid", "calls",
+                   "calls_valid", "queries", "queries_valid", "lists",
+                   "non_structural", "unknown_request")
+
 
 class ZeroState:
-    """Estado compartido del shim: un HashStore + contador determinista de ids."""
+    """Estado compartido del shim: un HashStore + contador determinista de ids
+    + telemetría de la sesión (changelog XIV)."""
 
-    def __init__(self, base_src: str | None = None):
-        self.lock = threading.Lock()
-        self.store = HashStore()
+    def __init__(self, base_src: str | None = None,
+                 snapshot_data: str | None = None,
+                 persist_path: str | None = None):
+        if base_src and snapshot_data:
+            raise ValueError("base_src y snapshot_data son excluyentes")
+        self.lock = threading.RLock()  # reentrante: bump() se llama bajo lock
+        self.store = (load_snapshot(snapshot_data) if snapshot_data
+                      else HashStore())
         self.n = 0
+        self.persist_path = persist_path
+        self.telemetry = {k: 0 for k in _TELEMETRY_KEYS}
         if base_src:
             self.store.load_as_units(base_src)
 
@@ -56,20 +75,28 @@ class ZeroState:
             self.n += 1
             return f"chatcmpl-zero-{self.n:06d}"
 
+    def bump(self, key: str) -> None:
+        with self.lock:
+            self.telemetry[key] += 1
+
 
 def dispatch(state: ZeroState, content: str) -> dict:
     """Interpreta el protocolo estructural. SIEMPRE devuelve un dict JSON-able
     con 'ok' y, si falla, 'error' estructurado {code, message, repair}."""
+    state.bump("requests")
     try:
         msg = json.loads(content)
     except Exception:  # noqa: BLE001
+        state.bump("non_structural")
         return {"ok": False, "error": {
             "code": "non_structural",
             "message": ("el shim ZERO es determinista: no es un LLM ni genera "
                         "texto. Envía el protocolo estructural como JSON."),
             "repair": ("contenido = JSON: {\"ops\":[...]} | {\"call\":{name|hash,args}} "
-                       "| {\"query\":{name|hash}} | {\"list\":true}")}}
+                       "| {\"query\":{name|hash}} | {\"list\":true} | "
+                       "{\"telemetry\":true}")}}
     if not isinstance(msg, dict):
+        state.bump("non_structural")
         return {"ok": False, "error": {
             "code": "non_structural", "message": "el mensaje debe ser un objeto JSON",
             "repair": "envía un objeto con una de las claves del protocolo"}}
@@ -78,14 +105,24 @@ def dispatch(state: ZeroState, content: str) -> dict:
         if "ops" in msg:
             ops = msg["ops"]
             if not isinstance(ops, list):
+                state.bump("ops_invalid")
                 return {"ok": False, "error": {
                     "code": "bad_ops", "message": "'ops' debe ser una lista",
                     "repair": '{"ops": [{"op": "add", "src": "..."}]}'}}
             r = apply_ops(state.store, ops)
             out = {"ok": r["ok"], "schemas": state.store.available()}
             if r["ok"]:
+                state.bump("ops_valid")
                 out["results"] = r.get("results")
+                # persistencia best-effort (changelog XIV): el lote YA aplicado
+                # no se revierte; un fallo de IO se reporta, no se oculta.
+                if state.persist_path:
+                    try:
+                        save_snapshot_file(state.persist_path, state.store)
+                    except Exception as e:  # noqa: BLE001
+                        out["persist_error"] = f"{type(e).__name__}: {e}"
             else:
+                state.bump("ops_invalid")
                 out["error"] = r.get("error")
             return out
         if "call" in msg:
@@ -95,9 +132,11 @@ def dispatch(state: ZeroState, content: str) -> dict:
                 if k in c:
                     op[k] = c[k]
             op["args"] = c.get("args", [])
+            state.bump("calls")
             r = apply_ops(state.store, [op])
             if not r["ok"]:
                 return {"ok": False, "error": r.get("error")}
+            state.bump("calls_valid")
             return {"ok": True, "value": r["results"][0]["value"]}
         if "query" in msg:
             q = msg["query"]
@@ -105,17 +144,23 @@ def dispatch(state: ZeroState, content: str) -> dict:
             for k in ("name", "hash"):
                 if k in q:
                     op[k] = q[k]
+            state.bump("queries")
             r = apply_ops(state.store, [op])
             if not r["ok"]:
                 return {"ok": False, "error": r.get("error")}
+            state.bump("queries_valid")
             # la op query devuelve el esquema directamente (name/schema/hash)
             return {"ok": True, "schema": {k: v for k, v in r["results"][0].items()
                                            if k in ("name", "schema", "hash")}}
         if msg.get("list") is True:
+            state.bump("lists")
             return {"ok": True, "schemas": state.store.available()}
+        if msg.get("telemetry") is True:
+            return {"ok": True, "telemetry": dict(state.telemetry)}
+    state.bump("unknown_request")
     return {"ok": False, "error": {
         "code": "unknown_request",
-        "message": "el objeto JSON no contiene ops/call/query/list",
+        "message": "el objeto JSON no contiene ops/call/query/list/telemetry",
         "repair": "usa una de las claves del protocolo estructural"}}
 
 
@@ -198,9 +243,11 @@ class _ZeroServer(ThreadingHTTPServer):
 
 
 def make_server(host: str = "127.0.0.1", port: int = 0,
-                base_src: str | None = None):
+                base_src: str | None = None,
+                snapshot_data: str | None = None,
+                persist_path: str | None = None):
     """Crea el servidor (puerto 0 = efímero). Devuelve (server, thread, state)."""
-    state = ZeroState(base_src)
+    state = ZeroState(base_src, snapshot_data, persist_path)
     srv = _ZeroServer((host, port), make_handler(state))
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
@@ -212,16 +259,28 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--base", help="módulo AION base a cargar (.aion) al arrancar")
+    ap.add_argument("--snapshot", help="snapshot aionzero-snapshot/v1 a restaurar "
+                                       "al arrancar (excluyente con --base)")
+    ap.add_argument("--persist", help="guardar snapshot tras cada lote ops exitoso")
     a = ap.parse_args()
+    if a.base and a.snapshot:
+        ap.error("--base y --snapshot son excluyentes")
     base_src = None
+    snapshot_data = None
     if a.base:
         from pathlib import Path
         base_src = Path(a.base).read_text(encoding="utf-8")
-    state = ZeroState(base_src)
+    if a.snapshot:
+        from pathlib import Path
+        snapshot_data = Path(a.snapshot).read_text(encoding="utf-8")
+    state = ZeroState(base_src, snapshot_data, a.persist)
     srv = _ZeroServer((a.host, a.port), make_handler(state))
     n_defs = len(state.store.available())
+    origen = (f"snapshot: {a.snapshot}" if a.snapshot
+              else f"base: {a.base}" if a.base else "vacío")
     print(f"AION ZERO shim en http://{a.host}:{srv.server_address[1]}/v1 "
-          f"(modelos: {MODEL_ID}; defs base: {n_defs}; coste API: 0)", flush=True)
+          f"(modelos: {MODEL_ID}; defs: {n_defs}; store: {origen}; "
+          f"persist: {a.persist or 'no'}; coste API: 0)", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
