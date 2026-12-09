@@ -1,5 +1,7 @@
 # AION — AI-Native Programming Language & Universal AI Execution Infrastructure
 
+**ES** · [EN](README.en.md)
+
 > Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M4 completados — 2026-12-09**: campaña de validación E1–E5 ejecutada con credencial real (255 registros auténticos, 0 dry-run); gates medidos y **ADR-015 adoptado** — cierra la tesis de eficiencia-vs-Python para LLM generales (refutada por medición) y reposiciona AION hacia sus activos verificados: núcleo v0.4 congelado (conformidad 144+2skip, Lean P1/P3 sin sorry, Rust 2032/2032 + 31/31) y capa operativa determinista `aionzero/` (92/92 tests, relevo verificado, verificación de coste cero API; puerto Rust slice 1 con verificación diferencial).
 
 ## Qué es AION (tesis en una frase)
@@ -40,6 +42,26 @@ La regla de oro del proyecto es que **ninguna afirmación sin medición**. Resum
 - Ventaja end-to-end demostrada frente al baseline Python con modelo real: **GATE D NO CUMPLE** (39 llamadas auténticas, campaña E1–E5 cerrada con 255+ registros reales).
 
 **Lectura honesta**: AION es un sustrato semántico verificado con una capa operativa determinista cuyo modelo de coste está **medido** (ventajoso en modificación quirúrgica de código existente, con ventaja creciente a escala) — no un "multiplicador universal de IAs" garantizado. El repositorio publica ambos lados de la evidencia: esa es su baza de ingeniería, no una contradicción.
+
+## Reproduce la evidencia
+
+Prerequisitos: `python3` + `pytest` y toolchain de Rust (`cargo`). El sandbox WASM es opcional (requiere WABT `wat2wasm` y `wasmtime` en un venv externo — ver `prototype/sandbox/README.md`; sin ellos sus tests se saltan honestamente). Todos los comandos se ejecutaron en corrida fresca el 2026-12-09:
+
+```bash
+# 1) Suite de conformidad CONGELADA — núcleo v0.4 (esperado: 144 passed, 2 skipped)
+cd prototype && python3 -m pytest tests/ -q && cd ..
+
+# 2) Capa operativa AION ZERO (esperado: 92 passed)
+python3 -m pytest aionzero/ -q
+
+# 3) Puerto Rust con goldens diferenciales (esperado: 13 passed; cero deps externas)
+cd aionzero-rs && cargo test --locked && cd ..
+
+# 4) Sandbox WASM (opcional, esperado: 16 passed)
+python3 -m venv ~/.cache/aion-sandbox/venv
+~/.cache/aion-sandbox/venv/bin/pip install wasmtime pytest
+~/.cache/aion-sandbox/venv/bin/python -m pytest prototype/sandbox/tests -q
+```
 
 ## Licencia y CI
 

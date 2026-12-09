@@ -1,0 +1,72 @@
+# AION — AI-Native Programming Language & Universal AI Execution Infrastructure
+
+[ES](README.md) · **EN**
+
+> Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (92/92 tests, verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
+
+## What is AION (thesis in one sentence)
+A **semantically canonical, content-addressed substrate** with **dual text/binary serialization** of identical semantics, a **delta and task protocol between agents**, and an **isolated, measured runtime** — where effects and capabilities are the same mechanism, and where every error, contract and task is a typed value of the language. Designed exclusively so that AIs can program, understand, modify and verify software at minimal total cost (tokens × reliability) and independent of vendors.
+
+## Structure
+| Path | Contents |
+|---|---|
+| `prompt` | Original master directive (intact) |
+| `docs/` | Continuity system: `AION_MASTER_SPEC`, `AION_DECISIONS` (ADRs 001–015), `AION_CURRENT_STATE`, `AION_NEXT_ACTIONS`, `AION_BENCHMARKS`, phase 5.2–5.4 reports + activation runbook, … |
+| `fase1-investigacion/` | The 12 deliverables of FASE 1 (spec §22): 01 limitations · 02 matrix · 03 ten architectures · 04 candidate · 05 representation · 06 token model · 07 interoperability · 08 compilation/execution · 09 experimentation · 10 roadmap · 11 continuity gates · 12 self-critique |
+| `estado-del-arte/fuentes.md` | Verified external sources (dated) |
+| `experiments/` | E0 (static baseline, measured) · E6 (T↔B fuzzing, 500k PASS) · `e15/` (real E1–E5 campaign: 255 records) · `zero/` (gates Z1–Z5) · `.venv` |
+| `prototype/` | aion-core v0.4 (Python, **FROZEN** — tag `aion-v0.4.0-exp`): parser, typechecker, interpreter, B serialization, deltas, agentic layer; `tests/` conformance 144+2skip; `tools/` |
+| `prototype-rs/` | Second implementation (Rust): syntactic conformance 2032/2032 + semantic 31/31 vs Python |
+| `aionzero/` | AION ZERO operational layer (ADR-014): cumulative store + ops zero-ops/v1.1 (ADT `$c`) + deterministic expansion + CBOR↔JSON interop + snapshots (`aionzero-snapshot/v1`) + OpenAI-compatible shim with telemetry — 92/92 tests |
+| `aionzero-rs/` | Rust port of the ZERO layer, slice 1 (changelog XV): ops v1.1 contract + deterministic cumulativo + strict JSON parser — ZERO external dependencies, 13/13 tests with differential verification against goldens from the frozen Python implementation |
+
+## Where to look first
+1. `docs/AION_CURRENT_STATE.md` — the real state today.
+2. `docs/AION_DECISIONS.md` — ADR-015 (current direction) and the rest of the ADRs.
+3. `docs/AION_PHASE_5_4_REPORT.md` §5 — verdicts of the gates measured in the real campaign.
+4. `docs/AION_NEXT_ACTIONS.md` — repositioning backlog (to be prioritized by the promoter).
+
+## Measured evidence: what AION demonstrates — and what it does not
+
+The project's golden rule is that **no claim without measurement**. Summary of the measured state (full evidence in `docs/AION_BENCHMARKS.md`, ADR-015 in `docs/AION_DECISIONS.md` and `docs/AION_CHANGELOG.md`):
+
+**Verified (mechanically or by real measurement):**
+- Frozen core v0.4: syntactic conformance 144+2skip; second implementation (Rust) 2032/2032 + semantic 31/31 vs Python.
+- Mechanized proofs in Lean 4 without `sorry`: P1 (soundness), P3 (delta commutativity) and the B-fragment of the round-trip (7 theorems).
+- Deterministic ZERO layer with expansion verified at zero API cost: measured advantage in **surgical modification** (1.33–1.41×), **life-cycle** (1.08–1.16×), **composition** (1.08–1.15×) and **scale** (1.58× with 10 defs → 2.65× with 50 — it grows with module size).
+- Effects sandboxing behind a WASM boundary with an ABI gated by capabilities (3 effects; structural denial).
+
+**NOT demonstrated (honest, measured — the contrary is not claimed):**
+- **Guaranteed per-token cost reduction for any AI**: one-shot generation is at a **disadvantage** (0.62–0.67× — the contract overhead does not amortize on greenfield) and the cost floor is O(schemas + delta), not zero.
+- Valid ops by real models without repair ≥80%: **measured 32.8%** (GATE Z5 FAIL — pre-registered threshold, not tuned after the result).
+- End-to-end advantage demonstrated over the Python baseline with a real model: **GATE D NOT MET** (39 authentic calls, E1–E5 campaign closed with 255+ real records).
+
+**Honest reading**: AION is a verified semantic substrate with a deterministic operational layer whose cost model is **measured** (advantageous in surgical modification of existing code, with an advantage that grows at scale) — not a guaranteed "universal multiplier of AIs". The repository publishes both sides of the evidence: that is its engineering edge, not a contradiction.
+
+## Reproduce the evidence
+
+Prerequisites: `python3` + `pytest`, and a Rust toolchain (`cargo`). The WASM sandbox is optional (requires WABT `wat2wasm` and `wasmtime` in an external venv — see `prototype/sandbox/README.md`; without them, its tests skip honestly). All commands were run in a fresh pass on 2026-12-09:
+
+```bash
+# 1) FROZEN conformance suite — core v0.4 (expected: 144 passed, 2 skipped)
+cd prototype && python3 -m pytest tests/ -q && cd ..
+
+# 2) AION ZERO operational layer (expected: 92 passed)
+python3 -m pytest aionzero/ -q
+
+# 3) Rust port with differential goldens (expected: 13 passed; zero external deps)
+cd aionzero-rs && cargo test --locked && cd ..
+
+# 4) WASM sandbox (optional, expected: 16 passed)
+python3 -m venv ~/.cache/aion-sandbox/venv
+~/.cache/aion-sandbox/venv/bin/pip install wasmtime pytest
+~/.cache/aion-sandbox/venv/bin/python -m pytest prototype/sandbox/tests -q
+```
+
+## License and CI
+
+- **MIT** (see `LICENSE`) · vulnerability policy in `SECURITY.md`.
+- CI (`.github/workflows/ci.yml`): on every push it runs the frozen conformance suite, the `aionzero/` suite and the Rust differential tests (`cargo test` over goldens generated from the frozen Python implementation).
+
+## Golden rules of the project
+No invented results · no benchmarks without scripts+logs · mandatory classification [E)xisting/[A)daptation/[I)nnovation/[X)perimental · phases with objective gates G1–G4 that can **cancel** the project · no phase closes without passing its tests.
