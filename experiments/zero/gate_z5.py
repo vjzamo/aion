@@ -108,6 +108,58 @@ def selftest():
     recs, malformed = _read_jsonl(Path("/nonexistent.jsonl"))
     ok &= recs == [] and malformed == 0
     print(f"  lectura_fichero_ausente  → OK (sin lanzar)")
+    # CONTRATO writer→reader: as_rec REAL de E1 + forma exacta del rec de E3
+    # (run_e3.py:188-196). Detecta deriva si alguien cambia el shape de los
+    # registros de campaña (defecto bloqueante post-campaña, verificado en
+    # sesión 17 con sonda offline antes de pinearlo aquí).
+    import types
+    sys.path.insert(0, str(HERE.parent / "e15"))
+    from run_e1 import as_rec
+    prov = types.SimpleNamespace(name="p", model="m-test")
+    tsk = types.SimpleNamespace(tid="C1", category="cat")
+    comp = types.SimpleNamespace(tokens_in=1, tokens_out=1,
+                                 tokens_in_source="provider", latency_s=0.0,
+                                 cost_usd=0.0, dry_run=False,
+                                 prompt_sha="a", response_sha="b")
+
+    def _e1(rep, ov):
+        r = as_rec(prov, tsk, rep, 0, comp, True, "")
+        if ov is not None:
+            r["ops_valid"] = ov
+        return r
+
+    def _e3(arm, ov):
+        r = {"provider": "p", "model": "m-test", "cid": "C1", "arm": arm,
+             "rep": 0, "ok": True, "error": "", "tokens_in": 1, "tokens_out": 1,
+             "latency_s": 0.0, "cost_usd": 0.0, "ts": "t"}
+        if ov is not None:
+            r["ops_valid"] = ov
+        return r
+
+    files = {"e1": [_e1("zero", True), _e1("python", None), _e1("zero", False)],
+             "e3": [_e3("zero", True), _e3("delta", False), _e3("regen", None)]}
+    orig_read = globals()["_read_jsonl"]
+
+    def _fake_read(path):
+        name = Path(path).name
+        for k, v in files.items():
+            if name == {"e1": "e1_raw.jsonl", "e3": "e3_model_raw.jsonl"}[k]:
+                return v, 0
+        return [], 0
+
+    globals()["_read_jsonl"] = _fake_read
+    try:
+        rows, _ = collect()
+        got = {(r["source"], r["model"], r["valid"]) for r in rows}
+        want = {("E1", "m-test", True), ("E1", "m-test", False),
+                ("E3", "m-test", True), ("E3", "m-test", False)}
+        v, _d = verdict(rows)
+        good = rows is not None and len(rows) == 4 and got == want and v == "FAIL"
+    finally:
+        globals()["_read_jsonl"] = orig_read
+    ok &= good
+    print(f"  contrato_writer_reader → {'OK' if good else 'FALLO'} "
+          f"(4 filas exactas, python/regen/diff excluidos, 2/4→FAIL)")
     print("SELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
