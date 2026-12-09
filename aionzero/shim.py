@@ -190,11 +190,18 @@ def make_handler(state: ZeroState):
     return ShimHandler
 
 
+class _ZeroServer(ThreadingHTTPServer):
+    """Backlog amplio: el relevo multiagente (E5) y las apps paralelas no
+    deben desbordar el queue por defecto (5) y recibir connection-reset."""
+    request_queue_size = 64
+    daemon_threads = True
+
+
 def make_server(host: str = "127.0.0.1", port: int = 0,
                 base_src: str | None = None):
     """Crea el servidor (puerto 0 = efímero). Devuelve (server, thread, state)."""
     state = ZeroState(base_src)
-    srv = ThreadingHTTPServer((host, port), make_handler(state))
+    srv = _ZeroServer((host, port), make_handler(state))
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
     return srv, t, state
@@ -211,7 +218,7 @@ def main():
         from pathlib import Path
         base_src = Path(a.base).read_text(encoding="utf-8")
     state = ZeroState(base_src)
-    srv = ThreadingHTTPServer((a.host, a.port), make_handler(state))
+    srv = _ZeroServer((a.host, a.port), make_handler(state))
     n_defs = len(state.store.available())
     print(f"AION ZERO shim en http://{a.host}:{srv.server_address[1]}/v1 "
           f"(modelos: {MODEL_ID}; defs base: {n_defs}; coste API: 0)", flush=True)

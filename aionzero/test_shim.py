@@ -96,16 +96,18 @@ def test_query_returns_schema_not_body(url):
 
 
 def test_add_ops_then_call(url):
+    # contenido DISTINTO del base (addone = add($1,1)): la colisión de
+    # contenido se verifica en test_zero_adversarial (def_hash excluye nombre)
     units = module_to_units(
         "#aion 1\n@mod t/shim2\n@use std/core@1 (add)\n\n"
-        "fn inc : (i64) -> i64 &{} = add($1, 1)\n")
+        "fn inc : (i64) -> i64 &{} = add($1, 100)\n")
     ops = [{"op": "add", "src": u} for u in units]
     st, resp = post(url, {"ops": ops})
     out = content_of(resp)
     assert out["ok"] is True
     assert any(s["name"] == "inc" for s in out["schemas"])
     st, resp = post(url, {"call": {"name": "inc", "args": [41]}})
-    assert content_of(resp)["value"] == 42
+    assert content_of(resp)["value"] == 141
 
 
 def test_invalid_ops_structured_error(url):

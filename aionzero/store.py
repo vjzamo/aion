@@ -86,6 +86,47 @@ def _build_cum(units: list) -> str:
     return header + "\n" + "\n".join(bodies) + "\n"
 
 
+_REPAIR_COLLISION = ("reutiliza la def existente con call/query, o renombra: "
+                     "modifica el cuerpo para que el contenido no se duplique")
+
+
+def _live_map(unit_defs: list) -> dict:
+    """hash → nombres vigentes que lo comparten (para detectar colisiones)."""
+    m: dict = {}
+    for ud in unit_defs:
+        for n, h in ud.items():
+            m.setdefault(h, []).append(n)
+    return m
+
+
+def _content_clash(fdefs: list, live: dict):
+    """def_hash EXCLUYE el nombre (núcleo congelado, direccionado por
+    contenido): dos defs con mismo tipo+cuerpo y nombres distintos colisionan.
+    El indexado por hash de ZERO sería ambiguo (replace/query/call por hash)
+    y available() mostraría el nombre equivocado → rechazo estructurado."""
+    for d in fdefs:
+        h = def_hash(d)
+        others = [n for n in live.get(h, []) if n != d.name]
+        if others:
+            return (f"'{d.name}' tiene el MISMO contenido que la def vigente "
+                    f"'{others[0]}' (#{h[:12]}…) — def_hash excluye el nombre")
+    return None
+
+
+def _check_internal_collisions(defs: list) -> None:
+    """Colisión de contenido INTERNA a un módulo base (el lenguaje congelado
+    la permite; el indexado por hash de ZERO no puede representarla)."""
+    seen: dict = {}
+    for d in defs:
+        h = def_hash(d)
+        if h in seen and seen[h] != d.name:
+            raise OpError("content_collision",
+                          f"duplicado interno: '{seen[h]}' y '{d.name}' comparten "
+                          f"contenido (#{h[:12]}…) — def_hash excluye el nombre",
+                          "deduplica el módulo base (un nombre por contenido)")
+        seen.setdefault(h, d.name)
+
+
 class HashStore:
     """Store de defs por hash con verificación cumulativa y ejecución local."""
 
@@ -114,6 +155,7 @@ class HashStore:
         except Exception as e:  # noqa: BLE001
             raise OpError("load:error", f"{type(e).__name__}: {e}",
                           "corrige el módulo según el error") from None
+        _check_internal_collisions(m.defs)
         mh = module_hash(m)
         self.mod_hashes[key] = mh
         self._progs[key] = (prog, pstore)
@@ -134,6 +176,7 @@ class HashStore:
         if not units:
             raise OpError("no_defs", "el módulo base no contiene defs",
                           "usa un módulo con al menos una fn")
+        _check_internal_collisions(parse(src).defs)
         m = self._commit_cum(_build_cum(units))
         self.units = units
         self.unit_defs = []
@@ -186,6 +229,9 @@ class HashStore:
             raise OpError("name_collision",
                           f"nombres ya existentes: {clash}",
                           "usa replace sobre el hash correspondiente o renombra")
+        msg = _content_clash(fdefs, _live_map(self.unit_defs))
+        if msg:
+            raise OpError("content_collision", msg, _REPAIR_COLLISION)
         m = self._commit_cum(_build_cum(self.units + [fragment]))
         hashes = {d.name: def_hash(d) for d in fdefs}
         self.units.append(fragment)
@@ -224,6 +270,10 @@ class HashStore:
                           f"el reemplazo debe definir exactamente {sorted(old_names)}, "
                           f"define {sorted(new_names)}",
                           "emite la unidad completa con los mismos nombres")
+        live = _live_map([ud for i, ud in enumerate(self.unit_defs) if i != unit_i])
+        msg = _content_clash(fdefs, live)
+        if msg:
+            raise OpError("content_collision", msg, _REPAIR_COLLISION)
         units = list(self.units)
         units[unit_i] = fragment
         m = self._commit_cum(_build_cum(units))

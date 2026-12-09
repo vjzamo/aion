@@ -141,6 +141,14 @@ def _apply_all(store: HashStore, ops: list) -> list:
             if clash:
                 raise OpError("name_collision", f"nombres ya existentes: {clash}",
                               "usa replace sobre el hash correspondiente o renombra")
+            # colisión de CONTENIDO: def_hash excluye el nombre (núcleo
+            # congelado) → dos nombres con mismo tipo+cuerpo compartirían hash;
+            # el direccionado por hash sería ambiguo (replace/query/call).
+            # Rechazo estructurado — misma lógica en sombra y replay.
+            from aionzero.store import _content_clash, _live_map, _REPAIR_COLLISION
+            msg = _content_clash(fdefs, _live_map(unit_defs))
+            if msg:
+                raise OpError("content_collision", msg, _REPAIR_COLLISION)
             units.append(op["src"])
             unit_defs.append({d.name: _hash_of(d) for d in fdefs})
             for d in fdefs:
@@ -168,6 +176,11 @@ def _apply_all(store: HashStore, ops: list) -> list:
                                   f"el reemplazo debe definir exactamente {sorted(old_names)}, "
                                   f"define {sorted(new_names)}",
                                   "emite la unidad completa con los mismos nombres")
+                from aionzero.store import _content_clash, _live_map, _REPAIR_COLLISION
+                live = _live_map([ud for j, ud in enumerate(unit_defs) if j != ui])
+                msg = _content_clash(fdefs, live)
+                if msg:
+                    raise OpError("content_collision", msg, _REPAIR_COLLISION)
                 units[ui] = op["src"]
                 unit_defs[ui] = {d.name: _hash_of(d) for d in fdefs}
                 for d in fdefs:

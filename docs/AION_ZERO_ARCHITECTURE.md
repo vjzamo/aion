@@ -107,6 +107,8 @@ Lectura científica (evidencia en `experiments/zero/results/measure_z3.json` + C
 
 Limitaciones de la medición: artifacts deterministas derivados de la verdad terreno (con modelo real el contenido lo emite el modelo y los bucles de reparación añaden tokens — medible solo con credencial, GATE Z5); coste del contrato por turno es el peor caso (en sesiones reales con caché de prefijos del proveedor el overhead se amortiza — no medido aquí); M4 usa módulos sintéticos uniformes.
 
+**Limitación de protocolo descubierta por la batería adversarial (y verificada con test)**: `def_hash` del núcleo EXCLUYE el nombre (direccionado por contenido) — dos defs con mismo tipo+cuerpo y nombres distintos colisionarían en hash, haciendo ambiguo el direccionado por hash (replace/query/call) y mostrando el nombre equivocado en `available()`. El protocolo ZERO las rechaza con error estructurado `content_collision` + reparación (reutilizar la def existente o cambiar el cuerpo); el lenguaje congelado las permite dentro de un módulo, pero el indexado por hash de ZERO exige unicidad. Corazón del store y de `_apply_all` verificados (sombra→replay atómico); base modules con duplicados internos se rechazan en el onboarding.
+
 ## 6. Compatibilidad universal (definición operativa)
 
 1. **Modelos**: cualquier proveedor que emita JSON (OpenAI, Anthropic, Google, DeepSeek, Z.ai, vLLM, Ollama, locales) — el harness E1–E5 ya cubre 6; el shim cubre el resto por compatibilidad OpenAI.
