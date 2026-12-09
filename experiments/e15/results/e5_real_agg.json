@@ -54,19 +54,19 @@
         "tokens_media": 8577.7,
         "final_correctas": 3,
         "reps_completas": 3,
-        "demuestra_ventaja": true
+        "demuestra_ventaja": null
       },
       "B-python-refs": {
         "tokens_media": 2441.3,
         "final_correctas": 3,
         "reps_completas": 3,
-        "demuestra_ventaja": true
+        "demuestra_ventaja": null
       },
       "D-aion-t": {
         "tokens_media": 3418.3,
         "final_correctas": 2,
         "reps_completas": 3,
-        "demuestra_ventaja": true
+        "demuestra_ventaja": false
       },
       "G-aion-zero": {
         "tokens_media": 3856.0,

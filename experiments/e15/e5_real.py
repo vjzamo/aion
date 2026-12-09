@@ -360,16 +360,17 @@ def e5_real_aggregate(raw_path):
     verdict = {"gate": "D", "criterio": ("tokens_media < media(A-prose) y < media(B-python-refs) "
                                           "y final_correctas ≥ 2/3 de reps completas"),
                "modos": {}}
+    # FIX 2026-12-09 (defecto de integridad del informe, reproducido con
+    # 'run_e5.py --agg' sobre los datos reales): el flag per-modo
+    # 'demuestra_ventaja' se calculaba solo con (tokens_media no nula Y
+    # corrección ≥2), SIN comparar contra las baselines → D-aion-t marcaba
+    # true pese a costar 1.40× la baseline B, y las propias baselines A/B
+    # también lo marcaban (semántica sin sentido para un baseline). El
+    # veredicto GATE D (winners) era correcto y NO cambia; solo se corrige
+    # el informe per-modo: el criterio completo aplica solo a los modos AION.
+    AION_MODES = ("D-aion-t", "G-aion-zero")
     winners = []
-    for mode in E5_REAL_MODES:
-        st = per_mode[mode]
-        ok = (st["tokens_media"] is not None
-              and st["final_correctas"] >= 2)
-        verdict["modos"][mode] = {"tokens_media": st["tokens_media"],
-                                  "final_correctas": st["final_correctas"],
-                                  "reps_completas": st["reps_completas"],
-                                  "demuestra_ventaja": bool(ok)}
-    for mode in ("D-aion-t", "G-aion-zero"):
+    for mode in AION_MODES:
         s = per_mode[mode]
         a, b = per_mode["A-prose"], per_mode["B-python-refs"]
         if (s["tokens_media"] is not None and a["tokens_media"] is not None
@@ -378,6 +379,14 @@ def e5_real_aggregate(raw_path):
                 and s["tokens_media"] < b["tokens_media"]
                 and s["final_correctas"] >= 2):
             winners.append(mode)
+    for mode in E5_REAL_MODES:
+        st = per_mode[mode]
+        # None (null) para las baselines: el criterio GATE D no aplica
+        flag = (mode in winners) if mode in AION_MODES else None
+        verdict["modos"][mode] = {"tokens_media": st["tokens_media"],
+                                  "final_correctas": st["final_correctas"],
+                                  "reps_completas": st["reps_completas"],
+                                  "demuestra_ventaja": flag}
     if not any(per_mode[m]["reps_completas"] for m in E5_REAL_MODES):
         verdict["verdict"] = "INCONCLUSO (sin reps completas — no se fabrica)"
     elif winners:
