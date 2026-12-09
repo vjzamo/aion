@@ -1,5 +1,25 @@
 # AION_CHANGELOG
 
+## 2026-12-09 — Sesión 17 cierre (XXI) — Templates de issues y PR de GitHub — PRE-REGISTRO
+- **Procedencia (divulgada)**: directiva del promotor repetida textualmente por 7ª vez ("desarrollar todo lo que haga falta..."). Los templates de issues/PR eran el ÚLTIMO ítem convencional en la lista OUT divulgada (XIX: "paquetes futuros si se seleccionan"). Sin selección explícita disponible (preguntas de publicación sin respuesta), se procede conforme al precedente ADR-015: ítem convencional ejecutable, docs/config-only, **enmendable con una palabra** (borrar `.github/ISSUE_TEMPLATE/` + `PULL_REQUEST_TEMPLATE.md` + este paquete). No se inventa más alcance allá de esta lista.
+- **IN (pre-registrado, config GitHub — inerte hasta que se usen; el CI no los lee)**:
+  1. `.github/ISSUE_TEMPLATE/config.yml`: `blank_issues_enabled: true` (repo de investigación: issues libres útiles).
+  2. `.github/ISSUE_TEMPLATE/bug_report.yml` (formulario): defecto reproducible + entorno (suites, versiones, commit); nota visible: núcleo congelado se documenta no se parchea; vulnerabilidades → SECURITY.md (no issues públicos).
+  3. `.github/ISSUE_TEMPLATE/feature_request.yml` (formulario): propuesta con alcance IN/OUT + verificación medida + dropdown de clasificación [E]/[A]/[I]/[X] (regla de oro del repo); nota visible: cultura de pre-registro en changelog.
+  4. `.github/PULL_REQUEST_TEMPLATE.md`: checklist alineado a la cultura del repo — pre-registro si no trivial · suites con salida REAL (congelada/aionzero/Rust/sandbox) · núcleo congelado intacto · sin claims sin medición · fallos divulgados · Contributor Covenant.
+- **OUT (divulgado)**: cero cambios de código; NO push/remoto (parada continua); NO `.gitattributes` de normalización de líneas — deliberado: la normalización CRLF/LF puede romper la garantía byte-idéntica de goldens y datos commiteados (riesgo real > beneficio marginal); NO FUNDING.yml (no hay infraestructura de financiación); NO Discussions/Projects (decisión del promotor en GitHub).
+- **Criterios de aceptación (pre-registrados, no tunables)**: **TP1** YAML válido: los 3 `.yml` parsean con `yaml.safe_load` y tienen la forma de issue forms de GitHub (body con type/attributes). **TP2** cero cambios de código: `git status` vacío para prototype/, aionzero/, aionzero-rs/, experiments/ — solo `.github/` + changelog. **TP3** sin claims inventados: todo texto cita procesos reales del repo (pre-registro, suites, tag de congelación, clasificación, SECURITY.md, Covenant) y números trazables (144+2skip etc. si se citan). **TP4** portabilidad (lección de XX): `grep "/home/raul"` = 0 en los ficheros nuevos; escaneo secretos = 0. **TP5** commit + árbol limpio + push NO ejecutado.
+- **Reporte honesto**: si algo se bloquea → INCONCLUSO con artefactos; sin llamadas API.
+
+### RESULTADO (mismo día — criterios TP1–TP5 cumplidos)
+- **TP1 ✓** los 3 `.yml` parsean con `yaml.safe_load` y tienen forma de issue forms (name/description/title/labels/body con type+attributes); `config.yml` con `blank_issues_enabled: true`; `PULL_REQUEST_TEMPLATE.md` markdown válido con checklist.
+- **TP2 ✓** cero cambios de código: `git status -- prototype/ aionzero/ aionzero-rs/ experiments/ prototype-rs/` vacío — solo `.github/` (4 ficheros nuevos) y changelog.
+- **TP3 ✓** sin claims inventados: todo texto cita procesos y ficheros REALES del repo (pre-registro en changelog, suites con salida real, tag `aion-v0.4.0-exp`, clasificación [E]/[A]/[I]/[X], SECURITY.md, CONTRIBUTING.md, Contributor Covenant v2.1) — todos existen y son verificables.
+- **TP4 ✓** portabilidad (lección de XX): `grep "/home/raul"` = 0 y escaneo secretos = 0 en los 4 ficheros nuevos.
+- **TP5 ✓** commit ejecutado con leak check 0; árbol limpio; push NO ejecutado (parada de autorización continua).
+- Detalle divulgado: el enlace del Covenant en el PR template usa ruta relativa `../CODE_OF_CONDUCT.md` (contexto de PRs en GitHub) — verificado que el fichero existe en la raíz.
+- Ficheros: `.github/ISSUE_TEMPLATE/config.yml`, `bug_report.yml`, `feature_request.yml`, `.github/PULL_REQUEST_TEMPLATE.md` (nuevos), changelog XXI. **Sin llamadas API**; sin push.
+
 ## 2026-12-09 — Sesión 17 cierre (XX) — Auditoría de portabilidad pre-publicación: rutas absolutas locales en ficheros trackeados — PRE-REGISTRO
 - **Procedencia**: directiva del promotor repetida textualmente por 6ª vez ("hay que probar, testear y desarrollar todo lo que haga falta para subir a GitHub"). En lugar de inventar alcance, se ejecutó una auditoría genuina pendiente: `git grep "/home/raul"` sobre ficheros TRACKED → **hallazgo real**: 7 ficheros contienen rutas absolutas locales que romperían en GitHub/CI/máquinas ajenas. Corrección quirúrgica de los operativos; los históricos NO se reescriben (reescribir records = fabricar procedencia).
 - **Hallazgo clasificado (evidencia de la auditoría)**:

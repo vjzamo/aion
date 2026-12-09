@@ -1,0 +1,37 @@
+name: "🐛 Reporte de bug / Bug report"
+description: "Reporta un defecto reproducible / Report a reproducible defect"
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Si el defecto afecta al **núcleo congelado** (`prototype/`, tag `aion-v0.4.0-exp`), se documentará pero NO se parcheará in situ (disciplina de reproducibilidad de la campaña medida — ver `CONTRIBUTING.md`).
+        **Vulnerabilidades de seguridad: NO las reportes aquí** — sigue el flujo privado de `SECURITY.md`.
+        /
+        Defects in the **frozen core** (`prototype/`, tag `aion-v0.4.0-exp`) will be documented but NOT patched in place. **Security vulnerabilities: do NOT report here** — follow the private flow in `SECURITY.md`.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Qué sucede / What happened
+      description: Descripción clara del defecto / Clear description of the defect
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Pasos para reproducir / Steps to reproduce
+      description: Con salida REAL (no simulada — regla de oro del repo) / With REAL output (not simulated — repo golden rule)
+      placeholder: |
+        1. Suite afectada (congelada / aionzero / aionzero-rs / sandbox / docs):
+        2. Comando ejecutado y su salida completa:
+        3. Resultado esperado vs resultado obtenido:
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Entorno / Environment
+      placeholder: "OS · python3 --version · cargo --version · git log --oneline -1"
+    validations:
+      required: true

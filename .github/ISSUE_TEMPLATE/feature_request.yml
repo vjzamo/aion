@@ -1,0 +1,37 @@
+name: "💡 Propuesta / Proposal"
+description: "Propón una mejora o capacidad nueva / Propose an improvement or new capability"
+title: "[propuesta] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AION trabaja con **pre-registro**: toda propuesta no trivial se registra en `docs/AION_CHANGELOG.md` con alcance (IN/OUT) y criterios de aceptación NO tunables ANTES de implementar (ver `CONTRIBUTING.md`). La regla de oro del repo: ninguna afirmación sin medición.
+        /
+        AION works with **pre-registration**: every non-trivial proposal is recorded in `docs/AION_CHANGELOG.md` with scope (IN/OUT) and non-tunable acceptance criteria BEFORE implementation. Golden rule: no claim without measurement.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema o vacío / Problem or gap
+      description: ¿Qué necesidad no resuelta motiva la propuesta? / What unresolved need motivates the proposal?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta con alcance IN/OUT / Proposal with IN/OUT scope
+      description: Cambio propuesto, límites explícitos, y cómo se medirá o verificará el resultado / Proposed change, explicit limits, and how the result will be measured or verified
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Clasificación / Classification
+      description: Regla de oro del repo / Repo golden rule
+      options:
+        - "[E] xistente / existing"
+        - "[A] daptación / adaptation"
+        - "[I] novación / innovation"
+        - "[X] perimental / experimental"
+    validations:
+      required: true
