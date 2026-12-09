@@ -1,0 +1,204 @@
+{
+  "n_runs": 18,
+  "cells": [
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-alg-fib",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 339,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 4.731
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-alg-fib",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 274,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 4.343
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-alg-fib",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 435,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 5.289
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-alg-gcd",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 335,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 3.696
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-alg-gcd",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 261,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 3.758
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-alg-gcd",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 484,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 5.317
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-ds-dedupe",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 353,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 4.602
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-ds-dedupe",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 272,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 3.034
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-ds-dedupe",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 474,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 5.5
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-ds-revl",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 290,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 3.64
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-ds-revl",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 207,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 1.326
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-ds-revl",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 442,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 5.138
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-logic-discount",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 484,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 8.377
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-logic-discount",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 448,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 6.658
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-logic-discount",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 561,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 6.385
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-val-clamp-user",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 408,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 5.321
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-val-clamp-user",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 295,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 2.669
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "task": "E1-val-clamp-user",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 516,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 6.096
+    }
+  ],
+  "note": "modelos NO mezclados en agregados (§10)"
+}

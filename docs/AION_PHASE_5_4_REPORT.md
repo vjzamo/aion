@@ -41,6 +41,22 @@ export AION_E1_ZAI_API_KEY="..."
 export AION_E1_VLLM_BASE_URL="http://localhost:8000"
 ```
 
+### Ruta local verificada (sesión 17 cont. — piloto E1 REAL ejecutado)
+Stack operativo probado end-to-end con Qwen2.5-Coder-1.5B (CPU, ~35 tok/s):
+```bash
+# 1) venv py3.12 fuera del repo + wheel prebuiltd (py3.14 del sistema no tiene wheel)
+uv venv ~/.cache/aion-models/venv312 --python 3.12
+uv pip install --python ~/.cache/aion-models/venv312/bin/python "llama-cpp-python[server]"
+# 2) GGUF público a directorio dedicado (ej. Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF, Q4_K_M ~1.1GB)
+# 3) servidor OpenAI-compatible (plantilla ChatML del GGUF; chat_format=None)
+~/.cache/aion-models/venv312/bin/python -m llama_cpp.server \
+  --model ~/.cache/aion-models/qwen2.5-coder-1.5b-instruct-q4_k_m/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf \
+  --host 127.0.0.1 --port 8088 --n_ctx 4096 --n_threads 8
+# 4) apuntar el harness (provider vllm nativo — cero cambios de harness)
+export AION_E1_VLLM_BASE_URL="http://127.0.0.1:8088"
+```
+Lectura honesta del piloto (datos en `experiments/e15/results/e1_local_pilot_raw.jsonl`, aislado de campaña): python 6/6, aion-t 0/6, zero 0/6 `ops_valid` — el modelo 1.5B no conoce la sintaxis AION (hallucina OCaml en aion-t; ecuaciones en vez de defs AION en los `src` de ops). El pipeline funciona end-to-end; los gates A–E/Z5 requieren un modelo capaz (credencial API o modelo local mayor).
+
 ### Verificar que el proveedor quedó activo
 ```bash
 python3 experiments/e15/providers.py     # "available": true en el proveedor elegido

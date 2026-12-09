@@ -1,5 +1,19 @@
 # AION_CHANGELOG
 
+## 2026-12-09 — Sesión 17 cont. — Ruta de inferencia local (permiso del promotor) + piloto E1 REAL
+### Autorización y ruta
+- El promotor autorizó desbloquear la campaña ("solucionalo tienes acceso a todo y mi permiso"). Credenciales `AION_E1_*`: NINGUNA (7 chequeos). Único camino dentro del permiso: modelo local con coste API cero vía el provider **`vllm` nativo del harness** (`providers.py` — solo requiere `AION_E1_VLLM_BASE_URL`; **cero cambios de harness**, núcleo congelado intacto).
+- Stack (todo fuera del repo): `llama-cpp-python 0.3.38` (wheel cp312 prebuiltd — el Python 3.14 del sistema no tiene wheel ni cmake; venv Python 3.12.16 vía `uv`) + `Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF` Q4_K_M (1.1GB, público, sin gating) + servidor OpenAI-compatible `127.0.0.1:8088` (ctx 4096, 8 hilos CPU, plantilla ChatML del propio GGUF; `chat_format=None`). GPU AMD Polaris: sin soporte ROCm/CUDA → CPU. Smoke test PASS: `usage` real del servidor, ~35 tok/s, RAM disponible estable (mmap).
+- Rutas eliminadas por evidencia antes de elegir: `llama-cpp-python` en py3.14 (sin wheel cp314), build desde fuente (sin cmake), releases de llama.cpp (bundles CUDA-only), Ollama (bundles 1.0–1.7GB mayoritariamente inútiles; ROCm muerto en Polaris).
+### Piloto E1 REAL (18 llamadas, aislado de campaña)
+- Comando (argumentos CLI verificados contra el script antes de ejecutar, F5.3 §4): `AION_E1_VLLM_BASE_URL=http://127.0.0.1:8088 run_e1.py --models vllm:qwen2.5-coder-1.5b --reps 1 --out e1_local_pilot` → `results/e1_local_pilot_raw.jsonl` + `e1_local_pilot_agg.json`. **NO** contamina los pools de campaña (`e1_raw.jsonl`/`e3_model_raw.jsonl`): gate_z5/aggregate no lo leen.
+- **Autenticidad verificada 18/18**: `tokens_in_source="provider"` (usage del servidor), `prompt_sha`+`response_sha` presentes, `dry_run=false`, latencias reales (media 3.6–5.6s), provider=vllm, modelo=qwen2.5-coder-1.5b.
+- **Resultados (crudos, honestos)**: python **6/6 (100%)** · aion-t **0/6** · zero **0/6** `ops_valid=0/6`.
+- **Diagnóstico de causa raíz** (llamadas diagnósticas locales, sin escribir datos de campaña): (1) aion-t — el modelo alucina sintaxis estilo OCaml (`let rec`, `match n with | 0 ->`): nunca vio AION en entrenamiento; el graduador congelado ya maneja fences y el prompt ya prohíbe prosa/fences. (2) zero — el sobre JSON es CORRECTO (`{"ops":[{"op":"add","src":...}]}` dentro de ```json) pero los `src` son ecuación matemática (`fib(n) = fib(n-1) + fib(n-2)`) en vez de defs AION anotadas → `apply_ops` las rechaza correctamente (`syntax: ParseError`). **El límite es capacidad del modelo, no del harness.**
+- **Conclusión**: el pipeline E1 queda validado end-to-end con modelo real local (llamada → usage → graduación → rec → reanudación por celda). Para los gates: con 1.5B, Z5 daría un FAIL real que confunde "protocolo roto" con "modelo pequeño sin conocer la sintaxis" — la lectura pre-registrada del umbral ≥80% supone un modelo capaz de seguir instrucciones de formato.
+### Decisión pendiente (promotor)
+Campaña completa local 1.5B (2–5h CPU; mide capacidad zero-shot de sintaxis desconocida, no la tesis AION) vs credencial API (ruta pre-registrada para gates A–E) vs modelo local mayor (7B Q4 ≈4.7GB no cabe con seguridad en ~3.2Gi disponibles; CPU ~5–8 tok/s → 10h+).
+
 ## 2026-12-09 — Sesión 17 — CAMBIO ESTRATÉGICO: AION ZERO (v0.5, ADR-014)
 ### Estrategia
 - Nuevo mandato del promotor: reducir el consumo de tokens de las APIs de IA "casi a 0" + compatibilidad universal. Diseño: `docs/AION_ZERO_ARCHITECTURE.md` + ADR-014. El modelo deja de escribir/leer código: emite ops JSON sobre defs direccionadas por hash; expansión local determinista (0 API). Núcleo v0.4 CONGELADO intacto (capa superior `aionzero/`).
