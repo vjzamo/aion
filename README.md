@@ -1,6 +1,6 @@
 # AION — AI-Native Programming Language & Universal AI Execution Infrastructure
 
-> Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M3 completados, M4 parcial — 2026-11-06** (FASE 1-2 ✅, formalización parcial, prototipo funcional con conformance 30/30, E6 500k PASS; E1–E5 pendientes de acceso a modelos).
+> Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M4 completados — 2026-12-09**: campaña de validación E1–E5 ejecutada con credencial real (255 registros auténticos, 0 dry-run); gates medidos y **ADR-015 adoptado** — cierra la tesis de eficiencia-vs-Python para LLM generales (refutada por medición) y reposiciona AION hacia sus activos verificados: núcleo v0.4 congelado (conformidad 144+2skip, Lean P1/P3 sin sorry, Rust 2032/2032 + 31/31) y capa operativa determinista `aionzero/` (64/64 tests, relevo verificado, verificación de coste cero API).
 
 ## Qué es AION (tesis en una frase)
 Un **sustrato semántico canónico y direccionado por contenido** con **serialización dual texto/binario** de semántica idéntica, un **protocolo de deltas y tareas entre agentes**, y un **runtime aislado y medido** — donde efectos y capacidades son el mismo mecanismo, y donde todo error, contrato y tarea es un valor tipado del lenguaje. Diseñado exclusivamente para que las IAs programen, entiendan, modifiquen y verifiquen software con coste total (tokens × fiabilidad) mínimo e independiente de fabricantes.
@@ -9,16 +9,19 @@ Un **sustrato semántico canónico y direccionado por contenido** con **serializ
 | Ruta | Contenido |
 |---|---|
 | `prompt` | Directiva maestra original (intacta) |
-| `docs/` | Sistema de continuidad: 16 documentos (`AION_MASTER_SPEC`, `AION_DECISIONS` con ADRs 001–007, `AION_CURRENT_STATE`, `AION_NEXT_ACTIONS`, …) |
+| `docs/` | Sistema de continuidad: `AION_MASTER_SPEC`, `AION_DECISIONS` (ADRs 001–015), `AION_CURRENT_STATE`, `AION_NEXT_ACTIONS`, `AION_BENCHMARKS`, reportes de fases 5.2–5.4 + runbook de activación, … |
 | `fase1-investigacion/` | Los 12 entregables de FASE 1 (§22 del prompt): 01 limitaciones · 02 matriz · 03 diez arquitecturas · 04 candidata · 05 representación · 06 modelo de tokens · 07 interoperabilidad · 08 compilación/ejecución · 09 experimentación · 10 roadmap · 11 gates de continuidad · 12 autocrítica |
 | `estado-del-arte/fuentes.md` | Fuentes externas verificadas (con fecha) |
-| `experiments/` | E0 (línea base estática, medido) · E6 (fuzzing T↔B, 500k PASS) · `.venv` |
-| `prototype/` | aion-core v0.1 (Python): parser, typechecker, intérprete, serialización B, deltas, capa agentiva; `tests/` conformance 30/30; `tools/` |
+| `experiments/` | E0 (línea base estática, medido) · E6 (fuzzing T↔B, 500k PASS) · `e15/` (campaña E1–E5 real: 255 registros) · `zero/` (gates Z1–Z5) · `.venv` |
+| `prototype/` | aion-core v0.4 (Python, **CONGELADO** — tag `aion-v0.4.0-exp`): parser, typechecker, intérprete, serialización B, deltas, capa agentiva; `tests/` conformidad 144+2skip; `tools/` |
+| `prototype-rs/` | segunda implementación (Rust): conformidad sintáctica 2032/2032 + semántica 31/31 vs Python |
+| `aionzero/` | capa operativa AION ZERO (ADR-014): store cumulativo + ops zero-ops/v1 + expansión determinista + interop CBOR↔JSON + shim OpenAI-compatible — 64/64 tests |
 
 ## Dónde mirar primero
 1. `docs/AION_CURRENT_STATE.md` — estado real hoy.
-2. `fase1-investigacion/04-arquitectura-candidata.md` — el diseño.
-3. `docs/AION_NEXT_ACTIONS.md` — la siguiente sesión (FASE 2: gramática EBNF + esquema CBOR).
+2. `docs/AION_DECISIONS.md` — ADR-015 (dirección vigente) y el resto de ADRs.
+3. `docs/AION_PHASE_5_4_REPORT.md` §5 — veredictos de los gates medidos en la campaña real.
+4. `docs/AION_NEXT_ACTIONS.md` — backlog del reposicionamiento (a priorizar por el promotor).
 
 ## Reglas de oro del proyecto
 Sin resultados inventados · sin benchmarks sin scripts+logs · clasificación obligatoria [E]xistente/[A]daptación/[I]novación/[X]perimental · fases con gates objetivo G1–G4 que pueden **cancelar** el proyecto · ninguna fase se cierra sin superar sus pruebas.

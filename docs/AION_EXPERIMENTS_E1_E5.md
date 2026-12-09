@@ -2,6 +2,8 @@
 
 > Congelación: `aion-v0.4.0-exp` (commit base `a5cd854`). Detalles: `AION_EXPERIMENT_FREEZE.md`.
 > Regla inviolable: ningún resultado de modelo se declara hasta existir como registro trazable en `experiments/e15/results/`.
+>
+> **ESTADO 2026-12-09: CAMPAÑA EJECUTADA Y CERRADA** — 255 registros reales (E1 90 + E3 72 + E4 18 + E2 36 + E5-real 39; 0 dry-run). Veredictos de gates: `AION_PHASE_5_4_REPORT.md` §5; decisión estratégica: **ADR-015**. Las filas "pendiente de credencial" de abajo son el estado histórico pre-campaña.
 
 ## Infraestructura (LISTA — `experiments/e15/`)
 

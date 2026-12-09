@@ -56,7 +56,7 @@
 | M4 escala 10 defs | 0.52–0.64× | **1.55–1.59×** | **Ventaja demostrada** |
 | M4 escala 50 defs | 0.61–0.74× | **2.60–2.65×** | **Ventaja demostrada, crece con escala** |
 
-**Lectura honesta**: "casi a 0" está **REFUTADO en sentido literal** — el piso de ZERO es O(esquemas + delta); la ventaja crece con el tamaño del módulo (el convencional re-envía O(fuente) por turno) y es estable entre los 5 tokenizadores/fabricantes. La generación greenfield es una desventaja demostrada (el contrato no se amortiza) — ZERO no debe usarse ahí. Limitaciones: artifacts deterministas derivados de la verdad terreno (con modelo real el contenido lo emite el modelo y los bucles de reparación añaden tokens — GATE Z5, pendiente de credencial); coste del contrato por turno = peor caso (caché de prefijos del proveedor no medida); M4 usa módulos sintéticos uniformes.
+**Lectura honesta**: "casi a 0" está **REFUTADO en sentido literal** — el piso de ZERO es O(esquemas + delta); la ventaja crece con el tamaño del módulo (el convencional re-envía O(fuente) por turno) y es estable entre los 5 tokenizadores/fabricantes. La generación greenfield es una desventaja demostrada (el contrato no se amortiza) — ZERO no debe usarse ahí. Limitaciones: artifacts deterministas derivados de la verdad terreno (con modelo real el contenido lo emite el modelo y los bucles de reparación añaden tokens — GATE Z5: **MEDIDO 2026-12-09, FAIL 32.8% < 80% pre-registrado**); coste del contrato por turno = peor caso (caché de prefijos del proveedor no medida); M4 usa módulos sintéticos uniformes.
 
 **E5 relevo multiagente (modo G-aion-zero)** — payload mecánico por transferencia (proxy bytes declarado; escenario ex_collections en 3 pasos; `experiments/e15/results/e5_dryrun.json`):
 
@@ -69,17 +69,27 @@
 | F-aion-deltas | 565/188/447 | **1200** |
 | G-aion-zero | 725/320/423 | 1468 (+contrato compacto 417B una vez/sesión) |
 
-`zero_relay_verified=True` (las 3 transferencias aplicadas como ops zero-ops/v1 reales + tests de comportamiento por paso, verificación local de coste cero API). Lectura honesta: sin ventaja en creación (overhead del envelope ops, consistente con M1), ventaja en modificación quirúrgica (320B vs 565B de D); el coste total de agentes con modelos (§6 F5.2) lo mide E5-real — credencial + GATE D.
+`zero_relay_verified=True` (las 3 transferencias aplicadas como ops zero-ops/v1 reales + tests de comportamiento por paso, verificación local de coste cero API). Lectura honesta: sin ventaja en creación (overhead del envelope ops, consistente con M1), ventaja en modificación quirúrgica (320B vs 565B de D); el coste total de agentes con modelos (§6 F5.2) lo midió E5-real: **GATE D NO CUMPLE** (sección de campaña abajo).
 
-**Otros gates ZERO**: Z1 **PASS 12/12** (protocolo ops end-to-end sobre corpus E1+E3) · Z2 **PASS** (determinismo de expansión) · Z4 **PASS** (interop CBOR↔JSON, mismo hash) · Z5 **INCONCLUSO** — instrumento de veredicto listo (`experiments/zero/gate_z5.py`, selftest 7/7 — incluye contrato writer→reader pineado), umbral pre-registrado ≥80% ops válidas sin reparación; pendiente de corridas con modelo real.
+**Otros gates ZERO**: Z1 **PASS 12/12** (protocolo ops end-to-end sobre corpus E1+E3) · Z2 **PASS** (determinismo de expansión) · Z4 **PASS** (interop CBOR↔JSON, mismo hash) · Z5 **FAIL medido 2026-12-09** — 21/64 = 32.8% < 80% pre-registrado (instrumento `experiments/zero/gate_z5.py`, selftest 7/7; veredicto en `experiments/zero/results/gate_z5.json`); no tunado post-hoc.
+
+### Campaña E1–E5 con modelo real (qwen3.8-27b/nodeclub) — MEDIDO 2026-12-09
+- Runners: `experiments/e15/run_e{1,2,3,4,5}.py` + `e5_real.py` · crudos: `experiments/e15/results/*.jsonl` (**255 registros auténticos**: E1 90, E3 72, E4 18, E2 36, E5-real 39; 0 dry-run; autenticidad provider-usage + shas) · agregados: `e1_agg.json`, `e5_real_agg.json`, `experiments/zero/results/gate_z5.json` · veredictos completos: `AION_PHASE_5_4_REPORT.md` §5.
+- **GATE B** (tokens hasta lo correcto, media): python 524.7 · zero 1190.8 (2.3×) · aion-t 1683.2 (3.2×) — AION desfavorable en generación; causa dominante: verbosidad de representación (matriz aggregate 1.70–4.59×).
+- **E3 modificación**: diff 66.7% > regen 44.4% > zero 11.1% > delta 0% (fences) — sin ventaja concluyente. **E4 depuración**: texto 3/9 = estructurado 3/9 — sin diferenciación. **E2 ICL**: aion-t 0.284 > python 0.194 (absolutas bajas ambas).
+- **Z5: FAIL 32.8%** < 80% pre-registrado (no tunado).
+- **E5-real / GATE D: NO CUMPLE** — B-python-refs 2441.3 tok/rep 3/3 (baseline más barato Y perfecto) · D-aion-t 3418.3 (1.40× B) 2/3 · G-aion-zero 3856.0 **0/3** (9/9 ops inválidas: hábitos `->`) · A-prose 8577.7 3/3.
+- Decisión estratégica resultante: **ADR-015** (cierre de la tesis eficiencia-vs-Python para LLM generales + reposicionamiento).
 
 ## Experimentos pendientes
+> ACTUALIZACIÓN 2026-12-09: la tabla usa la numeración original de FASE 1; sus bloqueantes "acceso a modelos" están **resueltos** — la campaña e15 (numeración E1–E5 propia: E1 generación, E2 ICL, E3 modificación, E4 depuración, E5 relevo) respondió estas preguntas con modelo real (sección de campaña arriba). La tabla queda como registro histórico del plan; M4 cerrada con decisión con datos (ADR-015).
+
 | ID | Pregunta | Estado | Bloqueante |
 |---|---|---|---|
-| E1 | compactitud vs fiabilidad con decodificación restringida | pendiente | acceso a modelos con constrained decoding (API o vLLM local) |
-| E2 | in-context learning 0/1/5 shots | pendiente | acceso a modelos |
-| E3 | relevos multiagente (H3a, la hipótesis central) | pendiente | acceso a modelos |
-| E4 | modificación incremental con modelos | pendiente | acceso a modelos — **parcial offline ejecutado (arriba)** |
-| E5 | depuración: stack trace vs error estructurado | pendiente | acceso a modelos |
+| E1 | compactitud vs fiabilidad con decodificación restringida | respondida por campaña e15-E1 (generación libre; constrained decoding no se usó) | ~~acceso a modelos~~ ✅ |
+| E2 | in-context learning 0/1/5 shots | respondida por campaña e15-E2 (0.284 vs 0.194, absolutas bajas) | ~~acceso a modelos~~ ✅ |
+| E3 | relevos multiagente (H3a, la hipótesis central) | respondida por campaña e15-E5/E5-real (GATE D NO CUMPLE) | ~~acceso a modelos~~ ✅ |
+| E4 | modificación incremental con modelos | respondida por campaña e15-E3 (sin ventaja concluyente) + parcial offline (arriba) | ~~acceso a modelos~~ ✅ |
+| E5 | depuración: stack trace vs error estructurado | respondida por campaña e15-E4 (3/9 = 3/9) | ~~acceso a modelos~~ ✅ |
 | E6 | round-trip T↔B | ✅ PASS 500k | — |
 | E7 | puente latente [X] | pendiente | prioridad baja |
