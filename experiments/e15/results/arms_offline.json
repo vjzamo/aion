@@ -1,0 +1,124 @@
+{
+  "verdict": "PASS",
+  "note": "verificación offline de los 4 brazos de E3 con verdad terreno determinista; las funciones ejecutadas son las reales del harness (grade_source/grade_via_store/diffutil). No mide la calidad del modelo (eso es E3-model + GATE Z5, con credencial).",
+  "arms": [
+    {
+      "cid": "C1-añadir",
+      "kind": "añadir funcionalidad",
+      "regen": true,
+      "diff": true,
+      "zero": {
+        "ok": true,
+        "ops_valid": true,
+        "n_ops": 2
+      },
+      "delta": {
+        "ok": true,
+        "ops_valid": true,
+        "n_blocks": 2
+      }
+    },
+    {
+      "cid": "C2-condición",
+      "kind": "cambiar condición",
+      "regen": true,
+      "diff": true,
+      "zero": {
+        "ok": true,
+        "ops_valid": true,
+        "n_ops": 1
+      },
+      "delta": {
+        "ok": true,
+        "ops_valid": true,
+        "n_blocks": 1
+      }
+    },
+    {
+      "cid": "C3-api",
+      "kind": "modificar API",
+      "regen": true,
+      "diff": true,
+      "zero": {
+        "ok": true,
+        "ops_valid": true,
+        "n_ops": 2
+      },
+      "delta": {
+        "ok": true,
+        "ops_valid": true,
+        "n_blocks": 2
+      }
+    },
+    {
+      "cid": "C4-algoritmo",
+      "kind": "cambiar algoritmo",
+      "regen": true,
+      "diff": true,
+      "zero": {
+        "ok": true,
+        "ops_valid": true,
+        "n_ops": 1
+      },
+      "delta": {
+        "ok": true,
+        "ops_valid": true,
+        "n_blocks": 1
+      }
+    },
+    {
+      "cid": "C5-dependencia",
+      "kind": "sustituir dependencia",
+      "regen": true,
+      "diff": true,
+      "zero": {
+        "ok": true,
+        "ops_valid": true,
+        "n_ops": 2
+      },
+      "delta": {
+        "ok": true,
+        "ops_valid": true,
+        "n_blocks": 2
+      }
+    },
+    {
+      "cid": "C6-permisos",
+      "kind": "política de permisos",
+      "regen": true,
+      "diff": true,
+      "zero": {
+        "ok": true,
+        "ops_valid": true,
+        "n_ops": 1
+      },
+      "delta": {
+        "ok": true,
+        "ops_valid": true,
+        "n_blocks": 1
+      }
+    }
+  ],
+  "negative_controls": [
+    {
+      "case": "zero_garbage",
+      "rejected": true,
+      "msg": "ops-json: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case": "zero_unknown_call",
+      "rejected": true,
+      "msg": "ops: unknown_name: nombre 'nope' no existe tras el lote"
+    },
+    {
+      "case": "delta_syntax_error",
+      "rejected": true,
+      "msg": "defs-json: ParseError: se esperaba NAME, llegó OP '->' @35"
+    },
+    {
+      "case": "grade_mismatch_detects",
+      "rejected": true,
+      "msg": "ParseError: se esperaba HEADER, llegó KW 'fn' @0"
+    }
+  ]
+}

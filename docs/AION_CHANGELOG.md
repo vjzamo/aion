@@ -11,8 +11,12 @@
 - **Z2 PASS** (determinismo de expansión), **Z4 PASS** (interop).
 - **Z3 MEDIDO — resultado adverso parcial**: protocolo v1 (contrato expandido + hashes 64 chars) DESFAVORADO (0.53–0.87×). v2 (contrato compacto + refs por nombre): generación 0.62–0.67× (DESVENTAJA DEMOSTRADA), modificación 1.33–1.41×, ciclo-vida 1.08–1.16×, composición 1.08–1.15×, escala 10 defs 1.55–1.59×, 50 defs 2.60–2.65× (VENTAJA DEMOSTRADA, crece con escala). Estable en 5 tokenizadores. **"Casi a 0" REFUTADO en sentido literal**: el piso es O(esquemas+delta). Evidencia: `experiments/zero/results/measure_z3.{json,csv}`.
 - Z5 (modelo real emite ops válidas ≥80%) pendiente de credencial.
+### Brazos ZERO en el harness E1/E3 (continuación del mandato)
+- `tasks_e1.py`: representación "zero" (ops JSON). `run_e1.py`: `ZERO_SYSTEM` + rama zero en prompts/graduación (`grade_zero`, intento único sin reparación — condiciones equivalentes; `ops_valid` = métrica Z5) + selfcheck extendido. `run_e3.py`: 4 brazos (regen/diff/delta/zero) con graduación REAL en los cuatro — diff cableado a `diffutil`, delta/zero vía `grade_via_store` sobre HashStore; helpers movidos a nivel de módulo (`grade_source`, `_parse_ops_json`, `_derive_delta_ops`, `grade_via_store`) para verificación offline directa.
+- **2 defectos reales del brazo delta corregidos** (habrían degradado Z5 injustamente con una salida perfecta del modelo): (1) los `@use` del texto del modelo se descartaban al reconstruir unidades (C5: Ok/Err → unbound); (2) los efectos de cada def (`TFun.effs`) no se unían al `@cap` de la unidad (C6: io → missing_capability). Ahora se preservan/derivan determinísticamente.
+- **`experiments/e15/verify_arms.py` (nuevo): PASS 6/6 cambios × 4 brazos** ejecutando las funciones reales del harness con verdad terreno determinista + **4/4 controles negativos rechazados** (basura, call desconocido, sintaxis rota, mismatch detectado). Evidencia: `experiments/e15/results/arms_offline.json`.
 ### Verificado tras los cambios
-Suite congelada 144+2skip intacta · tag aion-v0.4.0-exp intacto · campaña E1–E5 reanudable.
+Suite congelada 144+2skip intacta · tag aion-v0.4.0-exp intacto · campaña E1–E5 reanudable · selfcheck E1 **PASS 6/6** (`zero_ref_grades` y `zero_ops_valid` = true en las 6 tareas) · aionzero 27/27 · E3 offline OK · preflight auto_resume `launch_ok: true`, estado WAITING_CREDENTIAL.
 
 ## 2026-11-06 — Sesión 16 — FASE 5.4: auditoría de disponibilidad + runbook de activación
 - Credenciales re-verificadas: NINGUNA (sin revelar valores). Congelación intacta, suite 144.

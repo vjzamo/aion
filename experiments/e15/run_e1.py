@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parents[2] / "prototype"))
+sys.path.insert(0, str(Path(__file__).parents[2]))  # raíz del repo (aionzero)
 
 from providers import get_provider, availability  # noqa: E402
 from tasks_e1 import TASKS, REPRESENTATIONS  # noqa: E402
@@ -33,12 +34,62 @@ TEMP = 0.2
 MAX_TOKENS = 2048
 
 
+ZERO_SYSTEM = (
+    "Eres un programador experto operando sobre un store de definiciones "
+    "direccionadas por hash (protocolo ZERO zero-ops/v1). El runtime ejecuta "
+    "tus operaciones localmente: NO recibes ni devuelves módulos completos, "
+    "solo ops JSON. Responde SOLO con JSON válido: {\"ops\": [...]}.\n"
+    'Op add: {"op":"add","src":"<def AION completa con anotación>"}\n'
+    "Reglas: anotación de tipo completa en cada def; builtins vía "
+    "@use std/core@1 (nombres) DENTRO del src; una definición por op; sin "
+    "prosa ni fences.\n\nESPECIFICACIÓN:\n")
+
+
 def build_prompt(task, rep: str) -> tuple[str, str]:
     lines = [f"- {task.entry}({', '.join(map(str, a))}) == {exp}" for a, exp in task.hidden_tests]
     user = (f"{task.spec}\n\nFunción de entrada: {task.entry}\n"
             f"Comportamiento esperado (se verificará con pruebas):\n" + "\n".join(lines) +
             f"\n\nFORMATO DE SALIDA: {REPRESENTATIONS[rep]}")
+    if rep == "zero":
+        # brazo ZERO: contrato + store vacío (generación) — sin fuente alguno
+        return ZERO_SYSTEM, user
     return NEUTRAL_PREAMBLE, user
+
+
+def grade_zero(code: str, task) -> tuple[bool, str, bool]:
+    """Gradúa la respuesta ZERO del modelo: parsea ops JSON → apply_ops en
+    store nuevo → call por nombre → hidden tests (plain_eq). Devuelve
+    (ok, msg, ops_valid): ops_valid = el lote aplicó sin errores estructurados
+    (métrica GATE Z5: ops válidas sin reparación). Un intento, sin reparación
+    (condiciones equivalentes a los demás brazos)."""
+    from aionzero.store import HashStore
+    from aionzero.ops import apply_ops
+    txt = code.strip()
+    if txt.startswith("```"):
+        txt = txt.split("```")[1] if "```" in txt[3:] else txt.strip("`")
+        if txt.lstrip().startswith("json"):
+            txt = txt.lstrip()[4:]
+    try:
+        payload = json.loads(txt)
+        ops = payload["ops"] if isinstance(payload, dict) else payload
+    except Exception as e:  # noqa: BLE001
+        return False, f"ops-json: {type(e).__name__}: {str(e)[:120]}", False
+    st = HashStore()
+    r = apply_ops(st, ops)
+    if not r["ok"]:
+        err = r["error"]
+        return False, f"ops-invalidas: {err.get('code')}: {err.get('message', '')[:150]}", False
+    rc = apply_ops(st, [{"op": "call", "name": task.entry,
+                         "args": task.hidden_tests[0][0]}])
+    # call de validación inicial (formato/name); la graduación real es por test
+    for args, exp in task.hidden_tests:
+        rc = apply_ops(st, [{"op": "call", "name": task.entry, "args": args}])
+        if not rc["ok"]:
+            return False, f"call: {rc['error'].get('code')}: {rc['error'].get('message', '')[:120]}", True
+        got = rc["results"][0]["value"]
+        if not plain_eq(got, exp):
+            return False, f"test {task.entry}{args}: got {got!r} want {exp!r}", True
+    return True, "ok", True
 
 
 def plain_eq(a, b) -> bool:
@@ -107,13 +158,21 @@ def grade_python(code: str, task) -> tuple[bool, str]:
 def selfcheck():
     """--validate: el harness gradúa las SOLUCIONES DE REFERENCIA (sin modelos)."""
     report = {"tasks": [], "providers": availability(), "mode": "selfcheck"}
+    from aionzero.units import module_to_units
     for t in TASKS:
         ok_a, msg_a = grade_aion(t.aion_ref, t)
         ok_p, msg_p = grade_python(t.py_ref, t)
+        # brazo zero: ops derivadas determinísticamente de la referencia
+        zero_ops = json.dumps({"ops": [{"op": "add", "src": u}
+                                       for u in module_to_units(t.aion_ref)]})
+        ok_z, msg_z, ov = grade_zero(zero_ops, t)
         report["tasks"].append({"tid": t.tid, "category": t.category,
                                 "aion_ref_grades": ok_a, "aion_msg": msg_a,
-                                "python_ref_grades": ok_p, "python_msg": msg_p})
-    ok_all = all(t["aion_ref_grades"] and t["python_ref_grades"] for t in report["tasks"])
+                                "python_ref_grades": ok_p, "python_msg": msg_p,
+                                "zero_ref_grades": ok_z, "zero_msg": msg_z,
+                                "zero_ops_valid": ov})
+    ok_all = all(t["aion_ref_grades"] and t["python_ref_grades"] and t["zero_ref_grades"]
+                 for t in report["tasks"])
     report["verdict"] = "PASS" if ok_all else "FAIL"
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0 if ok_all else 1
@@ -147,11 +206,16 @@ def run_campaign(models: list[str], reps: int, out_prefix: str):
                 continue
             system, user = build_prompt(t, rep)
             c = prov.complete(system, user, max_tokens=MAX_TOKENS, temperature=TEMP)
+            ops_valid = None
             if rep == "python":
                 ok, msg = grade_python(c.text, t) if c.ok else (False, c.error)
+            elif rep == "zero":
+                ok, msg, ops_valid = grade_zero(c.text, t) if c.ok else (False, c.error, False)
             else:
                 ok, msg = grade_aion(c.text, t) if c.ok else (False, c.error)
             rec = as_rec(prov, t, rep, i, c, ok, msg)
+            if ops_valid is not None:
+                rec["ops_valid"] = ops_valid  # métrica GATE Z5 (solo brazo zero)
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             fh.flush()
             print(f"{prov.name}/{t.tid}/{rep}#{i}: {'OK' if ok else 'FAIL'} "

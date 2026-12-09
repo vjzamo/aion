@@ -107,6 +107,7 @@ TASKS = [
 REPRESENTATIONS = {
     "python": "Genera la solución en Python 3. La función de entrada debe llamarse exactamente como se indica y ser ejecutable de forma autónoma (sin dependencias externas).",
     "aion-t": "Genera la solución en el lenguaje AION (versión T). Todas las definiciones requieren anotación de tipo completa. Construcciones disponibles: enteros i64, booleanos, listas [t], funciones, let-in, if-then-else, match con constructores, y las operaciones del módulo estándar indicadas. La función de entrada debe llamarse exactamente como se indica.",
+    "zero": "Genera la solución como operaciones JSON del protocolo ZERO (zero-ops/v1). Responde SOLO con JSON válido: {\"ops\": [...]}. Para código nuevo usa UNA op add por definición: {\"op\":\"add\",\"src\":\"<def AION completa con anotación\"}. Las defs llevan anotación de tipo completa; los builtins se declaran con @use std/core@1 (nombres) dentro del src de la op add. Sin prosa, sin bloques de código.",
     # "rust": diferido — compilar salida de modelo requiere toolchain por muestra; se documenta y se añade en iteración posterior.
     # "aion-b": requiere esquema de salida estructurada del proveedor; iteración posterior (documentado).
 }

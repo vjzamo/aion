@@ -9,8 +9,100 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parents[2] / "prototype"))
+sys.path.insert(0, str(Path(__file__).parents[2]))  # raíz del repo (aionzero)
 
 import tasks_e3 as T  # noqa: E402
+
+
+def grade_source(src, tests):
+    """Gradúa por ejecución: parse + typecheck + ejecuta cada test
+    (nuevos + regresión). Devuelve (ok, msg)."""
+    from aioncore.interp import Program, Evaluator
+    from aioncore.parser import parse
+    from run_e1 import plain_eq
+    try:
+        m = parse(src)
+        prog = Program({m.name: src})
+        store = prog.load(m.name)
+        ev = Evaluator(prog, store)
+        for fn, args, exp in tests:
+            got = ev.run_def(store, fn, list(args))
+            if not plain_eq(got, exp):
+                return False, f"regresión/test {fn}{args}"
+        return True, "ok"
+    except Exception as e:  # noqa: BLE001
+        return False, f"{type(e).__name__}: {e}"
+
+
+def _parse_ops_json(text):
+    """Extrae el payload ops de la respuesta (tolera fences/markdown)."""
+    txt = text.strip()
+    if txt.startswith("```"):
+        parts = txt.split("```")
+        txt = parts[1] if len(parts) > 1 else txt.strip("`")
+        if txt.lstrip().lower().startswith("json"):
+            txt = txt.lstrip()[4:]
+    payload = json.loads(txt)
+    return payload["ops"] if isinstance(payload, dict) else payload
+
+
+def _derive_delta_ops(text, base_schemas):
+    """Brazo delta: el modelo devuelve defs completas (sin envelope JSON).
+    Deriva ops por nombre: replace si el nombre ya existe, add si es nueva.
+    Los @use/@cap del texto del modelo se PRESERVAN en cada unidad (el cambio
+    puede requerir imports que el base no tiene — p.ej. Ok/Err en C5)."""
+    from aioncore import ast as A
+    from aioncore.parser import parse
+    from aionzero.units import module_to_units
+    wrapped = "#aion 1\n@mod z/model\n" + text
+    m = parse(wrapped)
+    existing = {s["name"] for s in base_schemas}
+    ops = []
+    for d in m.defs:
+        # los efectos de cada def (TFun.effs) se UNIONAN al @cap de la unidad:
+        # un cambio que introduzca un efecto (p.ej. io en C6) no exige que el
+        # modelo declare @cap — el cumulativo lo deriva determinísticamente.
+        effs = d.ttype.effs if d.ttype else frozenset()
+        one = A.module(A.Module(lang=1, name="z/one", ver=None, imports=m.imports,
+                                caps=frozenset(m.caps) | effs, meta=m.meta,
+                                types=m.types, defs=(d,)))
+        u = module_to_units(one)[0]
+        if d.name in existing:
+            ops.append({"op": "replace", "name": d.name, "src": u})
+        else:
+            ops.append({"op": "add", "src": u})
+    return ops
+
+
+def grade_via_store(text, cr, ops_mode, base_schemas):
+    """Gradúa brazo delta/zero: aplica las defs/ops del modelo al store
+    base y ejecuta new_tests (nuevos + regresión). Devuelve (ok, msg, ops_valid).
+    ops_valid = el batch se aplicó sin errores estructurados (métrica GATE Z5)."""
+    from aionzero.store import HashStore
+    from aionzero.ops import apply_ops
+    from run_e1 import plain_eq
+    try:
+        ops = _parse_ops_json(text) if ops_mode == "zero" else None
+    except Exception as e:  # noqa: BLE001
+        return False, f"ops-json: {type(e).__name__}: {str(e)[:120]}", False
+    if ops_mode == "delta":
+        try:
+            ops = _derive_delta_ops(text, base_schemas)
+        except Exception as e:  # noqa: BLE001
+            return False, f"defs-json: {type(e).__name__}: {str(e)[:120]}", False
+    st = HashStore()
+    st.load_as_units(T.BASE)
+    r = apply_ops(st, ops)
+    if not r["ok"]:
+        err = r["error"]
+        return False, f"ops: {err.get('code')}: {err.get('message', '')[:150]}", False
+    for fn, args, exp in cr.new_tests:
+        rc = apply_ops(st, [{"op": "call", "name": fn, "args": args}])
+        if not rc["ok"]:
+            return False, f"call {fn}: {rc['error'].get('code')}", True
+        if not plain_eq(rc["results"][0]["value"], exp):
+            return False, f"test {fn}{args}: got {rc['results'][0]['value']!r} want {exp!r}", True
+    return True, "ok", True
 
 
 def run_offline():
@@ -30,28 +122,10 @@ def run_offline():
 
 
 def run_model(models, reps):
-    """Tres brazos por cambio, con graduación por tests (nuevos + regresión).
+    """Cuatro brazos por cambio, con graduación por tests (nuevos + regresión).
     El prompt es semánticamente idéntico entre brazos; solo cambia el formato
-    de entrega del cambio (programa completo / parche / operación delta)."""
+    de entrega del cambio (programa completo / parche / defs delta / ops JSON)."""
     from providers import get_provider
-    from run_e1 import plain_eq
-    from aioncore.interp import Program, Evaluator, VAdt
-    from aioncore.parser import parse
-    import difflib
-
-    def grade(src, tests):
-        try:
-            m = parse(src)
-            prog = Program({m.name: src})
-            store = prog.load(m.name)
-            ev = Evaluator(prog, store)
-            for fn, args, exp in tests:
-                got = ev.run_def(store, fn, list(args))
-                if not plain_eq(got, exp):
-                    return False, f"regresión/test {fn}{args}"
-            return True, "ok"
-        except Exception as e:
-            return False, f"{type(e).__name__}: {e}"
 
     raw = Path(__file__).parent / "results" / "e3_model_raw.jsonl"
     raw.parent.mkdir(exist_ok=True)
@@ -62,35 +136,64 @@ def run_model(models, reps):
             print(f"OMITIDO {prov.name} (sin credencial)")
             continue
         for i, cr in enumerate(T.CHANGES):
-            for arm in ("regen", "diff", "delta"):
+            for arm in ("regen", "diff", "delta", "zero"):
                 for rep in range(reps):
                     queue.append((prov, cr, arm, rep))
+    # store base para brazos zero/delta (esquemas visibles, sin cuerpos)
+    from aionzero.store import HashStore
+    from aionzero.ops import ops_prompt_fragment
+    base_store = HashStore()
+    base_store.load_as_units(T.BASE)
+    base_schemas = base_store.available()
+
     with raw.open("a", encoding="utf-8") as fh:
         for prov, cr, arm, rep in queue:
             old = T.BASE
+            ops_valid = None
             if arm == "regen":
                 user = (f"Programa actual:\n{old}\n\nCambio solicitado: {cr.spec_neutral}\n"
                         "Devuelve el programa COMPLETO modificado (mismo lenguaje).")
-                extract = lambda s: s
             elif arm == "diff":
                 user = (f"Programa actual:\n{old}\n\nCambio solicitado: {cr.spec_neutral}\n"
                         "Devuelve un parche unificado (diff -u) que aplique el cambio.")
-                extract = lambda s: s  # aplicar parche requiere parser de diffs: iteración posterior
-            else:
+            elif arm == "zero":
+                user = (ops_prompt_fragment(base_schemas, cr.spec_neutral, compact=True) +
+                        "\n\nResponde SOLO con JSON válido: {\"ops\": [...]}.")
+            else:  # delta
                 user = (f"Programa actual:\n{old}\n\nCambio solicitado: {cr.spec_neutral}\n"
                         "Devuelve SOLO las definiciones completas que cambian o se añaden "
                         "(las demás permanecen por identidad de contenido).")
-                extract = lambda s: s
-            c = prov.complete("Eres un programador experto. Aplica el cambio EXACTAMENTe. "
-                              "Solo código.", user, max_tokens=2048, temperature=0.2)
-            new_src = cr.new_source if arm == "regen" else old  # diff/delta: aplicar es iteración posterior
-            ok, msg = (grade(extract(c.text), cr.new_tests) if c.ok and arm == "regen"
-                       else (False, "aplicador de parche/delta pendiente de modelo en iteración posterior"))
-            fh.write(json.dumps({"provider": prov.name, "model": prov.model, "cid": cr.cid,
-                                 "arm": arm, "rep": rep, "ok": ok, "error": msg,
-                                 "tokens_in": c.tokens_in, "tokens_out": c.tokens_out,
-                                 "latency_s": round(c.latency_s, 3), "cost_usd": c.cost_usd,
-                                 "ts": time.strftime("%Y-%m-%dT%H:%M:%S")}, ensure_ascii=False) + "\n")
+            c = prov.complete("Eres un programador experto. Aplica el cambio EXACTAMENTE. "
+                              "Solo código." if arm != "zero" else
+                              "Operas sobre un store ZERO. Responde SOLO JSON.",
+                              user, max_tokens=2048, temperature=0.2)
+            if arm == "regen":
+                ok, msg = grade_source(c.text, cr.new_tests) if c.ok else (False, c.error)
+            elif arm == "diff":
+                if not c.ok:
+                    ok, msg = False, c.error
+                else:
+                    try:
+                        import diffutil
+                        applied = diffutil.apply_unified_diff(old, c.text)
+                        ok, msg = grade_source(applied, cr.new_tests)
+                    except ValueError as e:
+                        ok, msg = False, f"patch: {e}"
+                    except Exception as e:  # noqa: BLE001
+                        ok, msg = False, f"patch:{type(e).__name__}: {e}"
+            else:  # delta | zero
+                if not c.ok:
+                    ok, msg = False, c.error
+                else:
+                    ok, msg, ops_valid = grade_via_store(c.text, cr, arm, base_schemas)
+            rec = {"provider": prov.name, "model": prov.model, "cid": cr.cid,
+                   "arm": arm, "rep": rep, "ok": ok, "error": msg,
+                   "tokens_in": c.tokens_in, "tokens_out": c.tokens_out,
+                   "latency_s": round(c.latency_s, 3), "cost_usd": c.cost_usd,
+                   "ts": time.strftime("%Y-%m-%dT%H:%M:%S")}
+            if ops_valid is not None:
+                rec["ops_valid"] = ops_valid
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             fh.flush()
     print("E3-model: corrida registrada en", raw)
 
