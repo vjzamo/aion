@@ -2,6 +2,7 @@
 
 > Fecha: 2026-11-06. **ESTADO: WAITING_CREDENTIAL — cero corridas de modelos; cero resultados simulados.**
 > Congelación verificada: `aion-v0.4.0-exp` → `a5cd854…` (git diff del lenguaje: vacío). Suite: **144 passed + 2 skipped**. Rust: 32/32. Diferenciales: 2.032/2.032 y 31/31 (de sesiones previas, intactas).
+> **RUNBOOK SINCRONIZADO 2026-12-09** con AION ZERO (ADR-014): E1 gana la representación `zero`, E3 el 4.º brazo `zero`, E5 el modo `G-aion-zero`, el veredicto del GATE Z5 (`gate_z5.py`) y la superficie de compatibilidad universal (`aionzero/shim.py`). Núcleo congelado intacto (diff 0); campaña E1–E5 reanudable sin cambios de preflight.
 
 ## 1. Auditoría del estado inicial (§1)
 - Tag congelado intacto, cero diffs en `prototype/aioncore` y `prototype-rs/src`.
@@ -49,7 +50,29 @@ python3 experiments/e15/providers.py     # "available": true en el proveedor ele
 ```bash
 python3 experiments/e15/auto_resume.py --run
 ```
-Esto ejecuta automáticamente: **preflight de integridad** (tag intacto + lenguaje sin cambios + 144 tests + mocks del adaptador; si algo falla, NO lanza nada) → **E1** (6 tareas × python/aion-t × 5 reps, orden aleatorizado) → **E3** (6 cambios × regen/diff/delta) → **E4-model** (3 defectos × 2 brazos de diagnóstico) → **E2-model** (6 módulos × 2 lenguajes × 7 preguntas objetivas). Reanudación por celda: interrumpir y re-ejecutar es seguro.
+Esto ejecuta automáticamente: **preflight de integridad** (tag intacto + lenguaje sin cambios + 144 tests + mocks del adaptador; si algo falla, NO lanza nada) → **E1** (6 tareas × python/aion-t/**zero** × 5 reps, orden aleatorizado) → **E3** (6 cambios × regen/diff/delta/**zero**) → **E4-model** (3 defectos × 2 brazos de diagnóstico) → **E2-model** (6 módulos × 2 lenguajes × 7 preguntas objetivas). Reanudación por celda: interrumpir y re-ejecutar es seguro.
+
+### Veredicto del GATE Z5 (inmediatamente tras la campaña)
+```bash
+python3 experiments/zero/gate_z5.py            # veredicto real → results/gate_z5.json
+python3 experiments/zero/gate_z5.py --selftest # instrumento con datos sintéticos (no escribe)
+```
+Umbral **pre-registrado antes de la corrida**: un modelo real emite ops válidas **≥80% sin reparación**. Recopila `ops_valid` de E1 (`rep="zero"`) y E3 (`arm∈{zero,delta}`) con desglose por modelo y fuente; sin datos → **INCONCLUSO** (jamás fabrica veredicto).
+
+### Re-verificación offline previa (opcional, sin credencial)
+```bash
+python3 experiments/zero/gate_z1.py        # protocolo ops end-to-end (12/12 PASS)
+python3 experiments/e15/verify_arms.py     # 4 brazos × 6 cambios + 4 controles negativos
+python3 experiments/e15/run_e1.py --validate   # selfcheck E1 (6/6, zero_ops_valid)
+python3 experiments/e15/run_e3.py --offline    # graduación E3 offline
+python3 experiments/e15/run_e5.py            # dry-run E5 (zero_relay_verified=True)
+```
+
+### Superficie de compatibilidad universal (fuera de la campaña; opcional)
+```bash
+python3 -m aionzero.shim --port 8765 [--base modulo.aion]
+```
+Endpoint OpenAI-compatible (`GET /v1/models` + `POST /v1/chat/completions`) que sirve el resolvedor ZERO determinista: cualquier app/SDK (OpenAI, DeepSeek, vLLM, Ollama, LangChain, curl) maneja un store AION sin adaptación. Protocolo estructural (`ops`/`call`/`query`/`list`), `usage=0` honesto (el shim es computación local, no un LLM), contenido no estructural rechazado explícitamente. Tests: `python3 -m pytest aionzero/ -q` (60/60).
 
 ### Lanzar experimentos individuales (opcional)
 ```bash
@@ -60,7 +83,7 @@ python3 experiments/e15/run_e4.py --model deepseek --reps 3
 ```
 
 ### E5 (GATE D) — condiciones de entrada
-Se ejecuta **solo tras validar E1** (piloto correcto) porque sus brazos requieren que los modelos produzcan artefactos aplicables. Componentes ya verificados: aplicador de deltas emisor→receptor end-to-end (`delta_apply.py`, PASS: from/to_hash + typecheck + contrato), contabilidad por modo A–F (dry-run disponible). Lanzamiento posterior: `python3 experiments/e15/run_e5.py --real <proveedor>`.
+Se ejecuta **solo tras validar E1** (piloto correcto) porque sus brazos requieren que los modelos produzcan artefactos aplicables. Componentes ya verificados: aplicador de deltas emisor→receptor end-to-end (`delta_apply.py`, PASS: from/to_hash + typecheck + contrato), contabilidad por modo **A–G** (dry-run disponible; el modo `G-aion-zero` —relevo multiagente con zero-ops/v1 refs por nombre— verificado offline: `zero_relay_verified=True`, verificación de comportamiento por paso con coste local cero API). Lanzamiento posterior: `python3 experiments/e15/run_e5.py --real <proveedor>`. El coste total de agentes (emisor/receptor/conversión/validación/reparación) solo es medible en E5-real.
 
 ### Comprobar que una ejecución fue REAL (§7)
 1. Existe `experiments/e15/results/e1_raw.jsonl` con registros que contienen `tokens_in_source: "provider"` (no `missing`/estimación).
@@ -75,17 +98,19 @@ Re-ejecutar el mismo comando: las celdas completas (clave `model|task|rep|i`) se
 
 | Experimento | Preparación | Corrida real |
 |---|---|---|
-| E1 (6 tareas × 2 repr × 5 reps) | ✅ validada (6/6 referencias gradúan) | ⛔ credencial |
+| E1 (6 tareas × 3 repr [python/aion-t/zero] × 5 reps) | ✅ validada (6/6 referencias gradúan; selfcheck `zero_ops_valid` PASS) | ⛔ credencial |
 | E2 (6 módulos × 2 lenguajes × 7 preguntas) | ✅ gradadores objetivos verificados | ⛔ credencial |
-| E3 (6 cambios × 3 brazos; diffutil aplicador incluido) | ✅ | ⛔ credencial |
+| E3 (6 cambios × 4 brazos [regen/diff/delta/zero]; diffutil aplicador incluido; `verify_arms.py` PASS 6/6×4 + 4/4 negativos) | ✅ | ⛔ credencial |
 | E4 (3 defectos × 2 brazos de diagnóstico; graduación por ejecución) | ✅ | ⛔ credencial |
-| E5 (5 roles × 6 modos; delta-apply verificado) | ✅ (GATE D: tras E1) | ⛔ credencial + GATE D |
+| E5 (5 roles × 7 modos A–G; delta-apply verificado; modo G `zero_relay_verified=True`) | ✅ (GATE D: tras E1) | ⛔ credencial + GATE D |
 
 ## 5. Gates (§8) — INCONCLUSOS por ausencia de corridas
 A INCONCLUSO · B INCONCLUSO · C INCONCLUSO · D INCONCLUSO (protocolo verificado) · E aplicado.
+
+**Gates ZERO** (capa `aionzero/`, medición offline completa): Z1 PASS 12/12 · Z2 PASS · Z3 **MEDIDO** (v2: modificación 1.33–1.41×, composición 1.08–1.15×, escala 50 defs 2.60–2.65×; generación one-shot 0.62–0.67× **desfavorable** — "casi a 0" refutado literalmente; piso O(esquemas+delta)) · Z4 PASS · **Z5 INCONCLUSO** — instrumento listo (`gate_z5.py`, umbral ≥80% pre-registrado), veredicto automático tras la campaña.
 
 ## 6. Decisión científica (§8, §10)
 **Evidencia insuficiente en E1–E5.** Lo demostrado hasta hoy (conformance dual, Lean P1/P3, coste estático 1,33–1,37× desfavorable, protocolo emisor→receptor) permanece. **No se declara AION superior a Python en ningún escenario.** La campaña completa queda a una orden y una credencial de distancia.
 
 ## 7. Siguiente acción recomendada
-El promotor configura UNA variable de entorno (§3) y ejecuta `auto_resume.py --run`. Todo lo demás está preparado, versionado y con preflight de integridad.
+El promotor configura UNA variable de entorno (§3) y ejecuta `auto_resume.py --run`. Todo lo demás está preparado, versionado y con preflight de integridad. **Al terminar la campaña**: `python3 experiments/zero/gate_z5.py` produce el veredicto del GATE Z5 (umbral ≥80% pre-registrado) y desbloquea la evaluación de GATE D para E5-real.
