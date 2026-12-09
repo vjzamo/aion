@@ -3,7 +3,7 @@
 1. CBOR↔JSON: conversión canónica usando el serializador del núcleo
    congelado. Un módulo AION viaja como JSON portable y vuelve con el MISMO
    hash (round-trip verificado).
-2. Contrato de ops: JSON puro (`zero-ops/v1`) — cualquier LLM que emita JSON
+2. Contrato de ops: JSON puro (`zero-ops/v1.1`) — cualquier LLM que emita JSON
    participated (OpenAI, Anthropic, Google, DeepSeek, Z.ai, vLLM, Ollama,
    locales): no requiere adapter específico del proveedor.
 

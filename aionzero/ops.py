@@ -1,9 +1,10 @@
 """Formato de operaciones JSON para modelos — la superficie ZERO (ADR-014).
 
-Contrato `zero-ops/v1`: el modelo NUNCA recibe ni emite módulos completos;
-emite operaciones sobre el grafo de definiciones. Cada operación se valida,
-se aplica con verificación cumulativa (store), y el resultado se devuelve
-con hashes y errores estructurados (bucle de reparación).
+Contrato `zero-ops/v1.1` (superset estricto aditivo de v1): el modelo NUNCA
+recibe ni emite módulos completos; emite operaciones sobre el grafo de
+definiciones. Cada operación se valida, se aplica con verificación cumulativa
+(store), y el resultado se devuelve con hashes y errores estructurados (bucle
+de reparación).
 
 Operaciones:
   {"op": "add",     "src": "<fragmento de defs>"}
@@ -12,12 +13,19 @@ Operaciones:
   {"op": "call",    "hash": "#hex", "args": [JSON...]}
   {"op": "query",   "hash": "#hex"}            → esquema (tipo, no cuerpo)
   {"op": "list"}                                → esquemas disponibles
+
+v1.1 (changelog XII): valores ADT representables en ops —
+  args de `call`: {"$c": ["Ctor", [arg, ...]]} (recursivo; semántica idéntica
+    al j2v del harness de conformidad congelado: VAdt(tag, tuple(campos)));
+  resultados de `call`: VAdt sale como {"$c": [tag, [campos...]]} (antes
+    degeneraba a {"$repr": ...} — pérdida de estructura);
+  "$repr" queda solo para tipos desconocidos (sin pérdida silenciosa).
 """
 import json
 
 from .store import HashStore, OpError
 
-OPS_VERSION = "zero-ops/v1"
+OPS_VERSION = "zero-ops/v1.1"
 
 _REQUIRED = {
     "add": {"src"},
@@ -47,6 +55,38 @@ def _require_ref(op) -> str | None:
     return None
 
 
+def _validate_c(node, where: str) -> str | None:
+    """Valida nodos `$c` (v1.1) de forma recursiva (criterio C4).
+
+    Reglas: `$c` debe ser [nombre_str, lista]; los dicts SIN `$c` se
+    rechazan (en v1 carecían de semántica — el j2v congelado lanza ValueError;
+    aquí el rechazo es estructurado en la frontera con repair). El resto de
+    JSON (escalares, listas) se acepta tal cual: v1 ya lo permitía y el
+    núcleo tipa en el typecheck cumulativo. Semántica de campos extra junto
+    a `$c`: el j2v congelado los ignora → se ignoran (fidelidad).
+    """
+    if isinstance(node, dict):
+        if "$c" in node:
+            c = node["$c"]
+            if (not isinstance(c, list) or len(c) != 2 or
+                    not isinstance(c[0], str) or not isinstance(c[1], list)):
+                return (f"{where}: '$c' debe ser [nombre, [args]], "
+                        'p. ej. {"$c": ["Circle", [3.0]]}')
+            for i, x in enumerate(c[1]):
+                err = _validate_c(x, f"{where}.$c[1][{i}]")
+                if err:
+                    return err
+        else:
+            return (f"{where}: dict sin '$c' no soportado — "
+                    'valores ADT: {"$c": ["Ctor", [args]]}')
+    elif isinstance(node, list):
+        for i, x in enumerate(node):
+            err = _validate_c(x, f"{where}[{i}]")
+            if err:
+                return err
+    return None
+
+
 def validate_op(op) -> str | None:
     """Devuelve None si la op es válida, o un mensaje de error estructurado."""
     if not isinstance(op, dict):
@@ -67,8 +107,13 @@ def validate_op(op) -> str | None:
         err = _require_ref(op)
         if err:
             return err
-    if kind == "call" and not isinstance(op["args"], list):
-        return "args debe ser una lista JSON"
+    if kind == "call":
+        if not isinstance(op["args"], list):
+            return "args debe ser una lista JSON"
+        for i, a in enumerate(op["args"]):
+            err = _validate_c(a, f"args[{i}]")
+            if err:
+                return err
     return None
 
 
@@ -240,7 +285,9 @@ def _apply_all(store: HashStore, ops: list) -> list:
                                       "emite el call contra la def vigente en otro lote")
                     h = cur
             if kind == "call":
-                v = store.run("#" + h, op["args"])
+                # v1.1: args JSON → valores del intérprete (semántica del
+                # j2v del harness congelado; ya validados en validate_op).
+                v = store.run("#" + h, [_j2v(a) for a in op["args"]])
                 results.append({"i": i, "op": kind, "value": _jsonable(v)})
             else:
                 s = store.schema_of("#" + h)
@@ -312,8 +359,34 @@ def apply_ops(store: HashStore, ops: list) -> dict:
     return {"ok": True, "version": OPS_VERSION, "results": results}
 
 
+def _j2v(j):
+    """JSON → valor del intérprete (v1.1; semántica idéntica al j2v del
+    harness de conformidad congelado, autocontenida aquí).
+
+    `{"$c": [tag, [args]]}` → VAdt(tag, tuple(...)) recursivo; las listas
+    se conservan como listas; escalares JSON tal cual. Los dicts sin `$c`
+    lanzan ValueError — inalcanzable: validate_op los rechaza antes.
+    """
+    from aioncore.interp import VAdt
+    if isinstance(j, dict):
+        if "$c" in j:
+            return VAdt(j["$c"][0], tuple(_j2v(x) for x in j["$c"][1]))
+        raise ValueError(f"dict sin $c no soportado: {j}")
+    if isinstance(j, list):
+        return [_j2v(x) for x in j]
+    return j
+
+
 def _jsonable(v):
-    """Valores del intérprete → JSON seguro (sin pérdida silenciosa)."""
+    """Valores del intérprete → JSON seguro (sin pérdida silenciosa).
+
+    v1.1: VAdt → {"$c": [tag, [campos...]]} recursivo (antes degeneraba a
+    "$repr" — pérdida de estructura). "$repr" queda SOLO para tipos
+    desconocidos del intérprete.
+    """
+    from aioncore.interp import VAdt
+    if isinstance(v, VAdt):
+        return {"$c": [v.tag, [_jsonable(x) for x in v.fields]]}
     if isinstance(v, (int, float, str, bool)) or v is None:
         return v
     if isinstance(v, list):
@@ -332,7 +405,8 @@ COMPACT_CONTRACT = (
     'remove {"op":"remove","name":"f"}; '
     'call {"op":"call","name":"f","args":[...]}; '
     'query/list. Refs por name o hash (#hex, verificado). '
-    "Defs nuevas con anotación completa; builtins vía @use std/core@1 (nombres).")
+    "Defs nuevas con anotación completa; builtins vía @use std/core@1 (nombres). "
+    'Valores ADT en args/resultados: {"$c":["Ctor",[args...]]}.')
 
 
 def ops_prompt_fragment(schemas: list, instruction: str, compact: bool = False) -> str:
@@ -357,6 +431,7 @@ def ops_prompt_fragment(schemas: list, instruction: str, compact: bool = False) 
              '  {"op":"query","hash":"#hex"}  /  {"op":"list"}',
              "Reglas: emite SOLO ops JSON (sin prosa). Las defs nuevas llevan",
              "anotación completa. Los builtins requieren @use std/core@1 (nombres).",
+             'Valores ADT en args y en resultados: {"$c":["Ctor",[args...]]}.',
              "", "Esquemas vigentes:"]
     if schemas:
         lines += [f"  {s['hash']}  {s['schema']}" for s in schemas]
