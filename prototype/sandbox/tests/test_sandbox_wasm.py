@@ -3,8 +3,8 @@
 Runner (venv externo del sandbox; el runner del sistema para la suite
 congelada NO recoge este directorio → 144+2skip intacto, criterio A5):
 
-    /home/raul/.cache/aion-sandbox/venv/bin/python -m pytest \
-        /home/raul/AION/prototype/sandbox/tests -q
+    ~/.cache/aion-sandbox/venv/bin/python -m pytest \
+        prototype/sandbox/tests -q     (desde la raíz del repo)
 
 Skips honestos: sin wasmtime o sin wat2wasm → skip (el slice no puede
 ejecutarse; la suite del núcleo no depende de esto).

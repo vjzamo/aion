@@ -22,7 +22,7 @@ python3 -m venv ~/.cache/aion-sandbox/venv
 ~/.cache/aion-sandbox/venv/bin/pip install wasmtime pytest
 
 # tests del slice (runner del sandbox)
-~/.cache/aion-sandbox/venv/bin/python -m pytest /home/raul/AION/prototype/sandbox/tests -q
+~/.cache/aion-sandbox/venv/bin/python -m pytest prototype/sandbox/tests -q  # desde la raíz del repo
 ```
 
 Requisito del sistema: `wat2wasm`/`wasm-validate` (WABT). Skips honestos: sin wasmtime/wat2wasm los tests se saltan; el runner de la suite congelada (`python3 -m pytest tests/` desde `prototype/`) no recoge este directorio → 144+2skip intacto.

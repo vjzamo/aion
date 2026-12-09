@@ -5,8 +5,10 @@ La verdad terreno del contrato es la implementación Python CONGELADA
 generan DESDE ella, no se escriben a mano. Si el contrato evoluciona
 (p.ej. zero-ops v1.2), regenerar con:
 
-    cd /home/raul/AION && python3 aionzero-rs/tools/gen_goldens.py \
-        > aionzero-rs/tests/goldens.json
+    python3 aionzero-rs/tools/gen_goldens.py > aionzero-rs/tests/goldens.json
+
+(ejecutable desde cualquier CWD: la raíz del repo se resuelve por sí misma
+desde __file__; el redirect es relativo a la raíz del repo)
 
 Los goldens cubren: TODAS las ramas de validate_op/_require_ref/_validate_c
 (incl. $c v1.1 malformado/anidado, dicts sin $c, refs hash/name, campos
@@ -15,8 +17,11 @@ inesperados, op no-objeto) y la construcción determinista del cumulativo
 """
 import json
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "/home/raul/AION")
+# Raíz del repo derivada de la ubicación de este fichero (portable entre
+# máquinas; antes era una ruta absoluta local — auditada en changelog XX).
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from aionzero.ops import validate_op          # noqa: E402
 from aionzero.store import _build_cum         # noqa: E402

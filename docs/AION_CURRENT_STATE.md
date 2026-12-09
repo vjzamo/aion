@@ -19,7 +19,7 @@
 
 ## Qué existe
 ```
-/home/raul/AION/
+AION/                         # raíz del repo
 ├── prompt, README.md
 ├── docs/                    # 18 documentos
 ├── fase1-investigacion/     # 12 entregables
