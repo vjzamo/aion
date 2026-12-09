@@ -157,8 +157,22 @@ def run_model(models, reps):
                 user = (f"Programa actual:\n{old}\n\nCambio solicitado: {cr.spec_neutral}\n"
                         "Devuelve un parche unificado (diff -u) que aplique el cambio.")
             elif arm == "zero":
+                # CORRECCIÓN DE SPEC (autorizada por el promotor 2026-12-09, ver
+                # changelog): el brazo zero recibía el contrato compacto + esquemas
+                # pero NO la sintaxis AION de los cuerpos (hueco estructural idéntico al
+                # de E1; pilotos 0 % por construcción). aionzero/ops.py NO se toca
+                # (COMPACT_CONTRACT y las mediciones Z3/E5 siguen vigentes) — la
+                # enseñanza va del lado del harness.
                 user = (ops_prompt_fragment(base_schemas, cr.spec_neutral, compact=True) +
-                        "\n\nResponde SOLO con JSON válido: {\"ops\": [...]}.")
+                        "\n\nSintaxis AION de los src (los esquemas dan nombre y tipo): "
+                        "fn <nombre> : (<tipos>) -> <ret> &{} = <cuerpo>; args posicionales "
+                        "$1,$2; if <c> { <a> } else { <b> }; match <e> { case Ok(y) -> <a>, "
+                        "case Err(x) -> <b> }; lambda (x) -> <e>; builtins std/core@1 y "
+                        "constructores Ok,Err en @use dentro del src (add,sub,mul,div,rem,eq,"
+                        "neq,lt,lte,gt,gte,not,b_and,b_or,len,concat,map,filter,fold,range,"
+                        "nth,tail).\n"
+                        'Ejemplo: {"op":"replace","name":"square","src":"@use std/core@1 (mul)\\nfn square : (i64) -> i64 &{} = mul($1, $1)"}'
+                        "\nResponde SOLO con JSON válido: {\"ops\": [...]}.")
             else:  # delta
                 user = (f"Programa actual:\n{old}\n\nCambio solicitado: {cr.spec_neutral}\n"
                         "Devuelve SOLO las definiciones completas que cambian o se añaden "

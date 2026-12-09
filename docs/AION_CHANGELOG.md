@@ -1,5 +1,22 @@
 # AION_CHANGELOG
 
+## 2026-12-09 — Sesión 17 cont. (III) — Corrección de specs AION (AUTORIZADA por el promotor) + piloto #2 + campaña completa lanzada
+### Autorización y alcance
+- El promotor eligió "Corregir specs + campaña" tras el hallazgo estructural del piloto anterior. Alcance autorizada: specs que piden salida AION en E1/E2/E3. **E2 no requirió cambio** (lee un programa dado in-context — diseño) ni **E4** (el programa defectuoso va en el contexto — imitable); **E5 diferido** (gated en GATE D) con el mismo hueco conocido documentado. `aionzero/ops.py` **NO se tocó** (COMPACT_CONTRACT intacto → mediciones Z3 v2 y payloads E5-G siguen vigentes); la enseñanza de sintaxis del brazo zero de E3 va del lado del harness.
+### Qué cambió (antes → después)
+- `tasks_e1.py` `REPRESENTATIONS["aion-t"]`: antes = lista de keywords sin sintaxis concreta → después = esqueleto exacto del módulo (`#aion 1` / `@mod` / `@use std/core@1 (...)` / `@cap {}`), plantilla `fn <n> : (<tipos>) -> <ret> &{} = <cuerpo>`, args posicionales `$1,$2`, `if <c> { a } else { b }`, `match <e> { case Ok(y) -> a, case Err(x) -> b }`, lambdas, **lista completa de builtins std/core@1 con firmas** (el texto viejo prometía "operaciones indicadas" y ninguna lo era), y ejemplo completo válido.
+- `run_e1.py` `ZERO_SYSTEM`: añadida sintaxis de defs + lista de builtins/constructores + ejemplo de op add verificada (`{"op":"add","src":"@use std/core@1 (add)\nfn add1 : ..."}`).
+- `run_e3.py` brazo zero: fragmento de sintaxis AION añadido al prompt (junto al contrato compacto + esquemas que ya recibía).
+- **Integridad**: cada patrón enseñado fue verificado localmente contra el intérprete REAL antes de incluirlo (op add con @use+fn → `call add1(41)=42`; módulo demo del spec → ejecuta; `match Ok/Err` → parsea+y ejecuta, con Ok/Err en el @use — los constructores también se declaran). Gates, umbrales (Z5 ≥80 %) y constantes (MAX_TOKENS=2048, TEMP=0.2, reps) **sin cambios**.
+### Verificación post-cambio
+- Batería: E1 selfcheck **PASS** · E3 offline OK · mocks **4/4** · E5 dry-run `zero_relay_verified=true` (nada de aionzero roto).
+### Piloto #2 (18 llamadas, `qwen3.8-27b`, `e1_nodeclub_pilot2`, aislado)
+- **python 6/6 (100 %)** · **aion-t 5/6 (83 %)** (único fallo = semántico: `dedupe` devolvió `[1]` en vez de `[1,2,3]` — capacidad real, no sintaxis) · **zero 2/6 (33 %, `ops_valid`)**.
+- Contraste con piloto #1 (specs viejas, mismo modelo): aion-t 0/6→5/6, zero 0/6→2/6 — **el instrumento funciona**; los fallos restantes son de capacidad del modelo (hábitos JS `;` en src, `->` Haskell, 1 caso de reasoning que agotó el budget 2048 → `content=null` registrado honestamente `ok=False` con `tokens_in_source="none"`).
+- **Implicación Z5 (honestidad pre-registrada, NO tunada)**: 33 % < umbral 80 % en el piloto → la campaña probablemente produzca veredicto **FAIL** de Z5 para este modelo (n=6 es diminuto; la campaña medirá 30 celdas zero de E1 + brazos E3). Se lanza tal cual: medir la verdad, no manipular el protocolo hasta pasarlo.
+### Campaña completa lanzada
+- `auto_resume.py --run` (preflight de integridad → E1 5 reps → E3 4 brazos×3 → E4 → E2; E5 gated GATE D) con `qwen3.8-27b` vía nodeclub (flat-rate; `cost_usd=None` honesto por no estar tabulado). Veredicto Z5 + gates B/C + agregación al terminar.
+
 ## 2026-12-09 — Sesión 17 cont. (II) — Credencial nodeclub.ai + piloto E1 con modelo capaz: hallazgo ESTRUCTURAL en las specs pre-registradas
 ### Credencial y verificación del vendor
 - El promotor proporcionó credencial de **nodeclub.ai** (vendor OpenAI-compatible flat-rate; la pegó en el chat contra las reglas del proyecto — **rotación recomendada**; usada SOLO vía `~/.bashrc`, nunca en código/logs/resultados/commits). Verificado: `https://api.nodeclub.ai/v1/models` → 200 (`qwen3.8-27b`, `qwen4-35b-a3b` + FP8); completion real con usage del proveedor (~3s/llamada, 30 req/min, 3 paralelos).

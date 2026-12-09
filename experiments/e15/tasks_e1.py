@@ -106,7 +106,39 @@ TASKS = [
 # Representaciones comparadas en E1 v0 (documentación de alcance):
 REPRESENTATIONS = {
     "python": "Genera la solución en Python 3. La función de entrada debe llamarse exactamente como se indica y ser ejecutable de forma autónoma (sin dependencias externas).",
-    "aion-t": "Genera la solución en el lenguaje AION (versión T). Todas las definiciones requieren anotación de tipo completa. Construcciones disponibles: enteros i64, booleanos, listas [t], funciones, let-in, if-then-else, match con constructores, y las operaciones del módulo estándar indicadas. La función de entrada debe llamarse exactamente como se indica.",
+    # CORRECCIÓN DE SPEC (autorizada por el promotor 2026-12-09, ver changelog):
+    # la versión pre-registrada listaba keywords SIN sintaxis concreta (ni cabecera
+    # '#aion 1', ni plantilla fn, ni builtins nombrados) → 0 % estructural en los
+    # pilotos (1.5B local y 27B nodeclub: el modelo alucinaba Haskell/OCaml).
+    # Ahora enseña la sintaxis exacta — cada patrón verificado localmente contra
+    # el intérprete antes de incluirlo. El coste del spec cuenta en GATE B (honesto).
+    "aion-t": (
+        "Genera la solución en el lenguaje AION (versión T): un módulo completo cuyo "
+        "esqueleto es exactamente este (primera línea obligatoria):\n"
+        "#aion 1\n"
+        "@mod ex/<nombre-corto>\n"
+        "@use std/core@1 (<builtins usados, separados por coma>)\n"
+        "@cap {}\n\n"
+        "Cada definición: fn <nombre> : (<tipos de args>) -> <tipo de retorno> &{} = <cuerpo>\n"
+        "- Args posicionales: $1, $2, ... Los tipos son i64, bool, str y [t] (lista).\n"
+        "- Condicional con llaves: if <cond> { <a> } else { <b> }.\n"
+        "- match sobre Result: match <expr> { case Ok(y) -> <a>, case Err(e) -> <b> } "
+        "(los constructores Ok y Err se declaran en el @use).\n"
+        "- Lambda: (x) -> <expr>; p. ej. fold($1, 0, (a, x) -> add(a, x)).\n"
+        "- Builtins std/core@1 (nombre:firma): add,sub,mul,div,rem:(i64,i64)->i64; "
+        "neg:(i64)->i64; lt,lte,gt,gte:(i64,i64)->bool; eq,neq:(a,a)->bool; "
+        "not:(bool)->bool; b_and,b_or:(bool,bool)->bool; len:([a])->i64; "
+        "concat:([a],[a])->[a]; map:([a],(a)->b)->[b]; filter:([a],(a)->bool)->[a]; "
+        "fold:([a],b,(b,a)->b)->b; range:(i64,i64)->[i64]; nth:([a],i64)->Result(a,str); "
+        "tail:([a])->[a]; itos:(i64)->str; cat:(str,str)->str.\n"
+        "- La anotación de tipo es obligatoria y completa; una def puede recursarse a sí misma.\n"
+        "- La función de entrada debe llamarse exactamente como se indica.\n"
+        "EJEMPLO de módulo completo válido:\n"
+        "#aion 1\n@mod ex/demo\n@use std/core@1 (add, lt)\n@cap {}\n\n"
+        "fn add1 : (i64) -> i64 &{} = add($1, 1)\n"
+        "fn big : (i64) -> bool &{} = lt(10, $1)\n"
+        "Sin prosa: devuelve SOLO el texto del módulo."
+    ),
     "zero": "Genera la solución como operaciones JSON del protocolo ZERO (zero-ops/v1). Responde SOLO con JSON válido: {\"ops\": [...]}. Para código nuevo usa UNA op add por definición: {\"op\":\"add\",\"src\":\"<def AION completa con anotación\"}. Las defs llevan anotación de tipo completa; los builtins se declaran con @use std/core@1 (nombres) dentro del src de la op add. Sin prosa, sin bloques de código.",
     # "rust": diferido — compilar salida de modelo requiere toolchain por muestra; se documenta y se añade en iteración posterior.
     # "aion-b": requiere esquema de salida estructurada del proveedor; iteración posterior (documentado).

@@ -1,0 +1,204 @@
+{
+  "n_runs": 18,
+  "cells": [
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-alg-fib",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 1152,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 3.595
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-alg-fib",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 388,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 0.863
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-alg-fib",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 956,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 2.785
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-alg-gcd",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 918,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 1.538
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-alg-gcd",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 478,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 2.336
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-alg-gcd",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 799,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 1.543
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-ds-dedupe",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 1840,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 5.091
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-ds-dedupe",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 388,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 0.789
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-ds-dedupe",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 0,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 0.0
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-ds-revl",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 1919,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 9.56
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-ds-revl",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 361,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 1.233
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-ds-revl",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 2038,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 6.827
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-logic-discount",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 1646,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 5.33
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-logic-discount",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 1257,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 4.59
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-logic-discount",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 0.0,
+      "tokens_total_mean": 2502,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": null,
+      "latency_mean_s": 7.191
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-val-clamp-user",
+      "rep": "aion-t",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 952,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 0.889
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-val-clamp-user",
+      "rep": "python",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 515,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 1.273
+    },
+    {
+      "model": "qwen3.8-27b",
+      "task": "E1-val-clamp-user",
+      "rep": "zero",
+      "n": 1,
+      "pass_rate": 1.0,
+      "tokens_total_mean": 994,
+      "tokens_total_ci95": null,
+      "attempts_to_correct": 1,
+      "latency_mean_s": 1.664
+    }
+  ],
+  "note": "modelos NO mezclados en agregados (§10)"
+}

@@ -40,6 +40,17 @@ ZERO_SYSTEM = (
     "tus operaciones localmente: NO recibes ni devuelves módulos completos, "
     "solo ops JSON. Responde SOLO con JSON válido: {\"ops\": [...]}.\n"
     'Op add: {"op":"add","src":"<def AION completa con anotación>"}\n'
+    # CORRECCIÓN DE SPEC (autorizada por el promotor 2026-12-09, ver changelog):
+    # la versión pre-registrada no daba la sintaxis AION → ops inválidas por
+    # construcción en los pilotos. Patrones siguientes verificados localmente
+    # contra apply_ops (op add con @use+fn → call OK) antes de incluirlos.
+    "Sintaxis de cada def en src: fn <nombre> : (<tipos args>) -> <ret> &{} = <cuerpo>; "
+    "args posicionales $1,$2; if <c> { <a> } else { <b> }; "
+    "match <e> { case Ok(y) -> <a>, case Err(x) -> <b> }; lambda (x) -> <e>. "
+    "Builtins std/core@1: add,sub,mul,div,rem,neg,lt,lte,gt,gte,eq,neq,not,b_and,b_or,"
+    "len,concat,map,filter,fold,range,nth,tail,itos,cat — y los constructores Ok,Err; "
+    "los usados se declaran en @use dentro del src.\n"
+    'Ejemplo de op add válida: {"op":"add","src":"@use std/core@1 (add)\\nfn add1 : (i64) -> i64 &{} = add($1, 1)"}\n'
     "Reglas: anotación de tipo completa en cada def; builtins vía "
     "@use std/core@1 (nombres) DENTRO del src; una definición por op; sin "
     "prosa ni fences.\n\nESPECIFICACIÓN:\n")
