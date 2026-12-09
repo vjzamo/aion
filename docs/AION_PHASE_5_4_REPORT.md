@@ -59,6 +59,31 @@ python3 experiments/zero/gate_z5.py --selftest # instrumento con datos sintétic
 ```
 Umbral **pre-registrado antes de la corrida**: un modelo real emite ops válidas **≥80% sin reparación**. Recopila `ops_valid` de E1 (`rep="zero"`) y E3 (`arm∈{zero,delta}`) con desglose por modelo y fuente; sin datos → **INCONCLUSO** (jamás fabrica veredicto).
 
+### Evaluación del GATE C (métrica primaria E3, pre-registrada en la congelación)
+"Métrica primaria E3: tokens del ciclo completo de modificación **sin regresiones** (regen vs diff vs delta)" — consulta documentada y probada offline sobre la forma pineada del rec (`ok=True` = tests nuevos + regresión pasaron):
+```bash
+python3 - << 'EOF'
+import json
+from collections import defaultdict
+from pathlib import Path
+p = Path("experiments/e15/results/e3_model_raw.jsonl")
+if not p.exists():
+    print("SIN CORRIDAS — GATE C INCONCLUSO")
+else:
+    agg = defaultdict(lambda: [0, 0])
+    for l in p.read_text().splitlines():
+        if l.strip():
+            r = json.loads(l)
+            if r["ok"]:  # celda sin regresiones
+                a = agg[(r["model"], r["arm"])]
+                a[0] += r["tokens_in"] + r["tokens_out"]
+                a[1] += 1
+    for (m, arm), (tok, n) in sorted(agg.items()):
+        print(f"{m:20s} {arm:6s} tokens_ok={tok:7d} celdas_ok={n}")
+EOF
+```
+Lectura: comparar `tokens_ok` por brazo (celdas excluidas si `ok=False` — regresión). Sin fichero → INCONCLUSO (no se fabrica). E2/E4 quedan inspeccionables en su JSONL crudo (gradadores objetivos; E4 es diagnóstico).
+
 ### Re-verificación offline previa (opcional, sin credencial)
 ```bash
 python3 experiments/zero/gate_z1.py        # protocolo ops end-to-end (12/12 PASS)
