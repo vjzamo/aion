@@ -25,6 +25,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import NamedTuple
 
 SANDBOX_DIR = Path(__file__).resolve().parent
 _PROTO_DIR = SANDBOX_DIR.parent
@@ -36,6 +37,13 @@ from aioncore.interp import AionError  # noqa: E402  (código de error: fuente �
 _I64_MIN = -(2**63)
 _I64_MAX = 2**63 - 1
 
+# Layout de memoria del guest `agent` (changelog XI, límites declarados):
+# nombre UTF-8 en offset 0; args i64 little-endian en offset 512.
+_AGENT_NAME_OFF = 0
+_AGENT_NAME_MAX = 256
+_AGENT_ARGS_OFF = 512
+_AGENT_ARGS_MAX = 32
+
 
 class SandboxError(Exception):
     """Error de infraestructura del sandbox (herramienta/dependencia ausente).
@@ -43,6 +51,21 @@ class SandboxError(Exception):
     No es un error de evaluación AION: distingue 'el entorno no puede
     ejecutar el sandbox' de 'el sandbox denegó una capacidad'.
     """
+
+
+class SandboxedDelegate(NamedTuple):
+    """Resultado de una delegación sandboxeada (changelog XI).
+
+    vadt    — VAdt completo del núcleo (Ok/Err con string): fidelidad
+              completa de Res(I64,STR), preservada del lado host.
+    status  — status del canal WASM: 0=Ok, 1=budget_exceeded,
+              2=trap:<code>, 3=error duro (re-lanzado del lado host).
+    payload — valor i64 si Ok; 0 si no.
+    """
+
+    vadt: object
+    status: int
+    payload: int
 
 
 def _load_wasmtime():
@@ -156,3 +179,106 @@ class Sandbox:
                 "capability_denied",
                 f"efecto time sin capacidad en sandbox WASM: {ex}") from ex
         return inst.exports(store)["now"](store)
+
+    # -- efecto: agent_eval (ABI declarado, gateado por capacidades) ----
+
+    def sandboxed_agent_eval(self, ev, store, name: str, argvals,
+                             budget: int) -> SandboxedDelegate:
+        """Delegación con presupuesto vía guest WASM (efecto `agent`).
+
+        Gate estructural: si `agent` ∉ caps el import `aion.host.eval` NO
+        se define → la instantación falla → AionError("capability_denied").
+        El callback del host invoca `ev.bi_agent_eval` — la MISMA función
+        del núcleo que usa el gate del intérprete (semántica fiel, sin
+        reimplementación): lo sandboxeado es el CANAL, no el evaluador
+        (OUT declarado, changelog XI). El nombre y los args cruzan la
+        frontera vía memoria lineal del guest (layout documentado).
+        """
+        name_b = name.encode("utf-8")
+        if len(name_b) > _AGENT_NAME_MAX:
+            raise SandboxError(
+                f"nombre excede {_AGENT_NAME_MAX} B: {name!r}")
+        argvals = list(argvals)
+        if len(argvals) > _AGENT_ARGS_MAX:
+            raise SandboxError(f"exceden {_AGENT_ARGS_MAX} args")
+
+        wt = self._wt
+        mod = self._module("agent")
+        abi = [(i.module, i.name) for i in mod.imports]
+        if abi != [("aion.host", "eval")]:  # criterio B7 (ABI exacta)
+            raise SandboxError(f"ABI inesperada en guest agent: {abi}")
+
+        store_w = wt.Store(self._engine)
+        linker = wt.Linker(self._engine)
+        ctx: dict = {}
+        if "agent" in self.caps:
+            ty = wt.FuncType(
+                params=[wt.ValType.i32(), wt.ValType.i32(), wt.ValType.i32(),
+                        wt.ValType.i32(), wt.ValType.i64()],
+                results=[wt.ValType.i32(), wt.ValType.i64()])
+            linker.define_func(
+                "aion.host", "eval", ty,
+                self._host_eval(ctx, ev, store))
+        try:
+            inst = linker.instantiate(store_w, mod)
+        except wt.WasmtimeError as ex:
+            # Denegación estructural: el import no existe en la ABI.
+            raise AionError(
+                "capability_denied",
+                f"efecto agent sin capacidad en sandbox WASM: {ex}") from ex
+
+        mem = inst.exports(store_w)["memory"]
+        ctx["mem"] = mem
+        ctx["store"] = store_w
+        mem.write(store_w, name_b, _AGENT_NAME_OFF)
+        if argvals:
+            packed = b"".join(
+                int(a).to_bytes(8, "little", signed=True) for a in argvals)
+            mem.write(store_w, packed, _AGENT_ARGS_OFF)
+
+        status, payload = inst.exports(store_w)["delegate"](
+            store_w, _AGENT_NAME_OFF, len(name_b),
+            _AGENT_ARGS_OFF, len(argvals), int(budget))
+
+        holder = ctx.get("holder", {})
+        if "raised" in holder:
+            # Error duro del núcleo (unknown_child/child_not_pure): en la
+            # llamada directa propaga; aquí se re-lanza preservando código.
+            raise holder["raised"]
+        return SandboxedDelegate(holder.get("vadt"), int(status), int(payload))
+
+    def _host_eval(self, ctx: dict, ev, store):
+        """Callback del import `aion.host.eval` (changelog XI).
+
+        Decodifica nombre/args desde la memoria del guest (los datos
+        cruzan de verdad la frontera WASM) y ejecuta la delegación con
+        `ev.bi_agent_eval`. Reduce a (status, payload) para el canal;
+        el vadt completo y los errores duros se capturan en `ctx`.
+        """
+        def host_eval(name_ptr: int, name_len: int, args_ptr: int,
+                      nargs: int, budget: int):
+            mem = ctx["mem"]
+            st = ctx["store"]
+            raw_name = bytes(mem.read(st, int(name_ptr),
+                                      int(name_ptr) + int(name_len)))
+            name = raw_name.decode("utf-8")
+            raw = bytes(mem.read(st, int(args_ptr),
+                                 int(args_ptr) + 8 * int(nargs)))
+            argvals = [int.from_bytes(raw[i:i + 8], "little", signed=True)
+                       for i in range(0, len(raw), 8)]
+            holder: dict = {}
+            ctx["holder"] = holder
+            try:
+                vadt = ev.bi_agent_eval(store, [name, argvals, int(budget)])
+            except AionError as ex:
+                if ex.code in ("unknown_child", "child_not_pure"):
+                    holder["raised"] = ex
+                    return (3, 0)
+                raise
+            holder["vadt"] = vadt
+            if vadt.tag == "Ok":
+                return (0, int(vadt.fields[0]))
+            if vadt.fields[0] == "budget_exceeded":
+                return (1, 0)
+            return (2, 0)  # trap:<code> — el string queda en el vadt
+        return host_eval
