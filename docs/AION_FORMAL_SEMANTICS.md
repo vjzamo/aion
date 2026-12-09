@@ -92,6 +92,8 @@ Si un programa bien tipado (con entorno bien tipado) evalúa a un valor, el valo
 ### P4 — Seguridad de capacidades — argumento de diseño + test
 Sin `γ∋ε` no hay reducción E-Host de ε (gate runtime testeado: `capability_denied`); estáticamente, ε_declarados ⊆ @cap se exige con igualdad estricta por definición. Base de aislamiento real (WASM) pendiente → la garantía de v0.1 es de **control de acceso lógico**, no de aislamiento de memoria.
 
+**Actualización (2026-12-09, changelog X) — aislamiento parcial demostrado en la superficie de efectos**: `prototype/sandbox/` (slice de activación de ADR-003; tests 9/9) — guest `rand` de cómputo puro con superficie de imports ∅ (equivalencia bit-exacta con `_rand` del núcleo en 1008 semillas incl. extremos i64; inalcanzable por construcción para el host) y guest `time` con ABI gateada por capacidades: si `time` ∉ caps el import `aion.host.now` no se define → denegación **estructural** (WasmtimeError "unknown import") mapeada a `AionError("capability_denied")`. El intérprete sigue corriendo in-process: la garantía sigue siendo de control de acceso lógico, ahora con los primeros efectos tras frontera WASM testeada; el aislamiento real completo (activación ADR-003: Component Model/WIT, runtime completo, WASI, `agent_eval`) sigue pendiente.
+
 ### P5 — Determinismo por defecto — consecuencia constructiva
 Los builtins puros son funciones totales del host sin fuentes de no-determinismo; `rand(s)` es PRNG determinista sobre semilla; el tiempo solo entra por efecto `time`. Verificación formal pendiente.
 
