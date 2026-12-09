@@ -1,5 +1,48 @@
 # AION_CHANGELOG
 
+## 2026-12-09 — Sesión 17 cont. (VI) — E5-real (GATE D) CONSTRUIDO Y MEDIDO: NO CUMPLE; base de evidencia completa, GATE E aplicado
+### Corrida real (39 llamadas, qwen3.8-27b/nodeclub; 51 registros = 39 llamadas + 12 summaries; autenticidad 39/39 provider-usage, shas completos, 0 dry-run, 0 fallos API)
+- Protocolo pre-registrado en la sección V ANTES de cualquier llamada. Runner nuevo `e5_real.py` reusando componentes verificados: graduadores congelados, enseñanza de sintaxis validada (tasks_e1), aionzero (HashStore/apply_ops, store cumulativo con verificación de coste cero API).
+- **El test stub offline cazó un bug real ANTES de gastar cuota**: `e5_grade_aion` reusaba `grade_aion` de E1 que gradúa UNA entrada (`task.entry`) → corregido a multi-función con la misma semántica (fences, parse, carga, ejecución, plain_eq). Re-verificación 3 runs PASS: cadena completa con artefactos ground-truth → `final_correct=True` en 4/4 modos; reanudación estable (0 registros nuevos); replay local regenera summaries (0 llamadas API).
+- Batería pre-registrada verde: stubs 3/3 · mocks 4/4 · E1 selfcheck PASS · dry-run E5 `zero_relay_verified=true`.
+
+### Resultados medidos (tokens/rep = suma de llamadas incl. reasoning; corrección = suite v3 completa)
+| Modo | tokens/rep (media) | correctas | diagnóstico |
+|---|---|---|---|
+| A-prose | 8577.7 | 3/3 | relevo fiable pero 3.5× más caro que B |
+| B-python-refs | **2441.3** | 3/3 | baseline más barato Y perfecto |
+| D-aion-t | 3418.3 (1.40× B) | 2/3 | rep1 fallo paso 3: `unknown_def: squares` (contenido del modelo) |
+| G-aion-zero | 3856.0 | **0/3** | 9/9 ops inválidas: hábitos `->` sin paréntesis (Haskell/JS) en lambdas de los `src` + 1 `type_mismatch` |
+
+- **GATE D: NO CUMPLE** (criterio pre-registrado, no tunable: media de tokens < AMBAS baselines Y corrección ≥2/3). D no bate a B (más caro y menos correcto); G 0/3. Veredicto en `results/e5_real_agg.json`.
+- Lectura honesta: el protocolo ZERO-ops es el eslabón más débil para este modelo (JSON anidado + sintaxis AION estricta — mismo patrón que Z5 FAIL 32.8 % y los brazos zero de E1/E3), y Python se mantiene como baseline fuerte en coste y corrección para relevos multiagente.
+
+### Tabla de gates COMPLETA (todo medido; GATE E aplicado)
+A **DESFAVORABLE** (estático pre-existente: 1.33–1.37×; Z3: generación 0.62–0.67×, escala 50 defs 2.65×) · B **AION pierde en generación** (2.3–3.2× tokens hasta correcto; verbosidad dominante) · C **sin ventaja concluyente** (diff 66.7 % > regen 44.4 % > zero 11.1 % > delta 0 %; E2 comprensión 0.284 vs 0.194) · D **NO CUMPLE medido** (tabla anterior) · E **APLICADO**: ninguna combinación demuestra ventaja real de AION sobre Python/relevo-prosa tradicional con qwen3.8-27b — documentado como medido, sin forzar conclusión positiva. El replanteamiento de arquitectura que prevé GATE E corresponde al promotor con esta base de evidencia completa. Z5 complementario: **FAIL** (32.8 % < 80 %).
+
+## 2026-12-09 — Sesión 17 cont. (V) — E5-real (GATE D): CONSTRUCCIÓN AUTORIZADA + protocolo PRE-REGISTRADO (antes de cualquier llamada)
+### Autorización
+- El promotor eligió "Construir + ejecutar (Recomendada)" ante el hallazgo de que `run_e5.py --real` es un stub (sección IV, ítem D). Alcance: runner multiagente acotado, protocolo pre-registrado aquí ANTES de la corrida, ejecución con `qwen3.8-27b` vía nodeclub (flat-rate).
+### Escenario (idéntico al dry-run verificado)
+- Módulo `ex_collections` evoluciona en 3 pasos: S1 crear (square, squares, evens=múltiplos de 2, total, upto — ground truth `examples/ex_collections.aion` verificado) → S2 modificar evens a múltiplos de 3 → S3 añadir cube/cubes. Suite de comportamiento v3 (ground truth, del relay G verificado offline): square(5)=25, squares([1,2,3])=[1,4,9], evens([1..6])=[3,6], total([1,2,3])=6, upto(3)=[0,1,2], cube(3)=27, cubes([1,2,3])=[1,8,27].
+### Modos (acotados por la autorización): A-prose · B-python-refs · D-aion-t · G-aion-zero
+- Cadena por modo×rep = 3 llamadas relevo (una por paso) + integrador solo en A (la prosa no es ejecutable: el integrador la re-instanta en AION). B/D son directamente ejecutables; en G el receptor es el HashStore local (coste de verificación cero API — §6 F5.2), sin integrador.
+- Entrada de cada llamada: estado anterior en el formato del modo (S1: solo spec en lenguaje natural, IDÉNTICA para todos los modos) + spec del paso (natural, idéntica) + instrucción de formato del modo. **Enseñanza de sintaxis AION verificada localmente** en las instrucciones de D y G (mismo patrón que la corrección de specs autorizada en sección III: esqueleto `#aion 1`/`@mod`/`@use`/`@cap`, plantilla `fn`, `$n`, `if{}`, `match/case`, builtins, ejemplo) — autorizada explícitamente por el promotor en esta autorización.
+- Formatos: A = descripción en lenguaje natural del estado (sin código); B = código Python del estado + nombres de función (referencias tradicionales); D = módulo AION completo (retransmisión textual íntegra — definición pre-registrada del modo en el dry-run); G = ops JSON zero-ops/v1 (refs por nombre) aplicadas al store local.
+### Graduación (100% local, objetiva, sin reparación)
+- Por paso (cuando el artefacto es localmente verificable): D → parse + tests del paso (nuevos + regresión, ejecución real); G → apply_ops + call por nombre + tests; B → exec Python + tests. A → no graduable por paso (la prosa no es ejecutable; solo final).
+- Final: A (integrador) → grade_aion con suite v3; B → grade_python suite v3; D → grade_aion suite v3; G → store tras los 3 pasos → suite v3 por llamada.
+- Intento único sin reparación (condiciones equivalentes a Z5/E1). Artefacto inválido en el paso k → el paso k+1 recibe el último estado VÁLIDO + nota de fallo (regla de degradación pre-registrada, espejo de relevos reales) y se registra.
+### Contabilidad
+- Todas las llamadas: `tokens_in`+`tokens_out` del proveedor (el reasoning INCLUYE — coste real honesto), latencia, coste (None flat-rate), validez por paso, corrección final. Coste total modo×rep = suma de tokens de sus llamadas. Reanudación por (modo, rep, paso): las llamadas completadas se saltan y la cadena se reconstruye desde `response_text`; cada rep completada escribe un registro `summary` (total_tokens, final_correct); las reps sin summary quedan excluidas de agregados y se reportan como incompletas (un replay de reps con llamadas completas regenera el summary localmente, 0 llamadas API).
+### Reps y criterio GATE D (pre-registrados, NO tunables post-hoc)
+- **3 reps por modo** → 39 llamadas previstas ((4+3+3+3)×3). n pequeño: se declara honestamente.
+- **Criterio GATE D**: un modo demuestra ventaja si su media de tokens totales por rep es MENOR que BOTH baselines (A-prose y B-python-refs) Y su corrección final es ≥2/3 reps. GATE D SE CUMPLE si algún modo AION (D o G) lo cumple; si ninguno, GATE D NO SE CUMPLE y se documenta (GATE E: replanteamiento, sin forzar conclusión).
+### Límites declarados
+- No se miden modos C/E/F (acotamiento autorizado). El integrador de A es una llamada más (coste de conversión prosa→código — intrínseco al modo). B puede beneficiar al modelo (Python nativo) — es el baseline incumbente a batir, no un truco. Sin mezcla de modelos en agregados.
+### Verificación previa a la corrida real (obligatoria)
+- Dry-run E5 existente debe seguir PASS (`zero_relay_verified=True`); runner probado offline con provider stub REDIRIGIENDO el pool de forma verificada (lección de la contaminación E2: comprobar conteos tras el test stub); mocks adaptadores 4/4; selfcheck E1 PASS; conteo de registros tras cada fase.
+
 ## 2026-12-09 — Sesión 17 cont. (IV) — Campaña COMPLETA con modelo real (qwen3.8-27b/nodeclub): resultados medidos, Z5 FAIL, 5 defectos de harness corregidos
 ### Campaña (216 registros reales en pools: E1 90 + E3 72 + E4 18 + E2 36; 0 dry-run; usage del proveedor; E1 con shas completos)
 - **E1**: python **30/30 (100 %)** · aion-t **23/30 (76.7 %)** · zero **19/30 (63.3 %)** `ops_valid`.

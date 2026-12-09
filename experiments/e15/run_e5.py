@@ -171,19 +171,26 @@ def dry_run():
     print(json.dumps(out, indent=2, ensure_ascii=False))
 
 
-def run_real(models):
-    raise SystemExit(
-        "E5-real requiere credenciales de proveedor (variables AION_E1_*). "
-        "La máquina de estados y la contabilidad están listas en este harness; "
-        "sin modelos no se ejecuta ni se simula.")
+def run_real(models, reps=3):
+    """DELEGADO (2026-12-09, autorizado por el promotor): el runner E5-real
+    vive en e5_real.py con protocolo pre-registrado en docs/AION_CHANGELOG.md
+    sesión 17 cont. (V). Antes era un stub que se rehusaba con SystemExit."""
+    from e5_real import run_real as _run_real
+    return _run_real(models, reps)
 
 
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--real", nargs="*", help="modelos con credencial")
+    ap.add_argument("--reps", type=int, default=3)
+    ap.add_argument("--agg", action="store_true", help="re-agregar E5-real sin llamadas")
     a = ap.parse_args()
-    if a.real:
-        run_real(a.real)
+    if a.agg:
+        import json as _json
+        from e5_real import e5_real_aggregate, E5_RAW
+        print(_json.dumps(e5_real_aggregate(E5_RAW), indent=2, ensure_ascii=False))
+    elif a.real:
+        run_real(a.real, a.reps)
     else:
         dry_run()

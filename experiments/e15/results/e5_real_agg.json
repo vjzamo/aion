@@ -1,0 +1,81 @@
+{
+  "experiment": "E5-real",
+  "per_mode": {
+    "A-prose": {
+      "reps_completas": 3,
+      "reps_incompletas": [],
+      "final_correctas": 3,
+      "tokens_media": 8577.7,
+      "tokens_por_rep": [
+        8412,
+        8503,
+        8818
+      ]
+    },
+    "B-python-refs": {
+      "reps_completas": 3,
+      "reps_incompletas": [],
+      "final_correctas": 3,
+      "tokens_media": 2441.3,
+      "tokens_por_rep": [
+        2169,
+        2524,
+        2631
+      ]
+    },
+    "D-aion-t": {
+      "reps_completas": 3,
+      "reps_incompletas": [],
+      "final_correctas": 2,
+      "tokens_media": 3418.3,
+      "tokens_por_rep": [
+        3321,
+        3414,
+        3520
+      ]
+    },
+    "G-aion-zero": {
+      "reps_completas": 3,
+      "reps_incompletas": [],
+      "final_correctas": 0,
+      "tokens_media": 3856.0,
+      "tokens_por_rep": [
+        3536,
+        3725,
+        4307
+      ]
+    }
+  },
+  "gate_d": {
+    "gate": "D",
+    "criterio": "tokens_media < media(A-prose) y < media(B-python-refs) y final_correctas ≥ 2/3 de reps completas",
+    "modos": {
+      "A-prose": {
+        "tokens_media": 8577.7,
+        "final_correctas": 3,
+        "reps_completas": 3,
+        "demuestra_ventaja": true
+      },
+      "B-python-refs": {
+        "tokens_media": 2441.3,
+        "final_correctas": 3,
+        "reps_completas": 3,
+        "demuestra_ventaja": true
+      },
+      "D-aion-t": {
+        "tokens_media": 3418.3,
+        "final_correctas": 2,
+        "reps_completas": 3,
+        "demuestra_ventaja": true
+      },
+      "G-aion-zero": {
+        "tokens_media": 3856.0,
+        "final_correctas": 0,
+        "reps_completas": 3,
+        "demuestra_ventaja": false
+      }
+    },
+    "verdict": "NO CUMPLE (ningún modo AION bate ambas baselines con corrección ≥2/3)"
+  },
+  "note": "criterio GATE D pre-registrado (changelog sesión 17 V); sin resultados simulados; reps incompletas excluidas y reportadas"
+}

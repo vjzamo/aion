@@ -130,5 +130,5 @@
   "zero_relay_verified": true,
   "verdict": "DRY-RUN (sin resultados de modelos)",
   "note": "bytes ≈ tokens es un PROXY declarado (§9 del mandato): una referencia por hash solo ahorra si el receptor NO reprocessa el documento completo; la verificación con modelos es E5-real. El modo G aplica ops ZERO reales con verificación de comportamiento por paso (zero_relay_verified); su coste de verificación/reparación es local (cero API) y el contrato compacto se cuenta una vez por sesión (contract_bytes_once)",
-  "date": "2026-12-09T11:33:29"
+  "date": "2026-12-09T12:12:35"
 }
