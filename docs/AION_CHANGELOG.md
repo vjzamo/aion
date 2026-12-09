@@ -42,7 +42,7 @@
 - **Sonda offline con el escritor REAL** (`as_rec` importado + forma exacta del rec E3): 4/4 filas extraídas correctamente, python/regen/diff excluidos, 0 malformadas, veredicto end-to-end sobre datos sintéticos 2/4→FAIL (0.50 < 0.80, umbral aplicado al total pooled).
 - **Pineado permanente**: caso 7 del selftest de `gate_z5.py` (`contrato_writer_reader`, in-memory, sin escribir ficheros) — detecta deriva futura del shape de registros. Selftest **PASS 7/7**.
 ### Verificado tras los cambios
-Suite congelada 144+2skip intacta · tag aion-v0.4.0-exp intacto · campaña E1–E5 reanudable · selfcheck E1 **PASS 6/6** (`zero_ref_grades` y `zero_ops_valid` = true en las 6 tareas) · aionzero **64/64** (27 protocolo + 12 shim + 17 adversarial + 1 concurrencia + 7 onboarding) · gate_z1 PASS · verify_arms PASS · E5 dry-run con G `zero_relay_verified=True` · gate_z5 selftest 6/6 + veredicto INCONCLUSO honesto · E3 offline OK · preflight auto_resume `launch_ok: true`, estado WAITING_CREDENTIAL.
+Suite congelada 144+2skip intacta · tag aion-v0.4.0-exp intacto · campaña E1–E5 reanudable · selfcheck E1 **PASS 6/6** (`zero_ref_grades` y `zero_ops_valid` = true en las 6 tareas) · aionzero **64/64** (27 protocolo + 12 shim + 17 adversarial + 1 concurrencia + 7 onboarding) · gate_z1 PASS · verify_arms PASS · E5 dry-run con G `zero_relay_verified=True` · gate_z5 selftest 7/7 + veredicto INCONCLUSO honesto · E3 offline OK · preflight auto_resume `launch_ok: true`, estado WAITING_CREDENTIAL.
 
 ## 2026-11-06 — Sesión 16 — FASE 5.4: auditoría de disponibilidad + runbook de activación
 - Credenciales re-verificadas: NINGUNA (sin revelar valores). Congelación intacta, suite 144.

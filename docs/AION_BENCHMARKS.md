@@ -71,7 +71,7 @@
 
 `zero_relay_verified=True` (las 3 transferencias aplicadas como ops zero-ops/v1 reales + tests de comportamiento por paso, verificación local de coste cero API). Lectura honesta: sin ventaja en creación (overhead del envelope ops, consistente con M1), ventaja en modificación quirúrgica (320B vs 565B de D); el coste total de agentes con modelos (§6 F5.2) lo mide E5-real — credencial + GATE D.
 
-**Otros gates ZERO**: Z1 **PASS 12/12** (protocolo ops end-to-end sobre corpus E1+E3) · Z2 **PASS** (determinismo de expansión) · Z4 **PASS** (interop CBOR↔JSON, mismo hash) · Z5 **INCONCLUSO** — instrumento de veredicto listo (`experiments/zero/gate_z5.py`, selftest 6/6), umbral pre-registrado ≥80% ops válidas sin reparación; pendiente de corridas con modelo real.
+**Otros gates ZERO**: Z1 **PASS 12/12** (protocolo ops end-to-end sobre corpus E1+E3) · Z2 **PASS** (determinismo de expansión) · Z4 **PASS** (interop CBOR↔JSON, mismo hash) · Z5 **INCONCLUSO** — instrumento de veredicto listo (`experiments/zero/gate_z5.py`, selftest 7/7 — incluye contrato writer→reader pineado), umbral pre-registrado ≥80% ops válidas sin reparación; pendiente de corridas con modelo real.
 
 ## Experimentos pendientes
 | ID | Pregunta | Estado | Bloqueante |
