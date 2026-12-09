@@ -2,7 +2,7 @@
 
 **ES** · [EN](README.en.md)
 
-> Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M4 completados — 2026-12-09**: campaña de validación E1–E5 ejecutada con credencial real (255 registros auténticos, 0 dry-run); gates medidos y **ADR-015 adoptado** — cierra la tesis de eficiencia-vs-Python para LLM generales (refutada por medición) y reposiciona AION hacia sus activos verificados: núcleo v0.4 congelado (conformidad 144+2skip, Lean P1/P3 sin sorry, Rust 2032/2032 + 31/31) y capa operativa determinista `aionzero/` (115/115 tests, relevo verificado, verificación de coste cero API; puerto Rust slice 1 con verificación diferencial).
+> Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M4 completados — 2026-12-09**: campaña de validación E1–E5 ejecutada con credencial real (255 registros auténticos, 0 dry-run); gates medidos y **ADR-015 adoptado** — cierra la tesis de eficiencia-vs-Python para LLM generales (refutada por medición) y reposiciona AION hacia sus activos verificados: núcleo v0.4 congelado (conformidad 144+2skip, Lean P1/P3 sin sorry, Rust 2032/2032 + 31/31) y capa operativa determinista `aionzero/` (116 tests: 115 + 1 de compatibilidad medida con cliente MCP real vía SDK oficial — skip honesto sin SDK; relevo verificado, verificación de coste cero API; puerto Rust slice 1 con verificación diferencial).
 
 ## Qué es AION (tesis en una frase)
 Un **sustrato semántico canónico y direccionado por contenido** con **serialización dual texto/binario** de semántica idéntica, un **protocolo de deltas y tareas entre agentes**, y un **runtime aislado y medido** — donde efectos y capacidades son el mismo mecanismo, y donde todo error, contrato y tarea es un valor tipado del lenguaje. Diseñado exclusivamente para que las IAs programen, entiendan, modifiquen y verifiquen software con coste total (tokens × fiabilidad) mínimo e independiente de fabricantes.
@@ -17,7 +17,7 @@ Un **sustrato semántico canónico y direccionado por contenido** con **serializ
 | `experiments/` | E0 (línea base estática, medido) · E6 (fuzzing T↔B, 500k PASS) · `e15/` (campaña E1–E5 real: 255 registros) · `zero/` (gates Z1–Z5) · `.venv` |
 | `prototype/` | aion-core v0.4 (Python, **CONGELADO** — tag `aion-v0.4.0-exp`): parser, typechecker, intérprete, serialización B, deltas, capa agentiva; `tests/` conformidad 144+2skip; `tools/` |
 | `prototype-rs/` | segunda implementación (Rust): conformidad sintáctica 2032/2032 + semántica 31/31 vs Python |
-| `aionzero/` | capa operativa AION ZERO (ADR-014): store cumulativo + ops zero-ops/v1.1 (ADT `$c`) + expansión determinista + interop CBOR↔JSON + snapshots (`aionzero-snapshot/v1`) + shim OpenAI-compatible con telemetría + ingestión canónica/verificación de artefactos IA (`intake`, ADR-016 F6) + servidor MCP stdio (`mcp_server`, F7 slice 1 — ver `docs/AION_F7_MCP.md`) — 115/115 tests |
+| `aionzero/` | capa operativa AION ZERO (ADR-014): store cumulativo + ops zero-ops/v1.1 (ADT `$c`) + expansión determinista + interop CBOR↔JSON + snapshots (`aionzero-snapshot/v1`) + shim OpenAI-compatible con telemetría + ingestión canónica/verificación de artefactos IA (`intake`, ADR-016 F6) + servidor MCP stdio (`mcp_server`, F7 slice 1 — ver `docs/AION_F7_MCP.md`; compatibilidad medida con SDK MCP oficial 2.3.0) — 116 tests (115 + 1 opcional cliente real) |
 | `aionzero-rs/` | puerto Rust de la capa ZERO, slice 1 (changelog XV): contrato de ops v1.1 + cumulativo determinista + parser JSON estricto — 0 dependencias externas, 13/13 tests con verificación diferencial contra goldens del Python congelado |
 
 ## Dónde mirar primero
@@ -45,13 +45,13 @@ La regla de oro del proyecto es que **ninguna afirmación sin medición**. Resum
 
 ## Reproduce la evidencia
 
-Prerequisitos: `python3` + `pytest` + `cryptography` y toolchain de Rust (`cargo`). (`cryptography` es necesario para la paridad del baseline publicado: sin él, `test_delta_v2` se salta honestamente y la suite marca 143+3 en vez de 144+2 — paridad verificada bajo Python 3.12 y 3.14, changelog XXII.) El sandbox WASM es opcional (requiere WABT `wat2wasm` y `wasmtime` en un venv externo — ver `prototype/sandbox/README.md`; sin ellos sus tests se saltan honestamente). Todos los comandos se ejecutaron en corrida fresca el 2026-12-09:
+Prerequisitos: `python3` + `pytest` + `cryptography` y toolchain de Rust (`cargo`). (`cryptography` es necesario para la paridad del baseline publicado: sin él, `test_delta_v2` se salta honestamente y la suite marca 143+3 en vez de 144+2 — paridad verificada bajo Python 3.12 y 3.14, changelog XXII.) El sandbox WASM es opcional (requiere WABT `wat2wasm` y `wasmtime` en un venv externo — ver `prototype/sandbox/README.md`; sin ellos sus tests se saltan honestamente). El test de cliente MCP real también es opcional (requiere el SDK `mcp` en venv externo — comando 5; sin él se salta honestamente). Todos los comandos se ejecutaron en corrida fresca el 2026-12-09:
 
 ```bash
 # 1) Suite de conformidad CONGELADA — núcleo v0.4 (esperado: 144 passed, 2 skipped)
 cd prototype && python3 -m pytest tests/ -q && cd ..
 
-# 2) Capa operativa AION ZERO (esperado: 115 passed)
+# 2) Capa operativa AION ZERO (esperado: 115 passed, 1 skipped — el test de cliente MCP real es opcional; ver #5)
 python3 -m pytest aionzero/ -q
 
 # 3) Puerto Rust con goldens diferenciales (esperado: 13 passed; cero deps externas)
@@ -61,6 +61,11 @@ cd aionzero-rs && cargo test --locked && cd ..
 python3 -m venv ~/.cache/aion-sandbox/venv
 ~/.cache/aion-sandbox/venv/bin/pip install wasmtime pytest
 ~/.cache/aion-sandbox/venv/bin/python -m pytest prototype/sandbox/tests -q
+
+# 5) Cliente MCP real con SDK oficial (opcional, esperado: 1 passed; sin SDK se salta honesto)
+python3 -m venv ~/.cache/aion-mcp/venv
+~/.cache/aion-mcp/venv/bin/pip install mcp pytest
+~/.cache/aion-mcp/venv/bin/python -m pytest aionzero/test_mcp_real_client.py -q
 ```
 
 ## Licencia y CI

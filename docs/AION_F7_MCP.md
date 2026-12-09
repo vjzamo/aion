@@ -56,16 +56,47 @@ La verificación de un artefacto de IA cuesta **sub-milisegundos y cero tokens
 de API**. La identidad transporte↔biblioteca está testeada (M2): los 39
 veredictos vía MCP son idénticos a `intake.verify` directo.
 
+## Compatibilidad MEDIDA con cliente MCP REAL (criterios V1/V2, changelog XXVI)
+
+El SDK MCP oficial (`mcp` 2.3.0 en PyPI — la pila de referencia del protocolo,
+misma base que usan los clientes de escritorio) se conecta a este servidor y:
+
+- **Handshake validado**: `protocolVersion` negociado `2025-11-25` (eco del
+  servidor), `InitializeResult` parseado por los modelos pydantic del SDK sin
+  error — la negociación cero-deps del servidor es compatible con el estándar.
+- **Herramientas validadas**: `verify_artifact` y `canonicalize_artifact` con
+  `inputSchema` `object` aceptado por el SDK.
+- **Identidad SDK↔biblioteca**: el veredicto de `verify_artifact` sobre
+  `ex_arith` es idéntico (dict) a `intake.verify` directo — hash `2d566bee…`
+  (la identidad cross-impl auditada en XXIII) — e `canonicalize_artifact`
+  idéntico a `intake.canonicalize`.
+- **Rechazo estructurado**: el hábito Z5 `->` devuelve `ok=false`,
+  `code=aion-syntax` vía cliente real (la capa detecta, no repara).
+
+Test commiteado: `aionzero/test_mcp_real_client.py` (skipif honesto sin SDK —
+patrón sandbox). Para ejecutarlo (venv externo, fuera del repo):
+
+```bash
+python3 -m venv ~/.cache/aion-mcp/venv
+~/.cache/aion-mcp/venv/bin/pip install mcp pytest
+cd <repo> && ~/.cache/aion-mcp/venv/bin/python -m pytest aionzero/test_mcp_real_client.py -q
+# → 1 passed (medido 2026-12-09 con SDK mcp 2.3.0)
+```
+
 ## Qué NO incluye (slice 1 — límites divulgados)
 
 - **NO hay hosting público ni despliegue externo** (operación protegida;
   requiere autorización explícita del promotor).
 - **NO hay empaquetado pip/Docker** (nombre en PyPI/versión = compromiso
-  externo; slice 2 a decisión explícita).
-- **NO se probó contra clientes MCP de escritorio reales** (el entorno no los
-  tiene): los tests E2E hablan el protocolo estándar contra un cliente propio
-  (`aionzero/test_mcp.py`). La compatibilidad con terceros queda declarada no
-  probada aquí.
+  externo; slice 2 a decisión explícita). Docker existe en el entorno de
+  desarrollo (CLI 29.1.3) pero su daemon deniega el socket al usuario (sin
+  grupo docker) → NO se commitea un Dockerfile sin verificar; la receta de
+  build/run queda pendiente de verificación en una máquina con daemon.
+- **NO se probó contra clientes MCP de escritorio reales** (Claude Desktop,
+  etc. — ausentes del entorno). El SDK oficial de referencia SÍ está probado y
+  PASS (sección anterior, medido 2026-12-09), pero la integración de
+  escritorio (configuración, spawn stdio, timeouts del cliente) añade
+  superficie no cubierta por este test.
 - Hallazgo divulgado (M2): el núcleo congelado numera sus variables de tipo
   con contador global por proceso — los IDs `[tNNN]` en mensajes
   `check:type_mismatch` dependen del historial de llamadas del proceso (los

@@ -2,7 +2,7 @@
 
 [ES](README.md) · **EN**
 
-> Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (115/115 tests, verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
+> Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (116 tests: 115 + 1 measured real-MCP-client compatibility via the official SDK — honest skip without it; verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
 
 ## What is AION (thesis in one sentence)
 A **semantically canonical, content-addressed substrate** with **dual text/binary serialization** of identical semantics, a **delta and task protocol between agents**, and an **isolated, measured runtime** — where effects and capabilities are the same mechanism, and where every error, contract and task is a typed value of the language. Designed exclusively so that AIs can program, understand, modify and verify software at minimal total cost (tokens × reliability) and independent of vendors.
@@ -17,7 +17,7 @@ A **semantically canonical, content-addressed substrate** with **dual text/binar
 | `experiments/` | E0 (static baseline, measured) · E6 (T↔B fuzzing, 500k PASS) · `e15/` (real E1–E5 campaign: 255 records) · `zero/` (gates Z1–Z5) · `.venv` |
 | `prototype/` | aion-core v0.4 (Python, **FROZEN** — tag `aion-v0.4.0-exp`): parser, typechecker, interpreter, B serialization, deltas, agentic layer; `tests/` conformance 144+2skip; `tools/` |
 | `prototype-rs/` | Second implementation (Rust): syntactic conformance 2032/2032 + semantic 31/31 vs Python |
-| `aionzero/` | AION ZERO operational layer (ADR-014): cumulative store + ops zero-ops/v1.1 (ADT `$c`) + deterministic expansion + CBOR↔JSON interop + snapshots (`aionzero-snapshot/v1`) + OpenAI-compatible shim with telemetry + canonical intake/verification of AI artifacts (`intake`, ADR-016 F6) + stdio MCP server (`mcp_server`, F7 slice 1 — see `docs/AION_F7_MCP.md`) — 115/115 tests |
+| `aionzero/` | AION ZERO operational layer (ADR-014): cumulative store + ops zero-ops/v1.1 (ADT `$c`) + deterministic expansion + CBOR↔JSON interop + snapshots (`aionzero-snapshot/v1`) + OpenAI-compatible shim with telemetry + canonical intake/verification of AI artifacts (`intake`, ADR-016 F6) + stdio MCP server (`mcp_server`, F7 slice 1 — see `docs/AION_F7_MCP.md`; measured compatibility with official MCP SDK 2.3.0) — 116 tests (115 + 1 optional real-client test) |
 | `aionzero-rs/` | Rust port of the ZERO layer, slice 1 (changelog XV): ops v1.1 contract + deterministic cumulativo + strict JSON parser — ZERO external dependencies, 13/13 tests with differential verification against goldens from the frozen Python implementation |
 
 ## Where to look first
@@ -45,13 +45,13 @@ The project's golden rule is that **no claim without measurement**. Summary of t
 
 ## Reproduce the evidence
 
-Prerequisites: `python3` + `pytest` + `cryptography`, and a Rust toolchain (`cargo`). (`cryptography` is required for published-baseline parity: without it, `test_delta_v2` skips honestly and the suite reports 143+3 instead of 144+2 — parity verified under Python 3.12 and 3.14, changelog XXII.) The WASM sandbox is optional (requires WABT `wat2wasm` and `wasmtime` in an external venv — see `prototype/sandbox/README.md`; without them, its tests skip honestly). All commands were run in a fresh pass on 2026-12-09:
+Prerequisites: `python3` + `pytest` + `cryptography`, and a Rust toolchain (`cargo`). (`cryptography` is required for published-baseline parity: without it, `test_delta_v2` skips honestly and the suite reports 143+3 instead of 144+2 — parity verified under Python 3.12 and 3.14, changelog XXII.) The WASM sandbox is optional (requires WABT `wat2wasm` and `wasmtime` in an external venv — see `prototype/sandbox/README.md`; without them, its tests skip honestly). The real-MCP-client test is also optional (requires the `mcp` SDK in an external venv — command 5; it skips honestly without it). All commands were run in a fresh pass on 2026-12-09:
 
 ```bash
 # 1) FROZEN conformance suite — core v0.4 (expected: 144 passed, 2 skipped)
 cd prototype && python3 -m pytest tests/ -q && cd ..
 
-# 2) AION ZERO operational layer (expected: 115 passed)
+# 2) AION ZERO operational layer (expected: 115 passed, 1 skipped — the real-MCP-client test is optional; see #5)
 python3 -m pytest aionzero/ -q
 
 # 3) Rust port with differential goldens (expected: 13 passed; zero external deps)
@@ -61,6 +61,11 @@ cd aionzero-rs && cargo test --locked && cd ..
 python3 -m venv ~/.cache/aion-sandbox/venv
 ~/.cache/aion-sandbox/venv/bin/pip install wasmtime pytest
 ~/.cache/aion-sandbox/venv/bin/python -m pytest prototype/sandbox/tests -q
+
+# 5) Real MCP client with the official SDK (optional, expected: 1 passed; skips honestly without the SDK)
+python3 -m venv ~/.cache/aion-mcp/venv
+~/.cache/aion-mcp/venv/bin/pip install mcp pytest
+~/.cache/aion-mcp/venv/bin/python -m pytest aionzero/test_mcp_real_client.py -q
 ```
 
 ## License and CI
