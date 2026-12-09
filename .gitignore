@@ -7,6 +7,11 @@ experiments/.venv/
 # Rust (artefactos de build — nunca al repo)
 target/
 
+# Empaquetado Python (artefactos construibles — nunca al repo; changelog XXVII)
+dist/
+build/
+*.egg-info/
+
 # Estado del harness/orquestador (local, no pertenece al repo público)
 .dynos/
 prototype/.dynos/

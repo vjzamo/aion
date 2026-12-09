@@ -83,15 +83,45 @@ cd <repo> && ~/.cache/aion-mcp/venv/bin/python -m pytest aionzero/test_mcp_real_
 # → 1 passed (medido 2026-12-09 con SDK mcp 2.3.0)
 ```
 
+## Instalable vía pip — verificado localmente (criterios W1–W4, changelog XXVII)
+
+`pyproject.toml` empaqueta `aionzero` + el núcleo CONGELADO `aioncore`
+(mapeado desde `prototype/`, sin modificarlo) como wheel Python puro con
+**cero dependencias externas**. Nombre/versión provisionales
+(`aion-interop` 0.1.0): **la publicación en PyPI es acción explícita del
+usuario** — aquí no se publica ni se reserva nada.
+
+```bash
+# build (venv externo; la wheel queda en dist/ — ignorada por git)
+python3 -m venv ~/.cache/aion-build/venv
+~/.cache/aion-build/venv/bin/pip install build
+cd <repo> && ~/.cache/aion-build/venv/bin/python -m build --wheel
+
+# instalación y uso desde CUALQUIER directorio
+python3 -m venv ~/.cache/aion-pkg/venv
+~/.cache/aion-pkg/venv/bin/pip install dist/aion_interop-0.1.0-py3-none-any.whl
+# → servidor MCP para la config de cualquier cliente:
+#   "command": "<venv>/bin/aion-interop-mcp"   (sin cwd ni paths del repo)
+```
+
+Verificado el 2026-12-09 (salida REAL): wheel 38 ficheros (21 `aionzero` +
+11 `aioncore` `.py`, cero `Requires-Dist`, MIT) · imports desde `cwd=/` con
+hash ex_arith `2d566bee…` idéntico · entry-point `aion-interop-mcp` arranca y
+responde `initialize` · **cliente SDK real (mcp 2.3.0) ↔ servidor instalado
+desde `/tmp`**: handshake + identidad verify/canonicalize + rechazo
+estructurado — el paquete instalado es EQUIVALENTE al del repo · smoke bajo
+Python 3.12.16 (uv). La wheel NO se commitea (construible en segundos).
+
 ## Qué NO incluye (slice 1 — límites divulgados)
 
 - **NO hay hosting público ni despliegue externo** (operación protegida;
   requiere autorización explícita del promotor).
-- **NO hay empaquetado pip/Docker** (nombre en PyPI/versión = compromiso
-  externo; slice 2 a decisión explícita). Docker existe en el entorno de
-  desarrollo (CLI 29.1.3) pero su daemon deniega el socket al usuario (sin
-  grupo docker) → NO se commitea un Dockerfile sin verificar; la receta de
-  build/run queda pendiente de verificación en una máquina con daemon.
+- **NO se ha publicado en PyPI ni hay imagen Docker** (publicar = compromiso
+  externo → acción del usuario; el empaquetado pip LOCAL sí existe y está
+  verificado — sección anterior). Docker existe en el entorno de desarrollo
+  (CLI 29.1.3) pero su daemon deniega el socket al usuario (sin grupo docker)
+  → NO se commitea un Dockerfile sin verificar; la receta de build/run queda
+  pendiente de verificación en una máquina con daemon.
 - **NO se probó contra clientes MCP de escritorio reales** (Claude Desktop,
   etc. — ausentes del entorno). El SDK oficial de referencia SÍ está probado y
   PASS (sección anterior, medido 2026-12-09), pero la integración de

@@ -1,0 +1,32 @@
+# AION INTEROP — empaquetado pip (changelog XXVII, F7 slice 2 mitad LOCAL).
+#
+# Nombre y versión PROVISIONALES: la publicación en PyPI (reserva de nombre,
+# versión e identidad) es una acción explícita del usuario — aquí NO se publica
+# nada. La wheel empaqueta la capa operativa `aionzero` + el núcleo CONGELADO
+# `aioncore` (mapeado desde prototype/, sin modificarlo) como paquete Python
+# puro con CERO dependencias externas (núcleo stdlib puro — medido XXVII).
+#
+# Build y verificación (receta exacta en docs/AION_F7_MCP.md):
+#   python3 -m venv ~/.cache/aion-build/venv && ~/.cache/aion-build/venv/bin/pip install build
+#   ~/.cache/aion-build/venv/bin/python -m build --wheel
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aion-interop"
+version = "0.1.0"
+description = "AION INTEROP: verificación canónica determinista de artefactos IA (AION/Python/ops-JSON/JSON/prosa) + servidor MCP stdio. Capa AION ZERO sobre núcleo congelado. Nombre/versión provisionales — publicación PyPI = decisión del usuario (changelog XXVII)."
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+aion-interop-mcp = "aionzero.mcp_server:main"
+
+# aionzero vive en la raíz; aioncore (núcleo CONGELADO, stdlib puro) se mapea
+# desde prototype/ sin mover ni modificar ningún fichero del núcleo.
+[tool.setuptools.packages.find]
+where = [".", "prototype"]
+include = ["aionzero", "aioncore"]
