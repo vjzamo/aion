@@ -83,6 +83,30 @@ cd <repo> && ~/.cache/aion-mcp/venv/bin/python -m pytest aionzero/test_mcp_real_
 # → 1 passed (medido 2026-12-09 con SDK mcp 2.3.0)
 ```
 
+### Segundo cliente REAL: MCP Inspector 2.18.0 (criterio X, changelog XXVIII)
+
+La herramienta oficial de depuración de MCP (`@modelcontextprotocol/inspector`,
+npm — pila de cliente TypeScript **independiente** del SDK Python) también se
+conectó en modo CLI headless:
+
+```bash
+cd <repo> && npx -y @modelcontextprotocol/inspector --cli \
+  python3 -m aionzero.mcp_server --method tools/list
+# → las 2 herramientas con su inputSchema completo (medido)
+
+npx -y @modelcontextprotocol/inspector --cli python3 -m aionzero.mcp_server \
+  --method tools/call --tool-name verify_artifact \
+  --tool-arg text="$(cat prototype/examples/ex_arith.aion)"
+# → {"class":"aion","ok":true,
+#    "hash":"2d566bee9e0802290cb1dcbb123079cf210da2423973ea14fbdafcb09cd3f963",
+#    "metadata":{"module":"ex/arith","defs":2}}  · isError:false
+```
+
+El hash es IDÉNTICO al de `intake.verify` directo (identidad cross-impl
+XXIII/XXVI/XXVII, confirmada a 64 caracteres). Nota de entorno (divulgada):
+node v22.22.1 dispara el aviso EBADENGINE del inspector (requiere ^22.23.4)
+pero funciona correctamente — medido.
+
 ## Instalable vía pip — verificado localmente (criterios W1–W4, changelog XXVII)
 
 `pyproject.toml` empaqueta `aionzero` + el núcleo CONGELADO `aioncore`
@@ -122,11 +146,12 @@ Python 3.12.16 (uv). La wheel NO se commitea (construible en segundos).
   (CLI 29.1.3) pero su daemon deniega el socket al usuario (sin grupo docker)
   → NO se commitea un Dockerfile sin verificar; la receta de build/run queda
   pendiente de verificación en una máquina con daemon.
-- **NO se probó contra clientes MCP de escritorio reales** (Claude Desktop,
-  etc. — ausentes del entorno). El SDK oficial de referencia SÍ está probado y
-  PASS (sección anterior, medido 2026-12-09), pero la integración de
-  escritorio (configuración, spawn stdio, timeouts del cliente) añade
-  superficie no cubierta por este test.
+- **NO se probó contra clientes MCP de escritorio/interfaz gráfica reales**
+  (Claude Desktop, la web UI del Inspector — ausentes del entorno). SÍ
+  probados y PASS: el SDK oficial de referencia (mcp 2.3.0) y el MCP
+  Inspector 2.18.0 en modo CLI headless (secciones anteriores, medido
+  2026-12-09) — dos pilas de cliente independientes. La integración de GUI
+  añade superficie no cubierta por estos tests.
 - Hallazgo divulgado (M2): el núcleo congelado numera sus variables de tipo
   con contador global por proceso — los IDs `[tNNN]` en mensajes
   `check:type_mismatch` dependen del historial de llamadas del proceso (los
