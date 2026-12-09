@@ -161,8 +161,8 @@ python3 experiments/e15/run_e3.py --model deepseek --reps 3
 python3 experiments/e15/run_e4.py --model deepseek --reps 3
 ```
 
-### E5 (GATE D) — condiciones de entrada
-Se ejecuta **solo tras validar E1** (piloto correcto) porque sus brazos requieren que los modelos produzcan artefactos aplicables. Componentes ya verificados: aplicador de deltas emisor→receptor end-to-end (`delta_apply.py`, PASS: from/to_hash + typecheck + contrato), contabilidad por modo **A–G** (dry-run disponible; el modo `G-aion-zero` —relevo multiagente con zero-ops/v1 refs por nombre— verificado offline: `zero_relay_verified=True`, verificación de comportamiento por paso con coste local cero API). Lanzamiento posterior: `python3 experiments/e15/run_e5.py --real <proveedor>`. El coste total de agentes (emisor/receptor/conversión/validación/reparación) solo es medible en E5-real.
+### E5 (GATE D) — estado REAL (corrección 2026-12-09)
+**El runner E5-real NO está implementado**: `run_e5.py --real` ejecuta `run_real()`, un stub que se rehúsa con `SystemExit` (diseño honesto: "sin modelos no se ejecuta ni se simula"). Lo que existe y está verificado: la máquina de estados en **dry-run** (payloads mecánicos por modo A–G sobre el escenario semilla; modo G aplica ops ZERO reales con verificación de comportamiento por paso, `zero_relay_verified=True`), `delta_apply.py` (PASS), y la contabilidad por transferencia (bytes ≈ tokens como proxy declarado). La línea anterior de este runbook que indicaba "Lanzamiento posterior: `run_e5.py --real <proveedor>`" era **falsa** y queda corregida. La condición de entrada de GATE D (E1 validado con artefactos aplicables) sí está cumplida; construir el runner multiagente con modelos en el bucle es infraestructura nueva que requiere decisión del promotor (F5.3 §2). El coste total de agentes (emisor/receptor/conversión/validación/reparación) solo es medible en E5-real.
 
 ### Comprobar que una ejecución fue REAL (§7)
 1. Existe `experiments/e15/results/e1_raw.jsonl` con registros que contienen `tokens_in_source: "provider"` (no `missing`/estimación).
@@ -181,7 +181,7 @@ Re-ejecutar el mismo comando: las celdas completas (clave `model|task|rep|i`) se
 | E2 (6 módulos × 2 lenguajes × 7 preguntas) | ✅ gradadores objetivos verificados | ✅ **36/36** (aion-t 0.284 vs python 0.194 accuracy) |
 | E3 (6 cambios × 4 brazos [regen/diff/delta/zero]; diffutil aplicador incluido; `verify_arms.py` PASS 6/6×4 + 4/4 negativos) | ✅ | ✅ **72/72** (diff 66.7 %, regen 44.4 %, zero 11.1 %, delta 0 %) |
 | E4 (3 defectos × 2 brazos de diagnóstico; graduación por ejecución) | ✅ | ✅ **18/18** post-fix (texto 3/9 = estructurado 3/9; pre-fix 0/18 aislado) |
-| E5 (5 roles × 7 modos A–G; delta-apply verificado; modo G `zero_relay_verified=True`) | ✅ (GATE D: tras E1) | ⛔ **pendiente de autorización** (entrada desbloqueada por E1) |
+| E5 (5 roles × 7 modos A–G; delta-apply verificado; modo G `zero_relay_verified=True`) | ✅ solo dry-run (payloads mecánicos) | ⛔ **runner NO implementado** (`run_real()` = stub que se rehúsa; ver §7) |
 
 ## 5. Gates (§8) — MEDIDOS en campaña real 2026-12-09 (qwen3.8-27b vía nodeclub, 216 registros auténticos)
 A **DESFAVORABLE** (estático pre-existente: 1.33–1.37×; Z3: generación 0.62–0.67×, escala 50 defs 2.65×) · B **MEDIDO — AION pierde en generación** (tokens hasta correcto: python 524.7 | zero 1190.8 = 2.3× | aion-t 1683.2 = 3.2×; causa dominante = verbosidad de la representación, matriz 1.70–4.59×) · C **MEDIDO — sin ventaja concluyente** (E3: diff 66.7% > regen 44.4% > zero 11.1% > delta 0%; E2 comprensión: aion-t 0.284 vs python 0.194, absolutas bajas por formato estricto) · D **PENDIENTE E5-real** (condición de entrada CUMPLIDA: E1 produce artefactos aplicables — aion-t 76.7%, python 100%) · E **APLICADO** (no se fuerza conclusión positiva; ver changelog sesión 17 cont. IV).
@@ -193,5 +193,5 @@ A **DESFAVORABLE** (estático pre-existente: 1.33–1.37×; Z3: generación 0.62
 
 ## 7. Siguiente acción recomendada
 1. **Rotar la clave nodeclub.ai** (fue expuesta en el chat el 2026-12-09 contra las reglas del proyecto; vive solo en `~/.bashrc`).
-2. **E5-real (GATE D)** desbloqueado por la validación de E1 — requiere autorización explícita del promotor: `python3 experiments/e15/run_e5.py --real vllm` (coste multiagente medible solo en corridas reales).
+2. **E5-real (GATE D) NO está implementado** (`run_real()` es un stub que se rehúsa — corrección 2026-12-09; la condición de entrada sí está cumplida). Decisión del promotor: construir el runner multiagente (infraestructura nueva, F5.3 §2) con protocolo pre-registrado antes de la corrida, o cerrar la campaña con la evidencia actual (GATE E: replanteamiento).
 3. Limitación conocida documentada: `run_e3.py` sin reanudación por celda (re-ejecutar `auto_resume --run` duplicaría las 72 llamadas de E3); no corregido sin autorización.

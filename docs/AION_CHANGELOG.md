@@ -26,7 +26,7 @@
 - **A (estático)**: DESFAVORABLE (mediciones existentes: 1.33–1.37×; Z3: generación 0.62–0.67×, escala 50 defs 2.65×).
 - **B (generación)**: AION pierde (3.2× aion-t / 2.3× zero en tokens-hasta-correcto; verbosidad como causa dominante).
 - **C (comprensión/modificación)**: sin ventaja concluyente — diff mejor pass-rate (66.7 %) pero más caro por celda ok; zero/delta inutilizables para este modelo; E2 ventaja relativa leve aion-t (0.284 vs 0.194, absolutas bajas).
-- **D (multiagente E5)**: NO ejecutado — la condición de entrada (E1 validado) queda CUMPLIDA: los modelos producen artefactos aplicables (aion-t 76.7 %, python 100 %). E5-real desbloqueado, **pendiente de autorización del promotor**.
+- **D (multiagente E5)**: NO ejecutado — **hallazgo al cierre (corrección)**: `run_e5.py --real` NO está implementado — `run_real()` es un stub que se rehúsa con `SystemExit` ("sin modelos no se ejecuta ni se simula"); lo verificado offline es solo el dry-run de payloads mecánicos (`zero_relay_verified=True`). La línea del runbook "Lanzamiento posterior: run_e5.py --real <proveedor>" era una afirmación falsa ya corregida; la condición de entrada (E1 validado) sí está cumplida, pero construir el runner multiagente es **infraestructura nueva** (F5.3 §2 prohíbe iniciarse por iniciativa propia) → **decisión de alcance pendiente del promotor**. Escaneo de stubs restantes: ninguno (`providers.py` NotImplementedError = clase abstracta legítima).
 - **E (honestidad)**: aplicado — ninguna combinación demuestra ventaja real de AION con este modelo; documentado como medido.
 
 ## 2026-12-09 — Sesión 17 cont. (III) — Corrección de specs AION (AUTORIZADA por el promotor) + piloto #2 + campaña completa lanzada
