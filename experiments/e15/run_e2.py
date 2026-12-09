@@ -112,10 +112,6 @@ def selfcheck():
                       "note": "corridas con modelos: requieren credenciales"}, indent=2))
 
 
-if __name__ == "__main__":
-    selfcheck()
-
-
 def build_e2_prompts(aion_text: str, py_text: str, qs):
     """Prompts por representación: mismo programa, mismas preguntas, formato de respuesta fijo."""
     fmt = ("Responde EXACTAMENTE con estas líneas:\n"
@@ -123,9 +119,13 @@ def build_e2_prompts(aion_text: str, py_text: str, qs):
            + "\nDEPS: <nombres separados por comas>\nINV: <letra>")
     prog_aion = f"PROGRAMA (lenguaje AION):\n{aion_text}"
     prog_py = f"PROGRAMA (Python):\n{py_text}"
+    # FIX 2026-12-09 (defecto bloqueante reproducido offline): faltaba
+    # 'for q in qs' en el join → NameError en la primera tarea antes de
+    # cualquier llamada API (E2 rc=1 en la campaña, JSONL vacío).
     qtext = "\n".join(
         f"- Si {q['q']}==predict: ¿qué devuelve {q['args']}?" if q["q"] == "predict"
-        else "- Lista las funciones/operaciones que llama directamente la función principal (DEPS)")
+        else "- Lista las funciones/operaciones que llama directamente la función principal (DEPS)"
+        for q in qs)
     return prog_aion + "\n\n" + qtext + "\n\n" + fmt, prog_py + "\n\n" + qtext + "\n\n" + fmt
 
 
@@ -189,5 +189,17 @@ def task_entry(t):
     return t.entry
 
 
-if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--model":
-    run_model(sys.argv[2:])
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--model":
+        # FIX 2026-12-09: parseo de argumentos (--reps no es un nombre de
+        # modelo: get_provider('--reps') → KeyError) y dispatch sin pre-
+        # emptar (antes selfcheck corría siempre y run_model recibía args crudos).
+        args = sys.argv[2:]
+        reps = 3
+        if "--reps" in args:
+            i = args.index("--reps")
+            reps = int(args[i + 1])
+            args = args[:i]
+        run_model(args, reps)
+    else:
+        selfcheck()

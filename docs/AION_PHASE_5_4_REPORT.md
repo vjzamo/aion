@@ -1,6 +1,6 @@
 # AION — PHASE 5.4 REPORT: AUDITORÍA DE DISPONIBILIDAD Y RUNBOOK DE ACTIVACIÓN
 
-> Fecha: 2026-11-06. **ESTADO: WAITING_CREDENTIAL — cero corridas de modelos; cero resultados simulados.**
+> Fecha: 2026-11-06 · actualizado 2026-12-09. **ESTADO: CAMPAÑA REAL COMPLETADA (E1–E4, qwen3.8-27b vía nodeclub, 216 registros auténticos; E5-real pendiente de autorización). Cero resultados simulados.**
 > Congelación verificada: `aion-v0.4.0-exp` → `a5cd854…` (git diff del lenguaje: vacío). Suite: **144 passed + 2 skipped**. Rust: 32/32. Diferenciales: 2.032/2.032 y 31/31 (de sesiones previas, intactas).
 > **RUNBOOK SINCRONIZADO 2026-12-09** con AION ZERO (ADR-014): E1 gana la representación `zero`, E3 el 4.º brazo `zero`, E5 el modo `G-aion-zero`, el veredicto del GATE Z5 (`gate_z5.py`) y la superficie de compatibilidad universal (`aionzero/shim.py`). Núcleo congelado intacto (diff 0); campaña E1–E5 reanudable sin cambios de preflight.
 
@@ -177,19 +177,21 @@ Re-ejecutar el mismo comando: las celdas completas (clave `model|task|rep|i`) se
 
 | Experimento | Preparación | Corrida real |
 |---|---|---|
-| E1 (6 tareas × 3 repr [python/aion-t/zero] × 5 reps) | ✅ validada (6/6 referencias gradúan; selfcheck `zero_ops_valid` PASS) | ⛔ credencial |
-| E2 (6 módulos × 2 lenguajes × 7 preguntas) | ✅ gradadores objetivos verificados | ⛔ credencial |
-| E3 (6 cambios × 4 brazos [regen/diff/delta/zero]; diffutil aplicador incluido; `verify_arms.py` PASS 6/6×4 + 4/4 negativos) | ✅ | ⛔ credencial |
-| E4 (3 defectos × 2 brazos de diagnóstico; graduación por ejecución) | ✅ | ⛔ credencial |
-| E5 (5 roles × 7 modos A–G; delta-apply verificado; modo G `zero_relay_verified=True`) | ✅ (GATE D: tras E1) | ⛔ credencial + GATE D |
+| E1 (6 tareas × 3 repr [python/aion-t/zero] × 5 reps) | ✅ validada (6/6 referencias gradúan; selfcheck `zero_ops_valid` PASS) | ✅ **90/90** (python 100 %, aion-t 76.7 %, zero 63.3 %) |
+| E2 (6 módulos × 2 lenguajes × 7 preguntas) | ✅ gradadores objetivos verificados | ✅ **36/36** (aion-t 0.284 vs python 0.194 accuracy) |
+| E3 (6 cambios × 4 brazos [regen/diff/delta/zero]; diffutil aplicador incluido; `verify_arms.py` PASS 6/6×4 + 4/4 negativos) | ✅ | ✅ **72/72** (diff 66.7 %, regen 44.4 %, zero 11.1 %, delta 0 %) |
+| E4 (3 defectos × 2 brazos de diagnóstico; graduación por ejecución) | ✅ | ✅ **18/18** post-fix (texto 3/9 = estructurado 3/9; pre-fix 0/18 aislado) |
+| E5 (5 roles × 7 modos A–G; delta-apply verificado; modo G `zero_relay_verified=True`) | ✅ (GATE D: tras E1) | ⛔ **pendiente de autorización** (entrada desbloqueada por E1) |
 
-## 5. Gates (§8) — INCONCLUSOS por ausencia de corridas
-A INCONCLUSO · B INCONCLUSO · C INCONCLUSO · D INCONCLUSO (protocolo verificado) · E aplicado.
+## 5. Gates (§8) — MEDIDOS en campaña real 2026-12-09 (qwen3.8-27b vía nodeclub, 216 registros auténticos)
+A **DESFAVORABLE** (estático pre-existente: 1.33–1.37×; Z3: generación 0.62–0.67×, escala 50 defs 2.65×) · B **MEDIDO — AION pierde en generación** (tokens hasta correcto: python 524.7 | zero 1190.8 = 2.3× | aion-t 1683.2 = 3.2×; causa dominante = verbosidad de la representación, matriz 1.70–4.59×) · C **MEDIDO — sin ventaja concluyente** (E3: diff 66.7% > regen 44.4% > zero 11.1% > delta 0%; E2 comprensión: aion-t 0.284 vs python 0.194, absolutas bajas por formato estricto) · D **PENDIENTE E5-real** (condición de entrada CUMPLIDA: E1 produce artefactos aplicables — aion-t 76.7%, python 100%) · E **APLICADO** (no se fuerza conclusión positiva; ver changelog sesión 17 cont. IV).
 
-**Gates ZERO** (capa `aionzero/`, medición offline completa): Z1 PASS 12/12 · Z2 PASS · Z3 **MEDIDO** (v2: modificación 1.33–1.41×, composición 1.08–1.15×, escala 50 defs 2.60–2.65×; generación one-shot 0.62–0.67× **desfavorable** — "casi a 0" refutado literalmente; piso O(esquemas+delta)) · Z4 PASS · **Z5 INCONCLUSO** — instrumento listo (`gate_z5.py`, umbral ≥80% pre-registrado), veredicto automático tras la campaña.
+**Gates ZERO**: Z1 PASS 12/12 · Z2 PASS · Z3 **MEDIDO** (v2: modificación 1.33–1.41×, composición 1.08–1.15×, escala 50 defs 2.60–2.65×; generación one-shot 0.62–0.67× **desfavorable** — "casi a 0" refutado literalmente; piso O(esquemas+delta)) · Z4 PASS · **Z5 FAIL (MEDIDO**: 21/64 = 32.8% < umbral ≥80% pre-registrado; desglose E1-zero 63.3%, E3-zero/delta 5.9% — `experiments/zero/results/gate_z5.json`).
 
 ## 6. Decisión científica (§8, §10)
-**Evidencia insuficiente en E1–E5.** Lo demostrado hasta hoy (conformance dual, Lean P1/P3, coste estático 1,33–1,37× desfavorable, protocolo emisor→receptor) permanece. **No se declara AION superior a Python en ningún escenario.** La campaña completa queda a una orden y una credencial de distancia.
+**Evidencia medida en campaña real (2026-12-09): ninguna combinación demuestra ventaja de AION con qwen3.8-27b.** Generación: 2.3–3.2× más tokens hasta la primera solución correcta que Python. Modificación: zero/delta inutilizables para este modelo (fences, hábitos `->`); diff/regen mixtos. Comprensión: ventaja relativa leve aion-t con absolutas bajas. Estático: desfavorable (pre-existente, consistente). Lo demostrado previamente (conformance dual, Lean P1/P3, protocolo emisor→receptor) permanece. **No se declara AION superior a Python en ningún escenario** (GATE E aplicado).
 
 ## 7. Siguiente acción recomendada
-El promotor configura UNA variable de entorno (§3) y ejecuta `auto_resume.py --run`. Todo lo demás está preparado, versionado y con preflight de integridad. **Al terminar la campaña**: `python3 experiments/zero/gate_z5.py` produce el veredicto del GATE Z5 (umbral ≥80% pre-registrado) y desbloquea la evaluación de GATE D para E5-real.
+1. **Rotar la clave nodeclub.ai** (fue expuesta en el chat el 2026-12-09 contra las reglas del proyecto; vive solo en `~/.bashrc`).
+2. **E5-real (GATE D)** desbloqueado por la validación de E1 — requiere autorización explícita del promotor: `python3 experiments/e15/run_e5.py --real vllm` (coste multiagente medible solo en corridas reales).
+3. Limitación conocida documentada: `run_e3.py` sin reanudación por celda (re-ejecutar `auto_resume --run` duplicaría las 72 llamadas de E3); no corregido sin autorización.

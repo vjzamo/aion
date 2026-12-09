@@ -5,6 +5,7 @@
 El modo model (con credenciales) añade los dos brazos de diagnóstico."""
 import json
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -73,20 +74,29 @@ REFERENCE_FIXES = {
 }
 
 
-if __name__ == "__main__":
-    sys.exit(verify_corpus())
-
-
 def run_model(models, reps=3):
     """Brazos: (a) traceback/crash crudo, (b) Error estructurado AION.
     El modelo recibe (programa defectuoso, diagnóstico) y produce el fix;
     graduación EJECUTANDO el test set completo (no se acepta su afirmación)."""
     from providers import get_provider
-    from aioncore.interp import Program, Evaluator
+    # FIX 2026-12-09: AionError faltaba en el import → NameError al evaluar
+    # 'except AionError' en el primer defecto de runtime; 'time' faltaba a
+    # nivel de módulo (NameError al escribir el primer registro).
+    from aioncore.interp import Program, Evaluator, AionError
     from run_e1 import plain_eq
 
     def grade(src, tests):
         try:
+            # FIX 2026-12-09 (inconsistencia de harness, defecto bloqueante
+            # reproducible: 18/18 registros pre-fix fallaron con LexError en
+            # offset 0 por fences markdown): el graduador E1 congelado
+            # (grade_aion) y el E3 (_parse_ops_json) TOLERAN fences; el E4 no.
+            # Se aplica el mismo patrón establecido — no cambia qué se mide
+            # (corrección del defecto verificada por ejecución), solo el ruido
+            # de formato. Datos pre-fix aislados en e4_model_raw_prefences.jsonl.
+            if "```" in src:
+                blocks = [b.split("\n", 1)[1] if "\n" in b else "" for b in src.split("```")]
+                src = next((b for b in blocks if b.strip().startswith("#aion")), src)
             m = parse_ok(src)
             prog = Program({m.name: src})
             store = prog.load(m.name)
@@ -148,5 +158,19 @@ def run_model(models, reps=3):
     print("E4-model: registros en", raw)
 
 
-if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--model":
-    run_model(sys.argv[2:])
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--model":
+        # FIX 2026-12-09 (defecto bloqueante): el bloque anterior
+        # 'if __name__ == "__main__": sys.exit(verify_corpus())' PRE-EMPTABA
+        # este dispatch (código muerto) → el modo modelo nunca se ejecutaba
+        # (rc=0 encubierto). Ahora: --model → run_model con parseo de --reps;
+        # sin argumentos → verificación del corpus offline.
+        args = sys.argv[2:]
+        reps = 3
+        if "--reps" in args:
+            i = args.index("--reps")
+            reps = int(args[i + 1])
+            args = args[:i]
+        run_model(args, reps)
+    else:
+        sys.exit(verify_corpus())

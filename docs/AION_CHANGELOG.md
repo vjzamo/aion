@@ -1,5 +1,34 @@
 # AION_CHANGELOG
 
+## 2026-12-09 — Sesión 17 cont. (IV) — Campaña COMPLETA con modelo real (qwen3.8-27b/nodeclub): resultados medidos, Z5 FAIL, 5 defectos de harness corregidos
+### Campaña (216 registros reales en pools: E1 90 + E3 72 + E4 18 + E2 36; 0 dry-run; usage del proveedor; E1 con shas completos)
+- **E1**: python **30/30 (100 %)** · aion-t **23/30 (76.7 %)** · zero **19/30 (63.3 %)** `ops_valid`.
+- **GATE B medido** (tokens hasta primera solución correcta, pre-registrado): python **524.7** | zero **1190.8 (2.3×)** | aion-t **1683.2 (3.2×)** → AION desfavorable en generación. Causas clasificadas: (1) verbosidad de la representación (matriz de ratios `aggregate.py`: AION consume **1.70–4.59×** los tokens de Python por tarea, incluso cuando acierta); (2) hábitos de sintaxis residuales (`->`/`;` JS en zero; Haskell `then` en E4); (3) semántica (`dedupe` 0/5 en ambos brazos AION — el modelo implementa mal la lógica, no la sintaxis).
+- **E3**: diff **12/18 (66.7 %)** > regen **8/18 (44.4 %)** > zero **2/18 (11.1 %)** > delta **0/18** (el modelo envuelve las defs en fences markdown; `_derive_delta_ops` no los tolera — diseño pre-registrado del brazo delta intacto). **GATE C** tokens_ok (celdas sin regresiones): regen **6381** (8 celdas) | diff **17151** (12) | zero **1404** (2).
+- **E4** (diagnóstico, post-fix): texto **3/9** = estructurado **3/9** — sin diferenciación de brazos para este modelo (los fallos son hábitos de sintaxis `then`/`cond`, no calidad del diagnóstico). Pre-fix 0/18 aislado en `e4_model_raw_prefences.jsonl`.
+- **E2** (comprensión, pool limpio): accuracy media aion-t **0.284** > python **0.194** (ventaja relativa en 2 tareas, empates en 4; absolutas bajas por el formato estricto RESULT:/DEPS:/INV: exigido por el protocolo pre-registrado).
+- **Z5: FAIL** — 21/64 = **32.8 %** < umbral **80 %** pre-registrado (E1-zero 63.3 %, E3-zero/delta 5.9 %). Predicho honestamente por el piloto #2 (33 %); NO tunado. Veredicto en `experiments/zero/results/gate_z5.json`.
+
+### Fixes de harness (F5.3 §2 — defectos bloqueantes reproducibles; todos verificados offline ANTES de re-ejecutar)
+1. `run_e2.py` `build_e2_prompts`: faltaba `for q in qs` en el join → `NameError` en la primera tarea **antes de cualquier llamada API** (E2 original rc=1 con JSONL vacío). Reproducido offline con provider stub.
+2. `run_e2.py`/`run_e4.py` dispatch: `--reps 3` se pasaba como nombre de modelo (`get_provider('--reps')` → KeyError, verificado).
+3. `run_e4.py`: `sys.exit(verify_corpus())` **pre-emptaba** el dispatch `--model` (código muerto → el modo modelo nunca se ejecutó; rc=0 encubridor). Corregido el orden del dispatch.
+4. `run_e4.py` `run_model`: faltaban los imports `AionError` (NameError al evaluar `except` en el primer defecto de runtime) y `time` (NameError al escribir el primer registro).
+5. `run_e4.py` `grade()`: **no toleraba fences markdown** mientras los graduadores congelados E1 (`grade_aion`) y E3 (`_parse_ops_json`) sí → 18/18 registros pre-fix fallidos con `LexError` en offset 0 (cero señal: medía "¿evitó el modelo markdown?" no "¿corrige el defecto?"). Alineado con el patrón establecido; lo medido no cambia (corrección verificada por ejecución del test set). Verificación offline: programa fenceado y sin fence gradúan idénticamente.
+
+### Divulgaciones (integridad)
+- **Aut-contaminación del pool E2 (detectada y corregida)**: el test stub offline no redirigió escrituras (`Path(__file__).parent / ...` sortea el redirector por constructor) → **12 registros `model="stub-model"`** quedaron en `e2_model_raw.jsonl`. Detectada por descuadre de conteo (48 ≠ 6×2×3=36); retirados del pool (salida falsa de mi propio test, sin valor científico) y documentados aquí. Pool limpio: 36 registros reales.
+- `campaign_state.json` refleja la corrida original (e2 rc=1); E4/E2 se re-ejecutaron individualmente con los runners corregidos (reanudación por celda). **No** se re-lanzó `auto_resume --run` porque `run_e3.py` no tiene reanudación por celda (re-ejecutarlo duplicaría 72 llamadas) — limitación documentada, no corregida sin autorización.
+- El formato pre-registrado de E3 no incluye `prompt_sha`/`response_sha` (E1 sí): diferencia de diseño documentada tal cual; no se modifica post-hoc.
+- 6 registros de E3 con tokens 0: casos `content=null` (reasoning agotó el budget 2048), registrados honestamente.
+
+### Veredicto honesto de gates (GATE E aplicado — no se fuerza conclusión positiva)
+- **A (estático)**: DESFAVORABLE (mediciones existentes: 1.33–1.37×; Z3: generación 0.62–0.67×, escala 50 defs 2.65×).
+- **B (generación)**: AION pierde (3.2× aion-t / 2.3× zero en tokens-hasta-correcto; verbosidad como causa dominante).
+- **C (comprensión/modificación)**: sin ventaja concluyente — diff mejor pass-rate (66.7 %) pero más caro por celda ok; zero/delta inutilizables para este modelo; E2 ventaja relativa leve aion-t (0.284 vs 0.194, absolutas bajas).
+- **D (multiagente E5)**: NO ejecutado — la condición de entrada (E1 validado) queda CUMPLIDA: los modelos producen artefactos aplicables (aion-t 76.7 %, python 100 %). E5-real desbloqueado, **pendiente de autorización del promotor**.
+- **E (honestidad)**: aplicado — ninguna combinación demuestra ventaja real de AION con este modelo; documentado como medido.
+
 ## 2026-12-09 — Sesión 17 cont. (III) — Corrección de specs AION (AUTORIZADA por el promotor) + piloto #2 + campaña completa lanzada
 ### Autorización y alcance
 - El promotor eligió "Corregir specs + campaña" tras el hallazgo estructural del piloto anterior. Alcance autorizada: specs que piden salida AION en E1/E2/E3. **E2 no requirió cambio** (lee un programa dado in-context — diseño) ni **E4** (el programa defectuoso va en el contexto — imitable); **E5 diferido** (gated en GATE D) con el mismo hueco conocido documentado. `aionzero/ops.py` **NO se tocó** (COMPACT_CONTRACT intacto → mediciones Z3 v2 y payloads E5-G siguen vigentes); la enseñanza de sintaxis del brazo zero de E3 va del lado del harness.

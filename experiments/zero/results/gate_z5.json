@@ -1,12 +1,29 @@
 {
   "gate": "Z5",
-  "verdict": "INCONCLUSO",
+  "verdict": "FAIL",
   "threshold": 0.8,
   "malformed_lines": 0,
-  "n_records": 0,
-  "n_valid": 0,
-  "rate": null,
-  "by_model": {},
-  "by_source": {},
+  "n_records": 64,
+  "n_valid": 21,
+  "rate": 0.3281,
+  "by_model": {
+    "qwen3.8-27b": {
+      "n": 64,
+      "valid": 21,
+      "rate": 0.3281
+    }
+  },
+  "by_source": {
+    "E1": {
+      "n": 30,
+      "valid": 19,
+      "rate": 0.6333
+    },
+    "E3": {
+      "n": 34,
+      "valid": 2,
+      "rate": 0.0588
+    }
+  },
   "note": "instrumento de veredicto pre-registrado; ops_valid lo registran las corridas de campaña (E1 rep=zero, E3 arm=zero/delta, intento único sin reparación). Sin corridas de modelos el veredicto es INCONCLUSO — no se fabrican resultados."
 }

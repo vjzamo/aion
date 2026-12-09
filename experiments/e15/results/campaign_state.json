@@ -1,0 +1,12 @@
+{
+  "campaign_started": true,
+  "providers": [
+    "vllm"
+  ],
+  "e1_returncode": 0,
+  "ts": "2026-12-09T11:41:27",
+  "e3_returncode": 0,
+  "e4_returncode": 0,
+  "e2_returncode": 1,
+  "e5": "pendiente de E1 (GATE D)"
+}
