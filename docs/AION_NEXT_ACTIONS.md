@@ -3,8 +3,8 @@
 ## Prioridad actual (2026-12-09): AION ZERO (ADR-014)
 1. **Z5 + campaña E1–E5 con credencial** (único bloqueo externo): al configurar `AION_E1_*`, `auto_resume.py --run` ejecuta E1–E4 y ZERO queda validado con modelo real (umbral predefinido: ops válidas ≥80% sin reparación).
 2. **E5 con protocolo ZERO**: los brazos multiagente deben usar ops por hash/nombre (delta-apply ya verificado) — medir coste total de agentes (§6 del mandato F5.2).
-3. **Cruce ZERO×E1–E5**: re-medir E1/E3 con el harness ZERO cuando exista modelo (el brazo "convencional" ya está; añadir brazo "ZERO-ops" a run_e1/run_e3).
-4. Shim OpenAI-compatible (`aionzero/shim.py`) para compatibilidad universal con cualquier SDK/endpoint.
+3. **Cruce ZERO×E1–E5**: brazos "ZERO-ops" AÑADIDOS y verificados offline — run_e1 (representación zero + `grade_zero`, selfcheck PASS 6/6 con `zero_ops_valid`) y run_e3 (4 brazos regen/diff/delta/zero con graduación real; `verify_arms.py` PASS 6/6×4 + 4/4 negativos, commit d1bb290). La re-medición con modelo real depende del ítem 1 (credencial).
+4. ~~Shim OpenAI-compatible~~ ✅ **HECHO**: `aionzero/shim.py` — endpoint `GET /v1/models` + `POST /v1/chat/completions` que sirve el resolvedor ZERO determinista (protocolo estructural ops/call/query/list, `usage=0` = coste API cero, errores `{code,message,repair}`); tests 12/12 + smoke CLI con curl.
 5. Bridges de interop runtime (host-defs) — requiere decisión sobre el núcleo congelado (NO antes de la campaña).
 
 

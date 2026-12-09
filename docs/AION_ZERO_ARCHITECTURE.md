@@ -41,9 +41,18 @@ expansión hash→código es local y determinista: **coste de API cero**.
 4. **`interop.py` — compatibilidad universal**: CBOR↔JSON (serial del núcleo),
    bridge Python (envolver funciones existentes como defs AION con esquema),
    y contrato de ops JSON puro (cualquier LLM lo emite sin adapter específico).
-5. **`shim.py` — endpoint OpenAI-compatible** (siguiente incremento): expone el
-   resolvedor ZERO en `/v1/chat/completions` para que cualquier app/SDK (OpenAI,
-   DeepSeek, vLLM, Ollama, LM Studio…) participe sin adaptación.
+5. **`shim.py` — endpoint OpenAI-compatible** (HECHO, 12/12 tests): expone el
+   resolvedor ZERO en `GET /v1/models` + `POST /v1/chat/completions` para que
+   cualquier app/SDK (OpenAI, DeepSeek, vLLM, Ollama, LM Studio, LangChain,
+   curl…) maneje un store AION sin adaptación. El shim es determinista y **no
+   es un LLM**: consume mensajes estructurales (`{"ops":[...]}`,
+   `{"call":{name|hash,args}}`, `{"query":{...}}`, `{"list":true}`) y responde
+   con forma `chat.completion` y `usage=0` (coste API cero, honesto); contenido
+   no estructural se rechaza explícitamente (`non_structural` — no finge
+   generación). Errores de ops estructurados `{code,message,repair}` en el
+   content (para el loop de reparación del app); HTTP 400 solo de transporte.
+   CLI: `python3 -m aionzero.shim --port 8765 [--base modulo.aion]`.
+   Tests: `aionzero/test_shim.py` (servidor local efímero, sin red externa).
 
 ## 3. Protocolo de uso con un modelo real (flujo completo)
 
