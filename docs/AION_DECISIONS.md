@@ -73,5 +73,20 @@
 - **Medido**: revl (antes bloqueada) ahora infiere `[a] → [a]` polimórfica; test de doble instanciación (id2 con i64 y [i64] en el mismo módulo) PASS; E6 revalidado 200k PASS con el renombrado; suite 132/132.
 - **Estado**: adoptado 2026-11-06 (sesión 6).
 
+
+## ADR-014 — AION ZERO: arquitectura de consumo de tokens casi-cero (v0.5)
+- **Decisión**: el modelo de IA deja de ser ESCRITOR y LECTOR de código fuente. Pasa a ser un **operador sobre un grafo de definiciones direccionadas por hash**: recibe esquemas (tipos, no cuerpos) y devuelve **operaciones JSON** (add/replace/remove/call sobre `#hash`); el runtime AION expande, verifica y ejecuta localmente con **coste de API cero**. El consumo de tokens pasa de O(fuente) a O(delta).
+- **Principios**:
+  1. **Hash-addressing** (ADR-004 existente): los modelos nunca computan hashes; el tooling los mina y los verifica.
+  2. **Esquemas-only prompting**: el prompt lleva firmas (`gcd : Int -> Int -> Int`) y refs `#hex`, nunca cuerpos.
+  3. **Delta-complete edits** (extiende delta.py + diffutil): el modelo emite ops JSON; la aplicación se verifica por hash from→to + typecheck + contrato.
+  4. **Expansión local determinista**: la resolución `#hash`→código es 100% local (cero llamadas API). Es la amortización del Gate A llevada al extremo: 0% de coste de API en expansión.
+  5. **Hash-echo**: para composición, el modelo solo SELECCIONA y ORDENA defs existentes por hash — el output está acotado por el número de ops, no por el tamaño del código.
+  6. **Compatibilidad universal**: ops en JSON (cualquier LLM los emite); interchange CBOR↔JSON; endpoint OpenAI-compatible (cualquier app que hable `/v1/chat/completions` participa); bridge Python para código existente.
+- **Alternativas**: (a) micro-tokenización propia (no ayuda: el coste es semántico, no de tokenizer); (b) compresión de prompts (parcial, no estructural); (c) mantener prompt+completion convencionales y optimizar el lenguaje (lo que v0.4 mide: 1,33–1,37× PEOR en estático).
+- **Justificación**: el coste de API domina el costo de desarrollo asistido por IA. Reducir el tráfico de código a O(deltas) con verificación criptográfica por hash es la única vía estructural a "casi-cero", y cada pieza (hash refs, deltas firmados, typecheck, contrato) ya existe y está verificada en v0.4 — ZERO las compone.
+- **Congelación**: se implementa como CAPA SUPERIOR (`aionzero/`) sobre el núcleo v0.4 congelado — `prototype/aioncore` y `prototype-rs/src` NO se modifican; el tag `aion-v0.4.0-exp` y la campaña E1–E5 permanecen intactos y reanudables.
+- **Estado**: adoptado 2026-12-09 (cambio estratégico del promotor). Medición obligatoria antes de cualquier afirmación de reducción (experiments/zero/).
+
 ## Decisiones pendientes (→ FASE 5/6)
 Perfiles de presentación (dial de redundancia ADR-006 sin implementar) · sandbox WASM real (ADR-003 pendiente de activar) · telemetría mínima · formato de snapshots · licencias definitivas · ruta semántica fina en errores (hash+nodo).

@@ -1,6 +1,6 @@
 # AION_CURRENT_STATE
 
-> Última actualización: **2026-11-06, sesión 12 — FASE 5.1** (adaptadores verificados vs mock, reanudación automática lista, E2 protocolo, E5 delta-apply PASS, AION_MEMORY_RESEARCH.md).
+> Última actualización: **2026-12-09, sesión 17 — AION ZERO (ADR-014)**: capa zero-token implementada y medida. Z1/Z2/Z4 PASS; Z3 medido (v2: modificación 1.33–1.41×, escala 50 defs 2.60–2.65×; generación 0.62–0.67× DESFAVORABLE; "casi a 0" refutado literalmente). Z5 y campaña E1–E5 pendientes de credencial.
 > Auto-reanudación: `experiments/e15/auto_resume.py --run|--watch|--check` — preflight PASS (lenguaje intacto, 144 tests, mocks); estado actual: WAITING_CREDENTIAL.
 > Auditoría independiente: `AION_AUDIT_INDEPENDENT.md` — veredicto NO ACEPTADO como terminado; 5 defectos corregidos; D-6 resuelto y verificado en la inspección de FASE 5.
 

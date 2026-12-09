@@ -1,0 +1,12 @@
+{
+  "sessions": {
+    "sess_d108f858-35e6-4679-92ed-255860538ca7": {
+      "session_id": "sess_d108f858-35e6-4679-92ed-255860538ca7",
+      "transcript_path": "/tmp/zcode-hook-g5KVUV/transcript.jsonl",
+      "source": "compact",
+      "pinned_at": "2026-12-09T09:30:05Z"
+    }
+  },
+  "session_id": "sess_d108f858-35e6-4679-92ed-255860538ca7",
+  "latest_session_id": "sess_d108f858-35e6-4679-92ed-255860538ca7"
+}

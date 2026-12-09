@@ -1,5 +1,19 @@
 # AION_CHANGELOG
 
+## 2026-12-09 — Sesión 17 — CAMBIO ESTRATÉGICO: AION ZERO (v0.5, ADR-014)
+### Estrategia
+- Nuevo mandato del promotor: reducir el consumo de tokens de las APIs de IA "casi a 0" + compatibilidad universal. Diseño: `docs/AION_ZERO_ARCHITECTURE.md` + ADR-014. El modelo deja de escribir/leer código: emite ops JSON sobre defs direccionadas por hash; expansión local determinista (0 API). Núcleo v0.4 CONGELADO intacto (capa superior `aionzero/`).
+### Implementado
+- `aionzero/`: store.py (HashStore cumulativo verificado, load_as_units, run local), ops.py (zero-ops/v1: add/replace/remove/call/query/list; refs por hash O por nombre con verificación de integridad hash↔nombre; atomicidad por sombra + replay determinista; semántica de ESTADO FINAL del lote), expand.py (expansión determinista + expand_and_run), interop.py (CBOR↔JSON mismo hash, ops sin pérdida), units.py (onboarding módulo→unidades).
+- Suite `aionzero/test_zero.py`: **27/27 PASS** (incluye hash_mismatch, atomicidad, determinismo de expansión, interop).
+### Gates Z (resultados honestos)
+- **Z1 PASS 12/12** (E1 6/6 + E3 6/6): protocolo ops end-to-end. Defectos corregidos por el gate: validación de estado final del lote (era intermedia), @cap hoisting, 2 defectos de DATOS de E3 (nesting `upto` C3/C4; imports Ok/Err C5 — corregidos, offline previo preservado como `e3_offline_predatos_v1.json` y re-medido).
+- **Z2 PASS** (determinismo de expansión), **Z4 PASS** (interop).
+- **Z3 MEDIDO — resultado adverso parcial**: protocolo v1 (contrato expandido + hashes 64 chars) DESFAVORADO (0.53–0.87×). v2 (contrato compacto + refs por nombre): generación 0.62–0.67× (DESVENTAJA DEMOSTRADA), modificación 1.33–1.41×, ciclo-vida 1.08–1.16×, composición 1.08–1.15×, escala 10 defs 1.55–1.59×, 50 defs 2.60–2.65× (VENTAJA DEMOSTRADA, crece con escala). Estable en 5 tokenizadores. **"Casi a 0" REFUTADO en sentido literal**: el piso es O(esquemas+delta). Evidencia: `experiments/zero/results/measure_z3.{json,csv}`.
+- Z5 (modelo real emite ops válidas ≥80%) pendiente de credencial.
+### Verificado tras los cambios
+Suite congelada 144+2skip intacta · tag aion-v0.4.0-exp intacto · campaña E1–E5 reanudable.
+
 ## 2026-11-06 — Sesión 16 — FASE 5.4: auditoría de disponibilidad + runbook de activación
 - Credenciales re-verificadas: NINGUNA (sin revelar valores). Congelación intacta, suite 144.
 - `docs/AION_PHASE_5_4_REPORT.md`: **runbook de activación completo** — tabla proveedor/variable/endpoint, comandos exactos de activación y lanzamiento por experimento, condiciones GATE D de E5, cómo verificar que una corrida fue REAL (usage provider-first + sha + coste), cómo reanudar por celda.

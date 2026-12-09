@@ -73,7 +73,7 @@ CHANGES = [
             "fn square : (i64) -> i64 &{} = mul($1, $1)\n\nfn squares : ([i64]) -> [i64] &{} = map($1, (x) -> square(x))",
             "fn square : (i64, i64) -> i64 &{} = mul(mul($1, $1), $2)\n\nfn squares : ([i64]) -> [i64] &{} = map($1, (x) -> square(x, 2))"),
         new_tests=[("squares", [[1, 2, 3]], [2, 8, 18]), ("evens", [[1, 2, 3, 4]], [2, 4]),
-                   ("total", [[1, 2, 3]], 6), ("upto", [[3]], [0, 1, 2])],
+                   ("total", [[1, 2, 3]], 6), ("upto", [3], [0, 1, 2])],
     ),
     ChangeRequest(
         cid="C4-algoritmo",
@@ -83,7 +83,7 @@ CHANGES = [
             "fn total : ([i64]) -> i64 &{} = fold($1, 0, (a, x) -> add(a, x))",
             "fn total : ([i64]) -> i64 &{} = fold($1, 0, (a, x) -> if x > 0 { add(a, x) } else { a })"),
         new_tests=[("total", [[1, -2, 3]], 4), ("squares", [[1, 2, 3]], [1, 4, 9]),
-                   ("evens", [[1, 2, 3, 4]], [2, 4]), ("upto", [[3]], [0, 1, 2])],
+                   ("evens", [[1, 2, 3, 4]], [2, 4]), ("upto", [3], [0, 1, 2])],
     ),
     ChangeRequest(
         cid="C5-dependencia",
@@ -93,7 +93,7 @@ CHANGES = [
             "fn total : ([i64]) -> i64 &{} = fold($1, 0, (a, x) -> add(a, x))",
             "fn totalFrom : ([i64]) -> i64 &{} = match nth($1, 0) { case Err(e) -> 0, case Ok(x) -> add(x, totalFrom(tail($1))) }\n\nfn total : ([i64]) -> i64 &{} = totalFrom($1)"
         ).replace("@use std/core@1 (add, mul, eq, rem, map, filter, fold, range)",
-                  "@use std/core@1 (add, mul, eq, rem, map, filter, range, nth, tail)"),
+                  "@use std/core@1 (add, mul, eq, rem, map, filter, range, nth, tail, Ok, Err)"),
         new_tests=BASE_TESTS,
     ),
     ChangeRequest(

@@ -1,0 +1,93 @@
+{
+  "gate": "Z1",
+  "verdict": "PASS",
+  "e1_generation": [
+    {
+      "tid": "E1-alg-gcd",
+      "ok": true,
+      "pass": "4/4",
+      "errs": []
+    },
+    {
+      "tid": "E1-alg-fib",
+      "ok": true,
+      "pass": "4/4",
+      "errs": []
+    },
+    {
+      "tid": "E1-ds-revl",
+      "ok": true,
+      "pass": "3/3",
+      "errs": []
+    },
+    {
+      "tid": "E1-ds-dedupe",
+      "ok": true,
+      "pass": "4/4",
+      "errs": []
+    },
+    {
+      "tid": "E1-logic-discount",
+      "ok": true,
+      "pass": "5/5",
+      "errs": []
+    },
+    {
+      "tid": "E1-val-clamp-user",
+      "ok": true,
+      "pass": "6/6",
+      "errs": []
+    }
+  ],
+  "e3_modification": [
+    {
+      "cid": "C1-añadir",
+      "kind": "añadir funcionalidad",
+      "ok": true,
+      "n_ops": 2,
+      "pass": "5/5",
+      "errs": []
+    },
+    {
+      "cid": "C2-condición",
+      "kind": "cambiar condición",
+      "ok": true,
+      "n_ops": 1,
+      "pass": "3/3",
+      "errs": []
+    },
+    {
+      "cid": "C3-api",
+      "kind": "modificar API",
+      "ok": true,
+      "n_ops": 2,
+      "pass": "4/4",
+      "errs": []
+    },
+    {
+      "cid": "C4-algoritmo",
+      "kind": "cambiar algoritmo",
+      "ok": true,
+      "n_ops": 1,
+      "pass": "4/4",
+      "errs": []
+    },
+    {
+      "cid": "C5-dependencia",
+      "kind": "sustituir dependencia",
+      "ok": true,
+      "n_ops": 2,
+      "pass": "4/4",
+      "errs": []
+    },
+    {
+      "cid": "C6-permisos",
+      "kind": "política de permisos",
+      "ok": true,
+      "n_ops": 1,
+      "pass": "4/4",
+      "errs": []
+    }
+  ],
+  "note": "ops derivadas determinísticamente de las referencias validadas; el gate verifica el PROTOCOLO end-to-end (add/replace/remove/call + typecheck cumulativo + graduación por ejecución), no la calidad del modelo (E1/E3-model pendientes de credencial)"
+}

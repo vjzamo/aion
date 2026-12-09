@@ -44,12 +44,12 @@
     {
       "cid": "C5-dependencia",
       "kind": "sustituir dependencia",
-      "regen_bytes": 491,
-      "diff_bytes": 613,
+      "regen_bytes": 500,
+      "diff_bytes": 622,
       "delta_bytes": 577,
       "defs_unchanged": 4,
-      "delta_vs_regen": 1.175,
-      "delta_vs_diff": 0.941
+      "delta_vs_regen": 1.154,
+      "delta_vs_diff": 0.928
     },
     {
       "cid": "C6-permisos",
