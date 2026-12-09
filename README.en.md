@@ -2,7 +2,7 @@
 
 [ES](README.md) · **EN**
 
-> Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (92/92 tests, verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
+> Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (106/106 tests, verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
 
 ## What is AION (thesis in one sentence)
 A **semantically canonical, content-addressed substrate** with **dual text/binary serialization** of identical semantics, a **delta and task protocol between agents**, and an **isolated, measured runtime** — where effects and capabilities are the same mechanism, and where every error, contract and task is a typed value of the language. Designed exclusively so that AIs can program, understand, modify and verify software at minimal total cost (tokens × reliability) and independent of vendors.
@@ -17,7 +17,7 @@ A **semantically canonical, content-addressed substrate** with **dual text/binar
 | `experiments/` | E0 (static baseline, measured) · E6 (T↔B fuzzing, 500k PASS) · `e15/` (real E1–E5 campaign: 255 records) · `zero/` (gates Z1–Z5) · `.venv` |
 | `prototype/` | aion-core v0.4 (Python, **FROZEN** — tag `aion-v0.4.0-exp`): parser, typechecker, interpreter, B serialization, deltas, agentic layer; `tests/` conformance 144+2skip; `tools/` |
 | `prototype-rs/` | Second implementation (Rust): syntactic conformance 2032/2032 + semantic 31/31 vs Python |
-| `aionzero/` | AION ZERO operational layer (ADR-014): cumulative store + ops zero-ops/v1.1 (ADT `$c`) + deterministic expansion + CBOR↔JSON interop + snapshots (`aionzero-snapshot/v1`) + OpenAI-compatible shim with telemetry — 92/92 tests |
+| `aionzero/` | AION ZERO operational layer (ADR-014): cumulative store + ops zero-ops/v1.1 (ADT `$c`) + deterministic expansion + CBOR↔JSON interop + snapshots (`aionzero-snapshot/v1`) + OpenAI-compatible shim with telemetry + canonical intake/verification of AI artifacts (`intake`, ADR-016 F6) — 106/106 tests |
 | `aionzero-rs/` | Rust port of the ZERO layer, slice 1 (changelog XV): ops v1.1 contract + deterministic cumulativo + strict JSON parser — ZERO external dependencies, 13/13 tests with differential verification against goldens from the frozen Python implementation |
 
 ## Where to look first
@@ -51,7 +51,7 @@ Prerequisites: `python3` + `pytest` + `cryptography`, and a Rust toolchain (`car
 # 1) FROZEN conformance suite — core v0.4 (expected: 144 passed, 2 skipped)
 cd prototype && python3 -m pytest tests/ -q && cd ..
 
-# 2) AION ZERO operational layer (expected: 92 passed)
+# 2) AION ZERO operational layer (expected: 106 passed)
 python3 -m pytest aionzero/ -q
 
 # 3) Rust port with differential goldens (expected: 13 passed; zero external deps)

@@ -1,0 +1,8 @@
+{
+  "note": "latencia medida en ms — excluida de f6_results.json por determinismo (criterio I2)",
+  "n": 39,
+  "p50_ms": 0.271,
+  "p95_ms": 2.466,
+  "max_ms": 3.383,
+  "mean_ms": 0.839
+}

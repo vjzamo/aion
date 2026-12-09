@@ -1,0 +1,146 @@
+"""Tests de AION INTEROP (aionzero/intake.py) — FASE 6 / ADR-016.
+
+Cubren los criterios I1–I3 del changelog XXIV: veredictos estructurados por
+clase, canonicalización determinista, separación de dominio de hashes,
+identidad cross-impl del hash AION (núcleo congelado) y fidelidad Z5 de la
+verificación ops (apply_ops en store sombra). Sin llamadas API, sin red.
+"""
+import hashlib
+import json
+from pathlib import Path
+
+from aionzero.intake import (INTAKE_VERSION, _domain, extract_fenced,
+                             verify)
+
+EX_ARITH = (Path(__file__).resolve().parents[1]
+            / "prototype" / "examples" / "ex_arith.aion")
+
+
+# ---------------------------------------------------------------- python
+
+def test_python_valid_canonicalizes_and_hashes():
+    v = verify("def square(i):\n    return i * i\n")
+    assert v["class"] == "python" and v["ok"] is True
+    assert len(v["hash"]) == 64
+    assert v["metadata"]["defs"] == ["square"]
+
+
+def test_python_invalid_is_structured_rejection_not_crash():
+    v = verify("def broken(:\n    pass\n")
+    assert v["ok"] is False and v["class"] == "python"
+    err = v["error"]
+    assert err["code"] == "python-syntax" and err["message"] and err["repair"]
+
+
+def test_python_verdict_is_deterministic():
+    src = "import os\n\ndef f(x):\n    return x + 1\n"
+    assert verify(src) == verify(src)
+
+
+# ---------------------------------------------------------------- aion (núcleo congelado)
+
+def test_aion_valid_with_cross_impl_hash_identity():
+    src = EX_ARITH.read_text(encoding="utf-8")
+    v = verify(src)
+    assert v["class"] == "aion" and v["ok"] is True
+    # identidad cross-impl: el hash del intake ES el module_hash del núcleo
+    # congelado (proto-rs produce el mismo — auditado en changelog XXIII)
+    from aioncore import serial
+    from aioncore.parser import parse
+    assert v["hash"] == serial.module_hash(parse(src))
+    assert v["metadata"] == {"module": "ex/arith", "defs": 2}
+
+
+def test_aion_invalid_habit_z5_is_structured_rejection():
+    # el hábito real medido en la campaña (GATE D/Z5): '->' donde no toca
+    v = verify("fn broken : ( -> &{} = ")
+    assert v["ok"] is False and v["class"] == "aion"
+    err = v["error"]
+    assert err["code"] in ("aion-syntax", "aion-load")
+    assert err["message"] and err["repair"]
+
+
+# ---------------------------------------------------------------- ops-json (fidelidad Z5)
+
+def test_ops_valid_envelope_applies_on_shadow_store():
+    v = verify(json.dumps({"ops": [
+        {"op": "add",
+         "src": "@use std/core@1 (add)\nfn inc : (i64) -> i64 &{} = add($1, 100)"}]}))
+    assert v["class"] == "ops-json" and v["ok"] is True
+    assert v["metadata"] == {"ops": 1, "version": "zero-ops/v1.1"}
+    assert len(v["hash"]) == 64
+
+
+def test_ops_invalid_real_pattern_structured_rejection():
+    # patrón REAL del corpus E5 (G-aion-zero): 'lambda (x) ->' en el src
+    v = verify(json.dumps({"ops": [
+        {"op": "add",
+         "src": "@use std/core@1 (mul, map)\n"
+                "fn squares : ([i64]) -> [i64] &{} = map($1, lambda (x) -> mul(x, x))"}]}))
+    assert v["ok"] is False and v["class"] == "ops-json"
+    err = v["error"]
+    assert err["code"] and err["message"]
+    assert "repair" in err  # guía estructurada, nunca reparación automática
+
+
+def test_ops_unknown_op_rejected():
+    v = verify(json.dumps({"ops": [{"op": "delete", "src": "x"}]}))
+    assert v["ok"] is False
+    assert v["error"]["code"]
+
+
+# ---------------------------------------------------------------- json / prosa
+
+def test_json_generic_canonical_hash():
+    v = verify('{"b": 1, "a": [1, 2]}')
+    assert v["class"] == "json" and v["ok"] is True
+    expected = hashlib.sha256(b"aion-intake/json-v1\x00"
+                              + b'{"a":[1,2],"b":1}').hexdigest()
+    assert v["hash"] == expected
+
+
+def test_prose_is_honest_non_structural():
+    v = verify("Hola, esto es prosa libre sin ningún código fuente.")
+    assert v["class"] == "prose" and v["ok"] is True
+    assert v["verdict"] == "non_structural"
+    assert v["metadata"]["chars"] > 0
+
+
+# ---------------------------------------------------------------- dominios / fences / degenerate
+
+def test_domain_separation_no_cross_class_collisions():
+    payload = b"contenido-equivalente"
+    hashes = {_domain(c, payload) for c in ("python", "json", "ops-json", "aion", "prose")}
+    assert len(hashes) == 5  # 5 clases → 5 hashes distintos
+    v = verify("x = 1")
+    assert v["hash"] != hashlib.sha256(b"x = 1").hexdigest()  # dominio aplicado
+
+
+def test_fenced_python_block_extracted_and_verified():
+    text = "Aquí está el código:\n```python\ndef f():\n    return 1\n```\nListo."
+    assert extract_fenced(text) == [("python", "def f():\n    return 1\n")]
+    v = verify(text)
+    assert v["class"] == "python" and v["ok"] is True
+    assert v["metadata"]["blocks"] == 1
+    assert v["blocks"][0]["lang"] == "python" and v["blocks"][0]["ok"] is True
+
+
+def test_empty_and_non_textual_inputs_never_crash():
+    for bad in ("", "   \n ", None, 42, ["lista"]):
+        v = verify(bad)
+        assert v["ok"] is False and v["error"]["code"] == "empty"
+
+
+def test_all_verdicts_are_json_serializable():
+    samples = [
+        "def f():\n    return 1\n",
+        EX_ARITH.read_text(encoding="utf-8"),
+        json.dumps({"ops": []}),
+        '{"a": 1}',
+        "prosa libre cualquiera",
+        "```python\nx = 1\n```",
+        "",
+    ]
+    for s in samples:
+        blob = json.dumps(verify(s), ensure_ascii=False)  # no lanza
+        assert isinstance(blob, str) and blob

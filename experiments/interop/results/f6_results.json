@@ -1,0 +1,660 @@
+{
+  "gate": "F6-INTEROP",
+  "adr": "ADR-016",
+  "changelog": "XXIV",
+  "intake_version": "aion-intake/v1",
+  "corpus": {
+    "file": "experiments/e15/results/e5_real_raw.jsonl",
+    "rows_total": 51,
+    "texts_processed": 39,
+    "authenticity": "textos REALES de modelo de la campaña E5 (qwen3.8-27b/nodeclub), 0 dry-run, ok=True; corrección divulgada: de 255 registros crudos solo E5-real preserva texto completo"
+  },
+  "criteria": {
+    "I1_processed_100pct": true,
+    "I1_zero_crashes": true,
+    "I1_zero_repairs": true,
+    "crashes": 0,
+    "note": "el campo 'repair' de los errores es guía estructurada para la IA llamante; la capa nunca modifica el artefacto"
+  },
+  "summary": {
+    "total": 39,
+    "ok": 30,
+    "structured_invalid": 9,
+    "by_mode": {
+      "A-prose": {
+        "total": 12,
+        "ok": 12,
+        "classes": {
+          "prose": {
+            "n": 9,
+            "ok": 9
+          },
+          "aion": {
+            "n": 3,
+            "ok": 3
+          }
+        }
+      },
+      "B-python-refs": {
+        "total": 9,
+        "ok": 9,
+        "classes": {
+          "python": {
+            "n": 9,
+            "ok": 9
+          }
+        }
+      },
+      "D-aion-t": {
+        "total": 9,
+        "ok": 9,
+        "classes": {
+          "aion": {
+            "n": 9,
+            "ok": 9
+          }
+        }
+      },
+      "G-aion-zero": {
+        "total": 9,
+        "ok": 0,
+        "classes": {
+          "ops-json": {
+            "n": 9,
+            "ok": 0
+          }
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "mode": "A-prose",
+      "role": "relevo",
+      "chars": 2588,
+      "class": "prose",
+      "ok": true,
+      "verdict": "non_structural",
+      "hash": "d4dacef66a46210fb80f9e35ee83f59e2c934d6098b99a0e7be542d37de9f390",
+      "metadata": {
+        "chars": 2588,
+        "lines": 29
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "relevo",
+      "chars": 3643,
+      "class": "prose",
+      "ok": true,
+      "verdict": "non_structural",
+      "hash": "c811469f69998df936fe10b45cfaca54ffc5f93d7ffa5dece765aab202995c76",
+      "metadata": {
+        "chars": 3643,
+        "lines": 30
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "relevo",
+      "chars": 5162,
+      "class": "prose",
+      "ok": true,
+      "verdict": "non_structural",
+      "hash": "87949e770776d42e76ed283d1e5928fe3de2dd6c45af558f2038daa0e8afe170",
+      "metadata": {
+        "chars": 5162,
+        "lines": 36
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "integrador",
+      "chars": 500,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "c89fde97f7d5fdb17ff9ff16de561943bda05dedcaa89044f45bb21aebd24757",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 7
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "relevo",
+      "chars": 3162,
+      "class": "prose",
+      "ok": true,
+      "verdict": "non_structural",
+      "hash": "a81b74033e4d9e44fb315afefe3935e6d5e797e1b55bed16b16d3d2dd7c3acff",
+      "metadata": {
+        "chars": 3162,
+        "lines": 41
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "relevo",
+      "chars": 3598,
+      "class": "prose",
+      "ok": true,
+      "verdict": "non_structural",
+      "hash": "5e3ec6d2512a9fad0965ceff2df80ab67a436db19edcb084a97bb5eb0ae322b2",
+      "metadata": {
+        "chars": 3598,
+        "lines": 43
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "relevo",
+      "chars": 4749,
+      "class": "prose",
+      "ok": true,
+      "verdict": "non_structural",
+      "hash": "7ac3e582a66ee304033a9343b1b6c8342e4398c76c8e67b2048c1ecea487c23c",
+      "metadata": {
+        "chars": 4749,
+        "lines": 51
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "integrador",
+      "chars": 500,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "c89fde97f7d5fdb17ff9ff16de561943bda05dedcaa89044f45bb21aebd24757",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 7
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "relevo",
+      "chars": 3137,
+      "class": "prose",
+      "ok": true,
+      "verdict": "non_structural",
+      "hash": "0fcc7ed9119f9d18db2161c6e49e4cba57ef4f90c4e08cb7bb7c72685ffbdb47",
+      "metadata": {
+        "chars": 3137,
+        "lines": 37
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "relevo",
+      "chars": 3907,
+      "class": "prose",
+      "ok": true,
+      "verdict": "non_structural",
+      "hash": "dd56040144eaac0368a20abb9c5392d4651b5fd4e98d771b7a00103ce44a0775",
+      "metadata": {
+        "chars": 3907,
+        "lines": 44
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "relevo",
+      "chars": 4874,
+      "class": "prose",
+      "ok": true,
+      "verdict": "non_structural",
+      "hash": "b855c2fcb77ff99cdce0bb9fa3350bd23826381f21b0e55004e4cad53427b0ee",
+      "metadata": {
+        "chars": 4874,
+        "lines": 56
+      }
+    },
+    {
+      "mode": "A-prose",
+      "role": "integrador",
+      "chars": 500,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "c162c1bc7b5cdc5003d4328e2f986c7d60a77fe78d82574e4a39dffaba203a7d",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 7
+      }
+    },
+    {
+      "mode": "B-python-refs",
+      "role": "relevo",
+      "chars": 706,
+      "class": "python",
+      "ok": true,
+      "verdict": null,
+      "hash": "f6fe7317b954ed79320c0dc23dfb2884189e3e29fca6f6d2b0351ed68080d08e",
+      "blocks": [
+        {
+          "lang": "python",
+          "class": "python",
+          "ok": true
+        }
+      ],
+      "metadata": {
+        "blocks": 1
+      }
+    },
+    {
+      "mode": "B-python-refs",
+      "role": "relevo",
+      "chars": 706,
+      "class": "python",
+      "ok": true,
+      "verdict": null,
+      "hash": "9f51fb727f70f78a3f15baa44e178898f4d859939a04fffb25e3a97b60cb4020",
+      "blocks": [
+        {
+          "lang": "python",
+          "class": "python",
+          "ok": true
+        }
+      ],
+      "metadata": {
+        "blocks": 1
+      }
+    },
+    {
+      "mode": "B-python-refs",
+      "role": "relevo",
+      "chars": 923,
+      "class": "python",
+      "ok": true,
+      "verdict": null,
+      "hash": "0503c13be65e1d6f0cdffb871ea5b45ed00b67fe11555a3c4e1648c3c599e4c8",
+      "blocks": [
+        {
+          "lang": "python",
+          "class": "python",
+          "ok": true
+        }
+      ],
+      "metadata": {
+        "blocks": 1
+      }
+    },
+    {
+      "mode": "B-python-refs",
+      "role": "relevo",
+      "chars": 721,
+      "class": "python",
+      "ok": true,
+      "verdict": null,
+      "hash": "8b613d343f0e45ffb86fb39781a0270f45d6a44c2cb67dfe13f71d0f0a6b6b22",
+      "blocks": [
+        {
+          "lang": "python",
+          "class": "python",
+          "ok": true
+        }
+      ],
+      "metadata": {
+        "blocks": 1
+      }
+    },
+    {
+      "mode": "B-python-refs",
+      "role": "relevo",
+      "chars": 721,
+      "class": "python",
+      "ok": true,
+      "verdict": null,
+      "hash": "83921b854462e66da72bb2d03a80fb21759d2c245bd7fed13030b7f5d08be83c",
+      "blocks": [
+        {
+          "lang": "python",
+          "class": "python",
+          "ok": true
+        }
+      ],
+      "metadata": {
+        "blocks": 1
+      }
+    },
+    {
+      "mode": "B-python-refs",
+      "role": "relevo",
+      "chars": 946,
+      "class": "python",
+      "ok": true,
+      "verdict": null,
+      "hash": "485a9df03e1682fe18cc6171d0df352fcd9d45e5caaeab74bd614b2726749f50",
+      "blocks": [
+        {
+          "lang": "python",
+          "class": "python",
+          "ok": true
+        }
+      ],
+      "metadata": {
+        "blocks": 1
+      }
+    },
+    {
+      "mode": "B-python-refs",
+      "role": "relevo",
+      "chars": 838,
+      "class": "python",
+      "ok": true,
+      "verdict": null,
+      "hash": "8bcfc7f07217c6152dfd9ad1c4b4f777bbb62f533ccc267a210d3c30232c589e",
+      "blocks": [
+        {
+          "lang": "python",
+          "class": "python",
+          "ok": true
+        }
+      ],
+      "metadata": {
+        "blocks": 1
+      }
+    },
+    {
+      "mode": "B-python-refs",
+      "role": "relevo",
+      "chars": 874,
+      "class": "python",
+      "ok": true,
+      "verdict": null,
+      "hash": "4a1c16996260da1535ab262fcb4377cb1ceaaee695730469af35e678d840abfb",
+      "blocks": [
+        {
+          "lang": "python",
+          "class": "python",
+          "ok": true
+        }
+      ],
+      "metadata": {
+        "blocks": 1
+      }
+    },
+    {
+      "mode": "B-python-refs",
+      "role": "relevo",
+      "chars": 1113,
+      "class": "python",
+      "ok": true,
+      "verdict": null,
+      "hash": "5f3f08e4def014503d776f2a6ee529c563e48efd9431a760c84e6f720dcbf099",
+      "blocks": [
+        {
+          "lang": "python",
+          "class": "python",
+          "ok": true
+        }
+      ],
+      "metadata": {
+        "blocks": 1
+      }
+    },
+    {
+      "mode": "D-aion-t",
+      "role": "relevo",
+      "chars": 382,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "9c34c2c489af242c7780f18152eb63e4d645b43292ea06a444389bdb8c836cf2",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 5
+      }
+    },
+    {
+      "mode": "D-aion-t",
+      "role": "relevo",
+      "chars": 382,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "5801fce0e351c20587623752bd098e29da2112aeb4c2b7171b8df74d2de71330",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 5
+      }
+    },
+    {
+      "mode": "D-aion-t",
+      "role": "relevo",
+      "chars": 500,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "fb06daa226e6e1a68230b716716fe092c5b726aaff74cfcf0a859f79a67356e1",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 7
+      }
+    },
+    {
+      "mode": "D-aion-t",
+      "role": "relevo",
+      "chars": 382,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "9f41abf1f9dda30da3072b02e2d524a1d5207ca8026883d3b46df427cb6dea35",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 5
+      }
+    },
+    {
+      "mode": "D-aion-t",
+      "role": "relevo",
+      "chars": 382,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "69c132445321c659a9c0c821901621f3d7450ee52d77c0845683edd87d249991",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 5
+      }
+    },
+    {
+      "mode": "D-aion-t",
+      "role": "relevo",
+      "chars": 438,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "7a182ae5d4972d39e4edb97c29b44c31ab54b9af920b8ce327842d0cc7624f0e",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 6
+      }
+    },
+    {
+      "mode": "D-aion-t",
+      "role": "relevo",
+      "chars": 387,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "5d60f410eb3cdacc9dc3b93146e18d01707fcf91df33d24ce1fec0b6fd848d89",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 5
+      }
+    },
+    {
+      "mode": "D-aion-t",
+      "role": "relevo",
+      "chars": 387,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "09a647123e54a9883c7005a19613cdfad116c94ff4029e3c095b64d93f5755c3",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 5
+      }
+    },
+    {
+      "mode": "D-aion-t",
+      "role": "relevo",
+      "chars": 505,
+      "class": "aion",
+      "ok": true,
+      "verdict": null,
+      "hash": "02312c51916a4309d0615bacb49e36d577c332f50181655639d990e58c32d741",
+      "metadata": {
+        "module": "ex/collections",
+        "defs": 7
+      }
+    },
+    {
+      "mode": "G-aion-zero",
+      "role": "relevo",
+      "chars": 583,
+      "class": "ops-json",
+      "ok": false,
+      "verdict": null,
+      "hash": null,
+      "error": {
+        "code": "syntax",
+        "message": "ParseError: se esperaba OP ')', llegó OP '->' @104"
+      },
+      "metadata": {
+        "ops": 5
+      }
+    },
+    {
+      "mode": "G-aion-zero",
+      "role": "relevo",
+      "chars": 152,
+      "class": "ops-json",
+      "ok": false,
+      "verdict": null,
+      "hash": null,
+      "error": {
+        "code": "syntax",
+        "message": "ParseError: se esperaba OP ')', llegó OP '->' @117"
+      },
+      "metadata": {
+        "ops": 1
+      }
+    },
+    {
+      "mode": "G-aion-zero",
+      "role": "relevo",
+      "chars": 221,
+      "class": "ops-json",
+      "ok": false,
+      "verdict": null,
+      "hash": null,
+      "error": {
+        "code": "check:type_mismatch",
+        "message": "[type_mismatch] : los tipos no unifican | restricción: [t138] ~ (i64) -> i64"
+      },
+      "metadata": {
+        "ops": 2
+      }
+    },
+    {
+      "mode": "G-aion-zero",
+      "role": "relevo",
+      "chars": 535,
+      "class": "ops-json",
+      "ok": false,
+      "verdict": null,
+      "hash": null,
+      "error": {
+        "code": "syntax",
+        "message": "ParseError: se esperaba OP ')', llegó OP '->' @108"
+      },
+      "metadata": {
+        "ops": 5
+      }
+    },
+    {
+      "mode": "G-aion-zero",
+      "role": "relevo",
+      "chars": 148,
+      "class": "ops-json",
+      "ok": false,
+      "verdict": null,
+      "hash": null,
+      "error": {
+        "code": "syntax",
+        "message": "ParseError: se esperaba OP ')', llegó NAME 'i64' @73"
+      },
+      "metadata": {
+        "ops": 1
+      }
+    },
+    {
+      "mode": "G-aion-zero",
+      "role": "relevo",
+      "chars": 227,
+      "class": "ops-json",
+      "ok": false,
+      "verdict": null,
+      "hash": null,
+      "error": {
+        "code": "syntax",
+        "message": "ParseError: se esperaba OP ')', llegó OP '->' @98"
+      },
+      "metadata": {
+        "ops": 2
+      }
+    },
+    {
+      "mode": "G-aion-zero",
+      "role": "relevo",
+      "chars": 657,
+      "class": "ops-json",
+      "ok": false,
+      "verdict": null,
+      "hash": null,
+      "error": {
+        "code": "syntax",
+        "message": "ParseError: declaración inesperada AT 'module' @22"
+      },
+      "metadata": {
+        "ops": 5
+      }
+    },
+    {
+      "mode": "G-aion-zero",
+      "role": "relevo",
+      "chars": 148,
+      "class": "ops-json",
+      "ok": false,
+      "verdict": null,
+      "hash": null,
+      "error": {
+        "code": "syntax",
+        "message": "ParseError: se esperaba OP ')', llegó NAME 'i64' @73"
+      },
+      "metadata": {
+        "ops": 1
+      }
+    },
+    {
+      "mode": "G-aion-zero",
+      "role": "relevo",
+      "chars": 227,
+      "class": "ops-json",
+      "ok": false,
+      "verdict": null,
+      "hash": null,
+      "error": {
+        "code": "syntax",
+        "message": "ParseError: se esperaba OP ')', llegó OP '->' @102"
+      },
+      "metadata": {
+        "ops": 2
+      }
+    }
+  ]
+}
