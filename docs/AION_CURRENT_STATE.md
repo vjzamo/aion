@@ -1,12 +1,12 @@
 # AION_CURRENT_STATE
 
-> Última actualización: **2026-12-09, sesión 17 (continuación) — cola offline ZERO cerrada**: capa zero-token implementada y medida (Z1/Z2/Z4 PASS; Z3 medido: v2 modificación 1.33–1.41×, escala 50 defs 2.60–2.65×; generación 0.62–0.67× DESFAVORABLE; "casi a 0" refutado literalmente). Brazos ZERO de E1/E3 verificados offline (`verify_arms.py` PASS 6/6×4 + 4/4 negativos, `d1bb290`); shim OpenAI-compatible `aionzero/shim.py` (12/12 + smoke CLI, `b2e9e61`); modo **G-aion-zero** de E5 cableado y verificado por paso (`zero_relay_verified=True`). Z5, E5-real y campaña E1–E5 pendientes de credencial (único bloqueo externo).
+> Última actualización: **2026-12-09, sesión 17 (continuación) — cola offline ZERO cerrada**: capa zero-token implementada y medida (Z1/Z2/Z4 PASS; Z3 medido: v2 modificación 1.33–1.41×, escala 50 defs 2.60–2.65×; generación 0.62–0.67× DESFAVORABLE; "casi a 0" refutado literalmente). Brazos ZERO de E1/E3 verificados offline (`verify_arms.py` PASS 6/6×4 + 4/4 negativos, `d1bb290`); shim OpenAI-compatible `aionzero/shim.py` (12/12 + smoke CLI, `b2e9e61`); modo **G-aion-zero** de E5 cableado y verificado por paso (`zero_relay_verified=True`). Hardening: 2 defectos Reales de intersección corregidos (colisión de contenido `aa26fac`; `typ` perdido en unidades `d057939`) + batería 3 sin defectos nuevos (replace/remove/str pineados); runbook de activación sincronizado con ZERO (`ae14226`). Z5, E5-real y campaña E1–E5 pendientes de credencial (único bloqueo externo).
 > Auto-reanudación: `experiments/e15/auto_resume.py --run|--watch|--check` — preflight PASS (lenguaje intacto, 144 tests, mocks); estado actual: WAITING_CREDENTIAL.
 > Auditoría independiente: `AION_AUDIT_INDEPENDENT.md` — veredicto NO ACEPTADO como terminado; 5 defectos corregidos; D-6 resuelto y verificado en la inspección de FASE 5.
 
 ## Dónde estamos
 - FASE 1–2: ✅ · **FASE 3: ✅ COMPLETA** (P1 y P3 mecánicas en Lean, P2 evidencia 700k, P4/P5 argumentadas) · FASE 4: ✅ · FASE 5: 🟡 (E1–E5 bloqueados por acceso a modelos).
-- Gramática T **v0.4** (ADR-011/012/013). Suite congelada: **144 passed + 2 skipped** (los 2 skips requieren venv de tokens). Capa ZERO `aionzero/`: **39/39** (27 protocolo + 12 shim).
+- Gramática T **v0.4** (ADR-011/012/013). Suite congelada: **144 passed + 2 skipped** (los 2 skips requieren venv de tokens). Capa ZERO `aionzero/`: **64/64** (27 protocolo + 12 shim + 17 adversarial + 1 concurrencia + 7 onboarding).
 - **Formalización**: `prototype/formal/` — CoreSoundness.lean (P1, [propext]) + DeltaCommutativity.lean (P3, [propext, Quot.sound]).
 - **Segunda implementación**: `prototype-rs/` (Rust) — conformance SINTÁCTICA (2.032/2.032: T canónico + hashes) y **SEMÁNTICA (31/31: esquemas + resultados de tests)** con Python; toolchain Rust y Lean instaladas.
 
@@ -27,7 +27,7 @@
 ├── experiments/             # E0 v4 (25 tareas + lite) · E4_offline · E6 (200k+500k PASS) · .venv
 │   ├── e15/                 # campaña E1–E5 (harness + brazos ZERO verificados offline)
 │   └── zero/                # gates Z1–Z5 (gate_z1, measure, results)
-├── aionzero/                # AION ZERO (ADR-014): store+ops+expand+interop+shim — 39/39 tests
+├── aionzero/                # AION ZERO (ADR-014): store+ops+expand+interop+shim — 64/64 tests
 └── prototype/
     ├── aioncore/            # núcleo v0.4 (generalización HM + renombrado TVars)
     ├── examples/            # 4 main + s1/ (17) + s2/ (4) + s3/shop/ (6)
