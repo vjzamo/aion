@@ -209,18 +209,30 @@ class Zai(Provider):
 
 class VLLM(Provider):
     name = "vllm"
-    env_var = "AION_E1_VLLM_BASE_URL"  # sin secreto: endpoint local
+    env_var = "AION_E1_VLLM_BASE_URL"  # endpoint OpenAI-compatible (local O remoto)
     default_model = "local"
+    # Auth OPCIONAL para vendors remotos OpenAI-compatible (p.ej. nodeclub.ai):
+    # sin la variable el comportamiento es idéntico al original (endpoint local
+    # sin secreto). Cambio aditivo — nada de lo pre-registrado se altera.
+    auth_env_var = "AION_E1_VLLM_API_KEY"
 
     def __init__(self, model: str | None = None):
         super().__init__(model)
+        if model is None:
+            # modelo por defecto configurable en runtime (auto_resume y E2-E4
+            # pasan el nombre del proveedor sin sufijo ":modelo"; run_e1 sí).
+            self.model = os.environ.get("AION_E1_VLLM_MODEL", self.default_model)
         self.base = self.api_key.rstrip("/") if self.api_key else ""
         self.available = bool(self.base)
 
     def _call(self, system, user, max_tokens, temperature):
+        headers = {"Content-Type": "application/json"}
+        auth = os.environ.get(self.auth_env_var, "")
+        if auth:
+            headers["Authorization"] = f"Bearer {auth}"
         return self._post(
             f"{self.base}/v1/chat/completions",
-            {"Content-Type": "application/json"},
+            headers,
             {"model": self.model, "temperature": temperature, "max_tokens": max_tokens,
              "messages": [{"role": "system", "content": system},
                           {"role": "user", "content": user}]},

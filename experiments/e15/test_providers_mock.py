@@ -117,8 +117,62 @@ def test_jsonl_persistence_and_resume_key():
     RESULTS.append(f"jsonl-resume-key: PASS ({key})")
 
 
+def test_vllm_adapter_compat():
+    """El adaptador vllm cubre endpoints OpenAI-compatible REMOTOS con auth:
+    (1) base arbitraria vía AION_E1_VLLM_BASE_URL, (2) Authorization Bearer
+    OPCIONAL (AION_E1_VLLM_API_KEY) — ausente ⇒ header ausente (comportamiento
+    local original intacto), (3) default model runtime vía AION_E1_VLLM_MODEL
+    (auto_resume/E2-E4 pasan el nombre del proveedor sin sufijo ':modelo')."""
+    captured = {}
+
+    class H(BaseHTTPRequestHandler):
+        def do_POST(self):
+            captured["path"] = self.path
+            captured["auth"] = self.headers.get("Authorization")
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            captured["payload"] = body
+            resp = json.dumps({
+                "choices": [{"message": {"content": "ok"}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            }).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(resp)))
+            self.end_headers()
+            self.wfile.write(resp)
+
+        def log_message(self, *a):
+            pass
+
+    srv = mock_server(H, 18433)
+    try:
+        import os
+        from providers import VLLM
+        os.environ["AION_E1_VLLM_BASE_URL"] = "http://127.0.0.1:18433"
+        os.environ["AION_E1_VLLM_MODEL"] = "modelo-env"
+        os.environ.pop("AION_E1_VLLM_API_KEY", None)
+        p = VLLM()
+        assert p.available and p.model == "modelo-env"
+        c = p.complete("S", "U", max_tokens=50, temperature=0.2)
+        assert c.ok, f"error: {c.error}"
+        assert captured["path"] == "/v1/chat/completions"
+        assert captured["auth"] is None, "sin API_KEY no debe enviarse Authorization"
+        assert captured["payload"]["model"] == "modelo-env"
+        assert c.tokens_in == 10 and c.tokens_in_source == "provider"
+        os.environ["AION_E1_VLLM_API_KEY"] = "test-nodeclub"
+        p2 = VLLM()
+        c2 = p2.complete("S", "U")
+        assert c2.ok and captured["auth"] == "Bearer test-nodeclub"
+        RESULTS.append("vllm-remote-compat: PASS (base arbitraria, auth opcional, model env)")
+        for k in ("AION_E1_VLLM_BASE_URL", "AION_E1_VLLM_API_KEY", "AION_E1_VLLM_MODEL"):
+            os.environ.pop(k, None)
+    finally:
+        srv.shutdown()
+
+
 if __name__ == "__main__":
     test_openai_adapter_compat()
     test_auth_error_surfaced()
     test_jsonl_persistence_and_resume_key()
+    test_vllm_adapter_compat()
     print(json.dumps(RESULTS, indent=2))

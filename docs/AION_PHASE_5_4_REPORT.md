@@ -20,7 +20,7 @@
 | google | `AION_E1_GOOGLE_API_KEY` | gemini-1.5-flash | generativelanguage.googleapis.com/v1beta |
 | deepseek | `AION_E1_DEEPSEEK_API_KEY` | deepseek-chat | api.deepseek.com/chat/completions |
 | zai | `AION_E1_ZAI_API_KEY` | glm-4-flash | open.bigmodel.cn/api/paas/v4/chat/completions |
-| vllm | `AION_E1_VLLM_BASE_URL` | local | `<BASE_URL>/v1/chat/completions` |
+| vllm | `AION_E1_VLLM_BASE_URL` (+ `AION_E1_VLLM_API_KEY` opcional para auth remota; + `AION_E1_VLLM_MODEL` para el modelo por defecto) | local | `<BASE_URL>/v1/chat/completions` |
 
 - Contabilidad: **provider-first** (usage del proveedor cuando existe; si no, se marca `missing` — nunca se inventa). Coste: `pricing.json` versionado (tabla 2026-11-06).
 
@@ -56,6 +56,9 @@ uv pip install --python ~/.cache/aion-models/venv312/bin/python "llama-cpp-pytho
 export AION_E1_VLLM_BASE_URL="http://127.0.0.1:8088"
 ```
 Lectura honesta del piloto (datos en `experiments/e15/results/e1_local_pilot_raw.jsonl`, aislado de campaña): python 6/6, aion-t 0/6, zero 0/6 `ops_valid` — el modelo 1.5B no conoce la sintaxis AION (hallucina OCaml en aion-t; ecuaciones en vez de defs AION en los `src` de ops). El pipeline funciona end-to-end; los gates A–E/Z5 requieren un modelo capaz (credencial API o modelo local mayor).
+
+### Ruta remota OpenAI-compatible verificada (nodeclub.ai, 2026-12-09)
+El provider `vllm` acepta cualquier endpoint OpenAI-compatible **con auth opcional**: `AION_E1_VLLM_API_KEY` (header `Authorization: Bearer`, ausente ⇒ comportamiento local original intacto) y `AION_E1_VLLM_MODEL` (modelo por defecto en runtime — necesario porque `auto_resume`/E2-E4 pasan el nombre del proveedor sin sufijo `:modelo`). Verificado: `/v1/models` 200 + completion real (`qwen3.8-27b`, usage del proveedor, ~3s/llamada). Cambio aditivo en `providers.py` + test de mocks `vllm-remote-compat` (4/4). Coste: nodeclub es flat-rate (no tabulado en `pricing.json` ⇒ `cost_usd: None` honesto).
 
 ### Verificar que el proveedor quedó activo
 ```bash
