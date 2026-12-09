@@ -66,6 +66,16 @@ expansión hash→código es local y determinista: **coste de API cero**.
    estructurados `snapshot:*`, nunca un store inválido. Alcance declarado:
    estado VIVO (no histórico de defs reemplazadas); sin firma criptográfica.
    Tests: `aionzero/test_snapshot.py` (criterios S1–S7).
+7. **`aionzero-rs/` — puerto Rust de la capa ZERO, slice 1** (HECHO, 13
+   tests Rust, changelog XV, 2026-12-09): contrato de ops v1.1
+   (validación JSON con mensajes byte-idénticos al Python congelado) +
+   construcción determinista del cumulativo + parser JSON estricto, con
+   CERO dependencias externas y verificación diferencial contra goldens
+   generados desde la implementación Python congelada
+   (`tools/gen_goldens.py`). Restricción arquitectónica documentada: el
+   puerto COMPLETO (hashing/parse/ejecución) requiere exponer
+   `prototype-rs` como librería (crate binario congelado) = decisión del
+   promotor (slice futuro). Tests: `cargo test` en `aionzero-rs/`.
 
 ## 3. Protocolo de uso con un modelo real (flujo completo)
 

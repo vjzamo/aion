@@ -1,0 +1,10 @@
+[package]
+name = "aionzero-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Puerto Rust de la capa ZERO de AION — slice 1: contrato de ops + cumulativo determinista (changelog XV)"
+
+# CERO dependencias externas (criterio R1, changelog XV): el parser JSON
+# estricto y los puertos del contrato son autocontenidos (std only),
+# alineado con la disciplina de dependencias del repo.
+[dependencies]

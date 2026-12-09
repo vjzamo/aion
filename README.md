@@ -1,6 +1,6 @@
 # AION — AI-Native Programming Language & Universal AI Execution Infrastructure
 
-> Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M4 completados — 2026-12-09**: campaña de validación E1–E5 ejecutada con credencial real (255 registros auténticos, 0 dry-run); gates medidos y **ADR-015 adoptado** — cierra la tesis de eficiencia-vs-Python para LLM generales (refutada por medición) y reposiciona AION hacia sus activos verificados: núcleo v0.4 congelado (conformidad 144+2skip, Lean P1/P3 sin sorry, Rust 2032/2032 + 31/31) y capa operativa determinista `aionzero/` (64/64 tests, relevo verificado, verificación de coste cero API).
+> Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M4 completados — 2026-12-09**: campaña de validación E1–E5 ejecutada con credencial real (255 registros auténticos, 0 dry-run); gates medidos y **ADR-015 adoptado** — cierra la tesis de eficiencia-vs-Python para LLM generales (refutada por medición) y reposiciona AION hacia sus activos verificados: núcleo v0.4 congelado (conformidad 144+2skip, Lean P1/P3 sin sorry, Rust 2032/2032 + 31/31) y capa operativa determinista `aionzero/` (92/92 tests, relevo verificado, verificación de coste cero API; puerto Rust slice 1 con verificación diferencial).
 
 ## Qué es AION (tesis en una frase)
 Un **sustrato semántico canónico y direccionado por contenido** con **serialización dual texto/binario** de semántica idéntica, un **protocolo de deltas y tareas entre agentes**, y un **runtime aislado y medido** — donde efectos y capacidades son el mismo mecanismo, y donde todo error, contrato y tarea es un valor tipado del lenguaje. Diseñado exclusivamente para que las IAs programen, entiendan, modifiquen y verifiquen software con coste total (tokens × fiabilidad) mínimo e independiente de fabricantes.
@@ -15,7 +15,8 @@ Un **sustrato semántico canónico y direccionado por contenido** con **serializ
 | `experiments/` | E0 (línea base estática, medido) · E6 (fuzzing T↔B, 500k PASS) · `e15/` (campaña E1–E5 real: 255 registros) · `zero/` (gates Z1–Z5) · `.venv` |
 | `prototype/` | aion-core v0.4 (Python, **CONGELADO** — tag `aion-v0.4.0-exp`): parser, typechecker, intérprete, serialización B, deltas, capa agentiva; `tests/` conformidad 144+2skip; `tools/` |
 | `prototype-rs/` | segunda implementación (Rust): conformidad sintáctica 2032/2032 + semántica 31/31 vs Python |
-| `aionzero/` | capa operativa AION ZERO (ADR-014): store cumulativo + ops zero-ops/v1 + expansión determinista + interop CBOR↔JSON + shim OpenAI-compatible — 64/64 tests |
+| `aionzero/` | capa operativa AION ZERO (ADR-014): store cumulativo + ops zero-ops/v1.1 (ADT `$c`) + expansión determinista + interop CBOR↔JSON + snapshots (`aionzero-snapshot/v1`) + shim OpenAI-compatible con telemetría — 92/92 tests |
+| `aionzero-rs/` | puerto Rust de la capa ZERO, slice 1 (changelog XV): contrato de ops v1.1 + cumulativo determinista + parser JSON estricto — 0 dependencias externas, 13/13 tests con verificación diferencial contra goldens del Python congelado |
 
 ## Dónde mirar primero
 1. `docs/AION_CURRENT_STATE.md` — estado real hoy.

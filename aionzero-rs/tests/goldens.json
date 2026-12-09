@@ -1,0 +1,449 @@
+{
+ "provenance": "generados desde la implementación Python CONGELADA (aionzero.ops.validate_op / aionzero.store._build_cum) con aionzero-rs/tools/gen_goldens.py — no editar a mano",
+ "ops": [
+  {
+   "input": {
+    "op": "add",
+    "src": "fn f : (i64) -> i64 &{} = $1"
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "list"
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "remove",
+    "hash": "#0123abcd"
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "replace",
+    "hash": "#0123abcd",
+    "name": "f",
+    "src": "x"
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": []
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     2,
+     3
+    ]
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     {
+      "$c": [
+       "Circle",
+       [
+        3.0
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     {
+      "$c": [
+       "W",
+       [
+        {
+         "$c": [
+          "Circle",
+          [
+           3.0
+          ]
+         ]
+        },
+        1,
+        "s",
+        null,
+        true
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "query",
+    "hash": "#0123456789abcdef"
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "query",
+    "name": "f"
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "add",
+    "src": 5
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "remove",
+    "hash": "#zz"
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "explode"
+   },
+   "expected": "op desconocida: 'explode' (válidas: ['add', 'call', 'list', 'query', 'remove', 'replace'])"
+  },
+  {
+   "input": {},
+   "expected": "op desconocida: None (válidas: ['add', 'call', 'list', 'query', 'remove', 'replace'])"
+  },
+  {
+   "input": {
+    "op": null
+   },
+   "expected": "op desconocida: None (válidas: ['add', 'call', 'list', 'query', 'remove', 'replace'])"
+  },
+  {
+   "input": {
+    "op": 5
+   },
+   "expected": "op desconocida: 5 (válidas: ['add', 'call', 'list', 'query', 'remove', 'replace'])"
+  },
+  {
+   "input": 5,
+   "expected": "op debe ser un objeto JSON"
+  },
+  {
+   "input": "no soy un objeto",
+   "expected": "op debe ser un objeto JSON"
+  },
+  {
+   "input": [
+    1,
+    2
+   ],
+   "expected": "op debe ser un objeto JSON"
+  },
+  {
+   "input": null,
+   "expected": "op debe ser un objeto JSON"
+  },
+  {
+   "input": {
+    "op": "add"
+   },
+   "expected": "op add requiere campos: ['src']"
+  },
+  {
+   "input": {
+    "op": "replace"
+   },
+   "expected": "op replace requiere campos: ['src']"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f"
+   },
+   "expected": "op call requiere campos: ['args']"
+  },
+  {
+   "input": {
+    "op": "add",
+    "src": "x",
+    "bogus": 1
+   },
+   "expected": "op add tiene campos inesperados: ['bogus']"
+  },
+  {
+   "input": {
+    "op": "list",
+    "extra": true
+   },
+   "expected": "op list tiene campos inesperados: ['extra']"
+  },
+  {
+   "input": {
+    "op": "replace",
+    "src": "x"
+   },
+   "expected": "op replace requiere 'hash' o 'name'"
+  },
+  {
+   "input": {
+    "op": "query"
+   },
+   "expected": "op query requiere 'hash' o 'name'"
+  },
+  {
+   "input": {
+    "op": "replace",
+    "hash": "zzz",
+    "src": "x"
+   },
+   "expected": "hash debe ser #hex como el devuelto por add"
+  },
+  {
+   "input": {
+    "op": "replace",
+    "hash": "0123456789abcdef",
+    "src": "x"
+   },
+   "expected": null
+  },
+  {
+   "input": {
+    "op": "call",
+    "hash": 5,
+    "args": []
+   },
+   "expected": "hash debe ser #hex como el devuelto por add"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": 5,
+    "args": []
+   },
+   "expected": "name debe ser una cadena"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": 5
+   },
+   "expected": "args debe ser una lista JSON"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": {
+     "$c": [
+      "Circle",
+      [
+       3.0
+      ]
+     ]
+    }
+   },
+   "expected": "args debe ser una lista JSON"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     {
+      "$c": [
+       "Circle"
+      ]
+     }
+    ]
+   },
+   "expected": "args[0]: '$c' debe ser [nombre, [args]], p. ej. {\"$c\": [\"Circle\", [3.0]]}"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     {
+      "$c": [
+       3,
+       []
+      ]
+     }
+    ]
+   },
+   "expected": "args[0]: '$c' debe ser [nombre, [args]], p. ej. {\"$c\": [\"Circle\", [3.0]]}"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     {
+      "$c": "Circle"
+     }
+    ]
+   },
+   "expected": "args[0]: '$c' debe ser [nombre, [args]], p. ej. {\"$c\": [\"Circle\", [3.0]]}"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     {
+      "$c": [
+       "Circle",
+       3
+      ]
+     }
+    ]
+   },
+   "expected": "args[0]: '$c' debe ser [nombre, [args]], p. ej. {\"$c\": [\"Circle\", [3.0]]}"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     {
+      "$c": [
+       "Circle",
+       [
+        3.0
+       ],
+       1
+      ]
+     }
+    ]
+   },
+   "expected": "args[0]: '$c' debe ser [nombre, [args]], p. ej. {\"$c\": [\"Circle\", [3.0]]}"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     {
+      "x": 1
+     }
+    ]
+   },
+   "expected": "args[0]: dict sin '$c' no soportado — valores ADT: {\"$c\": [\"Ctor\", [args]]}"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     {
+      "$c": [
+       "W",
+       [
+        {
+         "$c": "bad"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": "args[0].$c[1][0]: '$c' debe ser [nombre, [args]], p. ej. {\"$c\": [\"Circle\", [3.0]]}"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     [
+      {
+       "$c": [
+        "Circle"
+       ]
+      }
+     ]
+    ]
+   },
+   "expected": "args[0][0]: '$c' debe ser [nombre, [args]], p. ej. {\"$c\": [\"Circle\", [3.0]]}"
+  },
+  {
+   "input": {
+    "op": "call",
+    "name": "f",
+    "args": [
+     5,
+     {
+      "$c": [
+       "C",
+       [
+        {
+         "y": 2
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": "args[1].$c[1][0]: dict sin '$c' no soportado — valores ADT: {\"$c\": [\"Ctor\", [args]]}"
+  }
+ ],
+ "cum": [
+  {
+   "units": [
+    "@use std/core@1 (add)\nfn f : (i64, i64) -> i64 &{} = add($1, $2)\n",
+    "@use std/core@1 (add)\nfn g : (i64) -> i64 &{} = $1\n"
+   ],
+   "expected": "#aion 1\n@mod zero/cum\n@use std/core@1 (add)\nfn f : (i64, i64) -> i64 &{} = add($1, $2)\n\nfn g : (i64) -> i64 &{} = $1\n\n"
+  },
+  {
+   "units": [
+    "typ Shape = Circle(f64)\ntyp Shape = Circle(f64)\n@cap {io}\nfn a : (Shape) -> i64 &{io} = $1\n",
+    "@cap {net, io}\nfn b : (i64) -> i64 &{net} = $1\n"
+   ],
+   "expected": "#aion 1\n@mod zero/cum\ntyp Shape = Circle(f64)\n@cap {io, net}\nfn a : (Shape) -> i64 &{io} = $1\n\nfn b : (i64) -> i64 &{net} = $1\n\n"
+  },
+  {
+   "units": [],
+   "expected": "#aion 1\n@mod zero/cum\n\n\n"
+  },
+  {
+   "units": [
+    "@use std/core@1 (add, mul)\n@cap {io}\nfn c : (i64) -> i64 &{io} = $1\n"
+   ],
+   "expected": "#aion 1\n@mod zero/cum\n@use std/core@1 (add, mul)\n@cap {io}\nfn c : (i64) -> i64 &{io} = $1\n\n"
+  },
+  {
+   "units": [
+    "fn d : (i64) -> i64 &{} =\n  $1\n"
+   ],
+   "expected": "#aion 1\n@mod zero/cum\n\nfn d : (i64) -> i64 &{} =\n  $1\n\n"
+  },
+  {
+   "units": [
+    "@cap {zeta, alpha}\nfn e : (i64) -> i64 &{zeta} = $1\n",
+    "@cap {mid}\nfn h : (i64) -> i64 &{mid} = $1\n"
+   ],
+   "expected": "#aion 1\n@mod zero/cum\n\n@cap {alpha, mid, zeta}\nfn e : (i64) -> i64 &{zeta} = $1\n\nfn h : (i64) -> i64 &{mid} = $1\n\n"
+  }
+ ]
+}
