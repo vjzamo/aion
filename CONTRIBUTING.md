@@ -33,7 +33,7 @@ Ejecuta las suites y déjalas verdes. Los comandos exactos están en la sección
 
 ## Entorno de desarrollo
 
-- **Python 3** + `pytest` (CI usa 3.12; verificación local verde también con 3.14 — las suites son Python puro sin sintaxis version-dependiente).
+- **Python 3** + `pytest` + `cryptography` (paridad medida: congelada **144+2skip** idéntica bajo Python 3.12.16/pytest 9.2.0 —versión del job CI— y bajo 3.14/pytest 9.1.1; sin `cryptography` → 143+3, skip honesto de `test_delta_v2`. Los skips `tiktoken` y `proto-rs` son constantes ambientales del baseline publicado — changelog XXII).
 - **Rust** (toolchain estable): `cargo test --locked` en `aionzero-rs/` — cero dependencias externas, goldens commiteados.
 - **Sandbox WASM** (opcional): WABT (`wat2wasm`) + `wasmtime` en venv externo — ver [`prototype/sandbox/README.md`](prototype/sandbox/README.md); sin ellos sus tests se saltan honestamente.
 

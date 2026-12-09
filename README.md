@@ -45,7 +45,7 @@ La regla de oro del proyecto es que **ninguna afirmación sin medición**. Resum
 
 ## Reproduce la evidencia
 
-Prerequisitos: `python3` + `pytest` y toolchain de Rust (`cargo`). El sandbox WASM es opcional (requiere WABT `wat2wasm` y `wasmtime` en un venv externo — ver `prototype/sandbox/README.md`; sin ellos sus tests se saltan honestamente). Todos los comandos se ejecutaron en corrida fresca el 2026-12-09:
+Prerequisitos: `python3` + `pytest` + `cryptography` y toolchain de Rust (`cargo`). (`cryptography` es necesario para la paridad del baseline publicado: sin él, `test_delta_v2` se salta honestamente y la suite marca 143+3 en vez de 144+2 — paridad verificada bajo Python 3.12 y 3.14, changelog XXII.) El sandbox WASM es opcional (requiere WABT `wat2wasm` y `wasmtime` en un venv externo — ver `prototype/sandbox/README.md`; sin ellos sus tests se saltan honestamente). Todos los comandos se ejecutaron en corrida fresca el 2026-12-09:
 
 ```bash
 # 1) Suite de conformidad CONGELADA — núcleo v0.4 (esperado: 144 passed, 2 skipped)

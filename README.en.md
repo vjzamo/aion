@@ -45,7 +45,7 @@ The project's golden rule is that **no claim without measurement**. Summary of t
 
 ## Reproduce the evidence
 
-Prerequisites: `python3` + `pytest`, and a Rust toolchain (`cargo`). The WASM sandbox is optional (requires WABT `wat2wasm` and `wasmtime` in an external venv — see `prototype/sandbox/README.md`; without them, its tests skip honestly). All commands were run in a fresh pass on 2026-12-09:
+Prerequisites: `python3` + `pytest` + `cryptography`, and a Rust toolchain (`cargo`). (`cryptography` is required for published-baseline parity: without it, `test_delta_v2` skips honestly and the suite reports 143+3 instead of 144+2 — parity verified under Python 3.12 and 3.14, changelog XXII.) The WASM sandbox is optional (requires WABT `wat2wasm` and `wasmtime` in an external venv — see `prototype/sandbox/README.md`; without them, its tests skip honestly). All commands were run in a fresh pass on 2026-12-09:
 
 ```bash
 # 1) FROZEN conformance suite — core v0.4 (expected: 144 passed, 2 skipped)
