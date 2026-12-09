@@ -24,5 +24,27 @@ Un **sustrato semántico canónico y direccionado por contenido** con **serializ
 3. `docs/AION_PHASE_5_4_REPORT.md` §5 — veredictos de los gates medidos en la campaña real.
 4. `docs/AION_NEXT_ACTIONS.md` — backlog del reposicionamiento (a priorizar por el promotor).
 
+## Evidencia medida: qué demuestra AION y qué no
+
+La regla de oro del proyecto es que **ninguna afirmación sin medición**. Resumen del estado medido (evidencia completa en `docs/AION_BENCHMARKS.md`, ADR-015 en `docs/AION_DECISIONS.md` y `docs/AION_CHANGELOG.md`):
+
+**Verificado (mecánicamente o por medición real):**
+- Núcleo v0.4 congelado: conformidad sintáctica 144+2skip; segunda implementación (Rust) 2032/2032 + semántica 31/31 vs Python.
+- Pruebas mecanizadas en Lean 4 sin `sorry`: P1 (soundness), P3 (conmutatividad de deltas) y el B-fragmento del round-trip (7 teoremas).
+- Capa ZERO determinista con expansión verificada a coste de API cero: ventaja medida en **modificación quirúrgica** (1.33–1.41×), **ciclo de vida** (1.08–1.16×), **composición** (1.08–1.15×) y **escala** (1.58× con 10 defs → 2.65× con 50 — crece con el tamaño del módulo).
+- Sandboxing de efectos tras frontera WASM con ABI gateada por capacidades (3 efectos; denegación estructural).
+
+**NO demostrado (honesto, medido — no se afirma lo contrario):**
+- **Reducción garantizada de coste por token para cualquier IA**: la generación one-shot está en **desventaja** (0.62–0.67× — el overhead del contrato no se amortiza en greenfield) y el piso de coste es O(esquemas + delta), no cero.
+- Ops válidas por modelos reales sin reparación ≥80%: **medido 32.8%** (GATE Z5 FAIL — umbral pre-registrado, no tunado tras el resultado).
+- Ventaja end-to-end demostrada frente al baseline Python con modelo real: **GATE D NO CUMPLE** (39 llamadas auténticas, campaña E1–E5 cerrada con 255+ registros reales).
+
+**Lectura honesta**: AION es un sustrato semántico verificado con una capa operativa determinista cuyo modelo de coste está **medido** (ventajoso en modificación quirúrgica de código existente, con ventaja creciente a escala) — no un "multiplicador universal de IAs" garantizado. El repositorio publica ambos lados de la evidencia: esa es su baza de ingeniería, no una contradicción.
+
+## Licencia y CI
+
+- **MIT** (ver `LICENSE`) · política de vulnerabilidades en `SECURITY.md`.
+- CI (`.github/workflows/ci.yml`): en cada push ejecuta la suite de conformidad congelada, la suite `aionzero/` y los tests diferenciales Rust (`cargo test` sobre goldens generados desde la implementación Python congelada).
+
 ## Reglas de oro del proyecto
 Sin resultados inventados · sin benchmarks sin scripts+logs · clasificación obligatoria [E]xistente/[A]daptación/[I]novación/[X]perimental · fases con gates objetivo G1–G4 que pueden **cancelar** el proyecto · ninguna fase se cierra sin superar sus pruebas.

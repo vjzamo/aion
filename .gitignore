@@ -1,3 +1,12 @@
+# Python
 __pycache__/
 *.pyc
 experiments/.venv/
+.venv/
+
+# Rust (artefactos de build — nunca al repo)
+target/
+
+# Estado del harness/orquestador (local, no pertenece al repo público)
+.dynos/
+prototype/.dynos/
