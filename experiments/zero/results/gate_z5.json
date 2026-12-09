@@ -1,0 +1,12 @@
+{
+  "gate": "Z5",
+  "verdict": "INCONCLUSO",
+  "threshold": 0.8,
+  "malformed_lines": 0,
+  "n_records": 0,
+  "n_valid": 0,
+  "rate": null,
+  "by_model": {},
+  "by_source": {},
+  "note": "instrumento de veredicto pre-registrado; ops_valid lo registran las corridas de campaña (E1 rep=zero, E3 arm=zero/delta, intento único sin reparación). Sin corridas de modelos el veredicto es INCONCLUSO — no se fabrican resultados."
+}
