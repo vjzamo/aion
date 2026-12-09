@@ -67,9 +67,19 @@ Si un programa bien tipado (con entorno bien tipado) evalúa a un valor, el valo
 
 **Alcance declarado (honestidad)**: la demostración cubre el núcleo puro; en el lenguaje completo los efectos y trampas (`int_overflow`, `div_by_zero`, `match_failure`, presupuesto, capacidades) son fallos ETIQUETADOS fuera del teorema de tipos — el esbozo estructurado siguiente cubre ese aspecto y la suite de conformance (132 tests) lo valida empíricamente. Ampliar la mecanización a efectos/trampas es trabajo futuro documentado. Para el núcleo con efectos (esbozo): inducción sobre la derivación de tipado con lemas L1 (sustitución respetando la restricción de valor) y L2 (formas canónicas de closures), dominios estrictos de operadores con trampas etiquetadas, y progresión con E-Match como trampa posible (match_failure) mientras la exhaustividad no se verifique.
 
-### P2 — Equivalencia canónica T↔B — evidencia empírica fuerte
+### P2 — Equivalencia canónica T↔B — 🟡 capa B mecanizada (nivel de modelo); capa T empírica
 **Teorema**: `parse(print(S)) = S` y `decode(encode(S)) = S` para todo S bien formado (restricciones de expresabilidad de T: sin tuplas de 1, sin TVar suelto, floats sin exponente).
-**Estado**: E6 fuzzing — **500.000 + 200.000 módulos aleatorios, 0 fallos** (semilla 20261106; revalidado tras ADR-013). Prueba por inducción estructural esbozada (impresor y serializador son homomorfismos estructurales; la no-ambigüedad de T se garantiza por bracket-tipado). Formalización en Lean pendiente; **no se declara demostrado**.
+
+**Capa B — ✅ MECANIZADA a nivel de modelo** (`prototype/formal/BRoundTrip.lean`; compilar con `~/.elan/bin/lean prototype/formal/BRoundTrip.lean`, Lean 4.36.0 — 0 errores, 0 avisos, sin `sorry`):
+- `termRT`: `bToTerm (termToB t) = some t` — incondicional, para CUALQUIER payload flotante opaco `P`.
+- `patRT`: `bToPat (patToB p) = some p` — incondicional.
+- `typeRT`: `bToType (typeToB t) = some t` — bajo `NoTVars P t` (sin TVars libres) y `CanonEffs P t` (efectos estrictamente crecientes: bajo `Canon`, `sorted` es identidad y la ida-y-vuelta de la lista de efectos es exacta).
+- `cbRT` (el transporte CBOR a nivel de modelo de datos es inverso exacto) + composiciones `termRTcb`/`patRTcb`/`typeRTcb`.
+- `#print axioms` de los 7 teoremas → `[propext, Quot.sound]` — solo axiomas estándar (mismo perfil que P1/P3). Modelo fiel a `serial.py` (tags de término 0–16, patrón 0–7, tipo 0–9); decodificadores con recursión bienfundada; hipótesis de tipos como predicados inductivos.
+
+**Alcance OUT declarado** (no se afirma más): capa T a nivel de string (impresor/parser: `repr` de floats, precedencia, lexing); ruta TVar del renombrado ADR-013 (inerte bajo `NoTVars`; excluida por hipótesis — cubierta por argumento estructural + E6 200k post-ADR-013); fidelidad IEEE754 (`P` opaco: los teoremas valen para CUALQUIER payload); fidelidad byte-level de CBOR (varints/major types — tests de `cbor.py` + E6); orden de `module_to_b`; normalización `sorted`/`frozenset` fuera de `Canon`. Alcance pre-registrado (IN/OUT/criterios + enmienda del hilado `ren`) en `AION_CHANGELOG.md` sección IX, ANTES de los resultados.
+
+**Capa T — evidencia empírica fuerte**: E6 fuzzing — **500.000 + 200.000 módulos aleatorios, 0 fallos** (semilla 20261106; revalidado tras ADR-013). Argumento estructural: impresor y serializador son homomorfismos estructurales; la no-ambigüedad de T se garantiza por bracket-tipado. **P2 completa NO se declara DEMOSTRADA**: la capa T permanece empírica (regla del proyecto más abajo).
 
 ### P3 — Conmutabilidad de deltas — ✅ DEMOSTRADA MECÁNICAMENTE (Lean 4)
 **Teorema** (`prototype/formal/DeltaCommutativity.lean`, Lean 4.35.0):
