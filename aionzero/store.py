@@ -136,6 +136,7 @@ class HashStore:
         self.units: list = []       # fragmentos de fuente en orden de inserción
         self.unit_defs: list = []   # por unidad: {nombre: hash}
         self.mod_hashes: dict = {}  # módulos explícitos: key → module_hash
+        self.mod_src: dict = {}     # key → fuente del módulo explícito (snapshots)
         self.mod_def_loc: dict = {} # (key, nombre) → hash (módulos explícitos)
         self._progs: dict = {}      # key → (Program, ModuleStore)
         self._evals: dict = {}
@@ -158,6 +159,7 @@ class HashStore:
         _check_internal_collisions(m.defs)
         mh = module_hash(m)
         self.mod_hashes[key] = mh
+        self.mod_src[key] = src
         self._progs[key] = (prog, pstore)
         for d in m.defs:
             h = def_hash(d)
@@ -347,8 +349,14 @@ class HashStore:
                           "usa query/add primero")
         if self._cum_mod and self.def_loc.get(d.name) == h:
             m, prog, pstore = self._cum_mod
-            ev = self._evals.setdefault(CUM_NAME, Evaluator(prog, pstore))
-            return ev.run_def(pstore, d.name, list(args))
+            # defecto corregido (changelog XIII): la def debe PERTENECER al
+            # cumulativo — si solo vive en un módulo explícito, la ruta anterior
+            # la enviaba al evaluador cumulativo → unknown_def. Los nombres no
+            # colisionan entre units y módulos (name_collision en add_fragment),
+            # así que la comprobación es inequívoca.
+            if any(x.name == d.name for x in m.defs):
+                ev = self._evals.setdefault(CUM_NAME, Evaluator(prog, pstore))
+                return ev.run_def(pstore, d.name, list(args))
         for key, (prog, pstore) in self._progs.items():
             if self.mod_def_loc.get((key, d.name)) == h:
                 ev = self._evals.setdefault(key, Evaluator(prog, pstore))

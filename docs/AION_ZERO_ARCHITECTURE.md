@@ -53,6 +53,14 @@ expansión hash→código es local y determinista: **coste de API cero**.
    content (para el loop de reparación del app); HTTP 400 solo de transporte.
    CLI: `python3 -m aionzero.shim --port 8765 [--base modulo.aion]`.
    Tests: `aionzero/test_shim.py` (servidor local efímero, sin red externa).
+6. **`snapshot.py` — snapshots del store cumulativo** (HECHO, 11 tests,
+   changelog XIII, 2026-12-09): formato determinista `aionzero-snapshot/v1`
+   (JSON: módulos explícitos + units + unit_defs). Restaurar = re-verificar
+   TODO (re-validación de módulos vía `add_module`, verificación cruzada
+   unit_defs↔units anti-manipulación, re-typecheck del cumulativo): errores
+   estructurados `snapshot:*`, nunca un store inválido. Alcance declarado:
+   estado VIVO (no histórico de defs reemplazadas); sin firma criptográfica.
+   Tests: `aionzero/test_snapshot.py` (criterios S1–S7).
 
 ## 3. Protocolo de uso con un modelo real (flujo completo)
 
