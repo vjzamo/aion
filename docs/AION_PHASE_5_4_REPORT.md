@@ -84,6 +84,41 @@ EOF
 ```
 Lectura: comparar `tokens_ok` por brazo (celdas excluidas si `ok=False` — regresión). Sin fichero → INCONCLUSO (no se fabrica). E2/E4 quedan inspeccionables en su JSONL crudo (gradadores objetivos; E4 es diagnóstico).
 
+### Evaluación del GATE B (métrica primaria E1, pre-registrada: tokens hasta primera solución correcta)
+"Comparar tokens totales (con reintentos) hasta primera solución correcta por modelo y representación". Consulta probada offline con la forma pineada del rec E1 (`as_rec` real; celda = model×task×rep, acumula por `i` hasta el primer `ok`; celdas nunca correctas cuentan en `n` pero no en `ok` — honestidad):
+```bash
+python3 - << 'EOF'
+import json
+from collections import defaultdict
+from pathlib import Path
+p = Path("experiments/e15/results/e1_raw.jsonl")
+if not p.exists():
+    print("SIN CORRIDAS — GATE B INCONCLUSO")
+else:
+    cells = defaultdict(list)
+    for l in p.read_text().splitlines():
+        if l.strip():
+            r = json.loads(l)
+            cells[(r["model"], r["task"], r["rep"])].append(r)
+    agg = defaultdict(lambda: [0, 0, 0])  # (model, rep) → [tokens_hasta_ok, ok, n]
+    for (model, task, rep), rs in cells.items():
+        tok = 0; ok = False
+        for r in sorted(rs, key=lambda x: x["i"]):
+            tok += r["tokens_in"] + r["tokens_out"]
+            if r["ok"]:
+                ok = True
+                break
+        a = agg[(model, rep)]
+        a[2] += 1
+        if ok:
+            a[0] += tok; a[1] += 1
+    for (model, rep), (tok, n_ok, n) in sorted(agg.items()):
+        mean = round(tok / n_ok, 1) if n_ok else None
+        print(f"{model:20s} {rep:8s} tokens_hasta_correcto_media={mean} celdas_ok={n_ok}/{n}")
+EOF
+```
+Complemento por celda (pass_rate, media+CI95 bootstrap, intentos-al-correcto, latencia, coste) y matriz de ratios Python/AION: `python3 experiments/e15/aggregate.py` (estado sin-datos verificado: declara "SIN CORRIDAS", no fabrica filas).
+
 ### Re-verificación offline previa (opcional, sin credencial)
 ```bash
 python3 experiments/zero/gate_z1.py        # protocolo ops end-to-end (12/12 PASS)
