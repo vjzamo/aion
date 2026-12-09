@@ -88,5 +88,24 @@
 - **Congelación**: se implementa como CAPA SUPERIOR (`aionzero/`) sobre el núcleo v0.4 congelado — `prototype/aioncore` y `prototype-rs/src` NO se modifican; el tag `aion-v0.4.0-exp` y la campaña E1–E5 permanecen intactos y reanudables.
 - **Estado**: adoptado 2026-12-09 (cambio estratégico del promotor). Medición obligatoria antes de cualquier afirmación de reducción (experiments/zero/).
 
+## ADR-015 — Cierre de la tesis de eficiencia-vs-Python para LLM generales y reposicionamiento de AION (propuesta)
+- **Contexto**: la campaña FASE 5 real (qwen3.8-27b vía nodeclub, 255 registros auténticos: E1 90 + E3 72 + E4 18 + E2 36 + E5-real 39; 0 dry-run, autenticidad provider-usage + shas) midió los gates A–E predefinidos y Z5. Fuentes canónicas: `docs/AION_PHASE_5_4_REPORT.md` §5, `docs/AION_CHANGELOG.md` secciones IV–VI, `experiments/e15/results/`.
+- **Evidencia medida (dirección inequívoca)**:
+  - **E1 (generación a correcto)**: python 30/30 (100%) · aion-t 23/30 (76.7%) · zero 19/30 (63.3% ops_valid).
+  - **GATE B (tokens hasta lo correcto, media)**: python 524.7 · zero 1190.8 (2.3×) · aion-t 1683.2 (3.2×) — causa dominante: verbosidad de representación (matriz aggregate 1.70–4.59×), no el harness.
+  - **E3/GATE C (modificación)**: diff 66.7% > regen 44.4% > zero 11.1% > delta 0% — sin ventaja concluyente para AION.
+  - **E4**: diagnóstico texto 3/9 = estructurado 3/9 — sin diferenciación.
+  - **E2 (comprensión)**: aion-t 0.284 > python 0.194 — absolutas bajas en ambos brazos.
+  - **Z5 (umbral pre-registrado: ops válidas ≥80% sin reparación)**: **FAIL 32.8%** (21/64) — como predijo el piloto #2; NO tunado post-hoc.
+  - **E5/GATE D (relevo multiagente, criterio pre-registrado no tunable)**: **NO CUMPLE** — B-python-refs 2441.3 tok/rep 3/3 (baseline más barato Y perfecto) · D-aion-t 3418.3 (1.40× B) 2/3 · G-aion-zero 3856.0 **0/3** (9/9 ops inválidas: hábitos `->` en lambdas; mismo patrón que Z5 y brazos zero de E1/E3) · A-prose 8577.7 3/3.
+  - **Estático (E0/Z3 pre-campaña)**: ratio de representación 1.33–1.37× desfavorable; el "casi-cero" de ADR-014 quedó literalmente refutado (piso O(esquemas+delta)).
+- **Decisión (PROPUESTA)**: cerrar la tesis "AION reduce el coste de tokens frente a Python para LLM generales" — refutada por medición en los escenarios medidos con qwen3.8-27b — y reposicionar AION hacia los activos **sí verificados**:
+  1. **Núcleo congelado verificado**: prototype Python (conformidad 144+2skip incl. batería adversarial), prototype-rs (sintáctica 2032/2032, semántica 31/31 vs Python), pruebas mecánicas Lean 4 (P1 soundness, P3 conmutatividad de delta, sin sorry), gramática v0.4 (ADR-011/012/013).
+  2. **Capa operativa determinista (aionzero)**: Z1 12/12, Z2/Z4 PASS, store cumulativo con integridad, expansión determinista, interop CBOR↔JSON, relevo multiagente verificado por paso (`zero_relay_verified=true`) con verificación de coste cero API, shim OpenAI-compatible.
+  3. **Instrumento de medición honesto**: gates pre-registrados y no tunables, correcciones de harness solo bajo F5.3 §2, autenticidad verificable por registro, divulgación completa de defectos (incluidos los propios).
+- **Lo que NO se afirma** (cláusula anti-autoenga): no se afirma ventaja de tokens de AION sobre Python para modelos generales (medido: la pierde en generación y relevo); no se afirma que Z3/Z5 fueran tunables ni que los fallos del brazo ZERO sean del núcleo (son del protocolo ops + hábitos del modelo, medido); el núcleo congelado y aionzero NO se modifican por esta decisión.
+- **Alternativas**: (b) pivotar la tesis a modelos expuestos/fine-tuneados a AION — requiere experiments nuevos con coste incierto; (c) pausar la campaña — deja activos verificados sin usar en limbo. Se propone (a) porque convierte la base de evidencia completa en conocimiento persistente sin gastar cuota ni inventar infraestructura (regla F5.3).
+- **Estado**: **PROPUESTA** por el agente 2026-12-09 sobre la base de evidencia medida completa; el promotor fue consultado (decisión reservada a él por el protocolo de congelación) y no respondió el cuestionario estructurado — queda PENDIENTE DE CONFIRMACIÓN del promotor. Sin llamadas API, sin cambios de núcleo, sin infraestructura nueva. Si el promotor elige (b) o (c), este ADR se enmienda.
+
 ## Decisiones pendientes (→ FASE 5/6)
 Perfiles de presentación (dial de redundancia ADR-006 sin implementar) · sandbox WASM real (ADR-003 pendiente de activar) · telemetría mínima · formato de snapshots · licencias definitivas · ruta semántica fina en errores (hash+nodo).
