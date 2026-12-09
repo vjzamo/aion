@@ -222,3 +222,52 @@ def verify(text) -> dict:
                 "hash": _domain("fenced", "\x00".join(hashes).encode()) if hashes else None,
                 "metadata": {"blocks": len(blocks)}}
     return _classify_raw(text)
+
+
+def canonicalize(text):
+    """Texto canónico determinista de un artefacto (F7 slice 1, ADR-016).
+
+    Devuelve {class, ok, canonical?, hash?, blocks?}:
+    - python    → `ast.unparse` (texto normalizado estable)
+    - json      → JSON canónico (claves ordenadas, compacto)
+    - ops-json  → JSON canónico del sobre
+    - aion      → módulo canónico del núcleo CONGELADO (`A.module`)
+    - prosa     → `canonical: None` — la prosa NO tiene forma canónica
+                  (veredicto honesto; la capa no lo inventa)
+    - fenced    → canonicalización POR BLOQUE (slice 1; el hash del documento
+                  completo queda en `verify`)
+    No modifica el artefacto (criterio I1: cero reparaciones).
+    """
+    if not isinstance(text, str) or not text.strip():
+        return {"class": None, "ok": False,
+                "error": {"code": "empty", "message": "artefacto vacío o no textual",
+                          "repair": "proporcionar contenido textual"}}
+    fenced = extract_fenced(text)
+    if fenced:
+        blocks = [canonicalize(body) for _, body in fenced]
+        return {"class": "fenced", "ok": all(b.get("ok") for b in blocks),
+                "blocks": blocks,
+                "note": "canonicalización por bloque (slice 1); el hash del "
+                        "documento completo lo da verify()"}
+    v = verify(text)
+    cls = v.get("class")
+    if not v.get("ok"):
+        return {"class": cls, "ok": False, "error": v.get("error")}
+    if cls == PROSE:
+        return {"class": cls, "ok": True, "canonical": None,
+                "note": "la prosa no tiene forma canónica (veredicto honesto)"}
+    if cls == PYTHON:
+        return {"class": cls, "ok": True, "canonical": ast.unparse(ast.parse(text)),
+                "hash": v.get("hash")}
+    if cls in (JSON, OPS_JSON):
+        obj = json.loads(text)
+        return {"class": cls, "ok": True,
+                "canonical": _canon_json(obj).decode("utf-8"),
+                "hash": v.get("hash")}
+    if cls == AION:
+        from aioncore import ast as A
+        from aioncore.parser import parse
+        return {"class": cls, "ok": True, "canonical": A.module(parse(text)),
+                "hash": v.get("hash")}
+    return {"class": cls, "ok": True, "canonical": None,
+            "note": "sin forma canónica en slice 1 (divulgado)"}

@@ -19,7 +19,7 @@ AION es un repositorio de investigación e infraestructura regido por una regla 
 
 ## Verifica antes de contribuir
 
-Ejecuta las suites y déjalas verdes. Los comandos exactos están en la sección **"Reproduce la evidencia"** del [README](README.md) (fuente única de verdad — no se duplican aquí). Estado verificado por clon fresco el 2026-12-09: conformidad congelada 144+2skip · capa ZERO 106 · puerto Rust 13/13 (goldens diferenciales) · sandbox WASM 16 (opcional).
+Ejecuta las suites y déjalas verdes. Los comandos exactos están en la sección **"Reproduce la evidencia"** del [README](README.md) (fuente única de verdad — no se duplican aquí). Estado verificado por clon fresco el 2026-12-09: conformidad congelada 144+2skip · capa ZERO 115 · puerto Rust 13/13 (goldens diferenciales) · sandbox WASM 16 (opcional).
 
 **Tu contribución no puede regrestrar ninguna suite.**
 

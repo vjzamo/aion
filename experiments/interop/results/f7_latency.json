@@ -1,0 +1,18 @@
+{
+  "gate": "F7-SLA",
+  "adr": "ADR-016",
+  "changelog": "XXV",
+  "criterion": "M3",
+  "transport": "MCP stdio (JSON-RPC line-delimited) — subprocess REAL, sin red",
+  "n": 39,
+  "artifacts": "39 textos reales de E5 (0 dry-run)",
+  "ok_via_transport": 30,
+  "transport_crashes": 0,
+  "latency_ms": {
+    "p50": 0.324,
+    "p95": 3.026,
+    "max": 4.36,
+    "mean": 1.052
+  },
+  "note": "wall-clock medido (round-trip stdio + parse JSON + verificación local); primera llamada calentada y excluida (divulgado); coste de API: 0 llamadas externas"
+}

@@ -9,8 +9,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from aionzero.intake import (INTAKE_VERSION, _domain, extract_fenced,
-                             verify)
+from aionzero.intake import (INTAKE_VERSION, _domain, canonicalize,
+                             extract_fenced, verify)
 
 EX_ARITH = (Path(__file__).resolve().parents[1]
             / "prototype" / "examples" / "ex_arith.aion")
@@ -144,3 +144,42 @@ def test_all_verdicts_are_json_serializable():
     for s in samples:
         blob = json.dumps(verify(s), ensure_ascii=False)  # no lanza
         assert isinstance(blob, str) and blob
+
+
+# ---------------------------------------------------------------- canonicalize (F7)
+
+def test_canonicalize_python_normalized_text():
+    c = canonicalize("def f( x ):\n  return x+1\n")
+    assert c["ok"] is True and c["class"] == "python"
+    assert c["canonical"] == "def f(x):\n    return x + 1"
+    assert c["hash"] == verify("def f( x ):\n  return x+1\n")["hash"]
+
+
+def test_canonicalize_json_sorted_compact():
+    c = canonicalize('{"b": 1, "a": [2, 1]}')
+    assert c["ok"] is True and c["canonical"] == '{"a":[2,1],"b":1}'
+
+
+def test_canonicalize_aion_roundtrips_through_frozen_core():
+    src = EX_ARITH.read_text(encoding="utf-8")
+    c = canonicalize(src)
+    assert c["ok"] is True and "#aion 1" in c["canonical"]
+    # el canónico re-parsea al MISMO hash del núcleo congelado
+    from aioncore import serial
+    from aioncore.parser import parse
+    assert serial.module_hash(parse(c["canonical"])) == c["hash"]
+
+
+def test_canonicalize_prose_is_honest_null_and_fenced_per_block():
+    c = canonicalize("prosa libre, sin estructura de código")
+    assert c["ok"] is True and c["canonical"] is None and "honesto" in c["note"]
+    f = canonicalize("texto\n```python\nx = 1\n```\nmás texto\n```json\n{\"a\": 1}\n```")
+    assert f["class"] == "fenced" and f["ok"] is True and len(f["blocks"]) == 2
+    assert f["blocks"][0]["canonical"] == "x = 1"
+    assert f["blocks"][1]["canonical"] == '{"a":1}'
+
+
+def test_canonicalize_invalid_and_empty_are_structured():
+    assert canonicalize("def broken(:")[ "ok"] is False
+    assert canonicalize("")["ok"] is False
+    assert canonicalize(None)["ok"] is False
