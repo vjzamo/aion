@@ -8,6 +8,13 @@
 
 ## [Unreleased]
 
+Sin cambios publicados todavía.
+
+## [0.1.1] — 2026-12-11
+
+Versión corregida (tag del repositorio `v0.4.1`). Sustituye a la wheel de la
+release v0.4.0, que era anterior a los arreglos de esta versión.
+
 ### Seguridad
 
 - **El shim local rechaza las peticiones que vienen de un navegador.** El servidor
@@ -16,8 +23,7 @@
   `add/replace/remove/call` (DNS rebinding). Ahora responde 403. También acota el
   cuerpo a 32 MiB antes de leerlo y avisa si se le indica una dirección que no es
   de loopback. Detalle y límites en [docs/AION_THREAT_MODEL.md](docs/AION_THREAT_MODEL.md) §8.
-  **La wheel de la release v0.4.0 es anterior a este arreglo**: instala desde el
-  código fuente hasta que salga una release nueva.
+  La wheel de la release v0.4.0 era anterior a este arreglo; **esta versión lo incluye**.
 
 ### Corregido
 
@@ -50,6 +56,11 @@
   no estaban respaldados por una medición con método. [Detalle](docs/AION_CHANGELOG.md) (XLIII).
 - `experiments/interop/f8_demo.py` pasa a ser `identity_demo.py`: F8 es la puerta de
   adopción externa y sigue abierta; el script era una demo de identidad.
+
+### Núcleo (invariable)
+
+- aion-core v0.4 **CONGELADO** (tag `aion-v0.4.0-exp`), byte-idéntico a la versión 0.1.0.
+- Puerto Rust `aionzero-rs` reescrito y fail-closed (ver «Corregido»); cero dependencias.
 
 - **Memoria tamper-evident — validación sin restauración**: `aionzero.snapshot.validate_snapshot(data)`
   verifica integridad de snapshots (formato + verificación cruzada de `unit_defs`) SIN reconstruir

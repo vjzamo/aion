@@ -112,7 +112,7 @@ pero funciona correctamente — medido.
 `pyproject.toml` empaqueta `aionzero` + el núcleo CONGELADO `aioncore`
 (mapeado desde `prototype/`, sin modificarlo) como wheel Python puro con
 **cero dependencias externas**. Nombre/versión provisionales
-(`aion-interop` 0.1.0): **la publicación en PyPI es acción explícita del
+(`aion-interop` 0.1.1): **la publicación en PyPI es acción explícita del
 usuario** — aquí no se publica ni se reserva nada.
 
 ```bash
@@ -123,7 +123,7 @@ cd <repo> && ~/.cache/aion-build/venv/bin/python -m build --wheel
 
 # instalación y uso desde CUALQUIER directorio
 python3 -m venv ~/.cache/aion-pkg/venv
-~/.cache/aion-pkg/venv/bin/pip install dist/aion_interop-0.1.0-py3-none-any.whl
+~/.cache/aion-pkg/venv/bin/pip install dist/aion_interop-0.1.1-py3-none-any.whl
 # → servidor MCP para la config de cualquier cliente:
 #   "command": "<venv>/bin/aion-interop-mcp"   (sin cwd ni paths del repo)
 ```

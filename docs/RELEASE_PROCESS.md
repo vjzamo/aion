@@ -1,6 +1,6 @@
 # Proceso de Release — AION INTEROP
 
-**Versión actual**: 0.1.0  
+**Versión actual del paquete**: 0.1.1 (tag del repositorio: `v0.4.1`)  
 **Última actualización**: 2026-12-10
 
 ## Resumen
@@ -43,7 +43,7 @@ make info           # Mostrar información del build
 
 ```
 dist/
-├── aion_interop-0.1.0-py3-none-any.whl    # Wheel empaquetada
+├── aion_interop-0.1.1-py3-none-any.whl    # Wheel empaquetada
 └── SHA256SUMS                              # Checksums SHA256
 ```
 
@@ -69,7 +69,7 @@ Salida esperada:
 ```
 ✅ Build completo verificado:
    - Tests: todos passing
-   - Wheel: dist/aion_interop-0.1.0-py3-none-any.whl
+   - Wheel: dist/aion_interop-0.1.1-py3-none-any.whl
    - Checksums: dist/SHA256SUMS
 ```
 
@@ -81,21 +81,21 @@ cd dist
 sha256sum -c SHA256SUMS
 
 # Inspeccionar wheel
-unzip -l aion_interop-0.1.0-py3-none-any.whl
+unzip -l aion_interop-0.1.1-py3-none-any.whl
 
 # Verificar metadatos
-unzip -p aion_interop-0.1.0-py3-none-any.whl aion_interop-0.1.0.dist-info/METADATA
+unzip -p aion_interop-0.1.1-py3-none-any.whl aion_interop-0.1.1.dist-info/METADATA
 ```
 
 ### 4. Publicación en GitHub Releases
 
 ```bash
 # Crear tag
-git tag -a v0.1.0 -m "Release v0.1.0"
-git push origin v0.1.0
+git tag -a v0.4.1 -m "AION v0.4.1 — release corregida"
+git push origin v0.4.1
 
 # Subir artefactos a GitHub Releases
-# - dist/aion_interop-0.1.0-py3-none-any.whl
+# - dist/aion_interop-0.1.1-py3-none-any.whl
 # - dist/SHA256SUMS
 ```
 
@@ -154,7 +154,7 @@ Los checksums SHA256 se generan automáticamente con `make checksums`:
 
 ```bash
 cd dist
-sha256sum aion_interop-0.1.0-py3-none-any.whl > SHA256SUMS
+sha256sum aion_interop-0.1.1-py3-none-any.whl > SHA256SUMS
 ```
 
 ### Verificación
@@ -163,7 +163,7 @@ Los usuarios pueden verificar la integridad del download:
 
 ```bash
 # Descargar wheel y SHA256SUMS
-wget https://github.com/vjzamo/aion/releases/download/v0.1.0/aion_interop-0.1.0-py3-none-any.whl
+wget https://github.com/vjzamo/aion/releases/download/v0.1.0/aion_interop-0.1.1-py3-none-any.whl
 wget https://github.com/vjzamo/aion/releases/download/v0.1.0/SHA256SUMS
 
 # Verificar
@@ -172,7 +172,7 @@ sha256sum -c SHA256SUMS
 
 Salida esperada:
 ```
-aion_interop-0.1.0-py3-none-any.whl: OK
+aion_interop-0.1.1-py3-none-any.whl: OK
 ```
 
 ## Troubleshooting

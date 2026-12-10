@@ -16,15 +16,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aion-interop"
-version = "0.1.0"
+version = "0.1.1"
 description = "AION INTEROP: verificación canónica determinista de artefactos IA (AION/Python/ops-JSON/JSON/prosa) + servidor MCP stdio. Capa AION ZERO sobre núcleo congelado. Nombre/versión provisionales — publicación PyPI = decisión del usuario (changelog XXVII)."
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = []
 # Metadatos de adopción (changelog XXXVIII, R4): README embebido como
 # Description + urls + keywords/classifiers HONESTOS (Development Status
-# 3-Alpha refleja el TRL≈4–5 publicado). CERO-deps y versión 0.1.0 SIN bump
-# intactos — la wheel sigue reconstruyendo con Requires-Dist = 0 (job CI wheel).
+# 3-Alpha refleja el TRL≈4–5 publicado). CERO-deps intacto. Versión 0.1.1 desde
+# la release v0.4.1 (changelog XLIV): la wheel cambia de contenido y no puede
+# reutilizar el nombre 0.1.0, cuyo sha256 está publicado en la release v0.4.0.
+# La wheel sigue reconstruyendo con Requires-Dist = 0 (job CI wheel).
 readme = "README.md"
 keywords = ["ai", "llm", "verification", "provenance", "mcp", "code-quality", "artifact-identity", "deterministic"]
 classifiers = [

@@ -21,7 +21,7 @@ SOURCE_DATE_EPOCH ?= $(shell git log -1 --format=%ct 2>/dev/null || date +%s)
 export SOURCE_DATE_EPOCH
 
 # Versión actual (sincronizar con pyproject.toml)
-VERSION := 0.1.0
+VERSION := 0.1.1
 WHEEL_NAME := aion_interop-$(VERSION)-py3-none-any.whl
 
 all: verify

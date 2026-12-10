@@ -98,11 +98,10 @@ Verified in a fresh venv: the install brings in `aionzero` and `aioncore` and
 nothing else, and the installed package returns the same hashes as the
 repository.
 
-> A wheel is attached to the [v0.4.0 release](https://github.com/vjzamo/aion/releases/tag/v0.4.0).
-> It was built on 2026-12-10 at 09:32 UTC, **before** the fixes listed under
-> *Unreleased* in [CHANGELOG.md](CHANGELOG.md), including the protection of the
-> local HTTP shim against requests coming from a browser. Install from source
-> until a new release is published.
+> The wheel attached to the [v0.4.0 release](https://github.com/vjzamo/aion/releases/tag/v0.4.0)
+> was built before the fixes listed under *Unreleased* in [CHANGELOG.md](CHANGELOG.md),
+> including the protection of the local HTTP shim against requests coming from a
+> browser. Use a later release or install from source.
 
 ### Use it from an MCP client
 

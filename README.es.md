@@ -96,11 +96,10 @@ aion-interop-mcp             # servidor MCP por stdio — o: python3 -m aionzero
 Verificado en un venv recién creado: la instalación trae `aionzero` y `aioncore`
 y nada más, y el paquete instalado devuelve los mismos hashes que el repositorio.
 
-> En la [release v0.4.0](https://github.com/vjzamo/aion/releases/tag/v0.4.0) hay
-> adjunta una wheel. Se construyó el 2026-12-10 a las 09:32 UTC, **antes** de los
-> arreglos listados en *Unreleased* en [CHANGELOG.md](CHANGELOG.md), incluida la
-> protección del shim HTTP local frente a peticiones que vienen de un navegador.
-> Instala desde el código fuente hasta que se publique una release nueva.
+> La wheel adjunta a la [release v0.4.0](https://github.com/vjzamo/aion/releases/tag/v0.4.0)
+> se construyó antes de los arreglos listados en *Unreleased* en [CHANGELOG.md](CHANGELOG.md),
+> incluida la protección del shim HTTP local frente a peticiones que vienen de un
+> navegador. Usa una release posterior o instala desde el código fuente.
 
 ### Úsalo desde un cliente MCP
 

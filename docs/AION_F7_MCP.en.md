@@ -111,7 +111,7 @@ node v22.22.1 triggers the inspector's EBADENGINE warning (it requires
 
 `pyproject.toml` packages `aionzero` + the FROZEN `aioncore` core (mapped from
 `prototype/`, unmodified) as a pure-Python wheel with **zero external
-dependencies**. Provisional name/version (`aion-interop` 0.1.0): **publishing
+dependencies**. Provisional name/version (`aion-interop` 0.1.1): **publishing
 to PyPI is an explicit user action** — nothing is published or reserved here.
 
 ```bash
@@ -122,7 +122,7 @@ cd <repo> && ~/.cache/aion-build/venv/bin/python -m build --wheel
 
 # install and use from ANY directory
 python3 -m venv ~/.cache/aion-pkg/venv
-~/.cache/aion-pkg/venv/bin/pip install dist/aion_interop-0.1.0-py3-none-any.whl
+~/.cache/aion-pkg/venv/bin/pip install dist/aion_interop-0.1.1-py3-none-any.whl
 # → MCP server for any client config:
 #   "command": "<venv>/bin/aion-interop-mcp"   (no cwd, no repo paths)
 ```
