@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T12:44:45.343991",
+  "generated_at": "2026-12-10T12:46:09.338008",
   "aionzero": {
-    "passed": 138,
+    "passed": 161,
     "skipped": 1,
-    "total": 139,
+    "total": 162,
     "status": "pass"
   },
   "aionzero_rs": {
@@ -17,6 +17,6 @@
     "total": 8,
     "status": "pass"
   },
-  "total_tests": 181,
+  "total_tests": 204,
   "all_passed": true
 }

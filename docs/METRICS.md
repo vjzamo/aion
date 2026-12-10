@@ -1,6 +1,6 @@
 # Métricas del Proyecto (Generadas Automáticamente)
 
-**Última actualización**: 2026-12-10T12:44:45.343991
+**Última actualización**: 2026-12-10T12:46:09.338008
 
 ## Estado General
 
@@ -8,9 +8,9 @@
 
 ## Tests Python (aionzero)
 
-- **Passed**: 138
+- **Passed**: 161
 - **Skipped**: 1
-- **Total**: 139
+- **Total**: 162
 - **Status**: ✅
 
 ## Tests Rust (aionzero-rs)
@@ -27,7 +27,7 @@
 
 ## Resumen
 
-**Total de tests**: 181
+**Total de tests**: 204
 **Todos passing**: ✅ Sí
 
 ---
