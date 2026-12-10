@@ -269,3 +269,78 @@ def test_i1_unparse_recursion_error_is_structured(monkeypatch):
     assert v["ok"] is False and v["error"]["code"] == "input-too-complex"
     c = canonicalize(src)
     assert c["ok"] is False and c["error"]["code"] == "input-too-complex"
+
+
+# ------------------------------------------------------------------
+# Determinismo entre procesos (revisión XLIII).
+#
+# Hallazgo: el núcleo CONGELADO numera sus variables de tipo («[t272]») con un
+# contador por proceso cuyo valor depende del orden de iteración de conjuntos,
+# que a su vez depende de PYTHONHASHSEED. Medido sobre una respuesta real del
+# corpus E5: el mismo texto daba «[t137]» o «[t138]» según el proceso. El
+# desenlace (clase, ok, código, hash) era estable, pero el mensaje no, y el
+# mensaje forma parte del veredicto y del rastro de auditoría.
+# El núcleo no se toca (ADR-014): la capa operativa renumera los IDs por orden
+# de aparición dentro de cada mensaje.
+#
+# Límite divulgado: en el corpus real y en 40.000 programas sintéticos ningún
+# mensaje del núcleo trajo DOS variables de tipo distintas (el chequeo aborta
+# en la primera disparidad). El camino «≥2 IDs» solo lo cubre el test unitario.
+# ------------------------------------------------------------------
+
+# Sonda mínima que hace llegar una variable de tipo fresca hasta el mensaje
+# (`map` sobre un escalar): «[tN] ~ i64», con N dependiente del proceso.
+PROBE_TVAR_SRC = (
+    "#aion 1\n@mod probe/x\n@use std/core@1 (mul, map)\n@cap {}\n\n"
+    "fn square : (i64) -> i64 &{} = mul($1, $1)\n"
+    "fn p : (i64) -> i64 &{} = map($1, (x) -> square(x))\n"
+)
+
+
+def test_stable_ids_renumbers_by_first_appearance():
+    from aionzero.intake import _stable_ids
+    msg = "los tipos no unifican | restricción: [t272] ~ (i64) -> i64 ; [t272] ≠ [t280]"
+    assert _stable_ids(msg) == ("los tipos no unifican | restricción: [t1] ~ (i64) -> i64"
+                                " ; [t1] ≠ [t2]")
+    assert _stable_ids("sin identificadores [x1] (t3) [t]") == "sin identificadores [x1] (t3) [t]"
+    assert _stable_ids("[t9]") == "[t1]"
+
+
+def test_core_type_ids_are_stable_within_and_across_messages():
+    import re
+    v = verify(PROBE_TVAR_SRC)
+    assert v["class"] == "aion" and v["ok"] is False
+    err = v["error"]
+    assert err["code"] == "aion-load" and "[type_mismatch]" in err["message"]
+    assert not re.search(r"\[t(?!1\])\d+\]", err["message"]), err["message"]
+    # El historial del proceso no cambia el resultado: cada llamada instancie
+    # variables nuevas (el contador del núcleo avanza) y el veredicto es el mismo.
+    assert verify(PROBE_TVAR_SRC) == verify(PROBE_TVAR_SRC) == v
+
+
+def test_verdict_is_identical_across_processes_and_hash_seeds():
+    import subprocess
+    import sys
+
+    repo = Path(__file__).resolve().parents[1]
+    texts = [PROBE_TVAR_SRC]
+    e5_raw = repo / "experiments" / "e15" / "results" / "e5_real_raw.jsonl"
+    assert e5_raw.exists(), "corpus E5 ausente: la prueba perdería su caso real"
+    texts += [json.loads(line)["response_text"]
+              for line in e5_raw.read_text(encoding="utf-8").splitlines()
+              if line.strip() and json.loads(line).get("response_text")]
+    code = ("import json, sys; sys.path.insert(0, sys.argv[1]);"
+            "from aionzero.intake import verify, canonicalize;"
+            "texts = json.loads(sys.argv[2]);"
+            "print(json.dumps([[verify(t), canonicalize(t)] for t in texts],"
+            " sort_keys=True, ensure_ascii=True))")
+    outputs = set()
+    for seed in ("0", "7", "13", "99"):          # PYTHONHASHSEED distinto por proceso
+        import os
+        env = dict(os.environ, PYTHONHASHSEED=seed)
+        proc = subprocess.run([sys.executable, "-c", code, str(repo), json.dumps(texts)],
+                              capture_output=True, text=True, env=env)
+        assert proc.returncode == 0, proc.stderr[-300:]
+        outputs.add(proc.stdout)
+    assert len(outputs) == 1, "el veredicto depende de la semilla de hash del proceso"
+    assert "[t1] ~" in outputs.pop()             # la sonda llegó: el caso no es vacío

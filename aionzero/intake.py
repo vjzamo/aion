@@ -71,6 +71,30 @@ def _domain(cls: str, payload: bytes) -> str:
     return h.hexdigest()
 
 
+# XLIII (revisión) — variables de tipo del núcleo CONGELADO («[t272]»). El núcleo
+# las numera con un contador por proceso cuyo valor depende del orden de
+# iteración de conjuntos (PYTHONHASHSEED): el mismo texto, solo, en dos procesos
+# recién arrancados, daba «[t137]» o «[t138]». El desenlace (clase, ok, código,
+# hash) era estable; el mensaje no, y el mensaje forma parte del veredicto y del
+# rastro de auditoría. El núcleo no se modifica (ADR-014): la capa renumera los
+# IDs por orden de primera aparición dentro de cada mensaje.
+_TYPE_ID_RE = re.compile(r"\[(t\d+)\]")
+
+
+def _stable_ids(message: str) -> str:
+    """«… [t272] ~ (i64) -> i64 ; [t272] ≠ [t280]» → «… [t1] ~ … ; [t1] ≠ [t2]».
+
+    Solo se aplica a mensajes que emiten variables de tipo del núcleo (chequeo
+    de tipos); los mensajes de validación, que citan valores del usuario, se
+    dejan intactos."""
+    names: dict[str, str] = {}
+
+    def repl(m: "re.Match") -> str:
+        return "[" + names.setdefault(m.group(1), f"t{len(names) + 1}") + "]"
+
+    return _TYPE_ID_RE.sub(repl, message)
+
+
 def _canon_json(obj) -> bytes:
     """JSON canónico determinista: claves ordenadas, separadores compactos."""
     return json.dumps(obj, sort_keys=True, separators=(",", ":"),
@@ -185,7 +209,7 @@ def _verify_aion(src: str) -> dict:
     except Exception as e:  # noqa: BLE001 — CheckError/AionError del núcleo
         return {"class": AION, "ok": False,
                 "error": {"code": "aion-load",
-                          "message": f"{type(e).__name__}: {e}"[:200],
+                          "message": _stable_ids(f"{type(e).__name__}: {e}")[:200],
                           "repair": "resolver tipos y @use antes del load"}}
     return {"class": AION, "ok": True,
             "hash": serial.module_hash(m),  # identidad cross-impl (proto-rs)
@@ -212,9 +236,13 @@ def _verify_ops_json(obj) -> dict:
                                     "zero-ops/v1.1 (add/replace/remove/call/query/list)"}}
     if not r.get("ok"):
         err = r.get("error") or {}
+        code = str(err.get("code", "ops-invalid"))[:120]
+        message = str(err.get("message", ""))
+        if code.startswith("check:"):       # mensaje del núcleo (store._check_err)
+            message = _stable_ids(message)
         return {"class": OPS_JSON, "ok": False,
-                "error": {"code": str(err.get("code", "ops-invalid"))[:120],
-                          "message": str(err.get("message", ""))[:200],
+                "error": {"code": code,
+                          "message": message[:200],
                           "repair": str(err.get("repair", ""))[:200]},
                 "metadata": {"ops": len(ops)}}
     try:

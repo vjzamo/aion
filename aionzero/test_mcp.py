@@ -13,7 +13,7 @@ fuente).
 import ast as _ast
 import io
 import json
-import re
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -26,37 +26,18 @@ from aionzero.intake import verify
 REPO = Path(__file__).resolve().parents[1]
 E5_RAW = REPO / "experiments" / "e15" / "results" / "e5_real_raw.jsonl"
 
-_TV_RE = re.compile(r"\[t\d+\]")
-
-
-def _norm_verdict(v: dict) -> dict:
-    """Normaliza los IDs de variables de tipo [tNNN] de los mensajes de error.
-
-    Hallazgo divulgado (XXV, no tunable): el núcleo CONGELADO numera sus TVars
-    con un contador global por proceso (`typesys._fresh`) — los IDs dentro de
-    los mensajes `check:type_mismatch` NO son independientes del historial de
-    llamadas del proceso (mismo input → [t5], [t8], [t11] en llamadas sucesivas;
-    medido). Entre procesos con el mismo historial el veredicto ES determinista
-    (prueba F6 I2: resultados byte-idénticos). La identidad transporte↔
-    biblioteca se mide sobre TODO lo demás — clase, ok, hash, código de error,
-    metadata — que se comparan intactos; el núcleo congelado NO se parchea
-    (documentar, no parchear).
-    """
-    v = json.loads(json.dumps(v))
-    err = v.get("error")
-    if isinstance(err, dict) and isinstance(err.get("message"), str):
-        err["message"] = _TV_RE.sub("[tN]", err["message"])
-    return v
-
 
 class McpSession:
     """Cliente mínimo del protocolo MCP estándar sobre stdio."""
 
-    def __init__(self):
+    def __init__(self, seed=None):
+        """`seed` fija PYTHONHASHSEED del servidor: permite comparar dos
+        servidores con semillas de hash DISTINTAS (revisión XLIII)."""
+        env = dict(os.environ, PYTHONHASHSEED=seed) if seed is not None else None
         self.proc = subprocess.Popen(
             [sys.executable, "-m", "aionzero.mcp_server"],
             cwd=str(REPO), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
+            stderr=subprocess.DEVNULL, text=True, encoding="utf-8", env=env)
         self._id = 0
 
     def call(self, method, params=None):
@@ -92,7 +73,7 @@ class McpSession:
 
 @pytest.fixture()
 def session():
-    s = McpSession()
+    s = McpSession(seed="0")  # semilla fija: comparaciones deterministas (XLIII)
     init = s.call("initialize", {"protocolVersion": "2024-11-05",
                                  "capabilities": {},
                                  "clientInfo": {"name": "aion-test", "version": "0"}})
@@ -134,6 +115,40 @@ def test_m1_handshake_tools_call_ping(session):
 
 # ------------------------------------------------- M2: identidad corpus real
 
+def _served(s, text):
+    r = s.call("tools/call", {"name": "verify_artifact", "arguments": {"text": text}})
+    return json.loads(r["result"]["content"][0]["text"])
+
+
+def _seeded_session(seed):
+    s = McpSession(seed=seed)
+    s.call("initialize", {"protocolVersion": "2024-11-05", "capabilities": {},
+                          "clientInfo": {"name": "aion-test", "version": "0"}})
+    return s
+
+
+def test_m2_verdict_is_independent_of_process_hash_seed():
+    """El mismo texto, servido por dos procesos con PYTHONHASHSEED distinto y
+    verificado en este proceso, debe dar el MISMO veredicto byte a byte.
+
+    Medido antes del arreglo (XLIII): el núcleo congelado daba «[t2] ~ i64» con
+    semilla 0 y «[t3] ~ i64» con semilla 7 para esta sonda; en el corpus E5,
+    «[t137]» frente a «[t138]». Comparar contra UN servidor con semilla aleatoria
+    solo habría detectado el defecto la mitad de las veces: aquí las semillas
+    están fijadas y son distintas, así que el test es determinista también al
+    fallar (verificado por mutación: con intake._stable_ids desactivado, falla).
+    """
+    from aionzero.test_intake import PROBE_TVAR_SRC
+    a, b = _seeded_session("0"), _seeded_session("7")
+    try:
+        expected = verify(PROBE_TVAR_SRC)
+        assert "[t1] ~" in expected["error"]["message"]  # la sonda llegó
+        assert _served(a, PROBE_TVAR_SRC) == _served(b, PROBE_TVAR_SRC) == expected
+    finally:
+        a.close()
+        b.close()
+
+
 @pytest.mark.skipif(not E5_RAW.exists(), reason="corpus E5 no disponible")
 def test_m2_corpus_identity_transport_vs_library(session):
     s, _ = session
@@ -141,12 +156,21 @@ def test_m2_corpus_identity_transport_vs_library(session):
             if l.strip()]
     texts = [r["response_text"] for r in rows if r.get("response_text")]
     assert len(texts) == 39  # corpus real pre-registrado (XXIV/XXV)
-    for t in texts:
-        r = s.call("tools/call", {"name": "verify_artifact", "arguments": {"text": t}})
-        payload = json.loads(r["result"]["content"][0]["text"])
-        assert _norm_verdict(payload) == _norm_verdict(verify(t)), \
-            "el transporte debe dar el veredicto IDÉNTICO (salvo IDs [tNNN] del " \
-            "contador de TVars del núcleo — divulgado en _norm_verdict)"
+    other = _seeded_session("7")
+    try:
+        for t in texts:
+            expected = verify(t)
+            # Comparación EXACTA, sin normalizar. Hasta la revisión XLIII este
+            # test reescribía los IDs «[tNNN]» antes de comparar y su docstring
+            # afirmaba que, a historial igual, el veredicto era determinista
+            # entre procesos: FALSO medido. La capa operativa renumera esos IDs
+            # (intake._stable_ids); el segundo servidor fuerza otra semilla.
+            # Primero servidor(0) contra servidor(7): con el defecto presente
+            # difieren SIEMPRE (semillas fijas y distintas), no la mitad de las veces.
+            assert _served(s, t) == _served(other, t), "el veredicto depende de la semilla"
+            assert _served(s, t) == expected, "transporte ≠ biblioteca"
+    finally:
+        other.close()
 
 
 # ------------------------------------------------------- errores sin crash
