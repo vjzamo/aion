@@ -1,0 +1,31 @@
+{
+  "gate": "AH3 (changelog XXXVII) — expectativa direccional p50 in-process ≤ 1 ms (NO tunable; si se viola → divulgar + investigar)",
+  "api_calls": 0,
+  "n_in_process": 10000,
+  "n_mcp_stdio": 1000,
+  "corpus": "5 clases deterministas cíclicas (python/aion EX_ARITH/ops-json/json/prose)",
+  "in_process": {
+    "p50_ms": 0.0509,
+    "p95_ms": 2.2182,
+    "p99_ms": 2.3952,
+    "max_ms": 7.7199,
+    "mean_ms": 0.7584,
+    "throughput_ops_s": 1318.0,
+    "total_s": 7.59
+  },
+  "mcp_stdio": {
+    "p50_ms": 0.1039,
+    "p95_ms": 2.2459,
+    "p99_ms": 2.3748,
+    "max_ms": 3.8081,
+    "mean_ms": 0.8001,
+    "throughput_ops_s": 1249.2,
+    "total_s": 0.8
+  },
+  "mcp_metodologia": "cliente JSON-RPC line-delimited stdlib (subprocess, request-response secuencial); latencia lado cliente (pipe+parse incluidos) — NO comparable con el p50 0.324 ms publicado (procedencia: 39 llamadas del test de compatibilidad); SIN umbral (medición, no gate)",
+  "percentile_method": "nearest-rank sobre latencias ordenadas",
+  "expectation_met": true,
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-44-generic-x86_64-desconocido-with-glibc2.43",
+  "reproducibilidad": "determinista: re-ejecutar obtiene el mismo orden de magnitud (hardware-dependiente)"
+}

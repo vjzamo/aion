@@ -86,6 +86,6 @@ python3 experiments/interop/validate_schema.py         # equivalencia schema≡c
 python3 experiments/interop/trust_oracle_demo.py       # trust oracle 6/6 — exit 0
 python3 experiments/interop/memory_provenance_demo.py  # memoria con provenance 7/7 — exit 0
 python3 experiments/interop/f8_demo.py                 # demo de identidad 4/4 — exit 0
-python3 -m pytest aionzero/ -q                         # 115 passed, 1 skipped
+python3 -m pytest aionzero/ -q                         # 122 passed, 1 skipped
 cd prototype && python3 -m pytest tests/ -q && cd ..   # congelada: 144 passed, 2 skipped
 ```

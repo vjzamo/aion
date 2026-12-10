@@ -1,0 +1,22 @@
+{
+  "gate": "AH2 (changelog XXXVII) — 0 excepciones NO controladas desde verify/canonicalize/handle (criterio I1 bajo fuzzing)",
+  "seed": 42,
+  "n": 50000,
+  "python": "3.14.4",
+  "platform": "linux",
+  "duration_s": 10.94,
+  "iterations_total": 50000,
+  "crashes_count": 0,
+  "crashes_sample": [],
+  "per_generator": {
+    "G7": 8330,
+    "G2": 8302,
+    "G5": 8179,
+    "G1": 8561,
+    "G4": 8222,
+    "G3": 8401,
+    "G6": 5
+  },
+  "verdict": "PASS",
+  "nota": "determinista: misma seed ⇒ misma secuencia ⇒ mismo veredicto; re-ejecutable por un tercero (reproducibilidad = falsable)"
+}
