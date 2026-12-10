@@ -3,7 +3,8 @@
 # proyecto localmente.
 #
 #   job python: suite de conformidad CONGELADA del núcleo v0.4 (144+2skip)
-#               + suite de la capa operativa aionzero (92 tests)
+#               + suite de la capa operativa aionzero (115+1skip; el test de
+#               cliente MCP real es opcional — se salta honesto sin el SDK)
 #               cryptography es necesario para la paridad del baseline
 #               publicado (test_delta_v2); sin él → 143+3. Los skips
 #               tiktoken/proto-rs son constantes ambientales del baseline.
@@ -48,3 +49,37 @@ jobs:
       - name: Tests diferenciales vs goldens del Python congelado
         working-directory: aionzero-rs
         run: cargo test --locked
+
+  # Job wheel (follow-up post-push de XXVII, changelog XXXI): el artefacto de
+  # publicación (pyproject.toml — deps CERO) construye en CI y se verifica que
+  # sigue sin dependencias. NO publica en PyPI (decisión del promotor).
+  wheel:
+    name: Wheel pip aion-interop (build verificable)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build de la wheel (comandos exactos verificados localmente, XXVII)
+        run: python -m pip install --upgrade pip build && python -m build --wheel
+      - name: Verificar Requires-Dist CERO + módulos clave del contenido
+        run: |
+          python - <<'PY'
+          import glob, re, zipfile, sys
+          whls = glob.glob("dist/*.whl")
+          assert len(whls) == 1, f"esperaba 1 wheel, hay {len(whls)}"
+          whl = whls[0]
+          z = zipfile.ZipFile(whl)
+          names = z.namelist()
+          meta_name = next(n for n in names if n.endswith(".dist-info/METADATA"))
+          meta = z.read(meta_name).decode()
+          deps = re.findall(r"^Requires-Dist:\s*(.+)$", meta, re.M)
+          print(f"wheel={whl}")
+          print(f"ficheros={len(names)} Requires-Dist={len(deps)}")
+          assert not deps, f"dependencias inesperadas: {deps}"
+          assert any(n.startswith("aionzero/mcp_server.py") for n in names), "mcp_server ausente"
+          assert any(n.startswith("aioncore/") for n in names), "aioncore ausente"
+          print("wheel job PASS — deps CERO + módulos clave presentes")
+          sys.exit(0)
+          PY
