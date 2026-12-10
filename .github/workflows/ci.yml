@@ -3,11 +3,13 @@
 # proyecto localmente.
 #
 #   job python: suite de conformidad CONGELADA del núcleo v0.4 (144+2skip)
-#               + suite de la capa operativa aionzero (115+1skip; el test de
+#               + suite de la capa operativa aionzero (122+1skip; el test de
 #               cliente MCP real es opcional — se salta honesto sin el SDK)
 #               cryptography es necesario para la paridad del baseline
 #               publicado (test_delta_v2); sin él → 143+3. Los skips
 #               tiktoken/proto-rs son constantes ambientales del baseline.
+#   job examples: patrones de examples/ (changelog XXXVIII, R4) — 0 llamadas
+#               API, deterministas; los 3 ejecutan y dan exit 0.
 #   job rust:   aionzero-rs (puerto Rust slice 1) — goldens diferenciales
 #               commiteados, cero dependencias externas → build offline
 #
@@ -38,6 +40,24 @@ jobs:
         run: python -m pytest tests/ -q
       - name: Suite aionzero (store cumulativo + ops + snapshots + shim)
         run: python -m pytest aionzero/ -q
+
+  # Job examples (changelog XXXVIII, R4 — superficie de adopción): los 3
+  # patrones reusables de examples/ son CI-verificados — 0 llamadas API,
+  # deterministas, exit 0 exigido.
+  examples:
+    name: Patrones examples/ (0 llamadas API)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 01 CI gate — self-test (válido→exit 0 · inválido→exit 1)
+        run: python3 examples/01_ci_gate/gate.py
+      - name: 02 Relevo de agente — cadena de hashes (5/5 PASS)
+        run: python3 examples/02_agent_relay/relay.py
+      - name: 03 Audit trail — JSONL determinista
+        run: python3 examples/03_audit_trail/audit.py
 
   rust:
     name: Puerto Rust ZERO (goldens diferenciales)
