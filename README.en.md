@@ -17,7 +17,7 @@ pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop
 aion-interop-mcp        # MCP stdio server — or from the repo: python3 -m aionzero.mcp_server
 ```
 
-Real MCP client configuration (official SDK 2.3.0 and MCP Inspector 2.18.0 measured): [EN quickstart](docs/AION_F7_MCP.en.md) · [ES](docs/AION_F7_MCP.md) · reproducible 2-minute demo (0 API calls): `python3 experiments/interop/f8_demo.py`.
+Real MCP client configuration (official SDK 2.3.0 and MCP Inspector 2.18.0 measured): [EN quickstart](docs/AION_F7_MCP.en.md) · [ES](docs/AION_F7_MCP.md) · reproducible 2-minute demo (0 API calls): `python3 experiments/interop/f8_demo.py` · measured integration patterns (trust oracle · constrained decoding · memory with provenance): [docs/AION_INTEGRATION.en.md](docs/AION_INTEGRATION.en.md) / [ES](docs/AION_INTEGRATION.md).
 
 ## What is AION (thesis in one sentence)
 A **semantically canonical, content-addressed substrate** with **dual text/binary serialization** of identical semantics, a **delta and task protocol between agents**, and an **isolated, measured runtime** — where effects and capabilities are the same mechanism, and where every error, contract and task is a typed value of the language. Designed exclusively so that AIs can program, understand, modify and verify software at minimal total cost (tokens × reliability) and independent of vendors.
@@ -26,7 +26,7 @@ A **semantically canonical, content-addressed substrate** with **dual text/binar
 | Path | Contents |
 |---|---|
 | `prompt` | Original master directive (intact) |
-| `docs/` | Continuity system: `AION_MASTER_SPEC`, `AION_DECISIONS` (ADRs 001–015), `AION_CURRENT_STATE`, `AION_NEXT_ACTIONS`, `AION_BENCHMARKS`, phase 5.2–5.4 reports + activation runbook, … |
+| `docs/` | Continuity system: `AION_MASTER_SPEC`, `AION_DECISIONS` (ADRs 001–017), `AION_CURRENT_STATE`, `AION_NEXT_ACTIONS`, `AION_BENCHMARKS`, phase 5.2–5.4 reports + activation runbook, … |
 | `fase1-investigacion/` | The 12 deliverables of FASE 1 (spec §22): 01 limitations · 02 matrix · 03 ten architectures · 04 candidate · 05 representation · 06 token model · 07 interoperability · 08 compilation/execution · 09 experimentation · 10 roadmap · 11 continuity gates · 12 self-critique |
 | `estado-del-arte/fuentes.md` | Verified external sources (dated) |
 | `experiments/` | E0 (static baseline, measured) · E6 (T↔B fuzzing, 500k PASS) · `e15/` (real E1–E5 campaign: 255 records) · `zero/` (gates Z1–Z5) · `.venv` |
@@ -40,6 +40,7 @@ A **semantically canonical, content-addressed substrate** with **dual text/binar
 2. `docs/AION_DECISIONS.md` — ADR-015 (current direction) and the rest of the ADRs.
 3. `docs/AION_PHASE_5_4_REPORT.md` §5 — verdicts of the gates measured in the real campaign.
 4. `docs/AION_NEXT_ACTIONS.md` — repositioning backlog (to be prioritized by the promoter).
+5. `docs/AION_INTEGRATION.en.md` — measured integration patterns (trust oracle, constrained decoding, memory with provenance).
 
 ## Measured evidence: what AION demonstrates — and what it does not
 

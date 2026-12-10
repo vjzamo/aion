@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vjzamo/aion/raw/master/experiments/interop/zero_ops_v1_1.schema.json",
+  "title": "zero-ops/v1.1 — sobre de ops de AION ZERO (contrato estructural)",
+  "description": "JSON Schema FIEL al contrato estructural de zero-ops/v1.1 (aionzero/ops.py — validate_op/_require_ref/_validate_c): cero reglas inventadas, incluyendo los quirks medidos del contrato (refs null y 'src' sin tipo pasan la validación ESTRUCTURAL; la capa semántica apply_ops/resolución los rechaza con errores estructurados — medido en validate_schema.py). Validez estructural ≠ validez semántica: la sintaxis de 'src', la resolución de refs y el typecheck cumulativo pertenecen a apply_ops (validación en sombra + replay determinista). Equivalencia medida por validate_schema.py (corpus real de campaña + fixtures de esquinas): 0 discrepancias. Para decodificación restringida (OpenAI structured outputs / vLLM guided_json): usar $defs/op para esquema de op única; esta raíz es el sobre de línea {'ops': [...]}. Draft 2020-12: proveedores con subconjuntos más limitados pueden requerir la adaptación prefixItems→items[tuple] (documentado en docs/AION_INTEGRATION.md).",
+  "type": "object",
+  "required": ["ops"],
+  "properties": {
+    "ops": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/op" },
+      "description": "Lote de operaciones con atomicidad y semántica de ESTADO FINAL: validación completa en sombra primero; solo si el lote entero pasa se aplica (replay determinista). Campos extra junto a 'ops' se ignoran (fidelidad con intake._verify_ops_json)."
+    }
+  },
+  "$defs": {
+    "op": {
+      "anyOf": [
+        { "$ref": "#/$defs/op_add" },
+        { "$ref": "#/$defs/op_replace" },
+        { "$ref": "#/$defs/op_remove" },
+        { "$ref": "#/$defs/op_call" },
+        { "$ref": "#/$defs/op_query" },
+        { "$ref": "#/$defs/op_list" }
+      ],
+      "description": "Las 6 kinds de zero-ops/v1.1. replace/remove/call/query requieren 'hash' o 'name' (ver $defs/ref_rules). Campos inesperados según la kind: rechazados (additionalProperties false, fidelidad con validate_op)."
+    },
+    "op_add": {
+      "type": "object",
+      "properties": { "op": { "const": "add" }, "src": true },
+      "required": ["op", "src"],
+      "additionalProperties": false,
+      "description": "Añade una unidad verificada (fuente AION). Quirk medido: la capa estructural NO tipa 'src' (validate_op no lo comprueba) — la sintaxis la verifica apply_ops (_syntax_defs_checked → error estructurado)."
+    },
+    "op_replace": {
+      "type": "object",
+      "properties": { "op": { "const": "replace" }, "src": true, "hash": true, "name": true },
+      "required": ["op", "src"],
+      "allOf": [ { "$ref": "#/$defs/ref_rules" } ],
+      "additionalProperties": false,
+      "description": "Reemplaza una unidad por hash o name; debe definir exactamente los mismos nombres (replace_scope = capa semántica)."
+    },
+    "op_remove": {
+      "type": "object",
+      "properties": { "op": { "const": "remove" }, "hash": true, "name": true },
+      "required": ["op"],
+      "allOf": [ { "$ref": "#/$defs/ref_rules" } ],
+      "additionalProperties": false,
+      "description": "Elimina la unidad referenciada (por hash o name)."
+    },
+    "op_call": {
+      "type": "object",
+      "properties": {
+        "op": { "const": "call" },
+        "args": { "type": "array", "items": { "$ref": "#/$defs/value" } },
+        "hash": true,
+        "name": true
+      },
+      "required": ["op", "args"],
+      "allOf": [ { "$ref": "#/$defs/ref_rules" } ],
+      "additionalProperties": false,
+      "description": "Ejecuta la def referenciada con args JSON (escalares, listas y ADT $c). El resultado viaja en apply_ops.results[i].value (VAdt → {$c: [tag, campos]} recursivo)."
+    },
+    "op_query": {
+      "type": "object",
+      "properties": { "op": { "const": "query" }, "hash": true, "name": true },
+      "required": ["op"],
+      "allOf": [ { "$ref": "#/$defs/ref_rules" } ],
+      "additionalProperties": false,
+      "description": "Devuelve el esquema (nombre + tipo canónico + hash) de la def referenciada. NUNCA el cuerpo."
+    },
+    "op_list": {
+      "type": "object",
+      "properties": { "op": { "const": "list" } },
+      "required": ["op"],
+      "additionalProperties": false,
+      "description": "Enumera los esquemas vigentes del store. No requiere ref (no es ref-kind en el contrato)."
+    },
+    "ref_rules": {
+      "anyOf": [
+        {
+          "required": ["hash", "name"],
+          "description": "hash Y name co-presentes: la capa estructural NO chequea tipos (fidelidad con el early-return de _require_ref; la coherencia hash↔nombre se verifica al RESOLVER — hash_mismatch es error semántico)."
+        },
+        {
+          "required": ["hash"],
+          "not": { "required": ["name"] },
+          "properties": {
+            "hash": {
+              "anyOf": [
+                { "type": "null", "description": "Quirk medido: null pasa la estructura; la resolución lo rechaza (unknown_hash)." },
+                { "type": "string", "anyOf": [ { "pattern": "^#" }, { "pattern": "^[0-9a-f]{8,}$" } ] }
+              ]
+            }
+          },
+          "description": "Solo hash: '#hex como el devuelto por add' (startswith '#', sin validar el resto — quirk medido) o hex minúsculas ≥8."
+        },
+        {
+          "required": ["name"],
+          "not": { "required": ["hash"] },
+          "properties": {
+            "name": {
+              "anyOf": [
+                { "type": "null", "description": "Quirk medido: null pasa la estructura; la resolución lo rechaza (unknown_name)." },
+                { "type": "string" }
+              ]
+            }
+          },
+          "description": "Solo name: alias vigente (el tooling lo vincula al hash)."
+        }
+      ],
+      "description": "Regla de refs de _require_ref codificada fielmente: ausentes ambos → inválido; co-presentes → sin chequeo estructural; exactamente uno → formato según la rama."
+    },
+    "value": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "null" },
+        { "type": "array", "items": { "$ref": "#/$defs/value" } },
+        {
+          "type": "object",
+          "required": ["$c"],
+          "properties": {
+            "$c": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                { "type": "string" },
+                { "type": "array", "items": { "$ref": "#/$defs/value" } }
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "description": "Valor ADT v1.1: {'$c': [tag, [args]]} recursivo. Dicts SIN '$c' se rechazan (fidelidad: el j2v congelado lanza ValueError → rechazo estructurado en la frontera). Campos extra junto a '$c' se ignoran (fidelidad con el j2v congelado)."
+        }
+      ],
+      "description": "Valor JSON permitido en args de call: escalares, listas recursivas y ADT con $c (_validate_c)."
+    }
+  }
+}

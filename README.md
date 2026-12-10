@@ -17,7 +17,7 @@ pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop
 aion-interop-mcp        # servidor MCP stdio — o desde el repo: python3 -m aionzero.mcp_server
 ```
 
-Configuración de clientes MCP reales (SDK oficial 2.3.0 y MCP Inspector 2.18.0 medidos): [quickstart ES](docs/AION_F7_MCP.md) · [EN](docs/AION_F7_MCP.en.md) · demo reproducible en 2 min (0 llamadas API): `python3 experiments/interop/f8_demo.py`.
+Configuración de clientes MCP reales (SDK oficial 2.3.0 y MCP Inspector 2.18.0 medidos): [quickstart ES](docs/AION_F7_MCP.md) · [EN](docs/AION_F7_MCP.en.md) · demo reproducible en 2 min (0 llamadas API): `python3 experiments/interop/f8_demo.py` · patrones de integración medidos (trust oracle · decodificación restringida · memoria con provenance): [docs/AION_INTEGRATION.md](docs/AION_INTEGRATION.md) / [EN](docs/AION_INTEGRATION.en.md).
 
 ## Qué es AION (tesis en una frase)
 Un **sustrato semántico canónico y direccionado por contenido** con **serialización dual texto/binario** de semántica idéntica, un **protocolo de deltas y tareas entre agentes**, y un **runtime aislado y medido** — donde efectos y capacidades son el mismo mecanismo, y donde todo error, contrato y tarea es un valor tipado del lenguaje. Diseñado exclusivamente para que las IAs programen, entiendan, modifiquen y verifiquen software con coste total (tokens × fiabilidad) mínimo e independiente de fabricantes.
@@ -26,7 +26,7 @@ Un **sustrato semántico canónico y direccionado por contenido** con **serializ
 | Ruta | Contenido |
 |---|---|
 | `prompt` | Directiva maestra original (intacta) |
-| `docs/` | Sistema de continuidad: `AION_MASTER_SPEC`, `AION_DECISIONS` (ADRs 001–015), `AION_CURRENT_STATE`, `AION_NEXT_ACTIONS`, `AION_BENCHMARKS`, reportes de fases 5.2–5.4 + runbook de activación, … |
+| `docs/` | Sistema de continuidad: `AION_MASTER_SPEC`, `AION_DECISIONS` (ADRs 001–017), `AION_CURRENT_STATE`, `AION_NEXT_ACTIONS`, `AION_BENCHMARKS`, reportes de fases 5.2–5.4 + runbook de activación, … |
 | `fase1-investigacion/` | Los 12 entregables de FASE 1 (§22 del prompt): 01 limitaciones · 02 matriz · 03 diez arquitecturas · 04 candidata · 05 representación · 06 modelo de tokens · 07 interoperabilidad · 08 compilación/ejecución · 09 experimentación · 10 roadmap · 11 gates de continuidad · 12 autocrítica |
 | `estado-del-arte/fuentes.md` | Fuentes externas verificadas (con fecha) |
 | `experiments/` | E0 (línea base estática, medido) · E6 (fuzzing T↔B, 500k PASS) · `e15/` (campaña E1–E5 real: 255 registros) · `zero/` (gates Z1–Z5) · `.venv` |
@@ -40,6 +40,7 @@ Un **sustrato semántico canónico y direccionado por contenido** con **serializ
 2. `docs/AION_DECISIONS.md` — ADR-015 (dirección vigente) y el resto de ADRs.
 3. `docs/AION_PHASE_5_4_REPORT.md` §5 — veredictos de los gates medidos en la campaña real.
 4. `docs/AION_NEXT_ACTIONS.md` — backlog del reposicionamiento (a priorizar por el promotor).
+5. `docs/AION_INTEGRATION.md` — patrones de integración medidos (trust oracle, decodificación restringida, memoria con provenance).
 
 ## Evidencia medida: qué demuestra AION y qué no
 
