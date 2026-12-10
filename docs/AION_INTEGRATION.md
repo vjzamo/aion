@@ -63,11 +63,29 @@ aion-interop-mcp        # servidor MCP stdio — o desde el repo: python3 -m aio
 - Snapshots deterministas (XIII) + replay de ops verificado (sombra → replay determinista que no puede fallar) + registros de campaña con shas (E1–E5: 255+ registros reales, 0 dry-run).
 - Ventaja medida en modificación (E3, modelo real): diff 66.7% > regen 44.4% > zero 11.1% > delta 0% (fences).
 
-## 6. Clientes MCP reales (medido)
+## 6. Patrón: Atestación (in-toto Statement v1, sin firmar)
+
+**Biblioteca** (changelog XXXIX, R2 — opción (a) del promotor: sin firmar + divulgación): `aionzero.attest.attest(text, name=None)` emite cualquier artefacto verificable como **in-toto Statement v1** — el formato portable de provenance del lenguaje industrial — con el veredicto de AION dentro del `predicate`:
+
+```python
+from aionzero.attest import attest
+st = attest(open("artifact.py").read(), name="artifact.py")
+# st["_type"]                 == "https://in-toto.io/Statement/v1"
+# st["subject"][0]["digest"]  == {"sha256": <sha256 PLANO del input exacto>}
+# st["predicateType"]         == "https://github.com/vjzamo/aion/attestation/aion-verdict/v1"
+# st["predicate"]             == {"signed": False, "intake_version": …, "verdict": <intake.verify tal cual>}
+```
+
+- **Fidelidad a la spec** (re-verificada contra fuente primaria 2026-12-10 — `in-toto/attestation` `spec/v1`: statement.md · digest_set.md · field_types.md): `subject.digest` = sha256 **plano** del input exacto (reproducible con `sha256sum`; la spec RECOMIENDA sha256 para compatibilidad). La identidad canónica AION (separación de dominio sobre el payload canónico — NO el sha256 del crudo) vive en `predicate.verdict.hash`, nunca etiquetada `sha256` en el DigestSet (engañaría a consumidores). Para EX_ARITH: el hash del veredicto = identidad publicada `2d566bee…` (la atestación se ancla a la identidad cross-impl; sin hash paralelo).
+- **Rechazos honestos (I1)**: rechazos de guarda (`empty`/`input-too-large`/`non-utf8-text`) → espejo estructurado de intake, SIN statement (no se fabrica digest); rechazos de contenido (`aion-syntax`…) → statement con `verdict.ok=false` + código exacto. Nunca lanza excepciones por contenido.
+- **Determinismo**: `attest` ×2 → JSON byte-idéntico (sin timestamp de reloj — el timestamp es responsabilidad de una futura capa de sobre firmado/llamante).
+- **Alcance honesto (divulgado, no corregido)**: **sin firma** — Statement pelado sin sobre in-toto; tamper-evident solo por re-verificación (postura XIII: tamper-evident ≠ firmado); **la tooling in-toto que exija sobre firmado lo rechazará** (política de firma = opción (a) del promotor). **SLSA Provenance fuera de alcance semántico**: AION no observa builds — no hay `buildDefinition`/`runDetails` honestos que llenar. **Sin herramienta MCP** (`attest_artifact` = futura v0.5 con selector; contrato MCP congelado). Cero deps runtime (stdlib: hashlib).
+
+## 7. Clientes MCP reales (medido)
 
 Compatibilidad medida con **dos** clientes de pilas independientes: SDK oficial MCP 2.3.0 (Python) y MCP Inspector 2.18.0 (npm/TS, headless). Herramientas: `verify_artifact` / `canonicalize_artifact`. Quickstarts con comandos exactos: [ES](AION_F7_MCP.md) · [EN](AION_F7_MCP.en.md).
 
-## 7. Lo que NO se afirma (honesto — ADR-015/ADR-017)
+## 8. Lo que NO se afirma (honesto — ADR-015/ADR-017)
 
 | NO (prohibido) | Medición que lo sostiene |
 |---|---|
@@ -77,8 +95,9 @@ Compatibilidad medida con **dos** clientes de pilas independientes: SDK oficial 
 | "Decodificación restringida arregla Z5" | brecha de formato 9/9 ya cumplida en el corpus; cuello = semántico (§3) |
 | "Memoria firmada/inalterable criptográficamente" | sin firma — tamper-evident por re-verificación (XIII) |
 | "Listo para producción" | TRL≈4–5; adopción real = gate F8 (falsable) |
+| "Atestación firmada/verificable criptográficamente" | sin firma — formato portable + tamper-evident por re-verificación (XIII/XXXIX) |
 
-## 8. Reproducción exacta (comandos verificados)
+## 9. Reproducción exacta (comandos verificados)
 
 ```bash
 git clone https://github.com/vjzamo/aion && cd aion
@@ -86,6 +105,6 @@ python3 experiments/interop/validate_schema.py         # equivalencia schema≡c
 python3 experiments/interop/trust_oracle_demo.py       # trust oracle 6/6 — exit 0
 python3 experiments/interop/memory_provenance_demo.py  # memoria con provenance 7/7 — exit 0
 python3 experiments/interop/f8_demo.py                 # demo de identidad 4/4 — exit 0
-python3 -m pytest aionzero/ -q                         # 122 passed, 1 skipped
+python3 -m pytest aionzero/ -q                         # 131 passed, 1 skipped
 cd prototype && python3 -m pytest tests/ -q && cd ..   # congelada: 144 passed, 2 skipped
 ```

@@ -3,7 +3,7 @@
 # proyecto localmente.
 #
 #   job python: suite de conformidad CONGELADA del núcleo v0.4 (144+2skip)
-#               + suite de la capa operativa aionzero (122+1skip; el test de
+#               + suite de la capa operativa aionzero (131+1skip; el test de
 #               cliente MCP real es opcional — se salta honesto sin el SDK)
 #               cryptography es necesario para la paridad del baseline
 #               publicado (test_delta_v2); sin él → 143+3. Los skips

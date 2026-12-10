@@ -8,7 +8,7 @@
 
 > **Capa de identidad y verificación confiable para artefactos generados por IA** (ADR-017): cada artefacto recibe un hash criptográfico verificado cross-impl (Python = Rust = pip = MCP), un veredicto determinista a coste cero de API (p50 = 0.324 ms medido) o un rechazo estructurado exacto con guía de reparación — la verificación nunca repara y nunca alucina (cómputo 100% local y determinista). Demo reproducible en 2 minutos: `python3 experiments/interop/f8_demo.py` (0 llamadas API).
 
-> Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M4 completados — 2026-12-09**: campaña de validación E1–E5 ejecutada con credencial real (255 registros auténticos, 0 dry-run); gates medidos y **ADR-015 adoptado** — cierra la tesis de eficiencia-vs-Python para LLM generales (refutada por medición) y reposiciona AION hacia sus activos verificados: núcleo v0.4 congelado (conformidad 144+2skip, Lean P1/P3 sin sorry, Rust 2032/2032 + 31/31) y capa operativa determinista `aionzero/` (123 tests: 122 + 1 de compatibilidad medida con cliente MCP real vía SDK oficial — skip honesto sin SDK; relevo verificado, verificación de coste cero API; puerto Rust slice 1 con verificación diferencial).
+> Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M4 completados — 2026-12-09**: campaña de validación E1–E5 ejecutada con credencial real (255 registros auténticos, 0 dry-run); gates medidos y **ADR-015 adoptado** — cierra la tesis de eficiencia-vs-Python para LLM generales (refutada por medición) y reposiciona AION hacia sus activos verificados: núcleo v0.4 congelado (conformidad 144+2skip, Lean P1/P3 sin sorry, Rust 2032/2032 + 31/31) y capa operativa determinista `aionzero/` (132 tests: 131 + 1 de compatibilidad medida con cliente MCP real vía SDK oficial — skip honesto sin SDK; relevo verificado, verificación de coste cero API; puerto Rust slice 1 con verificación diferencial).
 
 ## Instalación rápida (capa de interop MCP)
 
@@ -42,7 +42,7 @@ Un **sustrato semántico canónico y direccionado por contenido** con **serializ
 | `experiments/` | E0 (línea base estática, medido) · E6 (fuzzing T↔B, 500k PASS) · `e15/` (campaña E1–E5 real: 255 registros) · `zero/` (gates Z1–Z5) · `.venv` |
 | `prototype/` | aion-core v0.4 (Python, **CONGELADO** — tag `aion-v0.4.0-exp`): parser, typechecker, intérprete, serialización B, deltas, capa agentiva; `tests/` conformidad 144+2skip; `tools/` |
 | `prototype-rs/` | segunda implementación (Rust): conformidad sintáctica 2032/2032 + semántica 31/31 vs Python |
-| `aionzero/` | capa operativa AION ZERO (ADR-014): store cumulativo + ops zero-ops/v1.1 (ADT `$c`) + expansión determinista + interop CBOR↔JSON + snapshots (`aionzero-snapshot/v1`) + shim OpenAI-compatible con telemetría + ingestión canónica/verificación de artefactos IA (`intake`, ADR-016 F6) + servidor MCP stdio (`mcp_server`, F7 slice 1 — ver `docs/AION_F7_MCP.md`; compatibilidad medida con SDK MCP oficial 2.3.0) — 123 tests (122 + 1 opcional cliente real) |
+| `aionzero/` | capa operativa AION ZERO (ADR-014): store cumulativo + ops zero-ops/v1.1 (ADT `$c`) + expansión determinista + interop CBOR↔JSON + snapshots (`aionzero-snapshot/v1`) + shim OpenAI-compatible con telemetría + ingestión canónica/verificación de artefactos IA (`intake`, ADR-016 F6) + servidor MCP stdio (`mcp_server`, F7 slice 1 — ver `docs/AION_F7_MCP.md`; compatibilidad medida con SDK MCP oficial 2.3.0) — 132 tests (131 + 1 opcional cliente real) |
 | `aionzero-rs/` | puerto Rust de la capa ZERO, slice 1 (changelog XV): contrato de ops v1.1 + cumulativo determinista + parser JSON estricto — 0 dependencias externas, 13/13 tests con verificación diferencial contra goldens del Python congelado |
 | `examples/` | patrones de integración reusables (changelog XXXVIII, R4): CI gate para código IA · relevo de agente con provenance · audit trail JSONL — 0 llamadas API, deterministas, verificados en CI (job `examples`) |
 
@@ -78,7 +78,7 @@ Prerequisitos: `python3` + `pytest` + `cryptography` y toolchain de Rust (`cargo
 # 1) Suite de conformidad CONGELADA — núcleo v0.4 (esperado: 144 passed, 2 skipped)
 cd prototype && python3 -m pytest tests/ -q && cd ..
 
-# 2) Capa operativa AION ZERO (esperado: 122 passed, 1 skipped — el test de cliente MCP real es opcional; ver #5)
+# 2) Capa operativa AION ZERO (esperado: 131 passed, 1 skipped — el test de cliente MCP real es opcional; ver #5)
 python3 -m pytest aionzero/ -q
 
 # 3) Puerto Rust con goldens diferenciales (esperado: 13 passed; cero deps externas)

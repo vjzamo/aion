@@ -118,7 +118,7 @@ Esquema: (1) el problema: no puedes demostrar qué IA generó qué, si es canón
 git clone https://github.com/vjzamo/aion && cd aion
 python3 experiments/interop/f8_demo.py     # demo 4/4 — 0 llamadas API, exit 0
 python3 -m aionzero.mcp_server             # servidor MCP stdio (cero deps; Ctrl-C/EOF para parar)
-python3 -m pytest aionzero/ -q             # 122 passed, 1 skipped
+python3 -m pytest aionzero/ -q             # 131 passed, 1 skipped
 cd prototype && python3 -m pytest tests/ -q && cd ..   # congelada: 144 passed, 2 skipped
 ```
 

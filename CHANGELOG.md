@@ -6,6 +6,22 @@
 > Formato inspirado en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) ·
 > versionado: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+- **Atestación R2 (in-toto Statement v1, sin firmar)**: `aionzero.attest.attest(text,
+  name)` emite cualquier artefacto verificable como Statement v1 compatible con la spec
+  in-toto (re-verificada contra fuente primaria 2026-12-10), con el veredicto de AION en
+  el `predicate` (`signed: false` legible por máquinas). El `subject.digest` lleva el
+  sha256 PLANO del input exacto (reproducible con `sha256sum`); la identidad canónica de
+  AION se ancla a la identidad cross-impl publicada (`2d566bee…` para `ex_arith`).
+  Rechazos honestos espejo de `intake` (nunca fabrica digest; nunca crashea — criterio
+  I1). Patrón documentado en [docs/AION_INTEGRATION.md](docs/AION_INTEGRATION.md) §6.
+  **Divulgado**: sin firma — tamper-evident solo por re-verificación (tamper-evident ≠
+  firmado, postura XIII); la tooling in-toto que exija sobre firmado lo rechazará;
+  SLSA Provenance fuera de alcance semántico (AION no observa builds); sin herramienta
+  MCP (contrato congelado; futura v0.5 con selector). Suite: 131 passed + 1 skipped
+  (+9 tests de atestación); la wheel sigue cero dependencias.
+
 ## [0.1.0] — 2026-12-10
 
 Versión empaquetada del wheel pip `aion-interop` (disponible en la
