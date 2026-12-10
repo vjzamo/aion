@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/arith
+@cap {}
+fn square : ( -> &{} = mul($1, $1)

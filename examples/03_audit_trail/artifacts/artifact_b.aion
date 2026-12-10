@@ -1,0 +1,8 @@
+#aion 1
+@mod ex/audit
+@use std/core@1 (add, mul)
+@cap {}
+
+fn double : (i64) -> i64 &{} = mul($1, $1)
+
+fn triple : (i64) -> i64 &{} = add(mul($1, $1), $1)

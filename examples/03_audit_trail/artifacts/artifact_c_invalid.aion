@@ -1,0 +1,4 @@
+#aion 1
+@mod ex/audit
+@cap {}
+fn broken : ( -> &{} = mul($1, $1)
