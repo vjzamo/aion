@@ -105,7 +105,7 @@ git clone https://github.com/vjzamo/aion && cd aion
 python3 experiments/interop/validate_schema.py         # equivalencia schema≡contrato — exit 0 (requiere jsonschema; solo experiments/)
 python3 experiments/interop/trust_oracle_demo.py       # trust oracle 6/6 — exit 0
 python3 experiments/interop/memory_provenance_demo.py  # memoria con provenance 7/7 — exit 0
-python3 experiments/interop/f8_demo.py                 # demo de identidad 4/4 — exit 0
-python3 -m pytest aionzero/ -q                         # 138 passed, 1 skipped
+python3 experiments/interop/identity_demo.py                 # demo de identidad 4/4 — exit 0
+python3 -m pytest aionzero/ -q                         # conteos esperados: docs/METRICS.md (generados)
 cd prototype && python3 -m pytest tests/ -q && cd ..   # congelada: 144 passed, 2 skipped
 ```

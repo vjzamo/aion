@@ -8,6 +8,49 @@
 
 ## [Unreleased]
 
+### Seguridad
+
+- **El shim local rechaza las peticiones que vienen de un navegador.** El servidor
+  OpenAI-compatible (`python3 -m aionzero.shim`) no valida antes ni `Origin` ni
+  `Host`, así que una página web abierta en tu navegador podía enviarle
+  `add/replace/remove/call` (DNS rebinding). Ahora responde 403. También acota el
+  cuerpo a 32 MiB antes de leerlo y avisa si se le indica una dirección que no es
+  de loopback. Detalle y límites en [docs/AION_THREAT_MODEL.md](docs/AION_THREAT_MODEL.md) §8.
+  **La wheel de la release v0.4.0 es anterior a este arreglo**: instala desde el
+  código fuente hasta que salga una release nueva.
+
+### Corregido
+
+- **El veredicto es idéntico entre procesos.** Antes, el texto de algunos errores
+  llevaba un identificador (`[t137]` o `[t138]`) que dependía del proceso. Clase,
+  `ok`, código y hash ya eran estables; el mensaje no, y forma parte del rastro de
+  auditoría.
+- **`verify()` y `canonicalize()` ya no lanzan `RecursionError`** con entradas
+  muy anidadas: devuelven el rechazo estructurado `input-too-complex` (criterio I1).
+- **Puerto Rust (`aionzero-rs`): reescrito para coincidir con Python.** El anterior
+  estaba verificado con 6 casos elegidos a mano; sobre un corpus de 571 aceptaba
+  17 artefactos que Python rechaza. Lo que no puede certificar devuelve ahora
+  `Unsupported` (nunca un hash): clases `python` y `aion`, sobres `ops-json` salvo
+  sus dos rechazos, enteros fuera de `i64`. [Qué certifica](docs/PARITY_PYTHON_RUST.md).
+
+### Añadido
+
+- `examples/04_ai_code_verification/verify_loop.py`: bucle generar → verificar →
+  corregir → reverificar con artefactos fijos (sin modelo), 6 expectativas
+  falsables, `exit 0`/`1`. Explica por qué gatear solo por `ok` no basta.
+- `python3 tools/check_claims.py`: comprueba las promesas públicas contra los
+  artefactos reales (10 comprobaciones; lo que no puede ejecutarse es SKIP, nunca PASS).
+- [Benchmarks de latencia](benchmarks/ai_code_verification/README.md) contra la
+  biblioteca estándar, y [docs/METRICS.md](docs/METRICS.md) generado por ejecución
+  (CI falla si un número commiteado deja de coincidir).
+
+### Retirado
+
+- «Precisión 83.3% frente a `ast.parse`», «p50 = 0.031 ms», «181 tests», «F8 demo»:
+  no estaban respaldados por una medición con método. [Detalle](docs/AION_CHANGELOG.md) (XLIII).
+- `experiments/interop/f8_demo.py` pasa a ser `identity_demo.py`: F8 es la puerta de
+  adopción externa y sigue abierta; el script era una demo de identidad.
+
 - **Memoria tamper-evident — validación sin restauración**: `aionzero.snapshot.validate_snapshot(data)`
   verifica integridad de snapshots (formato + verificación cruzada de `unit_defs`) SIN reconstruir
   el store completo. Retorna `{valid, format, units_count, modules_count, error, message}` — nunca
@@ -25,8 +68,8 @@
   **Divulgado**: sin firma — tamper-evident solo por re-verificación (tamper-evident ≠
   firmado, postura XIII); la tooling in-toto que exija sobre firmado lo rechazará;
   SLSA Provenance fuera de alcance semántico (AION no observa builds); sin herramienta
-  MCP (contrato congelado; futura v0.5 con selector). Suite: 138 passed + 1 skipped
-  (+9 tests de atestación + 7 tests de `validate_snapshot`); la wheel sigue cero dependencias.
+  MCP (contrato congelado; futura v0.5 con selector). Añade 9 tests de atestación y 7 de
+  `validate_snapshot`; conteos actuales en [docs/METRICS.md](docs/METRICS.md). La wheel sigue cero dependencias.
 
 ## [0.1.0] — 2026-12-10
 

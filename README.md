@@ -1,119 +1,217 @@
-# AION — Cryptographic Verification of AI-Generated Code
+# AION — identity and structural verification for AI-generated artifacts
 
-[ES](README.es.md) · **EN**
+**EN** · [ES](README.es.md)
 
 [![CI](https://github.com/vjzamo/aion/actions/workflows/ci.yml/badge.svg)](https://github.com/vjzamo/aion/actions/workflows/ci.yml) · [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) · [![Python ≥3.12](https://img.shields.io/badge/python-3.12%2B-blue)](pyproject.toml) · [![dependencies: zero](https://img.shields.io/badge/dependencies-zero-brightgreen)](pyproject.toml)
 
-## The Problem (30 seconds)
+Give every artifact an AI hands you a deterministic identity and a verdict you
+can gate on. The same text gives the same hash on every run, in the Python
+library, over MCP and in the Rust port. No API, no model, and it never repairs
+what it rejects.
 
-When an AI generates code, today you cannot prove:
-- ❌ Which AI generated which code
-- ❌ If the code is canonical and verifiable
-- ❌ If it matches what was reviewed
-- ❌ If it has structural bugs
+## The problem, in 30 seconds
 
-**AION solves this with verified cryptographic identity**: every artifact receives a deterministic reproducible hash (Python = Rust = pip = MCP), a structured verdict with repair guidance, or an exact rejection — never repairs, never invents, never hallucinates.
+An AI hands you a file. Later:
 
-## Real Value Proof (2 minutes, 0 API calls)
+- **Is this the version that was reviewed?** A filename and a timestamp cannot
+  tell you. A content hash can.
+- **Is it structurally valid before anything runs it?** Does it parse, and is
+  it the format it claims to be?
+- **What changed between the two versions?** Not "a diff", but "a different
+  identity".
+
+AION answers those three. It does **not** tell you which model produced a
+text: nothing can, from the text alone, and AION does not pretend to.
+
+## Try it in 2 minutes (0 API calls)
 
 ```bash
 git clone https://github.com/vjzamo/aion && cd aion
-python3 examples/04_ai_code_verification/demo.py
+python3 examples/04_ai_code_verification/verify_loop.py    # 6/6 expectations, exit 0
+python3 experiments/interop/identity_demo.py                # 4/4, exit 0
 ```
 
-**Output**: AION catches a real bug in AI-generated code (`SyntaxError line 4: expected ':'`), rejects it with exact structured code, verifies the corrected code with cross-impl hash, and generates JSONL audit trail with provenance.
+Both are deterministic and make no network calls. Neither involves a model:
+the artifacts are fixed strings that stand in for model output. What they show
+is what a verdict looks like and how to gate on it.
 
-## Measured Metrics (Real Benchmark)
+## What a verdict looks like
 
-| Metric | AION | ast.parse() |
-|--------|------|-------------|
-| **Accuracy** | 83.3% (10/12 cases) | 100% (Python syntax only) |
-| **Latency p50** | 0.031 ms | 0.025 ms |
-| **Latency p90** | 0.192 ms | 0.048 ms |
-| **Supported classes** | python, json, ops-json, prose, aion | Python only |
-| **Cross-impl identity** | ✅ deterministic hash | ❌ |
-| **Structured rejection** | ✅ code + message + guidance | ❌ error only |
-| **Audit trail** | ✅ JSONL with provenance | ❌ |
+```python
+from aionzero.intake import verify
 
-**Corpus**: 12 real cases (5 Python with LLM bugs, 3 JSON, 1 ops-json, 2 prose, 1 AION).  
-**Full benchmark**: `benchmarks/ai_code_verification/benchmark.py`
+verify("def square(i):\n    return i * i\n")
+# {'class': 'python', 'ok': True,
+#  'hash': '82773781d2ea7fe4bb79861f7a99ecfd63c81135359243e13554a8df297efcce',
+#  'canonical_bytes': 31, 'metadata': {'defs': ['square'], 'imports': []}}
 
-## Project Status (Auto-generated)
+verify("def broken(:\n    pass\n")
+# {'class': 'python', 'ok': False,
+#  'error': {'code': 'python-syntax', 'message': 'SyntaxError línea 1: invalid syntax',
+#            'repair': 'corregir la sintaxis señalada; …'}}
+```
 
-**All tests passing**: See [docs/METRICS.md](docs/METRICS.md) for automatically generated metrics from CI.
+A rejected artifact never gets a hash, and a hash is only ever computed over a
+canonical form, so formatting that Python ignores does not change the identity.
+
+**Gate on `class` and `hash`, never on `ok` alone.** This is the trap:
+
+```python
+verify('{"name": "svc", "replicas": 2,}')
+# {'class': 'prose', 'ok': True, 'verdict': 'non_structural'}
+```
+
+That JSON has a trailing comma. AION does not repair it and does not claim it
+is JSON: it is classified honestly as prose, and prose is `ok=True`. A gate
+that only checks `ok` lets a broken config through.
+
+```python
+v = verify(text)
+assert v["class"] == "json", v          # it is what it claims to be
+assert v["ok"] is True, v
+assert v["hash"] == reviewed_hash       # and it is the version that was reviewed
+```
+
+## What it verifies, and what it does not
+
+| Artifact class | AION verifies | AION does not |
+|---|---|---|
+| `python` | that it parses; normalizes it with `ast.unparse`; hashes the result | type-check, lint, or find logic bugs |
+| `json` | strict parse; canonical form (sorted keys, Python's float layout) | validate it against a schema |
+| `ops-json` | each operation against the `zero-ops/v1.1` contract, replayed in a throwaway store | touch your real store |
+| `aion` | the module with the frozen core's parser and type checker | run it |
+| `prose` | nothing structural; returns an honest `non_structural` verdict and a hash of the bytes | understand the text |
+| anything | a SHA-256 identity that changes when the content changes | say which model wrote it, or who ran it |
+
+Use it next to `mypy`, `ruff` and tests, not instead of them.
+
+## Install
+
+Python ≥ 3.12. Zero dependencies. MIT.
 
 ```bash
-# Regenerate metrics locally
-python3 tools/generate_metrics.py
+pip install .                # from a clone; or pip install <wheel>
+aion-interop-mcp             # MCP server over stdio — or: python3 -m aionzero.mcp_server
 ```
 
-**Current status**: ✅ 181 tests passing (139 Python + 34 Rust + 8 exhaustive validation)
+Verified in a fresh venv: the install brings in `aionzero` and `aioncore` and
+nothing else, and the installed package returns the same hashes as the
+repository.
 
-## Quick Installation
+> A wheel is attached to the [v0.4.0 release](https://github.com/vjzamo/aion/releases/tag/v0.4.0).
+> It was built on 2026-12-10 at 09:32 UTC, **before** the fixes listed under
+> *Unreleased* in [CHANGELOG.md](CHANGELOG.md), including the protection of the
+> local HTTP shim against requests coming from a browser. Install from source
+> until a new release is published.
 
-Requirements: Python ≥3.12 · **zero dependencies** · MIT.
+### Use it from an MCP client
+
+The server exposes two tools, `verify_artifact` and `canonicalize_artifact`,
+and returns exactly the library's verdict. Configuration for real clients:
+[EN quickstart](docs/AION_F7_MCP.en.md) · [ES](docs/AION_F7_MCP.md). It has been
+run against the official MCP SDK and MCP Inspector; other clients are untested.
+
+## Measured
+
+Test counts are generated by running the suites into
+[docs/METRICS.md](docs/METRICS.md); CI fails if a committed number stops
+matching. The public claims are exercised against the real artifacts by
+`python3 tools/check_claims.py` (10 checks; a check that cannot run is reported
+as SKIP and never counts as a pass).
+
+Latency of one `verify()` call, against the cheapest standard-library
+equivalent (one desktop, CPython 3.14.4; full method and tables in
+[benchmarks](benchmarks/ai_code_verification/README.md)):
+
+| Workload | AION `verify` | Baseline | AION / baseline |
+|---|---:|---:|---:|
+| prose, 39 B | 3.85 µs | 0.44 µs (`hashlib.sha256`) | 8.7× |
+| prose, 1 MB | 1.70 ms | 0.48 ms (`hashlib.sha256`) | 3.5× |
+| JSON, 1 MB | 29.9 ms | 8.6 ms (`json.loads`) | 3.5× |
+| Python, 100 KB | 49.5 ms | 25.0 ms (`ast.parse`) | 2.0× |
+
+A verdict costs more than hashing because it classifies, canonicalizes and
+returns a structured result. The Python workload is dominated by the parser it
+delegates to. The Rust port is 4–5× faster than Python under about 2 KB. Above
+that it is 2–3× slower on prose and 1.2–1.7× faster on JSON
+([why](docs/PARITY_PYTHON_RUST.md)).
+
+**There is no accuracy comparison against other tools**, because none has been
+run. An earlier version of this README showed "83.3 % accuracy versus 100 % for
+`ast.parse`": that came from 12 hand-written cases and was withdrawn.
+
+## Status
+
+**Verified:**
+
+- Frozen core v0.4: conformance suite at 144 passed, 2 skipped; a second
+  implementation in Rust matching it on 2032/2032 syntactic and 31/31 semantic
+  checks.
+- Mechanized proofs in Lean 4 without `sorry`: soundness (P1), delta
+  commutativity (P3) and the binary round trip (7 theorems).
+- Operational layer, Rust port and parity corpus: see
+  [docs/METRICS.md](docs/METRICS.md).
+- The frozen core is byte-identical to its tag `aion-v0.4.0-exp`.
+
+**Not demonstrated** (measured; the contrary is not claimed):
+
+- **A per-token cost reduction for general-purpose models.** One-shot
+  generation is at a disadvantage (0.62–0.67×). The efficiency thesis was
+  refuted by measurement and is closed ([ADR-015](docs/AION_DECISIONS.md)).
+- **Valid operations from real models without repair:** 32.8 % against a
+  pre-registered 80 % (gate Z5, FAIL).
+- **An end-to-end advantage over the Python baseline with a real model:** gate
+  D, not met.
+- **External adoption:** gate F8 asks for at least one real external
+  integration with evidence. It is open; none is documented yet.
+
+Full evidence, both directions: [docs/AION_BENCHMARKS.md](docs/AION_BENCHMARKS.md).
+
+## Repository
+
+| Path | Contents |
+|---|---|
+| `aionzero/` | The layer you use: `intake` (verification), `ops` and `store`, `mcp_server`, `snapshot`, `attest`, `shim` |
+| `aionzero-rs/` | Zero-dependency Rust port of what can be certified without Python or the core |
+| `examples/` | Four reusable patterns, 0 API calls: CI gate · agent relay · audit trail · verify loop |
+| `prototype/` | The research core (Python, **frozen**): parser, type checker, interpreter, serialization |
+| `prototype-rs/` | Second implementation of the core (Rust) |
+| `benchmarks/ai_code_verification/` | Latency against standard-library baselines |
+| `tools/` | `check_claims.py`, `generate_metrics.py` |
+| `experiments/` | E0–E6 and the real E1–E5 campaign (255 records) |
+| `docs/` | Decisions, state, evidence, changelog |
+
+## Reproduce the evidence
+
+Prerequisites: `python3`, `pytest`, `cryptography`, and a Rust toolchain.
+Expected counts are in [docs/METRICS.md](docs/METRICS.md).
 
 ```bash
-pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop-0.1.0-py3-none-any.whl
-aion-interop-mcp        # MCP stdio server
+python3 -m pytest aionzero/ -q                                   # operational layer
+cd prototype && python3 -m pytest tests/ -q && cd ..             # frozen core
+cd aionzero-rs && cargo test --locked && cd ..                    # Rust port + parity corpus
+python3 tools/check_claims.py                                    # the public claims
 ```
 
-**Or from repo** (development):
-```bash
-python3 -m aionzero.mcp_server
-```
+Optional suites skip honestly when their tools are absent: the WASM sandbox
+(needs `wat2wasm` and `wasmtime`) and the real-MCP-client test (needs the
+`mcp` SDK); commands in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## What is AION
+## Documentation
 
-**Identity and trustworthy verification layer for AI-generated artifacts** (ADR-017):
+- [Python ↔ Rust parity](docs/PARITY_PYTHON_RUST.md) — what the Rust port certifies, and what it refuses
+- [Threat model](docs/AION_THREAT_MODEL.md) — what AION's security posture covers, item by item
+- [Integration guide](docs/AION_INTEGRATION.en.md) ([ES](docs/AION_INTEGRATION.md)) — trust oracle, constrained decoding, memory with provenance
+- [MCP quickstart](docs/AION_F7_MCP.en.md) ([ES](docs/AION_F7_MCP.md))
+- [Decisions](docs/AION_DECISIONS.md) — ADR 001–017 · [Current state](docs/AION_CURRENT_STATE.md)
+- [Changelog](CHANGELOG.md) · [full history](docs/AION_CHANGELOG.md)
 
-1. **Cryptographic identity**: every artifact receives a deterministic hash verified cross-impl (Python = Rust = pip = MCP)
-2. **Structured verdict**: classification + hash + metadata or exact rejection with repair guidance
-3. **Audit trail**: verifiable provenance in JSONL for compliance
-4. **Zero API cost**: 100% local and deterministic computation (p50 = 0.031 ms measured)
-
-**Use cases**:
-- CI gate: prevent defective AI code in production
-- Audit trail: who generated what code and when
-- Cross-impl: same hash in Python, Rust, pip, MCP
-- Compliance: verifiable provenance for regulations
-
-## Repository Structure
-
-| Path | Content |
-|------|---------|
-| `examples/04_ai_code_verification/` | **F8 Demo**: real bug caught in AI code (2 min, 0 API) |
-| `benchmarks/ai_code_verification/` | **Real benchmark**: 12 cases, measured metrics |
-| `aionzero/` | Operational layer: store + ops + intake + MCP server (139 tests) |
-| `aionzero-rs/` | Rust port slices 1–3: SHA-256 + intake + canon_json (34 tests, 0 deps) |
-| `docs/AION_INTEGRATION.md` | Measured integration patterns (trust oracle, memory with provenance) |
-| `docs/AION_DECISIONS.md` | ADRs 001–017 (architectural decisions) |
-| `docs/AION_BENCHMARKS.md` | Complete measured evidence |
-
-## Key Documentation
-
-1. **[F8 — AI Code Verification Demo](examples/04_ai_code_verification/)** — real bug caught
-2. **[Comparative Benchmark](benchmarks/ai_code_verification/)** — measured metrics vs static analysis
-3. **[Integration Patterns](docs/AION_INTEGRATION.md)** — trust oracle, memory with provenance
-4. **[ADRs](docs/AION_DECISIONS.md)** — architectural decisions (ADR-015, ADR-016, ADR-017)
-5. **[Complete Benchmarks](docs/AION_BENCHMARKS.md)** — measured evidence
-
-## Project Status
-
-**Verified (mechanically or by real measurement):**
-- ✅ Core v0.4 frozen: conformity 144+2skip, Lean P1/P3 without sorry
-- ✅ Rust port: syntactic conformity 2032/2032 + semantic 31/31
-- ✅ Operational layer: 139 tests (138 + 1 real MCP)
-- ✅ Rust port slices 1–3: 34/34 tests with differential goldens
-- ✅ F8 demo: real bug caught in AI code
-- ✅ Benchmark: 12 cases, 83.3% accuracy, 0.031ms latency
-
-**Research (core v0.4, frozen as evidence):**
-- AI-native language with canonical semantic substrate
-- Dual text/binary serialization with identical semantics
-- Delta and task protocol between agents
-- Isolated and measured runtime
+Most documents under `docs/` are written in Spanish. English versions exist for
+this README, the MCP quickstart, the integration guide and the parity document.
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
+MIT — see [LICENSE](LICENSE). Vulnerability policy in [SECURITY.md](SECURITY.md).
+
+Project rule: no claim without a measurement, and no gate tuned after seeing
+its result.

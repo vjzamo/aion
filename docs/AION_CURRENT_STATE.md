@@ -6,7 +6,7 @@
 
 ## Dónde estamos
 - FASE 1–2: ✅ · **FASE 3: ✅ COMPLETA** (P1 y P3 mecánicas en Lean, P2 evidencia 700k, P4/P5 argumentadas) · FASE 4: ✅ · **FASE 5: ✅ COMPLETA** (E1–E5 ejecutados con credencial real; veredictos de gates medidos — ADR-015).
-- Gramática T **v0.4** (ADR-011/012/013). Suite congelada: **144 passed + 2 skipped** (los 2 skips requieren venv de tokens). Capa ZERO `aionzero/`: **64/64** (27 protocolo + 12 shim + 17 adversarial + 1 concurrencia + 7 onboarding).
+- Gramática T **v0.4** (ADR-011/012/013). Suite congelada: **144 passed + 2 skipped** (los 2 skips requieren venv de tokens). Capa ZERO `aionzero/` y puerto `aionzero-rs`: conteos generados en `docs/METRICS.md` (no se escriben a mano).
 - **Formalización**: `prototype/formal/` — CoreSoundness.lean (P1, [propext]) + DeltaCommutativity.lean (P3, [propext, Quot.sound]).
 - **Segunda implementación**: `prototype-rs/` (Rust) — conformance SINTÁCTICA (2.032/2.032: T canónico + hashes) y **SEMÁNTICA (31/31: esquemas + resultados de tests)** con Python; toolchain Rust y Lean instaladas.
 
@@ -27,7 +27,7 @@ AION/                         # raíz del repo
 ├── experiments/             # E0 v4 (25 tareas + lite) · E4_offline · E6 (200k+500k PASS) · .venv
 │   ├── e15/                 # campaña E1–E5 (harness + brazos ZERO verificados offline)
 │   └── zero/                # gates Z1–Z5 (gate_z1, measure, results)
-├── aionzero/                # AION ZERO (ADR-014): store+ops+expand+interop+shim — 64/64 tests
+├── aionzero/                # AION ZERO (ADR-014): store+ops+expand+interop+shim+intake+MCP (ver docs/METRICS.md)
 └── prototype/
     ├── aioncore/            # núcleo v0.4 (generalización HM + renombrado TVars)
     ├── examples/            # 4 main + s1/ (17) + s2/ (4) + s3/shop/ (6)

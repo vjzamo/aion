@@ -13,7 +13,7 @@ Cada salto: verificar el artefacto → canonicalizar → registrar su hash en la
 cadena. Invariantes comprobadas (exit 0 solo si todas se cumplen):
   1. ambos saltos verifican (ok) y registran hash;
   2. el hash del salto 1 == identidad publicada (prefijo `2d566bee` —
-     cross-impl Python = Rust = pip = MCP; precedente f8_demo.py);
+     cross-impl Python = Rust = pip = MCP; precedente identity_demo.py);
   3. el hash del salto 2 difiere del salto 1 (la edición quirúrgica cambia
      la identidad);
   4. canonicalizar dos veces el mismo artefacto → byte-idéntico;
@@ -34,7 +34,7 @@ from aionzero import intake  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
-# Identidad publicada de prototype/examples/ex_arith.aion (f8_demo.py).
+# Identidad publicada de prototype/examples/ex_arith.aion (identity_demo.py).
 EXPECTED_FIRST_HASH_PREFIX = "2d566bee"
 
 HOPS = [

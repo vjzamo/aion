@@ -33,6 +33,9 @@ real y el reposicionamiento vigente está en `docs/AION_DECISIONS.md`
 - La capa operativa `aionzero/` y el shim OpenAI-compatible son **locales
   por diseño** (127.0.0.1, sin auth de transporte): no los expongas a red
   pública sin un reverse proxy con autenticación.
+  El shim rechaza peticiones con cabecera `Origin` o, en bind de loopback, con
+  `Host` ajeno (protección frente a navegadores y DNS rebinding) — modelo de
+  amenazas completo en `docs/AION_THREAT_MODEL.md`, §8.
 - Los snapshots (`aionzero-snapshot/v1`) se re-verifican completos al
   restaurar (anti-manipulación por re-parseo + verificación cruzada +
   re-typecheck); no llevan firma criptográfica (declarado en changelog

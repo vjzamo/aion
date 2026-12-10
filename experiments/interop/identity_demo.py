@@ -3,15 +3,23 @@
 Reproducible en 2 minutos, CERO API, cero dependencias (stdlib + aionzero),
 sin reloj — salida determinista. Los 4 pasos (criterio AA2, pre-registrados):
 
-  1. Artefacto AION real (ex_arith) → veredicto canónico + hash cross-impl
-     `2d566bee…` (la identidad auditada en XXIII).
+  1. Artefacto AION real (ex_arith) → veredicto canónico cuyo hash reproduce la
+     identidad PUBLICADA `2d566bee…`. Es un ancla de regresión: comprueba que
+     Python sigue dando esa identidad. NO calcula nada en Rust aquí — la
+     igualdad entre implementaciones se mide en los tests de paridad
+     (docs/PARITY_PYTHON_RUST.md) y en la auditoría de `prototype-rs` (XXIII).
   2. Artefacto inválido (el hábito Z5 `->` medido en campaña) → rechazo
      estructurado con código y guía (la capa detecta, NUNCA repara).
   3. Identidad por transporte MCP: el MISMO veredicto vía servidor real en
      subprocess (JSON-RPC stdio, sin red) que `intake.verify` directo.
   4. Determinismo: verify×2 → veredictos idénticos.
 
-Ejecutar: python3 experiments/interop/f8_demo.py   (exit 0 = los 4 PASS)
+Ejecutar: python3 experiments/interop/identity_demo.py   (exit 0 = los 4 PASS)
+
+Revisión XLIII: antes se llamaba `f8_demo.py` (se leía como la puerta de
+adopción F8, que es otra cosa y sigue abierta), el paso 1 se etiquetaba
+«cross-impl» sin invocar Rust, y el resumen imprimía «4/4» aunque un paso
+fallara.
 """
 import json
 import subprocess
@@ -25,7 +33,7 @@ from aionzero.intake import verify  # noqa: E402
 
 AION_ARTIFACT = (REPO / "prototype" / "examples" / "ex_arith.aion").read_text()
 BAD_ARTIFACT = "fn broken : ( -> &{} = "  # hábito Z5 real (campaña E1/E5)
-EXPECTED_HASH_PREFIX = "2d566bee"  # identidad cross-impl XXIII/XXVI/XXVII/XXVIII
+EXPECTED_HASH_PREFIX = "2d566bee"  # identidad publicada (XXIII/XXVI/XXVII/XXVIII)
 
 
 def mcp_verdict(text):
@@ -49,14 +57,14 @@ def mcp_verdict(text):
 
 
 def main():
-    ok = True
+    steps = []
 
-    # 1) Artefacto AION real → hash canónico cross-impl
+    # 1) Artefacto AION real → hash que reproduce la identidad publicada
     v1 = verify(AION_ARTIFACT)
-    hash_ok = v1["hash"].startswith(EXPECTED_HASH_PREFIX)
+    pin_ok = v1["hash"].startswith(EXPECTED_HASH_PREFIX)
     print(f"1) artefacto AION (ex_arith) → class={v1['class']} ok={v1['ok']} "
-          f"hash={v1['hash'][:16]}… (identidad cross-impl: {hash_ok})")
-    ok &= bool(v1["ok"]) and hash_ok
+          f"hash={v1['hash'][:16]}… (reproduce la identidad publicada: {pin_ok})")
+    steps.append(bool(v1["ok"]) and pin_ok)
 
     # 2) Artefacto inválido → rechazo estructurado con guía (nunca repara)
     v2 = verify(BAD_ARTIFACT)
@@ -65,21 +73,22 @@ def main():
     rej_ok = v2["ok"] is False and bool(err.get("code")) and bool(guide)
     print(f"2) artefacto inválido (hábito Z5 '->') → ok={v2['ok']} "
           f"code={err.get('code')} | guía: {str(guide)[:70]}…")
-    ok &= rej_ok
+    steps.append(rej_ok)
 
     # 3) Identidad por transporte MCP (mismo veredicto que la biblioteca)
     v3 = mcp_verdict(AION_ARTIFACT)
     ident = v3 == v1
     print(f"3) identidad MCP transporte↔biblioteca (subprocess, sin red): {ident}")
-    ok &= ident
+    steps.append(ident)
 
     # 4) Determinismo
     det = verify(AION_ARTIFACT) == v1
     print(f"4) determinismo verify×2 (mismo veredicto exacto): {det}")
-    ok &= det
+    steps.append(det)
 
-    print(f"DEMO {'PASS' if ok else 'FAIL'} — 4/4 propiedades: hash cross-impl, "
-          f"rechazo estructurado, identidad MCP, determinismo · "
+    ok = all(steps)
+    print(f"DEMO {'PASS' if ok else 'FAIL'} — {sum(steps)}/{len(steps)} propiedades: "
+          f"identidad publicada, rechazo estructurado, identidad MCP, determinismo · "
           f"0 llamadas API · 0 dependencias · salida determinista")
     return 0 if ok else 1
 

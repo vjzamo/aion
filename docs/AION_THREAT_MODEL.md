@@ -5,6 +5,10 @@
 > externa 2026-12-10 (URLs oficiales al pie). Estado honesto del proyecto:
 > TRL≈4–5, F8 (adopción externa) abierto — este documento NO es una
 > certificación de seguridad.
+>
+> **Revisión XLIII (2026-12-10)**: se añade §8 (shim HTTP, la única
+> superficie que escucha en un puerto, ausente hasta ahora) y se acotan al
+> alcance real las filas LLM06, LLM10 y ASI07 y el «qué NO hace» de §1.
 
 ## 1. Alcance y fronteras de confianza
 
@@ -17,16 +21,22 @@ Cero dependencias runtime · 100% local · nunca repara · nunca inventa.
 - API Python: `aionzero.intake.verify` / `canonicalize`
 - Servidor MCP stdio: JSON-RPC line-delimited (`aionzero.mcp_server`)
 - Paquete pip (`aion-interop`, wheel con sha256 publicado en la release)
+- Shim OpenAI-compatible (`aionzero.shim`), OPCIONAL: HTTP en loopback, sin
+  autenticación — modifica el store y ejecuta `call` (§8)
 
 **Frontera de confianza**: el artefacto es input no confiable por diseño
 (ingresión de lo que una IA produjo — puede ser malicioso, corrupto, enorme o
 adversarial). El operador/cliente local stdio es confiable (sin auth — por
 diseño, alcance local; ver §5).
 
-**Qué NO hace** (reduce superficie por construcción): no ejecuta artefactos
-(`ast.parse` no es `exec`; AION sólo `parse`+`load` del núcleo congelado, sin
-intérprete), no hace red, no escribe ficheros, no persiste estado entre
-llamadas MCP (el store de ops es sombra en memoria por `verify`).
+**Qué NO hace la verificación** (reduce superficie por construcción): no ejecuta
+artefactos (`ast.parse` no es `exec`; AION sólo `parse`+`load` del núcleo congelado, sin
+intérprete), no hace red, no escribe ficheros, no persiste estado entre llamadas MCP
+(el store de ops es sombra en memoria por `verify`).
+
+**Fuera de esa lista, por diseño**: el shim opcional (`python3 -m aionzero.shim`)
+SÍ escucha HTTP, modifica su store y ejecuta `call`; con `--persist` escribe un
+snapshot. Es un componente distinto, con su propia frontera (§8).
 
 ## 2. OWASP Top 10 for LLM Applications (2025) — veredicto explícito 10/10
 
@@ -37,11 +47,11 @@ llamadas MCP (el store de ops es sombra en memoria por `verify`).
 | LLM03 | Supply Chain | **PARCIAL** | Cero dependencias runtime = superficie mínima; wheel con sha256 publicado; receta de build reproducible. **NO hay provenance firmada** (tamper-evident ≠ firmado, divulgado XIII); atestación in-toto = futuro gated (política de firma del promotor). |
 | LLM04 | Data/Model Poisoning | **NO CUBRE** | No entrena ni persiste estado aprendido; el store cumulativo es artefacto explícito re-verificado (restaurar = re-verificar TODO). El poisoning de modelos es fuera de alcance. |
 | LLM05 | Improper Output Handling | **CUBRE** | Núcleo del proyecto: verificación estructural de salida IA, rechazo estructurado exacto con guía, nunca reparación. El output no se consume sin verificar. |
-| LLM06 | Excessive Agency | **NO CUBRE** | La capa no actúa: sin ejecución, sin red, sin escrituras. La agencia es del llamante. |
+| LLM06 | Excessive Agency | **NO CUBRE** | La capa no actúa: sin ejecución, sin red, sin escrituras. La agencia es del llamante. (Alcance: verificación y servidor MCP. El shim opcional SÍ actúa sobre su store y ejecuta `call`: §8.) |
 | LLM07 | System Prompt Leakage | **NO CUBRE** | No gestiona prompts; fuera de alcance. |
 | LLM08 | Vector/Embedding | **NO CUBRE** | Sin vectores ni embeddings. |
 | LLM09 | Misinformation | **PARCIAL** | Veredictos honestos (prosa → `non_structural` honesto; nunca finge entender; fracasos propios publicados). Pero **hash válido ≠ código correcto** — ver §4. |
-| LLM10 | Unbounded Consumption | **CUBRE** | AH1: `MAX_INPUT_CHARS` 8M → `input-too-large`; `MAX_FRAME_CHARS` 32M de transporte; coste determinista O(artefacto); escala medida (AH3: p50 0.051 ms in-process, 1318 ops/s). |
+| LLM10 | Unbounded Consumption | **CUBRE** | AH1: `MAX_INPUT_CHARS` 8M → `input-too-large`; `MAX_FRAME_CHARS` 32M de transporte; coste determinista O(artefacto); escala medida (AH3: p50 0.051 ms in-process, 1318 ops/s). Shim: `MAX_BODY_BYTES` 32 MiB aplicado antes de leer y timeout de 60 s por conexión (revisión XLIII). |
 
 ## 3. OWASP Top 10 for Agentic Applications (2026) — veredicto explícito 10/10
 
@@ -53,7 +63,7 @@ llamadas MCP (el store de ops es sombra en memoria por `verify`).
 | ASI04 | Agentic Supply Chain | **PARCIAL** | Integridad de artefactos en cadenas agénticas vía hash/veredicto; **sin atestación firmada** (in-toto/SLSA = R2 gated en política de firma). |
 | ASI05 | RCE | **CUBRE** | No ejecuta código del artefacto: `ast.parse` (no `exec`), AION `parse`+`load` (sin intérprete), sandbox WASM es componente separado del núcleo congelado. |
 | ASI06 | Memory & Context Poisoning | **NO CUBRE** | Sin memoria persistente entre llamadas; el poisoning del contexto del llamante es fuera de alcance. |
-| ASI07 | Insecure Inter-Agent Comm | **NO CUBRE** | Sólo stdio local; sin protocolo de red. Remoto = decisión v0.5 con selector explícito del promotor. |
+| ASI07 | Insecure Inter-Agent Comm | **NO CUBRE** | Sólo stdio local; sin protocolo de red. Remoto = decisión v0.5 con selector explícito del promotor. (Alcance: verificación y MCP. El shim opcional habla HTTP en loopback, sin autenticación: §8.) |
 | ASI08 | Cascading Failures | **PARCIAL** | Criterio I1: veredictos estructurados que nunca crashean por contenido; la sesión MCP no muere por contenido (handle/serve con guardas AH1); el comportamiento downstream del llamante es fuera de alcance. |
 | ASI09 | Human-Agent Trust Exploitation | **PARCIAL** | Veredictos honestos + fracasos publicados = material de calibración de confianza; el riesgo de confundir verdad con identidad persiste — §4. |
 | ASI10 | Rogue Agents | **NO CUBRE** | No gestiona comportamiento de agentes. |
@@ -115,6 +125,41 @@ Amenazas runtime/comportamiento (LLM01/06/07/08, ASI01/06/07/10) · provenance
 firmada (R2 gated) · detección de secretos · auth/remoto MCP · poisoning de
 modelos. Si tu modelo de amenaza incluye esos ítems, AION INTEROP es una capa
 complementaria de integridad de artefactos, **no** una solución completa.
+
+## 8. Frontera de seguridad del shim (HTTP local)
+
+`aionzero/shim.py` es un SERVIDOR HTTP compatible con el protocolo OpenAI que
+sirve el resolvedor ZERO. Es la única superficie del paquete que escucha en un
+puerto, y no existía en el §1–7 de la versión XXXVII de este documento: se
+añade en la revisión XLIII, junto con los controles que faltaban.
+
+**Qué expone**: `{"ops": […]}` modifica el store (add/replace/remove), `call`
+ejecuta una definición AION del store, `query`/`list` leen esquemas. **Sin
+autenticación**: cualquier proceso que alcance el puerto puede hacerlo todo.
+
+**Modelo de amenaza y controles** (verificados con tests y extremo a extremo):
+
+| Vector | Antes de XLIII | Ahora |
+|---|---|---|
+| Página web → shim del usuario (petición cross-origin) | aceptada: se enviaba `Origin` y el shim lo ignoraba | **403 `forbidden_origin`** si hay cabecera `Origin` (solo los navegadores la envían; las respuestas no llevan CORS, así que un navegador no podía leerlas de todos modos) |
+| DNS rebinding (el `Host` sigue siendo el dominio del atacante) | aceptado: **200 y la op se aplicaba** (medido) | **403 `forbidden_host`** si, con bind de loopback, `Host` no es un literal IP ni `localhost` |
+| `Content-Length` enorme o negativo | sin tope: un hilo esperaba el cuerpo declarado | **413** / **400** antes de leer; tope 32 MiB; timeout de 60 s por conexión |
+| Bind que no es de loopback | sin aviso | aviso explícito por stderr; `Host` no se valida (los contenedores hablan por nombre de servicio) — exposición decidida por el operador |
+
+**Lo que NO cubre** (honesto):
+- **Sin autenticación ni cifrado.** En loopback, cualquier proceso del mismo
+  usuario (o del mismo contenedor) controla el store. No usar `--host
+  0.0.0.0` salvo en una red de confianza.
+- **El bloqueo de `Origin`/`Host` protege contra el navegador**, no contra un
+  proceso local malicioso ni contra un cliente HTTP que falsifique cabeceras.
+- **`call` ejecuta código AION** bajo las comprobaciones de capacidades del
+  núcleo congelado; este documento no audita el núcleo.
+- **`--persist` escribe en disco** (best-effort, tras cada lote exitoso): es
+  escritura de estado, la única del paquete.
+- **Sin rate limit ni límite de hilos**: un cliente local puede saturar el
+  shim (denegación de servicio local, sin impacto fuera de la máquina).
+- Comprobado contra tests propios y `curl`; **no** contra un pen-test ni
+  contra navegadores reales.
 
 ## Fuentes (sonda externa datada 2026-12-10 — URLs oficiales)
 

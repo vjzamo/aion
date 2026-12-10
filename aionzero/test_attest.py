@@ -20,7 +20,7 @@ REPO = Path(__file__).resolve().parents[1]
 EX_ARITH = REPO / "prototype" / "examples" / "ex_arith.aion"
 EX_ARITH_TEXT = EX_ARITH.read_text(encoding="utf-8")
 HOP_BAD = REPO / "examples" / "02_agent_relay" / "hop_bad.aion"
-# Identidad publicada de EX_ARITH (f8_demo.py / relay — cross-impl).
+# Identidad publicada de EX_ARITH (identity_demo.py / relay — cross-impl).
 PUBLISHED_IDENTITY_PREFIX = "2d566bee"
 
 

@@ -1,5 +1,67 @@
 # AION_CHANGELOG
 
+## 2026-12-10 — Sesión 18 (XLIII) — Revisión integral del desarrollo («revisa todo el desarrollo, mejóralo») — RESULTADO
+- **Procedencia**: directiva del promotor «revisa todo el desarrollo mejoralo. optimizalo, asegurate de que aion sea una herramienta de utilidad e icona para el sector de la IA a nivel mundial» + «continua» (2026-12-10). Objeto: TODO lo producido en la sesión — XLI, XLII y los commits `4bc6fee..d4bca66` (benchmark, README, testing «exhaustivo», paridad, release, resumen de sesión).
+- **Método**: cada promesa pública se contrastó contra el artefacto real —código, ejecución, medición—, no contra su documentación. Cada test nuevo se verificó por **mutación**: con el defecto presente debe fallar, y siempre, no a veces.
+- **Alcance**: la revisión corrige y retira afirmaciones; **no** puede garantizar que AION sea «icónico a nivel mundial». Eso es un resultado de adopción, no de repositorio: la puerta **F8 sigue abierta** (0 integraciones externas documentadas).
+
+### Hallazgos (medidos) y correcciones
+
+| # | Hallazgo | Evidencia | Corrección |
+|---|---|---|---|
+| 1 | `verify()`/`canonicalize()` elevaban `RecursionError` con anidación extrema: violación del criterio I1 | sonda adversarial | rechazo estructurado `input-too-complex` + 4 tests — `93f463b` |
+| 2 | `json.rs` descartaba el carácter siguiente a un escape `\uXXXX` (defecto del slice 1) | test de regresión | `b857897` |
+| 3 | `canon_json.rs` no reproducía el formato de flotantes de Python (`-0.0`, empates exactos) | fuzz 63.282 vectores | elección de Python con aritmética exacta — `15ab08a` |
+| 4 | **El puerto Rust publicado en XLI/XLII estaba verificado con 6 casos elegidos a mano.** Sobre el corpus de 571: clase distinta en 108, hash distinto en 80 de 252 comparables y **17 aceptaciones donde Python rechaza** | `gen_intake_goldens.py` + `differential_intake.rs` (falló 209→2→0) | `intake.rs` reescrito, regla fail-closed (`Unsupported`, nunca un hash sin verificar) — `8b14578`, `bdc447f` |
+| 5 | **El veredicto no era determinista entre procesos**: el núcleo congelado numera sus variables de tipo (`[t137]`/`[t138]`) según `PYTHONHASHSEED`. `test_mcp.py` lo afirmaba y su test lo ocultaba normalizando antes de comparar | corpus real E5, texto #32, semillas 0/7/13/99 | `intake._stable_ids` renumera en la capa operativa (núcleo intacto); tests con semillas fijas, comparación exacta, mutación 5/5 — `1c77919` |
+| 6 | **Shim HTTP sin protección de navegador**: no validaba `Origin` ni `Host` → una web podía enviar `add/replace/remove/call` al shim local (DNS rebinding; medido: 200 y la op se aplicaba). `Content-Length` sin tope | tests + curl contra el binario real | 403 `forbidden_origin`/`forbidden_host`, tope 32 MiB antes de leer, timeout 60 s, aviso al exponer el bind — `114b784` |
+| 7 | **El build no era reproducible** tal como documentaba `RELEASE_PROCESS.md`: dos builds consecutivos → sha256 distintos (`dee681d3…` vs `99e62dc7…`, 42 ficheros idénticos en contenido) | medición doble build | `SOURCE_DATE_EPOCH` = fecha del commit en `make wheel` (verificado: `6e294d61…` ×2); documento reescrito con el alcance exacto |
+| 8 | El threat model (10/10 ítems OWASP) **no mencionaba el shim**, la única superficie que escucha en un puerto | `grep -i shim` = 0 | §8 nuevo; LLM06, LLM10, ASI07 y el «qué NO hace» acotados al alcance real |
+| 9 | `check_claims.py` (mi propia herramienta, 1.ª versión) normalizaba `[tN]` antes de comparar, lanzaba intérpretes con semilla aleatoria y escribía a mano evidencias («6/6») | releída críticamente | 10 comprobaciones exactas; semillas fijas y distintas; evidencia contada; goldens regenerados; wheel construida desde el código actual y comparada módulo a módulo — `5d1a6ca` |
+
+### Afirmaciones retiradas
+
+| Afirmación publicada | Realidad |
+|---|---|
+| «AION precisión 83.3% vs AST 100%» | 12 casos escritos a mano; «AST 100%» = 5 casos de solo sintaxis. **No hay comparación de precisión**: no se ha hecho ninguna |
+| «p50 = 0.031 ms» | sin metodología. Medido con método: 3.85 µs (39 B) a 49.5 ms (100 KB de Python) |
+| «181 tests (139 + 34 + 8)» | escrito a mano; los 8 eran comprobaciones tautológicas, la primera llamada `f8_demo` |
+| «F8 demo» / «testing exhaustivo 8/8» | F8 es la puerta de **adopción** (≥1 integración externa): abierta. El script era una demo de identidad |
+| «Demo: AION caza un bug real de una IA» | `demo.py` no involucraba modelo: artefactos fijos. Ahora `verify_loop.py`, y lo dice |
+| «Qué IA generó qué código» como problema que AION resuelve | AION prueba identidad de **contenido**; no puede decir qué modelo lo produjo |
+| «Veredicto en sub-milisegundos» | p50 0.32 ms por MCP en los 39 artefactos reales; crece con el tamaño |
+| «Puerto Rust: ops-json y fenced completos» | solo dos rechazos (`ops-envelope`, `bad_op`); el resto sale `Unsupported` |
+| `SESSION_SUMMARY_2026-12-10.md` | atribución falsa («generado por GitHub Copilot CLI»); eliminado |
+
+### Errores propios durante la revisión (divulgados)
+
+- Un commit afirmaba dos cambios (Makefile, docstring) que **no estaban**: la orden que los aplicaba iba encadenada con `&&` tras un `git rm` que falló. Detectado al leer el Makefile completo; corregido antes de subir. Contramedida: comprobación mecánica «toda ruta citada en el mensaje está en el diff del commit».
+- El primer test del MCP que comparaba sin normalizar **solo detectaba el defecto la mitad de las veces** (dos procesos con semilla aleatoria). Ahora usa dos servidores con semillas fijas y distintas: mutación 5/5.
+- «El puerto Rust es 2–3× más lento por encima de 2 KB»: falso para JSON (1.2–1.7× más rápido). Corregido en README, banco y paridad.
+- `f8_demo.py` imprimía «identidad cross-impl: True» comparando contra un prefijo escrito a mano (sin invocar Rust) y «4/4» aunque un paso fallara. Ahora `identity_demo.py`, con el paso 1 etiquetado como ancla de regresión y el recuento real.
+- `check_claims.py` y `generate_metrics.py` fallaban con una traza en un entorno sin `cargo`; ahora SKIP con motivo y mensaje claro.
+- Varios parches de script fallaron por escapes y por suposiciones no verificadas (número de líneas en blanco, API inexistente, paréntesis). Sin efecto en el repositorio; todos se detectaron verificando en vez de fiarse del «ok».
+
+### Medido (2026-12-10, AMD Ryzen 5 5600X, CPython 3.14.4)
+- Suite `aionzero`: **176 passed, 1 skipped** · Rust **68 passed** (1 ignored: banco opt-in) · corpus de paridad **571** (276 completa · 291 solo-clase · 4 brechas declaradas) · fuzz 3.720 flotantes + 800 documentos JSON.
+- `tools/check_claims.py`: **10 passed · 0 failed · 0 skipped**.
+- Latencia de `verify` frente a la línea base más barata de la stdlib: prosa 3.85 µs (39 B, 8.7×) · 1.70 ms (1 MB, 3.5×) · JSON 1 MB 29.9 ms (3.5×) · Python 100 KB 49.5 ms (2.0×; `ast.parse` solo ya cuesta 25 ms). Rust: 4–5× más rápido <2 KB; 2–3× más lento en prosa grande; 1.2–1.7× más rápido en JSON grande.
+- Invariantes: núcleo congelado byte-idéntico a `aion-v0.4.0-exp`, sin ficheros sin seguimiento (C9) · `aionzero-rs` `[dependencies]` vacío · wheel 0 `Requires-Dist` · 0 patrones de credencial en ficheros seguidos (C10).
+
+### Riesgos restantes (honesto)
+- **La wheel de la release v0.4.0 (09:32 UTC) es anterior a todos estos arreglos**, incluido el shim sin protección de navegador. Publicar una release corregida es decisión del promotor.
+- Comprobado con tests propios y `curl`; **sin pen-test ni navegadores reales** para el shim. Sin autenticación ni cifrado (diseño local).
+- Documentación de `docs/` mayoritariamente en español.
+- Los módulos de test viajan dentro de la wheel (no pueden excluirse sin sacarlos del paquete).
+- Ninguna comparación frente a otras herramientas de verificación.
+- El camino «≥2 variables de tipo en un mensaje» del normalizador no es alcanzable con el núcleo actual (0 casos en 40.060 programas): solo lo cubre el test unitario.
+- Reproducibilidad verificada con `pip wheel` y con `python -m build` (dos builds, mismo sha256 con ambos); el job `wheel` de CI la repite. Sin datos entre versiones de herramientas, plataformas o intérpretes distintos.
+
+## 2026-12-10 — Sesión 18 (XLII) — Puerto Rust slice 3: canonicalización JSON + hash de JSON — RESULTADO
+- **Pre-registro**: vivió solo en el mensaje del commit `13349db` (criterios AL1–AL5); se registra aquí retroactivamente, señalizado como tal.
+- **Resultado tal como se publicó**: `canon_json` (6 tests), hash de JSON (3 goldens), «hash ops-json cross-impl validado con HashStore + apply_ops», suite 34/34.
+- **Corrección XLIII (supersede este resultado)**: las tres verificaciones usaban 6 casos elegidos a mano. Sobre el corpus de 571 generados desde Python, este puerto daba clase distinta en 108 casos, hash distinto en 80 de 252 comparables y **17 aceptaciones donde Python rechaza**. En particular **AL3 era falso**: el slice 1 no tenía `HashStore` ni `apply_ops` en Rust, y el sobre ops se aceptaba sin replay. La identidad cross-impl de `json` es real únicamente tras la reescritura XLIII (`8b14578`, `15ab08a`); la de `ops-json` NO existe: el puerto devuelve `Unsupported`.
+
 ## 2026-12-10 — Sesión 18 (XLI) — Puerto Rust slice 2: capa de verificación intake nativa (SHA-256 propio + identidad cross-impl) — PRE-REGISTRO
 - **Procedencia**: "continua con lo que falta" + selección explícita del promotor "Puerto Rust slice 2" (AskUserQuestion) + directiva vigente "decide siempre como continuar, no es necesario que me preguntes" (2026-12-10). Backlog reservado (refs mutables v0.5 / slice 2 Rust / sandbox↔núcleo / REST): el promotor eligió slice 2 Rust y delegó el enfoque. XL (AION-MEMORY `validate_snapshot`, táctico, commit `0ebcae7`) completado antes en la misma sesión — capturado en `CHANGELOG.md` de usuario.
 - **Restricciones duras verificadas (determinan el diseño)**: (1) ADR-014:88 — `prototype-rs/src` NO se modifica (freeze) → no se puede añadir lib target a proto-rs. (2) CI job `rust` solo corre `cargo test --locked` en aionzero-rs (NO construye prototype-rs) → un bridge subprocess rompería CI. (3) Criterio R1 (`aionzero-rs/Cargo.toml`) — cero deps externas → build offline. ⇒ El acceso al núcleo NO puede ser vía proto-rs (ni lib ni subprocess): debe ser **nativo** en aionzero-rs.
@@ -8,6 +70,12 @@
 - **Criterios (pre-registrados, no tunables)**: **AK1** SHA-256 correcto: vectores oficiales (vacío / `"abc"` / bloque de 64 bytes / multi-bloque) Y diferencial contra `hashlib.sha256` de Python en corpus. **AK2** identidad prose cross-impl: `_domain("prose", utf8)` en Rust == hash de `intake._verify_prose` de Python para el mismo texto (golden generado de Python). **AK3** guardas/rechazos fieles: códigos exactos (`input-too-large`, `empty`) + estructura de rechazo == Python. **AK4** cero-deps: `Cargo.toml [dependencies]` vacío; `cargo test --locked` offline. **AK5** invariantes: `prototype-rs/src` 0 cambios · núcleo congelado 144+2 · aionzero Python 138+1 intacto · goldens slice 1 (rust 13) intactos · leak 0 · 0 API · árbol limpio.
 - **OUT (divulgado)**: NO hash nativo de clases `json`/`ops-json`/`aion`/`python` en este slice — sus payloads exigen canonicalización clase-específica no replicable byte-exacto sin riesgo (JSON canónico Python con floats/unicode/escapes) o el núcleo congelado (`aion`: parse+`module_hash`; `python`: `ast.unparse`). Identidad cross-impl de esas clases sigue vía proto-rs/MCP (XXIII). La guarda `non-utf8-text` de Python es estructuralmente imposible en Rust (`&str` siempre UTF-8 válido) — divulgado como diferencia del type system (fortaleza, no laguna). NO cambios a `prototype-rs/src` · NO deps nuevas · NO bump de versión.
 - **Reporte honesto**: el valor del slice = SHA-256 propio + mecanismo de identidad cross-impl + clasificación/guardas/rechazos fieles + hash prose nativo, TODO verificado diferencialmente. NO afirma paridad completa intake Rust↔Python (solo las partes verificadas). Si algo no resulta replicable byte-exacto, se divulga — no se fuerza.
+
+### RESULTADO (AK1–AK5 ✓ en su alcance declarado — 2026-12-10; paridad supersede por XLIII)
+- **AK1 ✓** `sha256.rs` propio (FIPS 180-4), 5 tests (vectores oficiales, fronteras de bloque, diferencial contra `hashlib`) — `81803ca`.
+- **AK2–AK5** `intake.rs`: clasificación, guardas, rechazos e identidad `prose` — `00b8256`, suite 25/25, 0 dependencias (R1 intacto).
+- **Corrección XLIII**: el OUT divulgado («NO hash nativo de json/ops-json/aion/python») se cumplió en XLI, pero la verificación usó **3 goldens**. Sobre el corpus de 571, este puerto daba clase distinta en 108 casos y 17 aceptaciones donde Python rechaza (heurística de código más amplia que la de Python, `null`/`NaN` como JSON, `{"ops": 5}` aceptado como JSON, vallas siempre como error). La identidad `prose` era correcta en lo medido; la clasificación no. Reescritura fail-closed: `8b14578`.
+
 
 ## 2026-12-10 — Sesión 18 (XXXIX) — R2 atestación compatible in-toto Statement v1 (SIN firmar + divulgación) — PRE-REGISTRO
 - **Procedencia**: "continua" (2026-12-10) tras el cierre de XXXVIII, que dejó la cola bloqueada en decisiones del promotor (R2 gated en política de firma + puertas user-only). La política de firma NO se eligió en silencio (gobernanza divulgada dos veces en XXXVII/XXXVIII): se preguntó vía AskUserQuestion con el landscape técnico verificado → **promotor eligió "(a) Sin firmar + divulgación (Recommended)"** (2026-12-10). R2 = atestación compatible in-toto/SLSA del mapa rankeado R1–R6 (R1/R3 = XXXVII · R4 = XXXVIII). Siguiente letra de criterios = **AJ**.

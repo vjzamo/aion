@@ -1,159 +1,97 @@
-# Parity Python/Rust — aionzero vs aionzero-rs
+# Python ↔ Rust parity: what the Rust port certifies
 
-**Estado**: Fase 1 consolidación (diciembre 2026)  
-**Última actualización**: 2026-12-10
+Measured 2026-12-10. Source of truth: `aionzero/intake.py` (Python). Port:
+`aionzero-rs/src/intake.rs`. Corpus: `aionzero-rs/tests/goldens_intake.json`,
+generated from Python and never edited by hand.
 
-## Resumen ejecutivo
+## One contract, two implementations, one rule
 
-AION INTEROP tiene dos implementaciones paralelas:
-- **Python** (`aionzero/`): implementación de referencia, completa
-- **Rust** (`aionzero-rs/`): puerto nativo para casos de uso de alto rendimiento
+Both implementations speak the `aion-intake/v1` contract: classify an artifact,
+return a structured verdict, and give it a domain-separated SHA-256 identity
+when, and only when, it verifies.
 
-Ambas implementaciones comparten el mismo contrato (`aion-intake/v1`) y deben producir resultados idénticos para las clases soportadas nativamente.
+The port follows a **fail-closed** rule: it never emits a hash that has not
+been verified equal to Python's. Everything it cannot certify comes back as
+`Status::Unsupported`, which is not a rejection of the artifact and carries no
+hash. A caller can never mistake "the port could not check this" for "this is
+valid" or for "this is broken".
 
-## Clases de artefactos y soporte
+| Status | Meaning |
+|---|---|
+| `Verified` | Same class and same hash as Python, on a case covered by the corpus |
+| `Rejected` | Python rejects it too; same error code (and, where it applies, the same message) |
+| `Unsupported` | The port cannot certify it. Use the Python implementation |
 
-| Clase | Python | Rust | Notas |
-|-------|--------|------|-------|
-| **prose** | ✅ completo | ✅ completo | Hash cross-impl verificado (AK2) |
-| **json** | ✅ completo | ✅ completo | Canon JSON + hash nativo (AL2) |
-| **ops-json** | ✅ completo | ✅ completo | Sobre ops validado + canon JSON (AL3) |
-| **python** | ✅ completo | ⚠️ clasificación only | Requiere `ast.parse` + `ast.unparse` (core Python) |
-| **aion** | ✅ completo | ⚠️ clasificación only | Requiere núcleo CONGELADO (`prototype-rs`) |
-| **fenced** | ✅ completo | ✅ completo | Canonicalización por bloque |
+## Coverage by artifact class
 
-## Funciones implementadas
+| Class | Python | Rust port | What is compared against Python |
+|---|---|---|---|
+| `prose` | complete | complete | class, status, hash, metadata, `canonicalize` |
+| `json` | complete | complete | class, status, hash, error code, canonical bytes |
+| fenced code blocks | complete | complete when every block is of a class the port certifies (`prose`, `json`); a `py`/`python` block makes the document `Unsupported` | block extraction, per-block verdict, aggregate status |
+| `ops-json` | complete | two rejections only | `ops-envelope` and `bad_op`, messages byte-identical. Any other envelope → `Unsupported` (`ops-replay-requires-core`) |
+| `python` | complete | classification and guard rejections | class and status only; hash → `Unsupported` (`python-ast-required`) |
+| `aion` | complete | classification and guard rejections | class and status only; hash → `Unsupported` (`aion-core-required`) |
+| JSON integers outside `i64` | complete | `Unsupported` | declared gap (`bigint-unsupported`) |
 
-### Python (`aionzero/intake.py`)
+What "complete" costs the port for `json`: it reproduces `json.dumps` with
+`sort_keys=True`, compact separators and `ensure_ascii=False`, including the
+layout Python's `repr()` gives to floats (shortest digits that round-trip,
+fixed or exponential notation by exponent, and even-last-digit choice on exact
+ties). Rust's own float formatting differs from Python on those exact ties: 8
+of 63,282 fuzzed values. The port resolves them with exact integer arithmetic
+instead of trusting the standard formatter.
 
-```python
-# Completas
-verify(text) -> dict           # Clasificación + veredicto + hash
-canonicalize(text) -> dict     # Canonicalización determinista
-extract_fenced(text) -> list   # Extracción de bloques fenced
-
-# Internas
-_domain(cls, payload) -> str   # Hash con separación de dominio
-_canon_json(obj) -> bytes      # JSON canónico
-_guard_size(text)              # Guarda de tamaño (8M chars)
-_guard_utf8(text)              # Guarda UTF-8
-_verify_python(src) -> dict    # Verificación clase python
-_verify_aion(src) -> dict      # Verificación clase aion
-_verify_ops_json(obj) -> dict  # Verificación clase ops-json
-_verify_prose(text) -> dict    # Verificación clase prose
-_classify_raw(text) -> dict    # Clasificación sin guardas
-```
-
-### Rust (`aionzero-rs/src/intake.rs`)
-
-```rust
-// Completas
-verify(text: &str) -> Verdict                    // Clasificación + veredicto + hash
-canonicalize(text: &str) -> Result<Canonical>   // Canonicalización (json/prose/fenced)
-extract_fenced(text: &str) -> Vec<(String, String)>  // Extracción de bloques fenced
-
-// Internas
-domain(cls: &str, payload: &[u8]) -> String     // Hash con separación de dominio
-guard_size(text: &str) -> Option<Verdict>       // Guarda de tamaño (8M chars)
-classify_raw(text: &str) -> Verdict             // Clasificación sin guardas
-verify_prose(text: &str) -> Verdict             // Verificación clase prose
-
-// Requiere core (OUT divulgado slices 2-3)
-// verify_python(src: &str) -> Verdict          // Requiere ast.parse + ast.unparse
-// verify_aion(src: &str) -> Verdict            // Requiere núcleo CONGELADO
-// verify_ops_json(obj: &Value) -> Verdict      // Implementado inline en classify_raw
-```
-
-## Diferencias conocidas y justificadas
-
-### 1. Clases `python` y `aion`
-
-**Python**: Implementación completa con `ast.parse` y núcleo CONGELADO.
-
-**Rust**: Clasificación only (detecta la clase pero no puede verificar/canonicalizar).
-
-**Justificación**: 
-- `python`: requiere `ast.parse` + `ast.unparse` de Python (no hay equivalente nativo en Rust sin dependencias externas)
-- `aion`: requiere el núcleo CONGELADO (`prototype-rs`) para typecheck + module_hash
-
-**Solución**: Usar la implementación Python para estas clases, o esperar a que `prototype-rs` exponga una API estable.
-
-### 2. Función `canonicalize()`
-
-**Python**: Maneja todas las clases (python, json, ops-json, aion, prose, fenced).
-
-**Rust**: Maneja json, ops-json, prose, fenced. Para python/aion retorna error estructurado.
-
-**Justificación**: Misma razón que arriba — python/aion requieren core.
-
-**Solución**: El error incluye código `python-ast-required` o `aion-core-required` con mensaje claro y reparación sugerida.
-
-### 3. Guarda UTF-8
-
-**Python**: Tiene `_guard_utf8()` que valida UTF-8 estricto.
-
-**Rust**: No tiene guarda explícita (Rust ya garantiza UTF-8 válido en `&str`).
-
-**Justificación**: Rust previene UTF-8 inválido a nivel de tipo — no necesita guarda runtime.
-
-**Solución**: Ninguna — es una ventaja de Rust, no una limitación.
-
-## Verificación cross-impl
-
-### Goldens diferenciales
-
-Ambas implementaciones se verifican contra los mismos goldens:
+## How it is verified
 
 ```bash
-# Generar goldens desde Python
-python3 tools/gen_intake_goldens.py > aionzero-rs/tests/goldens_intake.json
-
-# Verificar Rust contra goldens
-cd aionzero-rs && cargo test --test differential
+python3 aionzero-rs/tools/gen_intake_goldens.py        # prints the corpus as JSON (from Python)
+cd aionzero-rs && cargo test --test differential_intake
+python3 tools/check_claims.py                          # C4: regenerates the corpus and compares
 ```
 
-### Tests de paridad
+- **571 cases**: 132 hand-written boundary cases, 39 real model responses from
+  the E5 corpus, 400 seeded random inputs. 276 are full parity (class, status,
+  hash, error code, `canonicalize`), 291 are class-only, 4 are declared gaps.
+- **3,720 float vectors** and **800 JSON documents** for canonical-form fuzzing.
+- `tools/check_claims.py` (C4) regenerates the corpus from the current Python
+  and fails if the committed file differs, so the port cannot pass against a
+  contract that no longer exists.
 
-Los siguientes tests verifican paridad Python/Rust:
+**The check is falsifiable.** The port published before this review was
+verified against 6 hand-picked cases. Run against the same 571-case corpus it
+disagreed with Python on the class of 108 cases, produced a different hash on
+80 of 252 comparable cases, and accepted 17 artifacts that Python rejects. The
+causes were real defects, not rounding: a code heuristic broader than Python's
+(any sentence with a full stop was "Python"), `null` and `NaN` treated as JSON,
+`{"ops": 5}` accepted as JSON, ops envelopes accepted without the replay, and a
+line-based fence extractor that did not match the regex. The first run of the
+differential suite against the rewritten port failed 209 cases; it went
+209 → 2 → 0 during the fix.
 
-- **AK2** (XLI): identidad prose cross-impl
-- **AL2** (XLII): hash JSON cross-impl
-- **AL3** (XLII): hash ops-json cross-impl
-- **AL6** (Fase 1.3): canonicalize cross-impl (json, prose, fenced)
+## Limits, disclosed
 
-### Métricas actuales
+- **Not a second implementation of the language.** The port has no Python AST
+  and no AION core, so it cannot hash `python` or `aion` artifacts or replay ops
+  envelopes. `prototype-rs` (syntactic conformance 2032/2032 against the core)
+  is a separate, frozen binary crate.
+- **Lone surrogates.** A Rust `&str` is always valid UTF-8, so the raw-surrogate
+  input that Python rejects as `non-utf8-text` cannot reach the port. The JSON
+  escape form (`"\ud800"`) is rejected with the same code.
+- **Depth.** Nesting beyond 1000 levels is rejected as `input-too-complex`, the
+  same code Python returns after this review's fix; it never overflows the
+  stack.
+- **Messages.** The port reproduces Python's messages where they are static
+  (`ops-envelope`, `bad_op`, guard rejections). It does not reproduce the
+  frozen core's type-checker messages.
 
-```
-Python (aionzero):     162 tests (161 passed + 1 skipped)
-Rust (aionzero-rs):     39 tests (35 lib + 4 differential)
-Total:                 201 tests, 100% passing
-```
+## Performance
 
-## Roadmap de paridad
-
-### Completado (Fase 1)
-- ✅ SHA-256 nativo (FIPS 180-4)
-- ✅ Clasificación + guardas + rechazos
-- ✅ Hash prose cross-impl
-- ✅ Hash JSON cross-impl (canon_json)
-- ✅ Hash ops-json cross-impl
-- ✅ Canonicalize (json, prose, fenced)
-
-### Futuro (Fase 2+)
-- ⏳ Hash python nativo (requiere parser Python en Rust o binding a `ast`)
-- ⏳ Hash aion nativo (requiere `prototype-rs` con API estable)
-- ⏳ Ops validation completa (actualmente solo clasificación)
-
-## Cómo contribuir
-
-1. **Nueva clase**: implementar en Python primero, luego puerto Rust con goldens
-2. **Bug fix**: arreglar en Python, luego replicar en Rust con test diferencial
-3. **Nueva función**: agregar a ambas implementaciones simultáneamente con tests
-
-## Referencias
-
-- [ADR-016](../docs/AION_DECISIONS.md#adr-016): Ingestión canónica y verificación
-- [ADR-017](../docs/AION_DECISIONS.md#adr-017): Identidad criptográfica cross-impl
-- [Changelog XV](../docs/AION_CHANGELOG.md#xv): Puerto Rust slice 1
-- [Changelog XLI](../docs/AION_CHANGELOG.md#xli): Puerto Rust slice 2 (SHA-256 + intake)
-- [Changelog XLII](../docs/AION_CHANGELOG.md#xlII): Puerto Rust slice 3 (canon_json)
+From [the latency benchmark](../benchmarks/ai_code_verification/README.md)
+(one desktop, CPython 3.14.4, Rust release build): the port is 4–5× faster than
+Python for artifacts under about 2 KB. Above that it depends on the class: 2–3×
+**slower** on prose, where its own SHA-256 dominates (written without
+dependencies, criterion R1: roughly 0.26 GB/s against 2.1 GB/s for
+OpenSSL-backed `hashlib`), and 1.2–1.7× faster on JSON, where Python pays most
+of the cost in canonicalization. Use the port for many small artifacts or for
+large JSON, or where no Python runtime is available.

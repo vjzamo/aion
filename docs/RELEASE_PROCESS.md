@@ -23,7 +23,7 @@ make release
 ```
 
 Ejecuta:
-1. Todos los tests (Python + Rust + exhaustivo)
+1. Todos los tests (Python + Rust + comprobación de las promesas públicas: `tools/check_claims.py`)
 2. Construcción de wheel
 3. Generación de checksums SHA256
 4. Verificación de checksums
@@ -113,23 +113,38 @@ twine upload dist/*
 
 ## Verificación de reproducibilidad
 
-Para verificar que el build es reproducible:
+**Condición necesaria: fijar `SOURCE_DATE_EPOCH`.** Sin ella, dos builds del
+mismo código dan sha256 DISTINTOS: el contenido de los ficheros es idéntico,
+pero cambian las marcas de tiempo dentro del zip (medido el 2026-12-10:
+`dee681d3…` frente a `99e62dc7…`, con los 42 ficheros idénticos en contenido).
+La versión anterior de esta sección no fijaba la variable, así que su propia
+comprobación habría fallado a quien la ejecutara. `make wheel` ya la exporta
+con la fecha del último commit.
 
 ```bash
-# Build inicial
-make clean
-make wheel
-mv dist/aion_interop-0.1.0-py3-none-any.whl /tmp/first-build.whl
+export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
 
-# Segundo build
-make clean
-make wheel
+# Primer build
+python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/build-a .
 
-# Comparar checksums
-sha256sum /tmp/first-build.whl dist/aion_interop-0.1.0-py3-none-any.whl
+# Segundo build (otro directorio de salida; o desde otro clon del mismo commit)
+python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/build-b .
+
+sha256sum /tmp/build-a/*.whl /tmp/build-b/*.whl     # deben coincidir
 ```
 
-Si los checksums son idénticos, el build es reproducible.
+Medido con esa condición (2026-12-10, CPython 3.14.4), con los dos frontends:
+
+- `pip wheel --no-deps --no-build-isolation` (setuptools 78.1.1, wheel 0.46.3):
+  dos builds consecutivos dan `6e294d61…` en ambos.
+- `python -m build --wheel` (build 1.6.1, aislamiento de build), el frontend que
+  usan CI y `make wheel`: dos builds consecutivos dan `06774b6c…` en ambos. El
+  job `wheel` de CI repite esta comprobación en cada ejecución.
+
+**Alcance exacto de la afirmación**: mismo commit + mismas versiones de
+setuptools, wheel y CPython + `SOURCE_DATE_EPOCH` → mismo sha256. NO se afirma
+reproducibilidad entre versiones de herramientas, plataformas o intérpretes
+distintos: no se ha medido.
 
 ## Checksums y seguridad
 

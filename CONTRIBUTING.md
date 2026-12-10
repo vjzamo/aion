@@ -1,6 +1,6 @@
 # Contribuir a AION
 
-> **Note for English readers**: la documentación primaria de este proyecto está en español. La visión internacional está en [README.en.md](README.en.md) (incluye la sección "Reproduce the evidence"). La cultura de contribución descrita abajo aplica por igual en ambos idiomas.
+> **Note for English readers**: the project's primary README is in English ([README.md](README.md)); the Spanish version is [README.es.md](README.es.md). Most documents under `docs/` are written in Spanish. The contribution culture described below applies equally in both languages.
 
 AION es un repositorio de investigación e infraestructura regido por una regla única: **ninguna afirmación sin medición**. Contribuir aquí significa participar de esa disciplina, no solo de escribir código.
 
@@ -10,6 +10,7 @@ AION es un repositorio de investigación e infraestructura regido por una regla 
 2. **Pre-registro antes de implementar**: todo cambio no trivial se documenta en [`docs/AION_CHANGELOG.md`](docs/AION_CHANGELOG.md) con alcance (IN/OUT) y criterios de aceptación **no tunables** ANTES de escribir código; el resultado se añade después como sección RESULTADO (incluyendo fallos).
 3. **Reporte honesto**: los fallos se reportan con su salida real; los tests no ejecutados se declaran como no ejecutados. Un "PASS" que no se ejecutó es una invención.
 4. **Clasificación obligatoria**: [E]xistente · [A]daptación · [I]novación · [X]perimental.
+5. **Las comparaciones son exactas**: un test o una comprobación que normaliza algo antes de comparar, o que escribe a mano la evidencia que dice medir, no comprueba nada. Si un defecto es aleatorio (semilla de hash por proceso), fija las condiciones para que el test falle *siempre* que el defecto esté presente.
 
 ## Qué NO se modifica (y por qué)
 
@@ -19,7 +20,12 @@ AION es un repositorio de investigación e infraestructura regido por una regla 
 
 ## Verifica antes de contribuir
 
-Ejecuta las suites y déjalas verdes. Los comandos exactos están en la sección **"Reproduce la evidencia"** del [README](README.md) (fuente única de verdad — no se duplican aquí). Estado verificado el 2026-12-09 (conformidad/Rust/sandbox además por clon fresco): conformidad congelada 144+2skip · capa ZERO 115+1skip (116/116 con el venv del SDK MCP oficial) · puerto Rust 13/13 (goldens diferenciales) · sandbox WASM 16 (opcional).
+Ejecuta las suites y déjalas verdes. Los comandos exactos están en la sección **"Reproduce the evidence"** del [README](README.md) (fuente única de verdad — no se duplican aquí). Los conteos esperados están en [`docs/METRICS.md`](docs/METRICS.md): se generan ejecutando las suites y no se escriben a mano.
+
+Además:
+
+- `python3 tools/check_claims.py` comprueba las promesas públicas contra los artefactos reales. Un SKIP nunca cuenta como PASS.
+- Si añades o quitas tests, regenera las métricas con `python3 tools/generate_metrics.py`: CI las compara con `--check` y falla si un número commiteado deja de coincidir.
 
 **Tu contribución no puede regrestrar ninguna suite.**
 
