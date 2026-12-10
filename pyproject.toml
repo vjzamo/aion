@@ -21,6 +21,28 @@ description = "AION INTEROP: verificación canónica determinista de artefactos 
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = []
+# Metadatos de adopción (changelog XXXVIII, R4): README embebido como
+# Description + urls + keywords/classifiers HONESTOS (Development Status
+# 3-Alpha refleja el TRL≈4–5 publicado). CERO-deps y versión 0.1.0 SIN bump
+# intactos — la wheel sigue reconstruyendo con Requires-Dist = 0 (job CI wheel).
+readme = "README.md"
+keywords = ["ai", "llm", "verification", "provenance", "mcp", "code-quality", "artifact-identity", "deterministic"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    # SIN el classifier License :: … :: MIT License: PEP 639 — la expresión
+    # `license = "MIT"` lo supersede y setuptools lo rechaza si coexiste.
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/vjzamo/aion"
+Repository = "https://github.com/vjzamo/aion"
+Issues = "https://github.com/vjzamo/aion/issues"
 
 [project.scripts]
 aion-interop-mcp = "aionzero.mcp_server:main"
