@@ -12,7 +12,7 @@ from aioncore.serial import module_hash
 from aionzero.ops import apply_ops
 from aionzero.snapshot import (SNAPSHOT_FORMAT, load_snapshot,
                                load_snapshot_file, save_snapshot,
-                               save_snapshot_file)
+                               save_snapshot_file, validate_snapshot)
 from aionzero.store import HashStore, OpError
 
 _SRC_F = ("@use std/core@1 (add)\n"
@@ -167,3 +167,73 @@ def test_s6_fidelidad_modulos_explicitos():
 # --------------------------------------------------------------------- S7
 def test_s7_formato_documentado():
     assert SNAPSHOT_FORMAT == "aionzero-snapshot/v1"
+
+
+# --------------------------------------------------------------------- S8
+# validate_snapshot: validación sin restauración completa
+def test_s8_validate_snapshot_valido():
+    st = _store()
+    snap = save_snapshot(st)
+    result = validate_snapshot(snap)
+    assert result["valid"] is True
+    assert result["format"] == SNAPSHOT_FORMAT
+    assert result["units_count"] == 2  # _SRC_F y _SRC_SHAPE
+    assert result["modules_count"] == 1  # ex/triple
+    assert result["error"] is None
+    assert result["message"] is None
+
+
+def test_s8_validate_snapshot_json_invalido():
+    result = validate_snapshot("{invalid json")
+    assert result["valid"] is False
+    assert result["error"] == "snapshot:format"
+    assert "JSON inválido" in result["message"]
+
+
+def test_s8_validate_snapshot_formato_desconocido():
+    result = validate_snapshot('{"format": "wrong/v999", "units": [], "unit_defs": []}')
+    assert result["valid"] is False
+    assert result["error"] == "snapshot:format"
+    assert result["format"] == "wrong/v999"
+
+
+def test_s8_validate_snapshot_malformed():
+    result = validate_snapshot('{"format": "' + SNAPSHOT_FORMAT + '", "units": [], "unit_defs": [{}]}')
+    assert result["valid"] is False
+    assert result["error"] == "snapshot:malformed"
+
+
+def test_s8_validate_snapshot_tampered_hash():
+    st = _store()
+    snap = save_snapshot(st)
+    data = json.loads(snap)
+    # Tamper: flip un carácter en un hash de unit_defs
+    ud = data["unit_defs"][0]
+    k = sorted(ud)[0]
+    h = ud[k]
+    ud[k] = h[:-1] + ("0" if h[-1] != "0" else "1")
+    result = validate_snapshot(json.dumps(data))
+    assert result["valid"] is False
+    assert result["error"] == "snapshot:tampered"
+    assert "no coincide" in result["message"]
+
+
+def test_s8_validate_snapshot_tampered_content():
+    st = _store()
+    snap = save_snapshot(st)
+    data = json.loads(snap)
+    # Tamper: editar contenido parseable (agregar función duplicada)
+    data["units"][0] = data["units"][0] + "\nfn g : (i64) -> i64 &{} = $1\n"
+    result = validate_snapshot(json.dumps(data))
+    assert result["valid"] is False
+    assert result["error"] == "snapshot:tampered"
+
+
+def test_s8_validate_snapshot_no_lanza_excepciones():
+    """validate_snapshot nunca lanza excepciones — retorna resultado."""
+    # Caso extremo: input None
+    result = validate_snapshot(None)
+    assert result["valid"] is False
+    # Caso extremo: input entero
+    result = validate_snapshot(42)
+    assert result["valid"] is False

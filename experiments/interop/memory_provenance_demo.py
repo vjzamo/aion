@@ -36,6 +36,7 @@ sys.path.insert(0, str(REPO))
 from aionzero.ops import apply_ops  # noqa: E402
 from aionzero.snapshot import (  # noqa: E402
     load_snapshot, load_snapshot_file, save_snapshot, save_snapshot_file,
+    validate_snapshot,
 )
 from aionzero.store import HashStore, OpError  # noqa: E402
 
@@ -90,34 +91,45 @@ def main():
               f"({restore_ok}) · snapshot del restaurado ≡ original (byte-idéntico): {det_restore}")
         ok &= step4
 
+        # 4b) validate_snapshot: verificación sin restauración completa
+        validation = validate_snapshot(snap1)
+        step4b = validation["valid"] is True
+        print(f"4b) validate_snapshot (sin restaurar): valid={validation['valid']} "
+              f"units={validation['units_count']} modules={validation['modules_count']} ({step4b})")
+        ok &= step4b
+
         # 5) Tamper #1: manipulación del hash almacenado (flip de un carácter)
         bad1 = json.loads(snap1)
         ud = bad1["unit_defs"][0]
         k = sorted(ud)[0]
         h = ud[k]
         ud[k] = h[:-1] + ("0" if h[-1] != "0" else "1")
+        # validate_snapshot detecta sin restaurar
+        val1 = validate_snapshot(json.dumps(bad1))
         try:
             load_snapshot(json.dumps(bad1))
             print("5) tamper de hash → NO detectado (DEFECTO REAL)")
             ok = False
         except OpError as e:
-            step5 = e.code == "snapshot:tampered"
+            step5 = e.code == "snapshot:tampered" and val1["valid"] is False
             print(f"5) tamper de hash (flip en unit_defs['{k}']) → detectado: "
-                  f"code={e.code} ({step5})")
+                  f"code={e.code} + validate_snapshot valid={val1['valid']} ({step5})")
             ok &= step5
 
         # 6) Tamper #2: edición de contenido parseable (fmul anidado) — el hash
         # re-computado desde units diverge del almacenado
         bad2 = json.loads(snap1)
         bad2["units"][0] = bad2["units"][0].replace("fmul(r, r)", "fmul(r, fmul(r, r))")
+        # validate_snapshot detecta sin restaurar
+        val2 = validate_snapshot(json.dumps(bad2))
         try:
             load_snapshot(json.dumps(bad2))
             print("6) tamper de contenido → NO detectado (DEFECTO REAL)")
             ok = False
         except OpError as e:
-            step6 = e.code == "snapshot:tampered"
+            step6 = e.code == "snapshot:tampered" and val2["valid"] is False
             print(f"6) tamper de contenido (fmul anidado, parseable) → detectado: "
-                  f"code={e.code} ({step6})")
+                  f"code={e.code} + validate_snapshot valid={val2['valid']} ({step6})")
             ok &= step6
 
     # 7) Alcance honesto (no se afirma más de lo verificado)
@@ -126,8 +138,8 @@ def main():
           "declarado XIII) · estado vivo, no histórico de defs reemplazadas")
 
     print(f"PROVENANCE {'PASS' if ok else 'FAIL'} — store verificado → snapshot "
-          f"determinista → restauración re-verificada → 2/2 tampering detectado · "
-          f"0 llamadas API · 0 dependencias · salida determinista")
+          f"determinista → validación sin restaurar → restauración re-verificada → "
+          f"2/2 tampering detectado · 0 llamadas API · 0 dependencias · salida determinista")
     return 0 if ok else 1
 
 

@@ -8,6 +8,12 @@
 
 ## [Unreleased]
 
+- **Memoria tamper-evident — validación sin restauración**: `aionzero.snapshot.validate_snapshot(data)`
+  verifica integridad de snapshots (formato + verificación cruzada de `unit_defs`) SIN reconstruir
+  el store completo. Retorna `{valid, format, units_count, modules_count, error, message}` — nunca
+  lanza excepciones. Útil para agentes que quieren chequear snapshots antes de cargarlos.
+  Patrón documentado en [docs/AION_INTEGRATION.md](docs/AION_INTEGRATION.md) §4.
+
 - **Atestación R2 (in-toto Statement v1, sin firmar)**: `aionzero.attest.attest(text,
   name)` emite cualquier artefacto verificable como Statement v1 compatible con la spec
   in-toto (re-verificada contra fuente primaria 2026-12-10), con el veredicto de AION en
@@ -19,8 +25,8 @@
   **Divulgado**: sin firma — tamper-evident solo por re-verificación (tamper-evident ≠
   firmado, postura XIII); la tooling in-toto que exija sobre firmado lo rechazará;
   SLSA Provenance fuera de alcance semántico (AION no observa builds); sin herramienta
-  MCP (contrato congelado; futura v0.5 con selector). Suite: 131 passed + 1 skipped
-  (+9 tests de atestación); la wheel sigue cero dependencias.
+  MCP (contrato congelado; futura v0.5 con selector). Suite: 138 passed + 1 skipped
+  (+9 tests de atestación + 7 tests de `validate_snapshot`); la wheel sigue cero dependencias.
 
 ## [0.1.0] — 2026-12-10
 

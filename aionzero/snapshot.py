@@ -57,6 +57,76 @@ def load_snapshot_file(path) -> HashStore:
         return load_snapshot(f.read())
 
 
+def validate_snapshot(data) -> dict:
+    """Valida un snapshot SIN restaurarlo completamente. Útil para verificar
+    integridad antes de cargar. Retorna diccionario con resultado de validación:
+
+    {
+        "valid": bool,
+        "format": str | None,        # formato detectado
+        "units_count": int | None,   # número de unidades
+        "modules_count": int | None, # número de módulos
+        "error": str | None,         # código de error si inválido
+        "message": str | None        # mensaje descriptivo si inválido
+    }
+
+    No lanza excepciones — retorna el resultado de validación.
+    """
+    try:
+        snap = json.loads(data)
+    except (json.JSONDecodeError, TypeError) as e:
+        return {"valid": False, "format": None, "units_count": None,
+                "modules_count": None, "error": "snapshot:format",
+                "message": f"JSON inválido: {e}"}
+
+    if not isinstance(snap, dict):
+        return {"valid": False, "format": None, "units_count": None,
+                "modules_count": None, "error": "snapshot:format",
+                "message": f"estructura inválida: {type(snap).__name__}"}
+
+    format_version = snap.get("format")
+    if format_version != SNAPSHOT_FORMAT:
+        return {"valid": False, "format": format_version,
+                "units_count": None, "modules_count": None,
+                "error": "snapshot:format",
+                "message": f"formato desconocido: {format_version!r}"}
+
+    units = snap.get("units")
+    unit_defs = snap.get("unit_defs")
+    modules = snap.get("modules", {})
+
+    if (not isinstance(units, list) or not isinstance(unit_defs, list)
+            or not isinstance(modules, dict)
+            or len(units) != len(unit_defs)
+            or any(not isinstance(u, str) for u in units)
+            or any(not isinstance(ud, dict) for ud in unit_defs)):
+        return {"valid": False, "format": format_version,
+                "units_count": None, "modules_count": None,
+                "error": "snapshot:malformed",
+                "message": "estructura de snapshot inválida"}
+
+    # Verificación cruzada: re-computar unit_defs desde units
+    for i, u in enumerate(units):
+        try:
+            fdefs = _syntax_defs(u)
+        except Exception as e:  # noqa: BLE001
+            return {"valid": False, "format": format_version,
+                    "units_count": len(units), "modules_count": len(modules),
+                    "error": "snapshot:tampered",
+                    "message": f"unidad {i} con sintaxis inválida: {e}"}
+        recomputed = {d.name: def_hash(d) for d in fdefs}
+        if recomputed != dict(unit_defs[i]):
+            return {"valid": False, "format": format_version,
+                    "units_count": len(units), "modules_count": len(modules),
+                    "error": "snapshot:tampered",
+                    "message": f"unit_defs[{i}] no coincide con re-computado"}
+
+    # Snapshot válido
+    return {"valid": True, "format": format_version,
+            "units_count": len(units), "modules_count": len(modules),
+            "error": None, "message": None}
+
+
 def load_snapshot(data) -> HashStore:
     """Restaura y RE-VERIFICA un snapshot. Errores estructurados (OpError
     con código `snapshot:*` o del propio núcleo); nunca un store inválido

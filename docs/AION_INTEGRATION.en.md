@@ -55,6 +55,7 @@ aion-interop-mcp        # MCP stdio server — or from the repo: python3 -m aion
 3. Intact restore: full re-verification → verified call again = 9.0 → restored snapshot ≡ original (byte-identical).
 4. **2/2 tampering detected** as `snapshot:tampered`: hash manipulation (flip in `unit_defs`) and content manipulation (parseable edit → recomputed hash ≠ stored).
 
+- **Validation without restore**: `validate_snapshot(data)` → `{valid, format, units_count, modules_count, error, message}` — checks integrity (format + cross-check of unit_defs) WITHOUT reconstructing the store. Useful for agents that want to check snapshots before loading. Never raises; returns the validation result.
 - What it means for agents: nothing is accepted on trust — divergence is detected and reported with a structured code (`snapshot:tampered` / `snapshot:format` / `snapshot:malformed`).
 - **Honest scope (XIII)**: integrity = re-parse + cross-check + re-typecheck — **no cryptographic signature** (tamper-evident ≠ signed); captures live state, not the history of replaced defs.
 
@@ -105,6 +106,6 @@ python3 experiments/interop/validate_schema.py         # schema≡contract equiv
 python3 experiments/interop/trust_oracle_demo.py       # trust oracle 6/6 — exit 0
 python3 experiments/interop/memory_provenance_demo.py  # memory with provenance 7/7 — exit 0
 python3 experiments/interop/f8_demo.py                 # identity demo 4/4 — exit 0
-python3 -m pytest aionzero/ -q                         # 131 passed, 1 skipped
+python3 -m pytest aionzero/ -q                         # 138 passed, 1 skipped
 cd prototype && python3 -m pytest tests/ -q && cd ..   # frozen: 144 passed, 2 skipped
 ```

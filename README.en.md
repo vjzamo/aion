@@ -8,7 +8,7 @@
 
 > **The trusted identity & verification layer for AI-generated artifacts** (ADR-017): every artifact gets a verified cross-impl cryptographic hash (Python = Rust = pip = MCP), a deterministic zero-API-cost verdict (p50 = 0.324 ms measured), or an exact structured rejection with repair guidance — verification never repairs and never hallucinates (100% local deterministic computation). Reproducible 2-minute demo: `python3 experiments/interop/f8_demo.py` (0 API calls).
 
-> Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (132 tests: 131 + 1 measured real-MCP-client compatibility via the official SDK — honest skip without it; verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
+> Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (139 tests: 138 + 1 measured real-MCP-client compatibility via the official SDK — honest skip without it; verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
 
 ## Quick install (MCP interop layer)
 
@@ -42,7 +42,7 @@ A **semantically canonical, content-addressed substrate** with **dual text/binar
 | `experiments/` | E0 (static baseline, measured) · E6 (T↔B fuzzing, 500k PASS) · `e15/` (real E1–E5 campaign: 255 records) · `zero/` (gates Z1–Z5) · `.venv` |
 | `prototype/` | aion-core v0.4 (Python, **FROZEN** — tag `aion-v0.4.0-exp`): parser, typechecker, interpreter, B serialization, deltas, agentic layer; `tests/` conformance 144+2skip; `tools/` |
 | `prototype-rs/` | Second implementation (Rust): syntactic conformance 2032/2032 + semantic 31/31 vs Python |
-| `aionzero/` | AION ZERO operational layer (ADR-014): cumulative store + ops zero-ops/v1.1 (ADT `$c`) + deterministic expansion + CBOR↔JSON interop + snapshots (`aionzero-snapshot/v1`) + OpenAI-compatible shim with telemetry + canonical intake/verification of AI artifacts (`intake`, ADR-016 F6) + stdio MCP server (`mcp_server`, F7 slice 1 — quickstart EN: `docs/AION_F7_MCP.en.md` · ES: `docs/AION_F7_MCP.md`; measured compatibility with official MCP SDK 2.3.0 and MCP Inspector 2.18.0; pip-installable, wheel verified locally) — 132 tests (131 + 1 optional real-client test) |
+| `aionzero/` | AION ZERO operational layer (ADR-014): cumulative store + ops zero-ops/v1.1 (ADT `$c`) + deterministic expansion + CBOR↔JSON interop + snapshots (`aionzero-snapshot/v1`) + OpenAI-compatible shim with telemetry + canonical intake/verification of AI artifacts (`intake`, ADR-016 F6) + stdio MCP server (`mcp_server`, F7 slice 1 — quickstart EN: `docs/AION_F7_MCP.en.md` · ES: `docs/AION_F7_MCP.md`; measured compatibility with official MCP SDK 2.3.0 and MCP Inspector 2.18.0; pip-installable, wheel verified locally) — 139 tests (138 + 1 optional real-client test) |
 | `aionzero-rs/` | Rust port of the ZERO layer, slice 1 (changelog XV): ops v1.1 contract + deterministic cumulativo + strict JSON parser — ZERO external dependencies, 13/13 tests with differential verification against goldens from the frozen Python implementation |
 | `examples/` | reusable integration patterns (changelog XXXVIII, R4): CI gate for AI-generated code · agent relay with provenance · JSONL audit trail — 0 API calls, deterministic, CI-verified (`examples` job) |
 
@@ -78,7 +78,7 @@ Prerequisites: `python3` + `pytest` + `cryptography`, and a Rust toolchain (`car
 # 1) FROZEN conformance suite — core v0.4 (expected: 144 passed, 2 skipped)
 cd prototype && python3 -m pytest tests/ -q && cd ..
 
-# 2) AION ZERO operational layer (expected: 131 passed, 1 skipped — the real-MCP-client test is optional; see #5)
+# 2) AION ZERO operational layer (expected: 138 passed, 1 skipped — the real-MCP-client test is optional; see #5)
 python3 -m pytest aionzero/ -q
 
 # 3) Rust port with differential goldens (expected: 13 passed; zero external deps)
