@@ -10,6 +10,7 @@
 //! `tests/goldens.json` (generado desde `intake.py` congelado con
 //! `tools/gen_intake_goldens.py`).
 
+use crate::canon_json::canon_json;
 use crate::json::Value;
 use crate::sha256::sha256_hex;
 
@@ -210,38 +211,34 @@ fn classify_raw(text: &str) -> Verdict {
     if let Ok(value) = crate::json::parse(text) {
         // ¿Es un sobre ops? (dict con clave "ops" que es lista)
         if let Some(Value::Arr(_)) = value.get("ops") {
+            // ops-json: canon_json del sobre completo (fidelidad Z5).
+            let canon = canon_json(&value);
+            let hash = domain("ops-json", &canon);
+
             return Verdict {
                 class: Class::OpsJson,
-                ok: false,
-                hash: None,
+                ok: true,
+                hash: Some(hash),
                 verdict: None,
-                chars: None,
-                lines: None,
-                error: Some(IntakeError {
-                    code: "ops-json-core-required".to_string(),
-                    message: "clase ops-json requiere HashStore + apply_ops para verificación"
-                        .to_string(),
-                    repair: "usar proto-rs o MCP para verificación ops-json fiel".to_string(),
-                }),
+                chars: Some(text.chars().count()),
+                lines: Some(text.lines().count()),
+                error: None,
                 note: None,
             };
         }
 
-        // JSON genérico.
+        // JSON genérico: canon_json + _domain("json", canon).
+        let canon = canon_json(&value);
+        let hash = domain("json", &canon);
+
         return Verdict {
             class: Class::Json,
-            ok: false,
-            hash: None,
+            ok: true,
+            hash: Some(hash),
             verdict: None,
-            chars: None,
-            lines: None,
-            error: Some(IntakeError {
-                code: "json-canonicalization-required".to_string(),
-                message: "clase json requiere canonicalización específica para hashing nativo"
-                    .to_string(),
-                repair: "usar proto-rs o MCP para identidad cross-impl de artefactos JSON"
-                    .to_string(),
-            }),
+            chars: Some(text.chars().count()),
+            lines: Some(text.lines().count()),
+            error: None,
             note: None,
         };
     }
@@ -415,5 +412,45 @@ mod tests {
         // verify("hola mundo")["hash"]
         let expected = "dc6f5a4ea968c10b867e9e8b2de609ef30eb0d5c2e5e6f10f54d344a31f4ac53";
         assert_eq!(hash, expected);
+    }
+
+    /// AL2: hash JSON cross-impl (diferencial vs `intake.verify` de Python).
+    #[test]
+    fn test_json_hash_simple() {
+        let text = r#"{"key": "value"}"#;
+        let v = verify(text);
+        assert_eq!(v.class, Class::Json);
+        assert!(v.ok);
+        assert!(v.hash.is_some());
+
+        // Golden desde Python: verify('{"key": "value"}')["hash"]
+        let expected = "e0a0773c118645e41568b39e038fff382d7ba3fbd1e2a9c0b18ce7890328194d";
+        assert_eq!(v.hash.as_ref().unwrap(), expected);
+    }
+
+    /// AL2: hash JSON anidado (diferencial).
+    #[test]
+    fn test_json_hash_nested() {
+        let text = r#"{"nested": {"a": 1, "b": [1, 2, 3]}}"#;
+        let v = verify(text);
+        assert_eq!(v.class, Class::Json);
+        assert!(v.ok);
+
+        // Golden desde Python: verify('{"nested": {"a": 1, "b": [1, 2, 3]}}')["hash"]
+        let expected = "cf5b3c8844bd5bdb43eaed327dde4472a984011fe35e80ab26d6e096f6fd5c1c";
+        assert_eq!(v.hash.as_ref().unwrap(), expected);
+    }
+
+    /// AL2: hash JSON con Unicode (diferencial).
+    #[test]
+    fn test_json_hash_unicode() {
+        let text = r#"{"unicode": "áéíóúñ"}"#;
+        let v = verify(text);
+        assert_eq!(v.class, Class::Json);
+        assert!(v.ok);
+
+        // Golden desde Python: verify('{"unicode": "áéíóúñ"}')["hash"]
+        let expected = "c61120aff29d9d51e2a9aa11a4f89d9ab90c69e70aa2159d95b9509f66119299";
+        assert_eq!(v.hash.as_ref().unwrap(), expected);
     }
 }

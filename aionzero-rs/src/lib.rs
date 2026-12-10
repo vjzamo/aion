@@ -20,6 +20,7 @@
 
 pub const OPS_VERSION: &str = "zero-ops/v1.1";
 
+pub mod canon_json;
 pub mod cum;
 pub mod intake;
 pub mod json;
