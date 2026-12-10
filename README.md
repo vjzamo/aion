@@ -2,6 +2,8 @@
 
 **ES** · [EN](README.en.md)
 
+> **Capa de identidad y verificación confiable para artefactos generados por IA** (ADR-017): cada artefacto recibe un hash criptográfico verificado cross-impl (Python = Rust = pip = MCP), un veredicto determinista a coste cero de API (p50 = 0.324 ms medido) o un rechazo estructurado exacto con guía de reparación — la verificación nunca repara y nunca alucina (cómputo 100% local y determinista). Demo reproducible en 2 minutos: `python3 experiments/interop/f8_demo.py` (0 llamadas API).
+
 > Proyecto regido por `prompt` (directiva maestra). Estado: **M0–M4 completados — 2026-12-09**: campaña de validación E1–E5 ejecutada con credencial real (255 registros auténticos, 0 dry-run); gates medidos y **ADR-015 adoptado** — cierra la tesis de eficiencia-vs-Python para LLM generales (refutada por medición) y reposiciona AION hacia sus activos verificados: núcleo v0.4 congelado (conformidad 144+2skip, Lean P1/P3 sin sorry, Rust 2032/2032 + 31/31) y capa operativa determinista `aionzero/` (116 tests: 115 + 1 de compatibilidad medida con cliente MCP real vía SDK oficial — skip honesto sin SDK; relevo verificado, verificación de coste cero API; puerto Rust slice 1 con verificación diferencial).
 
 ## Qué es AION (tesis en una frase)

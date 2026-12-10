@@ -2,6 +2,8 @@
 
 [ES](README.md) · **EN**
 
+> **The trusted identity & verification layer for AI-generated artifacts** (ADR-017): every artifact gets a verified cross-impl cryptographic hash (Python = Rust = pip = MCP), a deterministic zero-API-cost verdict (p50 = 0.324 ms measured), or an exact structured rejection with repair guidance — verification never repairs and never hallucinates (100% local deterministic computation). Reproducible 2-minute demo: `python3 experiments/interop/f8_demo.py` (0 API calls).
+
 > Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (116 tests: 115 + 1 measured real-MCP-client compatibility via the official SDK — honest skip without it; verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
 
 ## What is AION (thesis in one sentence)
