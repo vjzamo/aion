@@ -155,3 +155,101 @@ def test_404_ruta_inexistente(url):
     with pytest.raises(urllib.error.HTTPError) as ei:
         urllib.request.urlopen(url + "/v1/nothing")
     assert ei.value.code == 404
+
+# ---------------------------------------------- endurecimiento (revisión XLIII)
+# El shim escucha en loopback SIN autenticación y modifica el store. Antes de
+# esta revisión no comprobaba ni `Host` ni `Origin`: cualquier página abierta en
+# el navegador del usuario podía enviarle `add/replace/remove/call` —por DNS
+# rebinding (el `Host` sigue siendo el dominio del atacante) o por una petición
+# cross-origin— sin necesidad de leer la respuesta. Tampoco acotaba
+# `Content-Length` (aceptaba negativos: `read(-5)` esperaba hasta EOF).
+
+ADD_OP = {"ops": [{"op": "add", "src": "fn injected : (i64) -> i64 &{} = $1\n"}]}
+
+
+def _chat_body(content):
+    return json.dumps({"model": MODEL_ID,
+                       "messages": [{"role": "user", "content": json.dumps(content)}]}).encode()
+
+
+def raw_post(url, headers, body=b"", content_length=None, timeout=5):
+    """Petición HTTP cruda con control total de cabeceras (Host, Origin,
+    Content-Length). Falla por timeout si el servidor se queda esperando."""
+    import http.client
+    from urllib.parse import urlsplit
+    u = urlsplit(url)
+    conn = http.client.HTTPConnection(u.hostname, u.port, timeout=timeout)
+    try:
+        conn.putrequest("POST", "/v1/chat/completions", skip_host=True,
+                        skip_accept_encoding=True)
+        for name, value in headers.items():
+            conn.putheader(name, value)
+        conn.putheader("Content-Length",
+                       str(len(body) if content_length is None else content_length))
+        conn.endheaders(body)
+        resp = conn.getresponse()
+        return resp.status, json.loads(resp.read())
+    finally:
+        conn.close()
+
+
+def _port(url):
+    return int(url.rsplit(":", 1)[1])
+
+
+def _names(url):
+    _st, resp = post(url, {"list": True})
+    return sorted(s["name"] for s in content_of(resp)["schemas"])
+
+
+def test_rejects_foreign_host_header_and_leaves_the_store_intact(url):
+    """DNS rebinding: el `Host` es el dominio del atacante, no esta máquina."""
+    before = _names(url)
+    st, resp = raw_post(url, {"Host": f"attacker.example:{_port(url)}"}, _chat_body(ADD_OP))
+    assert st == 403, resp
+    assert resp["error"]["code"] == "forbidden_host"
+    assert _names(url) == before, "una petición rechazada no debe modificar el store"
+
+
+def test_rejects_browser_origin_even_with_local_host(url):
+    """Una página web no debe poder dirigir el shim, ni siquiera con Host local."""
+    before = _names(url)
+    st, resp = raw_post(url, {"Host": f"127.0.0.1:{_port(url)}",
+                              "Origin": "https://attacker.example"}, _chat_body(ADD_OP))
+    assert st == 403, resp
+    assert resp["error"]["code"] == "forbidden_origin"
+    assert _names(url) == before
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1", "localhost"])
+def test_accepts_direct_loopback_clients(url, host):
+    """Los SDKs y curl envían Host local y ningún Origin: siguen funcionando."""
+    port = _port(url)
+    for value in (f"{host}:{port}", host):
+        st, resp = raw_post(url, {"Host": value}, _chat_body({"list": True}))
+        assert st == 200, (value, resp)
+        assert content_of(resp)["ok"] is True
+
+
+def test_rejects_negative_content_length_without_waiting(url):
+    st, resp = raw_post(url, {"Host": f"127.0.0.1:{_port(url)}"}, b"", content_length=-5)
+    assert st == 400, resp
+    assert resp["error"]["code"] == "bad_content_length"
+
+
+def test_rejects_oversized_content_length_before_reading_the_body(url):
+    """El tope se aplica ANTES de leer: no se reservan gigas ni se espera."""
+    st, resp = raw_post(url, {"Host": f"127.0.0.1:{_port(url)}"}, b"{}",
+                        content_length=64 * 1024 * 1024 + 1, timeout=5)
+    assert st == 413, resp
+    assert resp["error"]["code"] == "body_too_large"
+
+
+def test_bound_beyond_loopback_is_an_explicit_exposure():
+    from aionzero.shim import exposure_warning
+    assert exposure_warning("127.0.0.1") is None
+    assert exposure_warning("::1") is None
+    assert exposure_warning("localhost") is None
+    for exposed in ("0.0.0.0", "::", "192.168.1.10"):
+        assert exposure_warning(exposed), exposed
+        assert "sin autenticación" in exposure_warning(exposed).lower(), exposed

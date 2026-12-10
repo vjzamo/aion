@@ -34,10 +34,11 @@ Tests (servidor local, sin red externa):
   python3 -m pytest aionzero/test_shim.py aionzero/test_shim_snapshot.py -q
 """
 import argparse
+import ipaddress
 import json
+import sys
 import threading
 import time
-import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from .store import HashStore
@@ -45,6 +46,55 @@ from .ops import apply_ops
 from .snapshot import load_snapshot, save_snapshot_file
 
 MODEL_ID = "zero/store"
+
+# Revisión XLIII — el shim NO autentica. Dos reglas cierran el vector del
+# navegador (una página web dirigiendo el shim del usuario):
+#  - `Origin` solo lo envían los navegadores → se rechaza siempre. El shim es
+#    para SDKs y clientes locales; las respuestas no llevan CORS, así que un
+#    navegador no podía leerlas de todos modos.
+#  - con bind de loopback, `Host` debe ser un literal IP o `localhost`: tras un
+#    DNS rebinding el `Host` sigue siendo el dominio del atacante.
+# Un bind que no es de loopback es exposición explícita: se avisa y no se
+# valida `Host` (los contenedores hablan por nombre de servicio).
+MAX_BODY_BYTES = 32 * 1024 * 1024   # coherente con el tope de trama del servidor MCP
+
+
+def _host_is_local(host_header: str) -> bool:
+    """`Host` de una petición dirigida a esta máquina: literal IP o localhost,
+    con puerto opcional. Un nombre de dominio nunca lo es."""
+    if not host_header:
+        return True                      # HTTP/1.0 sin Host
+    hostname = host_header
+    if hostname.startswith("["):         # [::1]:8765
+        hostname = hostname[1:].split("]", 1)[0]
+    elif hostname.count(":") == 1:
+        hostname = hostname.split(":", 1)[0]
+    hostname = hostname.strip("[]").lower()
+    if hostname == "localhost":
+        return True
+    try:
+        ipaddress.ip_address(hostname)
+        return True
+    except ValueError:
+        return False
+
+
+def _binds_loopback(host: str) -> bool:
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host.strip("[]")).is_loopback
+    except ValueError:
+        return False
+
+
+def exposure_warning(host: str) -> str | None:
+    """Aviso para un bind que no es de loopback; None si solo escucha en local."""
+    if _binds_loopback(host):
+        return None
+    return (f"ADVERTENCIA: el shim escucha en {host} SIN autenticación: cualquier equipo "
+            "que alcance el puerto puede modificar el store y ejecutar definiciones. "
+            "Úsalo solo en una red de confianza.")
 
 # contadores de telemetría por sesión (changelog XIV, in-memory y honestos)
 _TELEMETRY_KEYS = ("requests", "ops_valid", "ops_invalid", "calls",
@@ -187,8 +237,12 @@ def chat_response(state: ZeroState, content: str) -> dict:
     }
 
 
-def make_handler(state: ZeroState):
+def make_handler(state: ZeroState, loopback_only: bool = True):
+    """`loopback_only=False` solo tiene sentido cuando el bind no es de loopback
+    (exposición explícita): entonces no se valida `Host`."""
     class ShimHandler(BaseHTTPRequestHandler):
+        timeout = 60                      # un cliente lento no retiene un hilo para siempre
+
         def _send(self, code: int, obj: dict):
             body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
             self.send_response(code)
@@ -197,7 +251,24 @@ def make_handler(state: ZeroState):
             self.end_headers()
             self.wfile.write(body)
 
+        def _reject_browser(self) -> bool:
+            """403 si la petición viene de un navegador o de un dominio ajeno."""
+            code = None
+            if self.headers.get("Origin"):
+                code = "forbidden_origin"
+            elif loopback_only and not _host_is_local(self.headers.get("Host", "")):
+                code = "forbidden_host"
+            if code is None:
+                return False
+            self._send(403, {"error": {
+                "message": "el shim es un servicio local sin autenticación: no acepta "
+                           "peticiones de navegador ni con Host ajeno",
+                "type": "permission_error", "code": code}})
+            return True
+
         def do_GET(self):  # noqa: N802
+            if self._reject_browser():
+                return
             if self.path.rstrip("/") in ("/v1/models", "/models"):
                 self._send(200, {"object": "list", "data": [
                     {"id": MODEL_ID, "object": "model",
@@ -207,12 +278,28 @@ def make_handler(state: ZeroState):
                                            "type": "not_found"}})
 
         def do_POST(self):  # noqa: N802
+            if self._reject_browser():
+                return
             if self.path.rstrip("/") not in ("/v1/chat/completions", "/chat/completions"):
                 self._send(404, {"error": {"message": f"ruta {self.path} no existe",
                                            "type": "not_found"}})
                 return
+            # Tope ANTES de leer: no se reserva memoria ni se espera el cuerpo.
             try:
                 n = int(self.headers.get("Content-Length", 0))
+            except ValueError:
+                n = -1
+            if n < 0:
+                self._send(400, {"error": {"message": "Content-Length inválido",
+                                           "type": "invalid_request_error",
+                                           "code": "bad_content_length"}})
+                return
+            if n > MAX_BODY_BYTES:
+                self._send(413, {"error": {"message": f"body mayor que {MAX_BODY_BYTES} bytes",
+                                           "type": "invalid_request_error",
+                                           "code": "body_too_large"}})
+                return
+            try:
                 body = json.loads(self.rfile.read(n) or b"{}")
             except Exception:  # noqa: BLE001
                 self._send(400, {"error": {"message": "body no es JSON válido",
@@ -248,7 +335,7 @@ def make_server(host: str = "127.0.0.1", port: int = 0,
                 persist_path: str | None = None):
     """Crea el servidor (puerto 0 = efímero). Devuelve (server, thread, state)."""
     state = ZeroState(base_src, snapshot_data, persist_path)
-    srv = _ZeroServer((host, port), make_handler(state))
+    srv = _ZeroServer((host, port), make_handler(state, _binds_loopback(host)))
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
     return srv, t, state
@@ -273,8 +360,11 @@ def main():
     if a.snapshot:
         from pathlib import Path
         snapshot_data = Path(a.snapshot).read_text(encoding="utf-8")
+    aviso = exposure_warning(a.host)
+    if aviso:
+        print(aviso, file=sys.stderr, flush=True)
     state = ZeroState(base_src, snapshot_data, a.persist)
-    srv = _ZeroServer((a.host, a.port), make_handler(state))
+    srv = _ZeroServer((a.host, a.port), make_handler(state, _binds_loopback(a.host)))
     n_defs = len(state.store.available())
     origen = (f"snapshot: {a.snapshot}" if a.snapshot
               else f"base: {a.base}" if a.base else "vacío")
