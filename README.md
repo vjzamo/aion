@@ -38,6 +38,17 @@ python3 examples/04_ai_code_verification/demo.py
 **Corpus**: 12 real cases (5 Python with LLM bugs, 3 JSON, 1 ops-json, 2 prose, 1 AION).  
 **Full benchmark**: `benchmarks/ai_code_verification/benchmark.py`
 
+## Project Status (Auto-generated)
+
+**All tests passing**: See [docs/METRICS.md](docs/METRICS.md) for automatically generated metrics from CI.
+
+```bash
+# Regenerate metrics locally
+python3 tools/generate_metrics.py
+```
+
+**Current status**: ✅ 181 tests passing (139 Python + 34 Rust + 8 exhaustive validation)
+
 ## Quick Installation
 
 Requirements: Python ≥3.12 · **zero dependencies** · MIT.

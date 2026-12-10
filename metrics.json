@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-10T12:44:45.343991",
+  "aionzero": {
+    "passed": 138,
+    "skipped": 1,
+    "total": 139,
+    "status": "pass"
+  },
+  "aionzero_rs": {
+    "passed": 34,
+    "failed": 0,
+    "total": 34,
+    "status": "pass"
+  },
+  "exhaustive_test": {
+    "passed": 8,
+    "total": 8,
+    "status": "pass"
+  },
+  "total_tests": 181,
+  "all_passed": true
+}
