@@ -11,6 +11,7 @@ los 39 corpus reales de E5), M4 (cero dependencias externas por inspección de
 fuente).
 """
 import ast as _ast
+import io
 import json
 import re
 import subprocess
@@ -19,6 +20,7 @@ from pathlib import Path
 
 import pytest
 
+from aionzero import mcp_server
 from aionzero.intake import verify
 
 REPO = Path(__file__).resolve().parents[1]
@@ -175,3 +177,31 @@ def test_m4_server_only_stdlib_and_aionzero_imports():
             if node.level == 0 and node.module:
                 roots.add(node.module.split(".")[0])
     assert roots <= {"json", "sys", "aionzero"}, f"dependencia externa: {roots}"
+
+
+# ------------------------------------------------- AH1 guarda de frame (XXXVII)
+
+def test_frame_guard_rejects_oversized_before_parse(monkeypatch):
+    """AH1: frame > MAX_FRAME_CHARS → error de transporte (-32600) ANTES de
+    json.loads. Mecanismo exacto vía serve() directo; el límite real (32M)
+    no se materializa en CI — lo que se testea es la guarda."""
+    monkeypatch.setattr(mcp_server, "MAX_FRAME_CHARS", 100)
+    frame = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                        "params": {"name": "verify_artifact",
+                                   "arguments": {"text": "x" * 200}}})
+    assert len(frame) > 100
+    out = io.StringIO()
+    mcp_server.serve(io.StringIO(frame + "\n"), out)
+    resp = json.loads(out.getvalue().strip())
+    assert resp["error"]["code"] == -32600
+    assert "frame excede" in resp["error"]["message"]
+
+
+def test_normal_frame_under_limit_still_served(monkeypatch):
+    """AH1 regresión: frames normales (≤ límite) siguen sirviéndose igual."""
+    monkeypatch.setattr(mcp_server, "MAX_FRAME_CHARS", 100_000)
+    frame = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"})
+    out = io.StringIO()
+    mcp_server.serve(io.StringIO(frame + "\n"), out)
+    resp = json.loads(out.getvalue().strip())
+    assert resp["result"] == {}

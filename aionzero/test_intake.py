@@ -9,8 +9,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from aionzero.intake import (INTAKE_VERSION, _domain, canonicalize,
-                             extract_fenced, verify)
+from aionzero.intake import (INTAKE_VERSION, MAX_INPUT_CHARS, _domain,
+                             canonicalize, extract_fenced, verify)
 
 EX_ARITH = (Path(__file__).resolve().parents[1]
             / "prototype" / "examples" / "ex_arith.aion")
@@ -183,3 +183,50 @@ def test_canonicalize_invalid_and_empty_are_structured():
     assert canonicalize("def broken(:")[ "ok"] is False
     assert canonicalize("")["ok"] is False
     assert canonicalize(None)["ok"] is False
+
+
+# ------------------------------------------------- AH1 guardas (XXXVII)
+
+def test_oversized_artifact_is_structured_rejection():
+    """AH1 gate falsable: 10M chars > MAX_INPUT_CHARS → `input-too-large`
+    exacto en verify Y canonicalize, con repair — sin crash (criterio I1)."""
+    huge = "x = 1\n" * 1_700_000          # 10.2M chars
+    assert len(huge) > MAX_INPUT_CHARS
+    for fn in (verify, canonicalize):
+        r = fn(huge)
+        assert r["ok"] is False
+        assert r["error"]["code"] == "input-too-large"
+        assert "repair" in r["error"]
+
+
+def test_boundary_at_max_input_chars_is_not_size_rejected():
+    """AH1: el límite es estricto (>) — exactamente MAX_INPUT_CHARS NO se
+    rechaza por tamaño (prosa honesta: la capa no finge entenderlo)."""
+    text = "hola " * (MAX_INPUT_CHARS // 5)      # exactamente MAX_INPUT_CHARS
+    assert len(text) == MAX_INPUT_CHARS
+    r = verify(text)
+    assert r.get("error", {}).get("code") != "input-too-large"
+    assert r["class"] == "prose"
+
+
+def test_lone_surrogate_is_structured_rejection_never_crash():
+    """AH1 fix defecto #1 (cazado por sonda forense pre-results, XXXVII):
+    criterio I1 se sostiene — rechazo estructurado, NUNCA excepción."""
+    r = verify("\ud800")
+    assert r["ok"] is False
+    assert r["error"]["code"] == "non-utf8-text"
+    assert canonicalize("\ud800")["error"]["code"] == "non-utf8-text"
+    # variante escapes: texto ASCII crudo; el surrogate lo produce json.loads
+    r2 = verify('{"a": "\\ud800"}')
+    assert r2["ok"] is False
+    assert r2["error"]["code"] == "non-utf8-text"
+
+
+def test_valid_artifact_verdict_and_hash_invariant_under_guards():
+    """AH1: las guardas NO cambian artefactos válidos — identidad publicada
+    intacta (la suite existente la fija; esto es regresión del camino sano)."""
+    src = EX_ARITH.read_text(encoding="utf-8")
+    r = verify(src)
+    assert r["ok"] is True and r["class"] == "aion" and r["hash"]
+    rc = canonicalize(src)
+    assert rc["ok"] is True and rc["hash"] == r["hash"]

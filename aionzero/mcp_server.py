@@ -24,6 +24,11 @@ from aionzero.intake import INTAKE_VERSION, canonicalize, verify
 SERVER_NAME = "aion-interop"
 PROTOCOL_FALLBACK = "2024-11-05"
 
+# AH1 (changelog XXXVII): límite de frame de transporte PRE-REGISTRADO —
+# acota la amplificación de json.loads ANTES de parsear. El límite de
+# artefacto (intake.MAX_INPUT_CHARS) se aplica sobre el texto ya parseado.
+MAX_FRAME_CHARS = 32_000_000
+
 _TOOLS = [
     {"name": "verify_artifact",
      "description": "Verifica un artefacto real generado por IA (AION, Python, "
@@ -117,16 +122,21 @@ def serve(stdin=None, stdout=None):
         line = line.strip()
         if not line:
             continue
-        try:
-            msg = json.loads(line)
-        except ValueError:
-            resp = _error(None, -32700, "parse error: JSON inválido")
+        if len(line) > MAX_FRAME_CHARS:      # AH1 (XXXVII): antes de parsear
+            resp = _error(None, -32600,
+                          f"frame excede MAX_FRAME_CHARS={MAX_FRAME_CHARS} "
+                          "(límite de transporte pre-registrado)")
         else:
             try:
-                resp = handle(msg)
-            except Exception as e:  # noqa: BLE001 — defensa en profundidad
-                resp = _error(msg.get("id") if isinstance(msg, dict) else None,
-                              -32603, f"error interno: {e}")
+                msg = json.loads(line)
+            except ValueError:
+                resp = _error(None, -32700, "parse error: JSON inválido")
+            else:
+                try:
+                    resp = handle(msg)
+                except Exception as e:  # noqa: BLE001 — defensa en profundidad
+                    resp = _error(msg.get("id") if isinstance(msg, dict) else None,
+                                  -32603, f"error interno: {e}")
         if resp is not None:
             stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
             stdout.flush()

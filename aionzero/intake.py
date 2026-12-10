@@ -37,6 +37,12 @@ from aionzero.store import HashStore
 
 INTAKE_VERSION = "aion-intake/v1"
 
+# AH1 (changelog XXXVII) — política de tamaño PRE-REGISTRADA (no tunable tras
+# el resultado): artefactos > 8M chars → rechazo estructurado `input-too-large`.
+# Antes se procesaban (segundos de cómputo); el cambio de política está
+# divulgado en el changelog. Comportamiento ≤ límite: INVARIANTE.
+MAX_INPUT_CHARS = 8_000_000
+
 # Clases de artefacto reconocidas por la capa.
 AION = "aion"
 PYTHON = "python"
@@ -69,6 +75,42 @@ def _canon_json(obj) -> bytes:
     """JSON canónico determinista: claves ordenadas, separadores compactos."""
     return json.dumps(obj, sort_keys=True, separators=(",", ":"),
                       ensure_ascii=False).encode("utf-8")
+
+
+def _non_utf8_rejection(cls=None) -> dict:
+    """Rechazo estructurado AH1 (fix defecto #1, changelog XXXVII): texto no
+    representable en UTF-8 — surrogados sueltos crudos O producidos por
+    escapes `\\udXXXX` de json.loads. Criterio I1: NUNCA excepción por
+    contenido. Los hashes de artefactos válidos NO cambian (solo inputs que
+    antes CRASHABAN pasan a rechazo estructurado)."""
+    return {"class": cls, "ok": False,
+            "error": {"code": "non-utf8-text",
+                      "message": "texto no representable en UTF-8 (surrogados "
+                                 "sueltos — p. ej. escapes \\udXXXX huérfanos)",
+                      "repair": "re-emitir el artefacto como texto UTF-8 válido"}}
+
+
+def _guard_size(text: str):
+    """Guarda de tamaño AH1 — O(1) sobre len(); rechazo estructurado exacto."""
+    if len(text) > MAX_INPUT_CHARS:
+        return {"class": None, "ok": False,
+                "error": {"code": "input-too-large",
+                          "message": f"artefacto de {len(text)} chars excede el "
+                                     f"límite pre-registrado de {MAX_INPUT_CHARS}",
+                          "repair": "dividir el artefacto en partes ≤ límite o "
+                                    "verificarlo por bloque"}}
+    return None
+
+
+def _guard_utf8(text: str):
+    """Guarda de representabilidad UTF-8 AH1 (fix defecto #1): surrogados
+    sueltos crudos → rechazo estructurado en vez de UnicodeEncodeError.
+    Coste: un pase de encode O(n), del mismo orden que el procesado posterior."""
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        return _non_utf8_rejection()
+    return None
 
 
 def extract_fenced(text: str) -> list:
@@ -156,8 +198,12 @@ def _verify_ops_json(obj) -> dict:
                           "message": str(err.get("message", ""))[:200],
                           "repair": str(err.get("repair", ""))[:200]},
                 "metadata": {"ops": len(ops)}}
+    try:
+        canon = _canon_json(obj)
+    except UnicodeEncodeError:          # AH1: escapes \udXXXX en el sobre
+        return _non_utf8_rejection(OPS_JSON)
     return {"class": OPS_JSON, "ok": True,
-            "hash": _domain("ops-json", _canon_json(obj)),
+            "hash": _domain("ops-json", canon),
             "metadata": {"ops": len(ops), "version": "zero-ops/v1.1"}}
 
 
@@ -181,7 +227,10 @@ def _classify_raw(text: str) -> dict:
     if isinstance(obj, dict) and "ops" in obj:
         return _verify_ops_json(obj)
     if obj is not None:
-        canon = _canon_json(obj)
+        try:
+            canon = _canon_json(obj)
+        except UnicodeEncodeError:      # AH1: escapes \udXXXX → surrogate suelto
+            return _non_utf8_rejection(JSON)
         return {"class": JSON, "ok": True, "hash": _domain("json", canon),
                 "canonical_bytes": len(canon)}
     looks_code = any(_CODE_LINE_RE.match(ln)
@@ -203,6 +252,9 @@ def verify(text) -> dict:
                 "error": {"code": "empty",
                           "message": "artefacto vacío o no textual",
                           "repair": "proporcionar contenido textual"}}
+    guard = _guard_size(text) or _guard_utf8(text)   # AH1 (XXXVII)
+    if guard is not None:
+        return guard
     fenced = extract_fenced(text)
     if fenced:
         blocks = []
@@ -242,6 +294,9 @@ def canonicalize(text):
         return {"class": None, "ok": False,
                 "error": {"code": "empty", "message": "artefacto vacío o no textual",
                           "repair": "proporcionar contenido textual"}}
+    guard = _guard_size(text)   # AH1 (XXXVII); UTF-8 lo aplica verify()
+    if guard is not None:
+        return guard
     fenced = extract_fenced(text)
     if fenced:
         blocks = [canonicalize(body) for _, body in fenced]
