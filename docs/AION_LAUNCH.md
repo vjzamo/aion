@@ -20,6 +20,87 @@ Hoy no puedes demostrar qué IA generó qué código, si es canónico, ni si coi
 
 Today you cannot prove which AI generated which code, whether it is canonical, or whether it matches what was reviewed. AION INTEROP is an identity and verification layer for AI-generated artifacts: hand it what your model already produces (Python, JSON, AION, ops-JSON) and get back a verified cryptographic hash — identical across four independent routes (Python core, Rust port, pip package, MCP transport) — a deterministic sub-millisecond verdict at zero API cost, or an exact structured rejection with repair guidance. It never repairs your code and never hallucinates: all computation is local and deterministic. A real MCP server with zero dependencies, tested against two real clients from independent stacks (official MCP SDK 2.3.0 and MCP Inspector 2.18.0). The repository also publishes its own measured failures (Z5, GATE D): evidence runs in both directions. MIT. 2-minute demo in the README.
 
+## Textos por canal (listos para pegar — publicar = acción del usuario)
+
+> Regla: cada texto usa SOLO claims de este kit (medidos) y URLs verificadas (repo / release / wheel = 3/3 HTTP 200 re-medido 2026-12-10). Adaptar el tono al canal es libre; los claims NO son tunables. La tabla "qué decir y qué NO decir" aplica a TODOS los textos. Canales objetivo en inglés; para comunidades hispanohablantes usa el one-liner ES + "Announcement (forma corta — ES)" de arriba.
+
+### Show HN (EN)
+
+Título: `Show HN: AION INTEROP – Verified identity and deterministic verdicts for AI-generated artifacts`
+
+```
+AION INTEROP is a zero-dependency verification layer for AI-generated code and artifacts (MIT, Python ≥3.12).
+
+Hand it what a model produced (Python, JSON, AION, ops-JSON) and get one of three deterministic outcomes:
+1. A verified cryptographic hash — identical across four independent routes (Python core, Rust port, pip package, MCP transport).
+2. A structured rejection with an exact error code and repair guidance. It never repairs your code and never invents.
+3. An honest NON_STRUCTURAL verdict for prose — it never pretends prose is an artifact.
+
+Measured properties, all reproducible from the repo with 0 API calls:
+- Verdict latency p50 = 0.324 ms (max 4.36 ms over 39 real MCP calls), zero API cost — 100% local deterministic computation.
+- Frozen-core conformance: 144 passed + 2 skipped; second implementation (Rust) matches 2032/2032 syntactic + 31/31 semantic vs Python.
+- Mechanized proofs in Lean 4 without sorry (soundness, delta commutativity, B-fragment round-trip — 7 theorems).
+- Real MCP stdio server, tested against two real clients from independent stacks: official MCP SDK 2.3.0 and MCP Inspector 2.18.0.
+- 2-minute demo: git clone https://github.com/vjzamo/aion && cd aion && python3 experiments/interop/f8_demo.py
+
+What it does NOT claim — we publish our own failures: our original thesis (that a canonical substrate reduces token cost for LLMs) was refuted by our own pre-registered measurements: one-shot generation runs at 0.62–0.67× (a disadvantage), real-model valid-ops rate is 32.8% against an 80% pre-registered threshold, and the end-to-end advantage gate was NOT met. The evidence runs in both directions (docs/AION_DECISIONS.md, ADR-015).
+
+Repo: https://github.com/vjzamo/aion · pip wheel: https://github.com/vjzamo/aion/releases/tag/v0.4.0
+```
+
+### Reddit — r/LocalLLaMA (EN)
+
+Título: `I ran a 255-record real-model campaign to verify AI-generated code — and published the measurements that killed my own thesis`
+
+```
+Built a verification layer for LLM-generated artifacts (hash identity + deterministic verdicts, zero API cost — p50 0.324 ms). Before shipping the product claims, I ran a pre-registered campaign: 255 authentic records with a real model (qwen3.8-27b via API) plus local pilots (Qwen2.5-Coder-1.5B on llama.cpp, CPU, ~35 tok/s).
+
+Results that killed my original thesis (all pre-registered, none tuned after the fact):
+- Token-efficiency thesis: one-shot generation is 0.62–0.67× (DISADVANTAGE — contract overhead doesn't amortize on greenfield).
+- Real-model valid-ops rate without repair: 32.8% vs an 80% pre-registered threshold → FAIL.
+- End-to-end advantage over the Python baseline: gate NOT met (39 authentic calls).
+
+What survived measurement and shipped: a zero-dependency MCP server for verifying AI artifacts (Python = Rust = pip = MCP hash identity, tested with MCP SDK 2.3.0 + Inspector 2.18.0), frozen-core conformance 144+2skip, Rust cross-impl 2032/2032, Lean 4 proofs without sorry.
+
+Everything is reproducible from the repo in a 2-minute demo (0 API calls): https://github.com/vjzamo/aion — the failures are documented alongside the wins (ADR-015). Happy to share the campaign methodology if anyone else is pre-registering gates.
+```
+
+### Reddit — r/MachineLearning (EN)
+
+> Divulgado: r/ML es orientado a investigación y las publicaciones de herramientas pueden ser retiradas por sus normas — publicar allí es bajo tu criterio y reglas del subreddit.
+
+Título: `Pre-registered falsifiable gates as evidence discipline for LLM tooling: a case study with measured failures`
+
+```
+Most LLM-tooling claims are anecdotes. This project pre-registers every gate before running it — and publishes the FAILs. Case study: a verification layer for AI-generated artifacts whose original efficiency thesis was refuted by its own campaign (255 authentic records, 0 dry-runs): one-shot token advantage 0.62–0.67× (disadvantage), valid-ops 32.8% vs 80% threshold (FAIL), end-to-end gate NOT met. The repositioning that survived (identity verification, deterministic verdicts at p50 0.324 ms, MCP interop) is documented ADR-by-ADR. Repo with exact reproduction commands: https://github.com/vjzamo/aion — methodology write-up in docs/AION_CHANGELOG.md.
+```
+
+### Comunidad MCP (Discord / directories / awesome lists) (EN)
+
+```
+AION INTEROP ships a real MCP stdio server (zero dependencies, JSON-RPC) with two tools: verify_artifact (classification + cross-impl verified hash + deterministic verdict or exact structured rejection) and canonicalize_artifact. Measured: p50 0.324 ms per call over 39 real MCP calls, 0 crashes; compatible with the official MCP SDK 2.3.0 and MCP Inspector 2.18.0. Install: pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop-0.1.0-py3-none-any.whl · entry point: aion-interop-mcp · repo: https://github.com/vjzamo/aion
+```
+
+> Nota (precedente divulgado XXXIII): directorios con requisitos externos propios (p. ej. backlink obligatorio a su servicio) = NO enviar; revisar guidelines de cada directorio antes de enviar.
+
+### X / LinkedIn (EN, hilo de 4 posts)
+
+```
+1/ We open-sourced a verification layer for AI-generated code — and published the experiments that refuted our own core thesis. Evidence in both directions. 🧵
+
+2/ What it does: every AI artifact gets a verified cryptographic hash — identical across Python, Rust, pip and MCP — a deterministic verdict at zero API cost (p50 0.324 ms), or an exact structured rejection with repair guidance. It never repairs your code. It never hallucinates.
+
+3/ The honest numbers: our token-efficiency thesis measured 0.62–0.67× (a disadvantage). Real-model valid-ops: 32.8% vs an 80% pre-registered threshold → FAIL. End-to-end advantage gate: NOT met. All pre-registered, none tuned after the fact.
+
+4/ Try it in 2 minutes (0 API calls): github.com/vjzamo/aion · pip wheel in the v0.4.0 release · MCP server with zero deps · MIT. The failures are documented as carefully as the wins — that's the point.
+```
+
+### dev.to (EN — esquema; artículo completo = paquete futuro con selección explícita)
+
+Título propuesto: `We built a verification layer for AI artifacts — then our own benchmarks killed the original pitch`
+
+Esquema: (1) el problema: no puedes demostrar qué IA generó qué, si es canónico, ni si coincide con lo revisado · (2) qué hace AION INTEROP: los tres veredictos deterministas (hash cross-impl / rechazo estructurado / NON_STRUCTURAL honesto) · (3) disciplina de evidencia: gates pre-registrados, ADRs, campaña de 255 registros reales · (4) los fracasos medidos y qué aprendimos (Z5 32.8%, GATE D, tesis de tokens refutada — ADR-015) · (5) estado honesto: TRL≈4–5, F8 (adopción externa real) abierto y falsable · (6) pruébalo: demo de 2 minutos + URLs del kit.
+
 ## Qué decir y qué NO decir (tabla)
 
 | SÍ (medido, citable) | NO (prohibido — ADR-015 / ADR-017) |

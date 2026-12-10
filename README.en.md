@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/vjzamo/aion/actions/workflows/ci.yml/badge.svg)](https://github.com/vjzamo/aion/actions/workflows/ci.yml) · [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) · [![Python ≥3.12](https://img.shields.io/badge/python-3.12%2B-blue)](pyproject.toml) · [![dependencies: zero](https://img.shields.io/badge/dependencies-zero-brightgreen)](pyproject.toml)
 
+**The problem (30 seconds)**: when an AI generates code, today you cannot prove which AI generated what, whether it is canonical, or whether it matches what was reviewed. **AION INTEROP** is the usable front door today: verified cross-impl cryptographic identity (Python = Rust = pip = MCP), a deterministic zero-API-cost verdict (p50 = 0.324 ms measured), or an exact structured rejection with repair guidance — it never repairs, never invents. The language research (core v0.4, frozen as evidence) lives in `docs/`.
+
 > **The trusted identity & verification layer for AI-generated artifacts** (ADR-017): every artifact gets a verified cross-impl cryptographic hash (Python = Rust = pip = MCP), a deterministic zero-API-cost verdict (p50 = 0.324 ms measured), or an exact structured rejection with repair guidance — verification never repairs and never hallucinates (100% local deterministic computation). Reproducible 2-minute demo: `python3 experiments/interop/f8_demo.py` (0 API calls).
 
 > Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (116 tests: 115 + 1 measured real-MCP-client compatibility via the official SDK — honest skip without it; verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
@@ -15,6 +17,14 @@ Requirements: Python ≥3.12 · **zero dependencies** · MIT. Wheel with publish
 ```bash
 pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop-0.1.0-py3-none-any.whl
 aion-interop-mcp        # MCP stdio server — or from the repo: python3 -m aionzero.mcp_server
+```
+
+### Verify it in 2 minutes (0 API calls)
+
+```bash
+git clone https://github.com/vjzamo/aion && cd aion
+python3 experiments/interop/f8_demo.py   # demo 4/4 · 0 API calls · exit 0
+python3 -m aionzero.mcp_server           # MCP stdio server (zero dependencies)
 ```
 
 Real MCP client configuration (official SDK 2.3.0 and MCP Inspector 2.18.0 measured): [EN quickstart](docs/AION_F7_MCP.en.md) · [ES](docs/AION_F7_MCP.md) · reproducible 2-minute demo (0 API calls): `python3 experiments/interop/f8_demo.py` · measured integration patterns (trust oracle · constrained decoding · memory with provenance): [docs/AION_INTEGRATION.en.md](docs/AION_INTEGRATION.en.md) / [ES](docs/AION_INTEGRATION.md).
