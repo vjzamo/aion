@@ -1,0 +1,324 @@
+{
+  "total_cases": 12,
+  "aion": {
+    "correct": 10,
+    "incorrect": 2,
+    "latencies": [
+      0.07615098729729652,
+      0.058560981415212154,
+      0.030620023608207703,
+      0.6265490083023906,
+      0.19174301996827126,
+      0.028291018679738045,
+      0.016569974832236767,
+      0.017530051991343498,
+      0.014050980098545551,
+      0.011230004020035267,
+      0.00991998240351677,
+      0.038841040804982185
+    ]
+  },
+  "ast": {
+    "correct": 5,
+    "incorrect": 0,
+    "latencies": [
+      0.02492999192327261,
+      0.03391096834093332,
+      0.014540040865540504,
+      0.017651007510721684,
+      0.04845100920647383
+    ]
+  },
+  "cases": [
+    {
+      "id": "py_syntax_missing_colon",
+      "description": "Falta ':' en for loop (bug común en código IA)",
+      "expected": {
+        "class": "python",
+        "ok": false,
+        "bug_type": "syntax"
+      },
+      "aion": {
+        "result": {
+          "class": "python",
+          "ok": false,
+          "hash": null,
+          "error_code": "python-syntax",
+          "latency_ms": 0.07615098729729652
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "py_syntax_unclosed_paren",
+      "description": "Paréntesis sin cerrar en list comprehension",
+      "expected": {
+        "class": "python",
+        "ok": false,
+        "bug_type": "syntax"
+      },
+      "aion": {
+        "result": {
+          "class": "python",
+          "ok": false,
+          "hash": null,
+          "error_code": "python-syntax",
+          "latency_ms": 0.058560981415212154
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "py_syntax_bad_indent",
+      "description": "Indentación inconsistente",
+      "expected": {
+        "class": "python",
+        "ok": false,
+        "bug_type": "syntax"
+      },
+      "aion": {
+        "result": {
+          "class": "python",
+          "ok": false,
+          "hash": null,
+          "error_code": "python-syntax",
+          "latency_ms": 0.030620023608207703
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "py_valid_simple",
+      "description": "Código Python válido simple",
+      "expected": {
+        "class": "python",
+        "ok": true,
+        "bug_type": "none"
+      },
+      "aion": {
+        "result": {
+          "class": "python",
+          "ok": true,
+          "hash": "9e65cf685d530dcd755bfe0b9b615d6b19a0eeeb1a0472048ae0c03a45e150d9",
+          "error_code": null,
+          "latency_ms": 0.6265490083023906
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "py_valid_complex",
+      "description": "Código Python válido complejo con type hints",
+      "expected": {
+        "class": "python",
+        "ok": true,
+        "bug_type": "none"
+      },
+      "aion": {
+        "result": {
+          "class": "python",
+          "ok": true,
+          "hash": "984799d99f1c20c7c3f4fa6c7fa90f63fd2f01b15ff3fbcec93aef529d70efab",
+          "error_code": null,
+          "latency_ms": 0.19174301996827126
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "json_valid_simple",
+      "description": "JSON válido simple",
+      "expected": {
+        "class": "json",
+        "ok": true,
+        "bug_type": "none"
+      },
+      "aion": {
+        "result": {
+          "class": "json",
+          "ok": true,
+          "hash": "e0a0773c118645e41568b39e038fff382d7ba3fbd1e2a9c0b18ce7890328194d",
+          "error_code": null,
+          "latency_ms": 0.028291018679738045
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "json_valid_nested",
+      "description": "JSON válido anidado",
+      "expected": {
+        "class": "json",
+        "ok": true,
+        "bug_type": "none"
+      },
+      "aion": {
+        "result": {
+          "class": "json",
+          "ok": true,
+          "hash": "cf5b3c8844bd5bdb43eaed327dde4472a984011fe35e80ab26d6e096f6fd5c1c",
+          "error_code": null,
+          "latency_ms": 0.016569974832236767
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "json_invalid_trailing_comma",
+      "description": "JSON con coma final (inválido en JSON estricto)",
+      "expected": {
+        "class": "json",
+        "ok": false,
+        "bug_type": "syntax"
+      },
+      "aion": {
+        "result": {
+          "class": "prose",
+          "ok": true,
+          "hash": "45e6d3dbf114b6d2c59f0353e18e4b3dcf133cfd15c80b311e785f656b77ec2d",
+          "error_code": null,
+          "latency_ms": 0.017530051991343498
+        },
+        "check": {
+          "class_match": false,
+          "ok_match": false,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "ops_valid_add",
+      "description": "Sobre ops válido con add",
+      "expected": {
+        "class": "ops-json",
+        "ok": true,
+        "bug_type": "none"
+      },
+      "aion": {
+        "result": {
+          "class": "ops-json",
+          "ok": false,
+          "hash": null,
+          "error_code": "bad_op",
+          "latency_ms": 0.014050980098545551
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": false,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "prose_simple",
+      "description": "Prosa simple (veredicto non_structural honesto)",
+      "expected": {
+        "class": "prose",
+        "ok": true,
+        "bug_type": "none"
+      },
+      "aion": {
+        "result": {
+          "class": "prose",
+          "ok": true,
+          "hash": "9bd027ee7484510da334d19ce22a84c9ef9d5727ae555c25b9e3690410361717",
+          "error_code": null,
+          "latency_ms": 0.011230004020035267
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "prose_multiline",
+      "description": "Prosa multilínea",
+      "expected": {
+        "class": "prose",
+        "ok": true,
+        "bug_type": "none"
+      },
+      "aion": {
+        "result": {
+          "class": "prose",
+          "ok": true,
+          "hash": "51232af2d53395dd4c8d9faae6fe4e325d99ddfbe9b1716c1a7aecd7fbbf0f6e",
+          "error_code": null,
+          "latency_ms": 0.00991998240351677
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "aion_valid_module",
+      "description": "Módulo AION válido (pero sin hash nativo en slice 2-3)",
+      "expected": {
+        "class": "aion",
+        "ok": false,
+        "bug_type": "none"
+      },
+      "aion": {
+        "result": {
+          "class": "aion",
+          "ok": false,
+          "hash": null,
+          "error_code": "aion-syntax",
+          "latency_ms": 0.038841040804982185
+        },
+        "check": {
+          "class_match": true,
+          "ok_match": true,
+          "correct": true
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "aion": {
+      "accuracy": 83.33333333333334,
+      "p50_ms": 0.030620023608207703,
+      "p90_ms": 0.19174301996827126,
+      "p99_ms": 0.6265490083023906
+    },
+    "ast": {
+      "accuracy": 100.0,
+      "p50_ms": 0.02492999192327261,
+      "p90_ms": 0.04845100920647383,
+      "p99_ms": 0.04845100920647383
+    }
+  }
+}
