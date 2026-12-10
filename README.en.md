@@ -2,9 +2,22 @@
 
 [ES](README.md) · **EN**
 
+[![CI](https://github.com/vjzamo/aion/actions/workflows/ci.yml/badge.svg)](https://github.com/vjzamo/aion/actions/workflows/ci.yml) · [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) · [![Python ≥3.12](https://img.shields.io/badge/python-3.12%2B-blue)](pyproject.toml) · [![dependencies: zero](https://img.shields.io/badge/dependencies-zero-brightgreen)](pyproject.toml)
+
 > **The trusted identity & verification layer for AI-generated artifacts** (ADR-017): every artifact gets a verified cross-impl cryptographic hash (Python = Rust = pip = MCP), a deterministic zero-API-cost verdict (p50 = 0.324 ms measured), or an exact structured rejection with repair guidance — verification never repairs and never hallucinates (100% local deterministic computation). Reproducible 2-minute demo: `python3 experiments/interop/f8_demo.py` (0 API calls).
 
 > Project governed by `prompt` (master directive). Status: **M0–M4 completed — 2026-12-09**: validation campaign E1–E5 executed with a real credential (255 authentic records, 0 dry-runs); gates measured and **ADR-015 adopted** — it closes the efficiency-vs-Python thesis for general-purpose LLMs (refuted by measurement) and repositions AION toward its verified assets: frozen core v0.4 (conformance 144+2skip, Lean P1/P3 without `sorry`, Rust 2032/2032 + 31/31) and the deterministic operational layer `aionzero/` (116 tests: 115 + 1 measured real-MCP-client compatibility via the official SDK — honest skip without it; verified relay, verification at zero API cost; Rust port slice 1 with differential verification).
+
+## Quick install (MCP interop layer)
+
+Requirements: Python ≥3.12 · **zero dependencies** · MIT. Wheel with published sha256 in the [v0.4.0 Release](https://github.com/vjzamo/aion/releases/tag/v0.4.0) (installation from that URL verified):
+
+```bash
+pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop-0.1.0-py3-none-any.whl
+aion-interop-mcp        # MCP stdio server — or from the repo: python3 -m aionzero.mcp_server
+```
+
+Real MCP client configuration (official SDK 2.3.0 and MCP Inspector 2.18.0 measured): [EN quickstart](docs/AION_F7_MCP.en.md) · [ES](docs/AION_F7_MCP.md) · reproducible 2-minute demo (0 API calls): `python3 experiments/interop/f8_demo.py`.
 
 ## What is AION (thesis in one sentence)
 A **semantically canonical, content-addressed substrate** with **dual text/binary serialization** of identical semantics, a **delta and task protocol between agents**, and an **isolated, measured runtime** — where effects and capabilities are the same mechanism, and where every error, contract and task is a typed value of the language. Designed exclusively so that AIs can program, understand, modify and verify software at minimal total cost (tokens × reliability) and independent of vendors.

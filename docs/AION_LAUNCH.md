@@ -34,15 +34,22 @@ Today you cannot prove which AI generated which code, whether it is canonical, o
 ## Cómo probarlo en 2 minutos (comandos exactos, verificados)
 
 ```bash
-git clone <URL-del-repo> && cd AION
+git clone https://github.com/vjzamo/aion && cd aion
 python3 experiments/interop/f8_demo.py     # demo 4/4 — 0 llamadas API, exit 0
 python3 -m aionzero.mcp_server             # servidor MCP stdio (cero deps; Ctrl-C/EOF para parar)
 python3 -m pytest aionzero/ -q             # 115 passed, 1 skipped
 cd prototype && python3 -m pytest tests/ -q && cd ..   # congelada: 144 passed, 2 skipped
 ```
 
+Instalación sin clonar (wheel de la [Release v0.4.0](https://github.com/vjzamo/aion/releases/tag/v0.4.0), sha256 en las notas):
+
+```bash
+pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop-0.1.0-py3-none-any.whl
+aion-interop-mcp
+```
+
 ## Estado honesto al publicar
 
 - **TRL≈4–5**: ingeniería verificada + medición honesta bidireccional; la adopción real es el gate **F8** (falsable: ≥1 integración externa documentada, o FAIL honesto divulgado).
-- Secuencia de lanzamiento: **push (usuario) → CI pública verde → announcement (usuario, este kit) → F8 medido**.
-- Pendientes del promotor: URL del repo (o "autoriza gh") · rotar clave nodeclub (expuesta en chat) · identidad pública `raul@larula` en los commits.
+- Secuencia de lanzamiento: push ✓ (2026-12-10) · CI pública ✓ (3 jobs verdes) · Release `v0.4.0` con wheel ✓ → **announcement (usuario, este kit)** → F8 medido.
+- Pendientes del promotor: rotar clave nodeclub (expuesta en chat) · identidad pública `raul@larula` en los commits (mantener o noreply de GitHub) · announcement (este kit) · PyPI (nombre/versión `aion-interop 0.1.0` provisionales) si se desea distribución adicional.
