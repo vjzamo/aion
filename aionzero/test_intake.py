@@ -230,3 +230,42 @@ def test_valid_artifact_verdict_and_hash_invariant_under_guards():
     assert r["ok"] is True and r["class"] == "aion" and r["hash"]
     rc = canonicalize(src)
     assert rc["ok"] is True and rc["hash"] == r["hash"]
+
+# ------------------------------------------------------------------
+# I1 (revisión XLIII): el límite de recursión de Python es un rechazo
+# estructurado, no una excepción.
+#
+# Hallazgo de la revisión: `verify()` elevaba RecursionError —no capturado por
+# los `except ValueError` / `except SyntaxError`— con anidación JSON extrema y
+# con fuentes Python patológicas. Criterio I1: NUNCA lanza por contenido.
+# ------------------------------------------------------------------
+
+def test_i1_deep_json_nesting_is_structured_rejection():
+    v = verify("[" * 100_000)
+    assert v["ok"] is False and "hash" not in v
+    assert v["error"]["code"] == "input-too-complex"
+
+
+def test_i1_pathological_python_source_is_structured_rejection():
+    v = verify("x = 1" + "+1" * 200_000)
+    assert v["class"] == "python" and v["ok"] is False and "hash" not in v
+    assert v["error"]["code"] == "input-too-complex"
+
+
+def test_i1_too_complex_verdict_is_deterministic():
+    # El mensaje no debe depender del texto (variables) de la excepción.
+    assert verify("[" * 100_000) == verify("[" * 100_000)
+
+
+def test_i1_unparse_recursion_error_is_structured(monkeypatch):
+    import ast
+    src = "def f():\n    return 1"
+
+    def _boom(_tree):
+        raise RecursionError("inyectado por el test")
+
+    monkeypatch.setattr(ast, "unparse", _boom)
+    v = verify(src)
+    assert v["ok"] is False and v["error"]["code"] == "input-too-complex"
+    c = canonicalize(src)
+    assert c["ok"] is False and c["error"]["code"] == "input-too-complex"

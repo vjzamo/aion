@@ -113,6 +113,20 @@ def _guard_utf8(text: str):
     return None
 
 
+def _too_complex(cls=None) -> dict:
+    """Rechazo estructurado por límite de recursión de Python (revisión XLIII,
+    criterio I1): `json.loads`, `ast.parse` y `ast.unparse` elevan
+    RecursionError ante anidación o complejidad extrema. El mensaje es fijo
+    (el de la excepción depende de la pila → rompería el determinismo).
+    Hermano de `input-too-large`; los hashes de artefactos válidos NO cambian."""
+    return {"class": cls, "ok": False,
+            "error": {"code": "input-too-complex",
+                      "message": "anidación excesiva para el verificador "
+                                 "(límite de recursión)",
+                      "repair": "reducir la anidación o dividir el artefacto "
+                                "en partes verificables"}}
+
+
 def extract_fenced(text: str) -> list:
     """Extrae bloques (lang, cuerpo) de fences ```lang … ``` en orden."""
     return [(m.group(1).lower(), m.group(2)) for m in _FENCE_RE.finditer(text)]
@@ -139,7 +153,12 @@ def _verify_python(src: str) -> dict:
                           "message": f"SyntaxError línea {e.lineno}: {e.msg}",
                           "repair": "corregir la sintaxis señalada; el artefacto "
                                     "no es Python válido (la capa no lo repara)"}}
-    canon = ast.unparse(tree).encode("utf-8")
+    except RecursionError:               # XLIII: fuente patológica — I1
+        return _too_complex(PYTHON)
+    try:
+        canon = ast.unparse(tree).encode("utf-8")
+    except RecursionError:               # XLIII: idem (profundidad del árbol)
+        return _too_complex(PYTHON)
     return {"class": PYTHON, "ok": True,
             "hash": _domain("python", canon),
             "canonical_bytes": len(canon),
@@ -224,6 +243,8 @@ def _classify_raw(text: str) -> dict:
         obj = json.loads(text)
     except (ValueError, TypeError):
         obj = None
+    except RecursionError:               # XLIII: anidación extrema — I1
+        return _too_complex(None)
     if isinstance(obj, dict) and "ops" in obj:
         return _verify_ops_json(obj)
     if obj is not None:
@@ -312,8 +333,11 @@ def canonicalize(text):
         return {"class": cls, "ok": True, "canonical": None,
                 "note": "la prosa no tiene forma canónica (veredicto honesto)"}
     if cls == PYTHON:
-        return {"class": cls, "ok": True, "canonical": ast.unparse(ast.parse(text)),
-                "hash": v.get("hash")}
+        try:
+            canon = ast.unparse(ast.parse(text))
+        except RecursionError:           # XLIII — I1
+            return _too_complex(cls)
+        return {"class": cls, "ok": True, "canonical": canon, "hash": v.get("hash")}
     if cls in (JSON, OPS_JSON):
         obj = json.loads(text)
         return {"class": cls, "ok": True,
