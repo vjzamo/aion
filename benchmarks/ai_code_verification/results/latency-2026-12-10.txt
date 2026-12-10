@@ -1,0 +1,22 @@
+Python 3.14.4 · AMD Ryzen 5 5600X 6-Core Processor · mediana en µs (p50/p90/p99 entre paréntesis)
+carga             bytes                         AION verify                 línea base (stdlib)  razón
+prose_39B            39        3.85 (     7.69/    11.99)        0.44 (     0.78/     1.11)    8.7×  [sha256 de los bytes]
+json_35B             35        4.78 (     5.24/    10.33)        0.94 (     1.22/     2.04)    5.1×  [json.loads]
+prose_2KB          2000        6.44 (    10.11/    13.43)        1.35 (     1.71/     2.09)    4.8×  [sha256 de los bytes]
+prose_20KB        20000       29.26 (    42.37/    56.63)        9.49 (    10.00/    12.47)    3.1×  [sha256 de los bytes]
+prose_100KB      100000      166.84 (   193.04/   228.93)       45.57 (    47.88/    54.24)    3.7×  [sha256 de los bytes]
+prose_1MB       1000000     1695.63 (  1792.05/  1913.60)      483.74 (   527.93/   567.32)    3.5×  [sha256 de los bytes]
+python_100KB     100000    49526.64 ( 51254.12/ 51393.92)    25000.84 ( 29236.36/ 30830.02)    2.0×  [ast.parse]
+json_100KB       101053     1992.32 (  2296.22/  3805.74)      684.80 (  1002.75/  2716.66)    2.9×  [json.loads]
+json_1MB        1010395    29936.12 ( 39113.07/ 41431.79)     8564.22 ( 10715.64/ 10849.97)    3.5×  [json.loads]
+
+carga             bytes   Rust verify   Python verify   Python / Rust
+prose_39B            39          0.77            3.85            5.0×
+json_35B             35          1.16            4.78            4.1×
+prose_2KB          2000          8.03            6.44            0.8×
+prose_20KB        20000         75.39           29.26            0.4×
+prose_100KB      100000        382.64          166.84            0.4×
+prose_1MB       1000000       3907.12         1695.63            0.4×
+python_100KB     100000         33.28        49526.64  no comparable: el puerto Rust devuelve unsupported (no verifica)
+json_100KB       100073       1678.83         1992.32            1.2×
+json_1MB        1000007      17130.99        29936.12            1.7×

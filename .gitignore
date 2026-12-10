@@ -14,4 +14,4 @@ build/
 
 # Estado del harness/orquestador (local, no pertenece al repo público)
 .dynos/
-prototype/.dynos/
+prototype/.dynos/examples/04_ai_code_verification/audit_trail.jsonl

@@ -1,102 +1,99 @@
-# Benchmarks: Verificación de código IA
+# Benchmarks: latency of a verdict
 
-Comparativas reales de AION contra herramientas de análisis estático básico.
+What a `verify()` call costs, measured against the cheapest standard-library
+equivalent, in Python and in the Rust port.
 
-## Objetivo
+This directory measures **time, not accuracy**. Accuracy is a property of tests,
+not of a stopwatch: it is covered by `aionzero/test_intake.py`, by the frozen
+core's suite and by the differential goldens of `aionzero-rs`
+(see [Python/Rust parity](../../docs/PARITY_PYTHON_RUST.md)). An earlier
+version of this directory published an "83.3 % accuracy" figure; it came from
+12 hand-written cases and was withdrawn.
 
-Demostrar el valor de AION con métricas concretas:
-- **Precisión**: % de casos clasificados correctamente
-- **Velocidad**: latencia p50, p90, p99 (ms)
-- **Consistencia**: hash cross-impl (Python = Rust = pip = MCP)
-
-## Estructura
-
-```
-benchmarks/ai_code_verification/
-├── corpus.py              # Corpus de casos de prueba (12 casos)
-├── benchmark.py           # Script ejecutable del benchmark
-├── benchmark_results.json # Resultados generados (JSON)
-└── README.md             # Este archivo
-```
-
-## Corpus de prueba
-
-**12 casos** cubriendo:
-- **Python** (5): 3 con bugs sintácticos + 2 válidos
-- **JSON** (3): 2 válidos + 1 inválido (coma final)
-- **Ops-JSON** (1): sobre válido con add
-- **Prosa** (2): simple + multilínea
-- **AION** (1): módulo válido (sin hash nativo en slice 2-3)
-
-**Fuentes**: bugs reales observados en código generado por LLMs (GPT-4, Claude, etc.)
-
-## Ejecución
+## Reproduce
 
 ```bash
-cd benchmarks/ai_code_verification
-python3 benchmark.py
+python3 benchmarks/ai_code_verification/bench.py           # Python, with baselines
+python3 benchmarks/ai_code_verification/bench.py --rust    # + Rust port (needs cargo)
 ```
 
-**Salida**: métricas comparativas AION vs `ast.parse()` + reporte JSON.
+Nothing is written by the script. `results/` holds dated stdout captures,
+redirected by hand and never edited; they are records, not gates.
 
-## Resultados medidos (2026-12-10)
+## Method
 
-### AION intake.verify()
+- Deterministic workloads: the same texts as `aionzero-rs/tests/bench_verify.rs`.
+- Warm-up, then N timed calls per workload (N chosen so each run lasts ≈0.2 s,
+  minimum 20, maximum 200,000). p50 / p90 / p99 over those calls; the median is
+  used for every ratio.
+- The baseline is the cheapest standard-library call that does the minimum
+  equivalent work (`hashlib.sha256`, `json.loads`, `ast.parse`). It is a floor,
+  not a competitor: none of them returns a verdict.
+- One run on one desktop. Medians moved by roughly ±30 % between runs on the
+  large Python and JSON workloads while other processes were active. Read the
+  ratios and the orders of magnitude, not the last digit.
 
-| Métrica | Valor |
-|---------|-------|
-| **Precisión** | 83.3% (10/12 casos) |
-| **Latencia p50** | 0.031 ms |
-| **Latencia p90** | 0.192 ms |
-| **Latencia p99** | 0.627 ms |
+## Results (2026-12-10)
 
-### ast.parse() (comparación)
+Environment: Python 3.14.4 · AMD Ryzen 5 5600X 6-Core Processor. Medians in µs.
 
-| Métrica | Valor |
-|---------|-------|
-| **Precisión** (solo sintaxis Python) | 100.0% |
-| **Latencia p50** | 0.025 ms |
-| **Latencia p90** | 0.048 ms |
-| **Latencia p99** | 0.048 ms |
+| Workload | Bytes | AION `verify` p50 | p90 | p99 | Baseline p50 | AION / baseline | Baseline |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `prose_39B` | 39 | 3.85 | 7.69 | 11.99 | 0.44 | 8.7× | `hashlib.sha256` of the bytes |
+| `json_35B` | 35 | 4.78 | 5.24 | 10.33 | 0.94 | 5.1× | `json.loads` |
+| `prose_2KB` | 2,000 | 6.44 | 10.11 | 13.43 | 1.35 | 4.8× | `hashlib.sha256` of the bytes |
+| `prose_20KB` | 20,000 | 29.26 | 42.37 | 56.63 | 9.49 | 3.1× | `hashlib.sha256` of the bytes |
+| `prose_100KB` | 100,000 | 166.84 | 193.04 | 228.93 | 45.57 | 3.7× | `hashlib.sha256` of the bytes |
+| `prose_1MB` | 1,000,000 | 1,695.63 | 1,792.05 | 1,913.60 | 483.74 | 3.5× | `hashlib.sha256` of the bytes |
+| `python_100KB` | 100,000 | 49,526.64 | 51,254.12 | 51,393.92 | 25,000.84 | 2.0× | `ast.parse` |
+| `json_100KB` | 101,053 | 1,992.32 | 2,296.22 | 3,805.74 | 684.80 | 2.9× | `json.loads` |
+| `json_1MB` | 1,010,395 | 29,936.12 | 39,113.07 | 41,431.79 | 8,564.22 | 3.5× | `json.loads` |
 
-## Ventajas de AION sobre análisis estático básico
+| Workload | Python `verify` p50 | Rust `verify` p50 | Python / Rust | Note |
+|---|---:|---:|---:|---:|---|
+| `prose_39B` | 3.85 | 0.77 | 5.0× | |
+| `json_35B` | 4.78 | 1.16 | 4.1× | |
+| `prose_2KB` | 6.44 | 8.03 | 0.8× | |
+| `prose_20KB` | 29.26 | 75.39 | 0.4× | |
+| `prose_100KB` | 166.84 | 382.64 | 0.4× | |
+| `prose_1MB` | 1,695.63 | 3,907.12 | 0.4× | |
+| `python_100KB` | 49,526.64 | — | — | not comparable: the Rust port returns `unsupported` (it does not verify) |
+| `json_100KB` | 1,992.32 | 1,678.83 | 1.2× | |
+| `json_1MB` | 29,936.12 | 17,130.99 | 1.7× | |
 
-1. **Clasificación múltiple**: python, json, ops-json, prose, aion
-2. **Identidad cross-impl**: hash determinista reproducible (Python = Rust = pip = MCP)
-3. **Rechazo estructurado**: código + mensaje + guía de reparación (no improvisa)
-4. **Audit trail**: provenance verificable en JSONL
-5. **No solo sintaxis**: también estructura y contexto
+Raw output: [results/latency-2026-12-10.txt](results/latency-2026-12-10.txt).
 
-## Limitaciones de AION (honestas)
+## How to read them
 
-1. **No hace type checking**: requiere núcleo CONGELADO o mypy
-2. **No hace linting**: requiere pylint/ruff
-3. **No detecta bugs lógicos**: requiere pruebas o análisis semántico
+**A verification costs more than hashing, and it should.** `verify()` classifies
+the text, builds a canonical form, hashes it with domain separation and returns a
+structured verdict. That is 3.5–8.7× the cost of a bare `hashlib.sha256` on prose.
+In absolute terms it is single-digit microseconds for a short artifact, about
+1.7 ms for 1 MB of prose and about 30 ms for 1 MB of JSON.
 
-## Conclusión
+**The Python path is dominated by the parser it delegates to.** On 100 KB of
+Python the baseline `ast.parse` alone takes 25 ms; `verify()` adds `ast.unparse`,
+the metadata and the hash and ends at 2.0× that. AION does not make parsing
+cheap, and these numbers say nothing about a model loop: for the measured effect
+on tokens and turnaround see [the E1–E5 experiments](../../docs/AION_EXPERIMENTS_E1_E5.md),
+which report their own negative result.
 
-**AION complementa (no reemplaza) análisis estático**:
-- AION: verificación estructural + identidad + audit trail
-- Análisis estático: linting + type checking + seguridad
+**The Rust port wins on small artifacts, and on large JSON.** Below about 2 KB
+it is 4–5× faster than Python. On large prose it is 2–3× slower, because the
+port carries its own SHA-256 (zero dependencies is a hard requirement for it) at
+roughly 0.26 GB/s, while `hashlib` uses OpenSSL at about 2.1 GB/s on this
+machine. On large JSON it is 1.2–1.7× faster: there Python pays most of the
+cost in canonicalization (`json.dumps` with sorted keys over a million-byte
+document), which the port does comparatively cheaper. There is no single
+break-even size; it depends on the class. `python_100KB` is not comparable: the
+port returns `unsupported` for Python sources, and an "unsupported" is not a
+verification.
 
-**Caso de uso ideal**: combinar AION (gate de integridad) + mypy/pylint (calidad) + pruebas (correctitud).
+## What is not compared
 
-## Casos fallidos (análisis honesto)
-
-### 1. `json_invalid_trailing_comma`
-- **Esperado**: json/False (rechazar coma final)
-- **Obtenido**: aceptado (parser JSON estricto de aionzero-rs puede diferir)
-- **Causa**: el parser JSON puede ser más permisivo que json.loads de Python
-- **Acción**: verificar fidelidad del parser (slice 1 vs Python json)
-
-### 2. `ops_valid_add`
-- **Esperado**: ops-json/True (sobre válido)
-- **Obtenido**: rechazado
-- **Causa**: validación ops puede requerir formato específico o HashStore
-- **Acción**: verificar contrato ops v1.1 y validación en sombra
-
-## Referencias
-
-- [F8 — Demo verificación código IA](../../examples/04_ai_code_verification/)
-- [ADR-016 — Ingestión canónica](../../docs/AION_DECISIONS.md)
-- [aionzero/intake.py](../../aionzero/intake.py) — fuente de verdad del contrato
+- **No head-to-head against other tools** (linters, type checkers, other
+  provenance schemes) has been run. There is no accuracy comparison to show.
+- Single process, single machine, CPython 3.14 on x86-64 Linux. No numbers for
+  Windows, macOS, other interpreters, concurrent load, memory or cold start.
+- The MCP server adds stdio transport on top; it is measured separately in
+  [the MCP document](../../docs/AION_F7_MCP.en.md).

@@ -1,7 +1,7 @@
 # AION INTEROP — Build y release reproducible
 #
 # Uso:
-#   make wheel          # Construir wheel
+#   make wheel          # Construir wheel (reproducible: SOURCE_DATE_EPOCH = commit)
 #   make checksums      # Generar checksums SHA256
 #   make verify         # Verificar build (tests + wheel)
 #   make clean          # Limpiar artefactos de build
@@ -13,6 +13,12 @@ PYTHON := python3
 VENV := .venv-build
 WHEEL_DIR := dist
 CHECKSUM_FILE := dist/SHA256SUMS
+
+# Reproducible: las marcas de tiempo del zip se fijan a la fecha del último
+# commit (SOURCE_DATE_EPOCH, el estándar de builds reproducibles). Sin ello,
+# dos builds del mismo código dan sha256 distintos (medido, revisión XLIII).
+SOURCE_DATE_EPOCH ?= $(shell git log -1 --format=%ct 2>/dev/null || date +%s)
+export SOURCE_DATE_EPOCH
 
 # Versión actual (sincronizar con pyproject.toml)
 VERSION := 0.1.0
@@ -60,9 +66,9 @@ test-rust:
 
 # Todos los tests
 test: test-python test-rust
-	@echo "🧪 Ejecutando testing exhaustivo..."
-	$(PYTHON) benchmarks/ai_code_verification/exhaustive_test.py
-	@echo "✅ Testing exhaustivo passado"
+	@echo "🧪 Comprobando las promesas públicas contra los artefactos reales..."
+	$(PYTHON) tools/check_claims.py
+	@echo "✅ Promesas comprobadas (un SKIP no cuenta como PASS)"
 
 # Verificar build completo
 verify: test wheel checksums verify-checksums

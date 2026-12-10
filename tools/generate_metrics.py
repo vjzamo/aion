@@ -1,212 +1,181 @@
 #!/usr/bin/env python3
-"""Genera métricas consistentes desde los resultados reales de tests.
+"""Generate — or verify — the project's test metrics from actual test runs.
 
-Uso:
-    python3 tools/generate_metrics.py
+Usage:
+    python3 tools/generate_metrics.py                 # run the tests, then write
+                                                       # metrics.json and docs/METRICS.md
+    python3 tools/generate_metrics.py --check python  # exit 1 if the committed metrics.json
+    python3 tools/generate_metrics.py --check rust    # disagrees with a fresh run
+    python3 tools/generate_metrics.py --check all
 
-Salida:
-    - metrics.json: métricas en formato JSON para consumo automático
-    - Actualiza docs/METRICS.md con cifras sincronizadas
-
-Fuentes:
-    - pytest aionzero/test_*.py → tests Python
-    - cargo test (aionzero-rs) → tests Rust
-    - benchmarks/ai_code_verification/exhaustive_test.py → validación exhaustiva
+The numbers are measured, never typed by hand: this script runs the Python
+suite, the Rust suite and reads the parity corpus. It is a local tool. CI runs
+`--check`, so a committed number that no longer matches reality fails the build
+instead of quietly going stale.
 """
+import argparse
 import json
+import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
-from datetime import datetime
+
+REPO = Path(__file__).resolve().parents[1]
+RUST_DIR = REPO / "aionzero-rs"
+GOLDENS_INTAKE = RUST_DIR / "tests" / "goldens_intake.json"
+METRICS_JSON = REPO / "metrics.json"
+METRICS_MD = REPO / "docs" / "METRICS.md"
+SCHEMA = 1
 
 
-def run_pytest_aionzero() -> dict:
-    """Ejecuta pytest y extrae métricas."""
-    repo_root = Path(__file__).parent.parent
-    
-    # Encontrar archivos de test primero
-    test_files = list((repo_root / "aionzero").glob("test_*.py"))
-    
-    if not test_files:
-        print(f"  Warning: no se encontraron archivos de test en aionzero/")
-        return {"passed": 0, "skipped": 0, "total": 0, "status": "unknown"}
-    
-    # Ejecutar pytest con los archivos encontrados
-    result = subprocess.run(
-        ["python3", "-m", "pytest"] + [str(f) for f in test_files] + ["--tb=no", "-q"],
-        capture_output=True,
-        text=True,
-        cwd=repo_root
-    )
-
-    output = result.stdout + result.stderr
-
-    # Extraer "138 passed, 1 skipped"
-    import re
-    match = re.search(r"(\d+) passed(?:, (\d+) skipped)?", output)
-
-    if match:
-        passed = int(match.group(1))
-        skipped = int(match.group(2)) if match.group(2) else 0
-        return {
-            "passed": passed,
-            "skipped": skipped,
-            "total": passed + skipped,
-            "status": "pass" if result.returncode == 0 else "fail"
-        }
-
-    print(f"  Warning: no se pudo extraer métricas de pytest")
-    return {"passed": 0, "skipped": 0, "total": 0, "status": "unknown"}
+def run(cmd, cwd):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
 
 
-def run_cargo_test() -> dict:
-    """Ejecuta cargo test y extrae métricas."""
-    result = subprocess.run(
-        ["cargo", "test"],
-        capture_output=True,
-        text=True,
-        cwd=Path(__file__).parent.parent / "aionzero-rs"
-    )
-
-    output = result.stdout + result.stderr
-
-    # Extraer todos los "test result: ok. X passed"
-    import re
-    matches = re.findall(r"test result: ok\. (\d+) passed", output)
-
-    total_passed = sum(int(m) for m in matches)
-
-    return {
-        "passed": total_passed,
-        "failed": 0,
-        "total": total_passed,
-        "status": "pass" if result.returncode == 0 else "fail"
-    }
+def python_tests():
+    """Suite de aionzero (pytest). Los ficheros se pasan explícitos: el shell no
+    expande globs desde subprocess."""
+    files = sorted(str(p.relative_to(REPO)) for p in (REPO / "aionzero").glob("test_*.py"))
+    if not files:
+        raise SystemExit("no test files found under aionzero/")
+    proc = run([sys.executable, "-m", "pytest", *files, "-q", "--tb=no"], REPO)
+    out = proc.stdout + proc.stderr
+    counts = {name: sum(int(n) for n in re.findall(rf"(\d+) {name}\b", out))
+              for name in ("passed", "skipped", "failed", "error")}
+    if not any(counts.values()):
+        raise SystemExit(f"could not read pytest output:\n{out[-800:]}")
+    counts["total"] = sum(counts.values())
+    counts["ok"] = proc.returncode == 0 and counts["failed"] == 0 and counts["error"] == 0
+    return counts
 
 
-def run_exhaustive_test() -> dict:
-    """Ejecuta testing exhaustivo y extrae métricas."""
-    result = subprocess.run(
-        ["python3", "benchmarks/ai_code_verification/exhaustive_test.py"],
-        capture_output=True,
-        text=True,
-        cwd=Path(__file__).parent.parent
-    )
-
-    output = result.stdout + result.stderr
-
-    # Extraer "Total tests: 8" y "Passed: 8"
-    import re
-    total_match = re.search(r"Total tests: (\d+)", output)
-    passed_match = re.search(r"Passed: (\d+)", output)
-
-    if total_match and passed_match:
-        total = int(total_match.group(1))
-        passed = int(passed_match.group(1))
-        return {
-            "passed": passed,
-            "total": total,
-            "status": "pass" if passed == total else "fail"
-        }
-
-    return {"passed": 0, "total": 0, "status": "unknown"}
+def rust_tests():
+    proc = run(["cargo", "test"], RUST_DIR)
+    out = proc.stdout + proc.stderr
+    lines = re.findall(r"test result: \w+\. (\d+) passed; (\d+) failed; (\d+) ignored", out)
+    if not lines:
+        raise SystemExit(f"could not read cargo output (is cargo installed?):\n{out[-800:]}")
+    counts = {"passed": 0, "failed": 0, "ignored": 0}
+    for passed, failed, ignored in lines:
+        for key, value in zip(("passed", "failed", "ignored"), (passed, failed, ignored)):
+            counts[key] += int(value)
+    counts["total"] = counts["passed"] + counts["failed"]
+    counts["ok"] = proc.returncode == 0 and counts["failed"] == 0
+    return counts
 
 
-def generate_metrics() -> dict:
-    """Genera métricas completas."""
-    print("Ejecutando tests Python (aionzero)...")
-    aionzero_metrics = run_pytest_aionzero()
-
-    print("Ejecutando tests Rust (aionzero-rs)...")
-    rust_metrics = run_cargo_test()
-
-    print("Ejecutando testing exhaustivo...")
-    exhaustive_metrics = run_exhaustive_test()
-
-    metrics = {
-        "generated_at": datetime.now().isoformat(),
-        "aionzero": aionzero_metrics,
-        "aionzero_rs": rust_metrics,
-        "exhaustive_test": exhaustive_metrics,
-        "total_tests": (
-            aionzero_metrics["total"] +
-            rust_metrics["total"] +
-            exhaustive_metrics["total"]
-        ),
-        "all_passed": (
-            aionzero_metrics["status"] == "pass" and
-            rust_metrics["status"] == "pass" and
-            exhaustive_metrics["status"] == "pass"
-        )
-    }
-
-    return metrics
+def parity():
+    """El corpus de paridad Python↔Rust lo genera Python; aquí solo se lee."""
+    if not GOLDENS_INTAKE.exists():
+        raise SystemExit(f"missing {GOLDENS_INTAKE} — run aionzero-rs/tools/gen_intake_goldens.py")
+    g = json.loads(GOLDENS_INTAKE.read_text(encoding="utf-8"))
+    meta = g["meta"]
+    return {"cases": meta["cases"], "full": meta["full"], "class_only": meta["class"],
+            "known_gaps": meta["gap_bigint"], "python_version": meta["python"],
+            "float_vectors": len(g["floats"]), "json_documents": len(g["json_canon"])}
 
 
-def update_docs(metrics: dict):
-    """Actualiza docs/METRICS.md con métricas sincronizadas."""
-    docs_dir = Path(__file__).parent.parent / "docs"
-    docs_dir.mkdir(exist_ok=True)
+def collect(parts):
+    out = {}
+    if "python" in parts:
+        print("running the Python suite…", file=sys.stderr)
+        out["python"] = python_tests()
+    if "rust" in parts:
+        print("running the Rust suite…", file=sys.stderr)
+        out["rust"] = rust_tests()
+    out["parity"] = parity()
+    return out
 
-    metrics_file = docs_dir / "METRICS.md"
 
-    content = f"""# Métricas del Proyecto (Generadas Automáticamente)
+# Campos que `--check` compara: solo los que no dependen de la máquina.
+CHECKED = {
+    "python": ("total", "failed", "ok"),
+    "rust": ("passed", "failed", "ok"),
+    "parity": ("cases", "full", "class_only", "known_gaps", "float_vectors", "json_documents"),
+}
 
-**Última actualización**: {metrics['generated_at']}
 
-## Estado General
+def check(parts, committed):
+    fresh = collect(parts)
+    drift = []
+    for section, fields in CHECKED.items():
+        if section not in fresh and section != "parity":
+            continue
+        for field in fields:
+            was = committed.get(section, {}).get(field)
+            now = fresh[section].get(field)
+            status = "OK" if was == now else "DRIFT"
+            print(f"{status:5} {section}.{field}: committed={was!r} now={now!r}")
+            if was != now:
+                drift.append(f"{section}.{field}")
+    return drift
 
-**Status**: {"✅ PASS" if metrics['all_passed'] else "❌ FAIL"}
 
-## Tests Python (aionzero)
-
-- **Passed**: {metrics['aionzero']['passed']}
-- **Skipped**: {metrics['aionzero']['skipped']}
-- **Total**: {metrics['aionzero']['total']}
-- **Status**: {"✅" if metrics['aionzero']['status'] == 'pass' else "❌"}
-
-## Tests Rust (aionzero-rs)
-
-- **Passed**: {metrics['aionzero_rs']['passed']}
-- **Total**: {metrics['aionzero_rs']['total']}
-- **Status**: {"✅" if metrics['aionzero_rs']['status'] == 'pass' else "❌"}
-
-## Testing Exhaustivo (Validación de Promesas)
-
-- **Passed**: {metrics['exhaustive_test']['passed']}
-- **Total**: {metrics['exhaustive_test']['total']}
-- **Status**: {"✅" if metrics['exhaustive_test']['status'] == 'pass' else "❌"}
-
-## Resumen
-
-**Total de tests**: {metrics['total_tests']}
-**Todos passing**: {"✅ Sí" if metrics['all_passed'] else "❌ No"}
-
----
-
-*Este archivo se genera automáticamente con `python3 tools/generate_metrics.py`.*
-*No editar manualmente — las cifras se sincronizan desde los resultados reales de CI.*
-"""
-
-    metrics_file.write_text(content)
-    print(f"\n✅ Documentación actualizada: {metrics_file}")
+def render(metrics):
+    py, rs, par = metrics["python"], metrics["rust"], metrics["parity"]
+    lines = [
+        "# Metrics",
+        "",
+        "Generated by `tools/generate_metrics.py` — measured by running the tests,",
+        "never typed by hand. CI re-runs them with `--check`, so a committed number",
+        "that stops matching reality fails the build instead of going stale.",
+        "",
+        f"Last generated: {metrics['generated_at']} (local run)",
+        "",
+        "| Component | Result |",
+        "|---|---|",
+        f"| Python suite (`aionzero`) | {py['passed']} passed · {py['skipped']} skipped · "
+        f"{py['failed']} failed — {py['total']} total |",
+        f"| Rust suite (`aionzero-rs`) | {rs['passed']} passed · {rs['failed']} failed · "
+        f"{rs['ignored']} ignored (opt-in benchmark) |",
+        f"| Python↔Rust parity corpus | {par['cases']} cases: {par['full']} full parity · "
+        f"{par['class_only']} class-only · {par['known_gaps']} declared gaps |",
+        f"| Float canonical-form fuzz | {par['float_vectors']:,} vectors |",
+        f"| JSON canonical-form fuzz | {par['json_documents']:,} documents |",
+        "",
+        "How to read them:",
+        "",
+        "- **The skipped Python test** needs the official MCP SDK; it is skipped when the",
+        "  SDK is not installed and runs when it is.",
+        "- **Full parity** means the Rust port reproduces class, status, hash and error code",
+        "  of the Python implementation. **Class-only** means it only matches the class",
+        "  (Python and AION sources, ops envelopes that need the replay). **Declared gaps**",
+        "  are inputs the Rust port refuses to certify instead of guessing.",
+        "- These are test counts, not a measure of quality or of adoption.",
+        "",
+        "Regenerate: `python3 tools/generate_metrics.py` · "
+        "Parity corpus: `python3 aionzero-rs/tools/gen_intake_goldens.py`",
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def main():
-    """Punto de entrada."""
-    metrics = generate_metrics()
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", choices=["python", "rust", "all"], help=None)
+    args = ap.parse_args()
+    parts = ["python", "rust"] if args.check in (None, "all") else [args.check]
 
-    # Guardar JSON
-    output_file = Path(__file__).parent.parent / "metrics.json"
-    with open(output_file, "w") as f:
-        json.dump(metrics, f, indent=2)
-    print(f"✅ Métricas guardadas: {output_file}")
+    if args.check:
+        if not METRICS_JSON.exists():
+            raise SystemExit("metrics.json is missing: run tools/generate_metrics.py")
+        committed = json.loads(METRICS_JSON.read_text(encoding="utf-8"))
+        drift = check(parts, committed)
+        if drift:
+            raise SystemExit(f"METRICS DRIFT in {drift} — run: python3 tools/generate_metrics.py")
+        print(f"metrics.json matches a fresh run ({', '.join(parts)}).")
+        return
 
-    # Actualizar documentación
-    update_docs(metrics)
-
-    # Exit code
-    sys.exit(0 if metrics['all_passed'] else 1)
+    metrics = {"schema": SCHEMA,
+               "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    metrics.update(collect(parts))
+    METRICS_JSON.write_text(json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    METRICS_MD.parent.mkdir(exist_ok=True)
+    METRICS_MD.write_text(render(metrics), encoding="utf-8")
+    print(f"wrote {METRICS_JSON.relative_to(REPO)} and {METRICS_MD.relative_to(REPO)}")
+    if not (metrics.get("python", {"ok": True})["ok"] and metrics.get("rust", {"ok": True})["ok"]):
+        raise SystemExit("some suite is NOT green — the metrics record that, they do not hide it")
 
 
 if __name__ == "__main__":

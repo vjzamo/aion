@@ -1,22 +1,28 @@
 {
-  "generated_at": "2026-12-10T12:46:09.338008",
-  "aionzero": {
-    "passed": 161,
-    "skipped": 1,
-    "total": 162,
-    "status": "pass"
+  "generated_at": "2026-12-10T14:30:09+00:00",
+  "parity": {
+    "cases": 571,
+    "class_only": 291,
+    "float_vectors": 3720,
+    "full": 276,
+    "json_documents": 800,
+    "known_gaps": 4,
+    "python_version": "3.14.4"
   },
-  "aionzero_rs": {
-    "passed": 34,
+  "python": {
+    "error": 0,
     "failed": 0,
-    "total": 34,
-    "status": "pass"
+    "ok": true,
+    "passed": 176,
+    "skipped": 1,
+    "total": 177
   },
-  "exhaustive_test": {
-    "passed": 8,
-    "total": 8,
-    "status": "pass"
+  "rust": {
+    "failed": 0,
+    "ignored": 1,
+    "ok": true,
+    "passed": 68,
+    "total": 68
   },
-  "total_tests": 204,
-  "all_passed": true
+  "schema": 1
 }
