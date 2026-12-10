@@ -13,11 +13,13 @@ fixed and made different, so the check fails every time the defect is present
 and not just some of the time.
 
 Usage:
-    python3 tools/check_claims.py        # exit 0 = no check failed
+    python3 tools/check_claims.py            # exit 0 = no check failed
+    python3 tools/check_claims.py --strict   # a SKIP fails too (CI: nothing may be skipped)
 
 What a pass means: the claim held on this machine, for the inputs exercised
 here. It is not a proof, and it says nothing about adoption.
 """
+import argparse
 import ast
 import json
 import os
@@ -425,6 +427,8 @@ def c7():
 
 @claim("C8", "The committed metrics match a fresh run (no stale published numbers)")
 def c8():
+    if not shutil.which("cargo"):
+        raise Skip("cargo is not installed (generate_metrics --check all runs the Rust suite)")
     proc = subprocess.run([sys.executable, "tools/generate_metrics.py", "--check", "all"],
                           cwd=str(REPO), capture_output=True, text=True)
     drift = [line for line in proc.stdout.splitlines() if line.startswith("DRIFT")]
@@ -477,6 +481,10 @@ def c10():
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Check the public claims of AION INTEROP.")
+    ap.add_argument("--strict", action="store_true",
+                    help="a SKIP fails the run (CI: every check must have run)")
+    args = ap.parse_args()
     for fn in (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10):
         fn()
     width = max(len(r[2]) for r in RESULTS)
@@ -486,7 +494,7 @@ def main():
     failed = sum(r[1] == "FAIL" for r in RESULTS)
     skipped = sum(r[1] == "SKIP" for r in RESULTS)
     print(f"\n{passed} passed · {failed} failed · {skipped} skipped (skips are not passes)")
-    return 1 if failed else 0
+    return 1 if failed or (args.strict and skipped) else 0
 
 
 if __name__ == "__main__":

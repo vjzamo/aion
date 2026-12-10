@@ -30,7 +30,12 @@ SCHEMA = 1
 
 
 def run(cmd, cwd):
-    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    try:
+        return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    except FileNotFoundError:
+        # Mensaje claro en vez de una traza: falta la herramienta (p. ej. cargo).
+        raise SystemExit(f"'{' '.join(cmd)}': no se encontró '{cmd[0]}'. "
+                         f"¿Está instalado y en el PATH?") from None
 
 
 def python_tests():
