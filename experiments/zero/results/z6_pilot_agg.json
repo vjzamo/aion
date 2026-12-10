@@ -1,0 +1,106 @@
+{
+  "gate": "Z6-P",
+  "started_utc": "2026-12-10T10:28:46+00:00",
+  "finished_utc": "2026-12-10T10:30:47+00:00",
+  "model": "qwen2.5-coder-1.5b",
+  "base_url": "http://127.0.0.1:8088",
+  "schema_sha256": "cf93f7a1fd846e737107255e21d53ac054d74e906c2545b9e73abe82f4601aaf",
+  "mechanism": "json_object_only",
+  "mechanism_schema_based": false,
+  "probe_log": [
+    {
+      "variant": "json_schema_full",
+      "accepted": false,
+      "ok": false,
+      "raw_json_no_fences": false,
+      "error": "HTTP 500: b'{\"error\":{\"message\":\"1 validation error:\\\\n  {\\'type\\': \\'literal_error\\', \\'loc\\': (\\'body\\', \\'response_format\\', \\'type\\'), \\'msg\\': \\\\\"Input should be \\'text\\' or \\'json_object\\'\\\\\", \\'input\\': \\'json_schema\\', \\'ctx\\': {\\'expected\\': \\\\\"\\'text\\' or \\'json_object\\'\\\\\"}}\\\\n\\\\n  File \\\\\"/home/raul/.cache/aion-models/venv312/lib/python'",
+      "finish_reason": null,
+      "text_head": null
+    },
+    {
+      "variant": "guided_json_full",
+      "accepted": false,
+      "ok": true,
+      "raw_json_no_fences": false,
+      "error": null,
+      "finish_reason": "stop",
+      "text_head": "Hola! ¿En qué puedo ayudarte hoy?"
+    },
+    {
+      "variant": "json_schema_flat",
+      "accepted": false,
+      "ok": false,
+      "raw_json_no_fences": false,
+      "error": "HTTP 500: b'{\"error\":{\"message\":\"1 validation error:\\\\n  {\\'type\\': \\'literal_error\\', \\'loc\\': (\\'body\\', \\'response_format\\', \\'type\\'), \\'msg\\': \\\\\"Input should be \\'text\\' or \\'json_object\\'\\\\\", \\'input\\': \\'json_schema\\', \\'ctx\\': {\\'expected\\': \\\\\"\\'text\\' or \\'json_object\\'\\\\\"}}\\\\n\\\\n  File \\\\\"/home/raul/.cache/aion-models/venv312/lib/python'",
+      "finish_reason": null,
+      "text_head": null
+    },
+    {
+      "variant": "guided_json_flat",
+      "accepted": false,
+      "ok": true,
+      "raw_json_no_fences": false,
+      "error": null,
+      "finish_reason": "stop",
+      "text_head": "Hola! ¿En qué puedo ayudarte hoy?"
+    },
+    {
+      "variant": "json_object_only",
+      "accepted": true,
+      "ok": true,
+      "raw_json_no_fences": true,
+      "error": null,
+      "finish_reason": "stop",
+      "text_head": "{\n  \"message\": \"Hola!\"\n}"
+    }
+  ],
+  "n_records": 12,
+  "n_ok": 12,
+  "per_condition": {
+    "U": {
+      "n_calls": 6,
+      "n_ok": 6,
+      "structural_valid": 6,
+      "semantic_valid": 0,
+      "semantic_valid_bare": 0,
+      "latency_mean_s": 12.18,
+      "completion_tokens_mean": 96.0
+    },
+    "C": {
+      "n_calls": 6,
+      "n_ok": 6,
+      "structural_valid": 6,
+      "semantic_valid": 0,
+      "semantic_valid_bare": 0,
+      "latency_mean_s": 7.019,
+      "completion_tokens_mean": 101.3
+    }
+  },
+  "H1": {
+    "descripcion": "validez estructural C ≥ 90% (mecanismo)",
+    "measured": "n/a",
+    "pass": null
+  },
+  "H2": {
+    "descripcion": "semántica C ≥ semántica U + 10pp Y ≥ 50% (gate)",
+    "measured": "n/a",
+    "pass": null
+  },
+  "veredicto_z6p": "INOPERABLE-schema",
+  "rejection_codes": {
+    "check:unknown_import_name": 3,
+    "syntax": 6,
+    "check:type_mismatch": 3
+  },
+  "authenticity": {
+    "dry_runs": 0,
+    "provider_usage_records": 12
+  },
+  "disclosures": [
+    "mecanismo VERIFICADO con probe trivial (JSON crudo sin fences = evidencia de aplicación real); defecto del run-1 divulgado (criterio de aceptación débil aceptó campo ignorado; run-1 preservado como z6_pilot_run1_*_INVALID_C); umbrales H1/H2 sin tocar",
+    "definición ESTRICTA de validez semántica (n_ops ≥ 1 Y apply_ops ok) fijada ANTES de resultados; semantic_valid_bare registrado para transparencia",
+    "temperature=0.0 + seed=42 (campaña E1 usa 0.2 — piloto ≠ campaña)",
+    "max_tokens=512 (presupuesto CPU; finish_reason=length indica truncado)",
+    "1 rep sin estimación de varianza — piloto (label P), no campaña"
+  ]
+}
