@@ -215,15 +215,27 @@ fn is_code_line(line: &str) -> bool {
 /// `splitlines()` de Python corta en más puntos que `lines()` de Rust
 /// (`\r`, `\v`, `\f`, U+001C–U+001E, U+0085, U+2028`, U+2029).
 fn looks_like_code(text: &str) -> bool {
+    // Bucle sobre BYTES (sin crear slices por carácter): un artefacto grande de
+    // una sola línea se recorre entero antes de saber que solo tiene una línea.
     let b = text.as_bytes();
     let (mut i, mut start, mut seen) = (0usize, 0usize, 0usize);
     while i < b.len() {
-        let c = text[i..].chars().next().expect("límite de carácter");
-        let boundary = matches!(
-            c,
-            '\n' | '\r' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}'
-                | '\u{2028}' | '\u{2029}'
-        );
+        let c = b[i];
+        let (boundary, len) = if c < 0x80 {
+            (
+                matches!(c, b'\n' | b'\r' | 0x0b | 0x0c | 0x1c | 0x1d | 0x1e),
+                1usize,
+            )
+        } else if c == 0xc2 && b.get(i + 1) == Some(&0x85) {
+            (true, 2)
+        } else if c == 0xe2
+            && b.get(i + 1) == Some(&0x80)
+            && matches!(b.get(i + 2), Some(0xa8 | 0xa9))
+        {
+            (true, 3)
+        } else {
+            (false, utf8_len(c))
+        };
         if boundary {
             if is_code_line(&text[start..i]) {
                 return true;
@@ -232,16 +244,25 @@ fn looks_like_code(text: &str) -> bool {
             if seen == 40 {
                 return false;
             }
-            i += c.len_utf8();
-            if c == '\r' && b.get(i) == Some(&b'\n') {
+            i += len;
+            if c == b'\r' && b.get(i) == Some(&b'\n') {
                 i += 1;
             }
             start = i;
         } else {
-            i += c.len_utf8();
+            i += len;
         }
     }
     seen < 40 && is_code_line(&text[start..])
+}
+
+/// Longitud UTF-8 a partir del byte inicial (el texto es UTF-8 válido).
+fn utf8_len(first: u8) -> usize {
+    match first {
+        0xc0..=0xdf => 2,
+        0xe0..=0xef => 3,
+        _ => 4,
+    }
 }
 
 /// Puerto de `_AION_DEF_RE` sobre el texto ya recortado: `^fn \w+\s*:`.
