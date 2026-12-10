@@ -23,3 +23,4 @@ pub const OPS_VERSION: &str = "zero-ops/v1.1";
 pub mod cum;
 pub mod json;
 pub mod ops;
+pub mod sha256;
