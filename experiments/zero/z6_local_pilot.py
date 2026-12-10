@@ -10,10 +10,17 @@ en XXXIV).
 
 Condiciones por task (6 tasks E1-semilla × 1 rep):
   U — sin restricción: chat completion plano.
-  C — restringida: misma llamada + restricción aceptada por el proveedor
-      (escalera de probe divulgada: json_schema con schema commiteado →
-      guided_json → subconjunto draft-07 mecánico (prefixItems→items,
-      mismas reglas) → json_object sin schema). Si ninguna: INOPERABLE.
+  C — restringida: misma llamada + restricción VERIFICADA del proveedor
+      (escalera divulgada: json_schema con schema commiteado → guided_json →
+      subconjunto draft-07 mecánico (prefixItems→items, mismas reglas) →
+      json_object sin schema). Aceptación del probe = JSON crudo sin fences
+      bajo prompt trivial (prueba de aplicación real en el muestreo). Si
+      ninguna: INOPERABLE. Defecto del run-1 divulgado en RESULTADO XXXV:
+      el criterio débil original aceptaba campos SILENCIOSAMENTE IGNORADOS
+      (medido: llama-cpp-python 0.3.38 ignora guided_json/structured_outputs;
+      response_format json_schema → HTTP 500 'text'/'json_object' only);
+      run-1 preservado como z6_pilot_run1_*_INVALID_C. Umbrales H1/H2
+      pre-registrados SIN tocar (corrección de validez de medición, no tuning).
 
 Medición por llamada:
   - validez ESTRUCTURAL: schema (Draft202012) + contrato congelado
@@ -228,24 +235,38 @@ def measure(text: str) -> dict:
     }
 
 
-def probe_mechanism(base_url: str, system: str, user: str) -> tuple:
-    """Probe de mecanismo (1 llamada por variante, DIVULGADO, no cuenta en la
-    batería): primera variante aceptada (HTTP 200 + JSON parseable, o 200 con
-    finish_reason=length ⇒ la gramática aceptó la restricción) se usa en C.
-    Devuelve (mechanism_name, extra_payload, probe_log)."""
+TRIVIAL_SYSTEM = "Eres un asistente de pruebas."
+TRIVIAL_USER = "Responde exactamente: hola"
+
+
+def probe_mechanism(base_url: str) -> tuple:
+    """Probe de mecanismo (DIVULGADO, no cuenta en la batería): 1 llamada por
+    variante con un prompt trivial que induce prosa. Criterio de aceptación =
+    JSON CRUDO sin fences (json.loads del texto entero) ⇒ prueba de que el
+    proveedor APLICA la restricción en el muestreo, no solo que responde 200.
+
+    Defecto del run-1 (divulgado en RESULTADO XXXV): el criterio original
+    (HTTP 200 + JSON parseable tras quitar fences) también pasaba para campos
+    SILENCIOSAMENTE IGNORADOS — llama-cpp-python 0.3.38 ignora guided_json/
+    structured_outputs y response_format solo acepta 'text'/'json_object'
+    (medido: HTTP 500 literal_error + prosa con guided_json). La corrección
+    NO toca los umbrales del gate (H1/H2 pre-registrados invariables).
+    Devuelve (mechanism_name, extra_payload, probe_info)."""
     log = []
     for name, extra in constraint_variants():
-        r = call(base_url, system, user, extra)
-        accepted = False
+        r = call(base_url, TRIVIAL_SYSTEM, TRIVIAL_USER, extra)
+        raw_json = False
         if r["ok"]:
             try:
-                json.loads(FENCE_RE.search(r["text"]).group(1) if FENCE_RE.search(r["text"]) else r["text"])
-                accepted = True
-            except (json.JSONDecodeError, ValueError, AttributeError):
-                accepted = r["finish_reason"] == "length"
-        log.append({"variant": name, "accepted": accepted, "ok": r["ok"],
-                    "error": r["error"], "finish_reason": r["finish_reason"]})
-        if accepted:
+                json.loads(r["text"].strip())
+                raw_json = True
+            except (json.JSONDecodeError, ValueError):
+                raw_json = False
+        log.append({"variant": name, "accepted": raw_json, "ok": r["ok"],
+                    "raw_json_no_fences": raw_json, "error": r["error"],
+                    "finish_reason": r["finish_reason"],
+                    "text_head": (r["text"][:80] if r["ok"] else None)})
+        if raw_json:
             schema_based = name != "json_object_only"
             return name, extra, {"log": log, "schema_based": schema_based}
     return None, None, {"log": log, "schema_based": False}
@@ -259,10 +280,8 @@ def main() -> int:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-    # Probe de mecanismo con el prompt real de la task 0 (divulgado, no cuenta).
-    t0 = TASKS[0]
-    sys_msg, usr_msg = build_prompt(t0, "zero")
-    mechanism, extra, probe = probe_mechanism(args.base_url, sys_msg, usr_msg)
+    # Probe de mecanismo verificado (prompt trivial; divulgado, no cuenta).
+    mechanism, extra, probe = probe_mechanism(args.base_url)
     print(f"[probe] mecanismo aceptado: {mechanism} (schema_based={probe['schema_based']})")
     for entry in probe["log"]:
         print(f"  - {entry['variant']}: accepted={entry['accepted']}"
@@ -345,16 +364,19 @@ def main() -> int:
         "n_records": len(records), "n_ok": n_ok, "per_condition": per,
         "H1": {"descripcion": "validez estructural C ≥ 90% (mecanismo)",
                "measured": (f"{per['C']['structural_valid']}/{per['C']['n_ok']}"
-                            if per["C"]["n_ok"] else "n/a"), "pass": h1_pass},
+                            if (probe["schema_based"] and per["C"]["n_ok"]) else "n/a"),
+               "pass": h1_pass},
         "H2": {"descripcion": "semántica C ≥ semántica U + 10pp Y ≥ 50% (gate)",
                "measured": (f"{per['C']['semantic_valid']}/{per['C']['n_ok']} vs "
-                            f"{per['U']['semantic_valid']}/{per['U']['n_ok']}"),
+                            f"{per['U']['semantic_valid']}/{per['U']['n_ok']}")
+               if (probe["schema_based"] and per["C"]["n_ok"] and per["U"]["n_ok"]) else "n/a",
                "pass": h2_pass},
         "veredicto_z6p": veredicto,
         "rejection_codes": {},
         "authenticity": {"dry_runs": 0, "provider_usage_records":
                          sum(1 for r in records if r["provider_usage"]["source"] == "provider")},
         "disclosures": [
+            "mecanismo VERIFICADO con probe trivial (JSON crudo sin fences = evidencia de aplicación real); defecto del run-1 divulgado (criterio de aceptación débil aceptó campo ignorado; run-1 preservado como z6_pilot_run1_*_INVALID_C); umbrales H1/H2 sin tocar",
             "definición ESTRICTA de validez semántica (n_ops ≥ 1 Y apply_ops ok) fijada ANTES de resultados; semantic_valid_bare registrado para transparencia",
             "temperature=0.0 + seed=42 (campaña E1 usa 0.2 — piloto ≠ campaña)",
             "max_tokens=512 (presupuesto CPU; finish_reason=length indica truncado)",
