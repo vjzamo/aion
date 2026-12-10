@@ -1,0 +1,42 @@
+# Changelog — AION INTEROP
+
+> Changelog para usuarios (conciso). Log completo de ingeniería con mediciones,
+> pre-registros y decisiones: [docs/AION_CHANGELOG.md](docs/AION_CHANGELOG.md) ·
+> ADRs: [docs/AION_DECISIONS.md](docs/AION_DECISIONS.md).
+> Formato inspirado en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) ·
+> versionado: [SemVer](https://semver.org/).
+
+## [0.1.0] — 2026-12-10
+
+Versión empaquetada del wheel pip `aion-interop` (disponible en la
+[Release v0.4.0](https://github.com/vjzamo/aion/releases/tag/v0.4.0); nombre y
+versión provisionales — la publicación en PyPI es decisión del usuario).
+
+### Añadido
+
+- **Superficie de adopción (R4)**: `examples/` con 3 patrones reusables,
+  0 llamadas API y verificados en CI (job `examples`):
+  [CI gate](examples/01_ci_gate/) para código generado por IA (exit 0 con hash
+  · exit 1 con rechazo estructurado, nunca repara) ·
+  [relevo de agente con provenance](examples/02_agent_relay/) (cadena de hashes
+  tamper-evident) · [audit trail](examples/03_audit_trail/) (veredictos como
+  JSONL determinista, byte-idéntico entre ejecuciones).
+- **Metadatos PyPI**: README embebido como Description + `[project.urls]`
+  (Homepage/Repository/Issues) + keywords + classifiers honestos
+  (Development Status 3-Alpha — refleja el TRL≈4–5 publicado). La wheel sigue
+  **cero dependencias** (`Requires-Dist: 0` medido) y la versión **0.1.0 no
+  cambia**.
+- **Robustez operativa (XXXVII)**: guardas de entrada (`input-too-large` a 8M
+  caracteres · frame de transporte 32M · `non-utf8-text` para surrogados crudos
+  y por escape — corrección de un defecto real cazado por sonda forense) ·
+  fuzzer determinista N=50k (0 excepciones no controladas) · medición de escala
+  (p50 0.051 ms in-process · p50 0.104 ms por MCP stdio real) · threat model
+  ([docs/AION_THREAT_MODEL.md](docs/AION_THREAT_MODEL.md): veredictos explícitos
+  OWASP LLM Top 10 + Agentic Top 10).
+
+### Núcleo (invariable)
+
+- aion-core v0.4 **CONGELADO** (tag `aion-v0.4.0-exp`): conformidad 144+2skip ·
+  puerto Rust 13/13 · identidad de hash cross-impl `2d566bee…` · pruebas Lean 4
+  sin `sorry`.
+- Capa operativa `aionzero`: 122+1 tests · cero dependencias runtime · MIT.

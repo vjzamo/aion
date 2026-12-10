@@ -44,6 +44,7 @@ A **semantically canonical, content-addressed substrate** with **dual text/binar
 | `prototype-rs/` | Second implementation (Rust): syntactic conformance 2032/2032 + semantic 31/31 vs Python |
 | `aionzero/` | AION ZERO operational layer (ADR-014): cumulative store + ops zero-ops/v1.1 (ADT `$c`) + deterministic expansion + CBOR↔JSON interop + snapshots (`aionzero-snapshot/v1`) + OpenAI-compatible shim with telemetry + canonical intake/verification of AI artifacts (`intake`, ADR-016 F6) + stdio MCP server (`mcp_server`, F7 slice 1 — quickstart EN: `docs/AION_F7_MCP.en.md` · ES: `docs/AION_F7_MCP.md`; measured compatibility with official MCP SDK 2.3.0 and MCP Inspector 2.18.0; pip-installable, wheel verified locally) — 123 tests (122 + 1 optional real-client test) |
 | `aionzero-rs/` | Rust port of the ZERO layer, slice 1 (changelog XV): ops v1.1 contract + deterministic cumulativo + strict JSON parser — ZERO external dependencies, 13/13 tests with differential verification against goldens from the frozen Python implementation |
+| `examples/` | reusable integration patterns (changelog XXXVIII, R4): CI gate for AI-generated code · agent relay with provenance · JSONL audit trail — 0 API calls, deterministic, CI-verified (`examples` job) |
 
 ## Where to look first
 1. `docs/AION_CURRENT_STATE.md` — the real state today.

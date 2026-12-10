@@ -44,6 +44,7 @@ Un **sustrato semántico canónico y direccionado por contenido** con **serializ
 | `prototype-rs/` | segunda implementación (Rust): conformidad sintáctica 2032/2032 + semántica 31/31 vs Python |
 | `aionzero/` | capa operativa AION ZERO (ADR-014): store cumulativo + ops zero-ops/v1.1 (ADT `$c`) + expansión determinista + interop CBOR↔JSON + snapshots (`aionzero-snapshot/v1`) + shim OpenAI-compatible con telemetría + ingestión canónica/verificación de artefactos IA (`intake`, ADR-016 F6) + servidor MCP stdio (`mcp_server`, F7 slice 1 — ver `docs/AION_F7_MCP.md`; compatibilidad medida con SDK MCP oficial 2.3.0) — 123 tests (122 + 1 opcional cliente real) |
 | `aionzero-rs/` | puerto Rust de la capa ZERO, slice 1 (changelog XV): contrato de ops v1.1 + cumulativo determinista + parser JSON estricto — 0 dependencias externas, 13/13 tests con verificación diferencial contra goldens del Python congelado |
+| `examples/` | patrones de integración reusables (changelog XXXVIII, R4): CI gate para código IA · relevo de agente con provenance · audit trail JSONL — 0 llamadas API, deterministas, verificados en CI (job `examples`) |
 
 ## Dónde mirar primero
 1. `docs/AION_CURRENT_STATE.md` — estado real hoy.
