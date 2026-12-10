@@ -57,6 +57,14 @@
 - El camino «≥2 variables de tipo en un mensaje» del normalizador no es alcanzable con el núcleo actual (0 casos en 40.060 programas): solo lo cubre el test unitario.
 - Reproducibilidad verificada con `pip wheel` y con `python -m build` (dos builds, mismo sha256 con ambos); el job `wheel` de CI la repite. Sin datos entre versiones de herramientas, plataformas o intérpretes distintos.
 
+### Lado GitHub (2026-12-10, tras el push `a36a404`; directiva «actualiza el repositorio de github»)
+Lo que vive solo en GitHub y no viaja en git, llevado a lo que dice el repositorio:
+- **Descripción y topics** actualizados al posicionamiento medido (14 topics; añadidos `ai-generated-code`, `provenance`, `software-supply-chain`, `zero-dependency`).
+- **Release v0.4.0**: nota actualizada con un aviso al inicio —su wheel (09:32 UTC) es anterior a los arreglos de seguridad y de corrección de esta revisión; instalación desde el código fuente mientras tanto— y con el nombre nuevo de la demo en `master`. Tag y asset **sin tocar**. Publicar una release corregida exige decidir versión de paquete (hoy 0.1.0): pendiente del promotor.
+- **Informe privado de vulnerabilidades: ACTIVADO** (estaba desactivado, y `SECURITY.md` público indicaba ese canal a quien reporta).
+- **Alertas de Dependabot: ACTIVADAS** (estaban desactivadas; 0 alertas abiertas tras activar; el grafo de dependencias puede tardar en poblarse). Las actualizaciones automáticas (PRs) se dejan desactivadas.
+- **Patrones de secretos no asociados a un proveedor: NO activado.** La API acepta la petición (HTTP 200) y el ajuste no cambia, con formulario y con JSON, en tres intentos; causa no determinada. Pendiente de revisar en la interfaz del repositorio (Settings → Code security). Sería la salvaguardia directa contra la exposición de claves tipo `sk-…` que ya ocurrió una vez.
+
 ## 2026-12-10 — Sesión 18 (XLII) — Puerto Rust slice 3: canonicalización JSON + hash de JSON — RESULTADO
 - **Pre-registro**: vivió solo en el mensaje del commit `13349db` (criterios AL1–AL5); se registra aquí retroactivamente, señalizado como tal.
 - **Resultado tal como se publicó**: `canon_json` (6 tests), hash de JSON (3 goldens), «hash ops-json cross-impl validado con HashStore + apply_ops», suite 34/34.
