@@ -326,6 +326,124 @@ pub fn verify(text: &str) -> Verdict {
     classify_raw(text)
 }
 
+/// Canonicalización determinista de artefactos (puerto de `canonicalize()` de Python).
+///
+/// Devuelve el texto canónico según la clase del artefacto:
+/// - json/ops-json: JSON canónico (claves ordenadas, compacto)
+/// - prose: `None` (veredicto honesto: la prosa no tiene forma canónica)
+/// - fenced: canonicalización por bloque (el hash del documento completo lo da verify)
+/// - python/aion: error (requieren núcleo CONGELADO — OUT divulgado slice 2-3)
+///
+/// Criterio I1: cero reparaciones — la canonicalización no modifica el artefacto.
+pub fn canonicalize(text: &str) -> Result<CanonicalResult, IntakeError> {
+    // Guarda: vacío.
+    if text.trim().is_empty() {
+        return Err(IntakeError {
+            code: "empty".to_string(),
+            message: "artefacto vacío o no textual".to_string(),
+            repair: "proporcionar contenido textual".to_string(),
+        });
+    }
+
+    // Guarda: tamaño.
+    if let Some(verdict) = guard_size(text) {
+        return Err(verdict.error.unwrap());
+    }
+
+    // Fenced: canonicalización por bloque.
+    let fenced = extract_fenced(text);
+    if !fenced.is_empty() {
+        let mut blocks = Vec::new();
+        for (lang, body) in fenced {
+            match canonicalize(&body) {
+                Ok(result) => blocks.push(result),
+                Err(e) => {
+                    return Err(IntakeError {
+                        code: format!("fenced-block-{}", lang),
+                        message: format!("bloque fenced (lang={}) inválido: {}", lang, e.message),
+                        repair: "corregir el bloque fenced antes de canonicalizar".to_string(),
+                    });
+                }
+            }
+        }
+        return Ok(CanonicalResult {
+            class: Class::FencedMixed,
+            canonical: None,
+            hash: None,
+            blocks: Some(blocks),
+            note: Some("canonicalización por bloque (slice 1); el hash del documento completo lo da verify()".to_string()),
+        });
+    }
+
+    // Clasificar el artefacto.
+    let verdict = verify(text);
+    if !verdict.ok {
+        return Err(verdict.error.unwrap());
+    }
+
+    match verdict.class {
+        Class::Prose => {
+            // Prosa: veredicto honesto — no tiene forma canónica.
+            Ok(CanonicalResult {
+                class: Class::Prose,
+                canonical: None,
+                hash: None,
+                blocks: None,
+                note: Some("la prosa no tiene forma canónica (veredicto honesto)".to_string()),
+            })
+        }
+        Class::Json | Class::OpsJson => {
+            // JSON/ops-json: canon_json del parsed value.
+            let value = crate::json::parse(text)
+                .map_err(|e| IntakeError {
+                    code: "json-parse-error".to_string(),
+                    message: format!("error al parsear JSON: {}", e),
+                    repair: "verificar que el JSON sea sintácticamente válido".to_string(),
+                })?;
+            let canon_bytes = canon_json(&value);
+            let canonical = String::from_utf8(canon_bytes)
+                .map_err(|e| IntakeError {
+                    code: "utf8-error".to_string(),
+                    message: format!("error al convertir canonical JSON a UTF-8: {}", e),
+                    repair: "reportar como bug — canon_json debería producir UTF-8 válido".to_string(),
+                })?;
+            Ok(CanonicalResult {
+                class: verdict.class.clone(),
+                canonical: Some(canonical),
+                hash: verdict.hash,
+                blocks: None,
+                note: None,
+            })
+        }
+        Class::Python | Class::Aion => {
+            // Python/AION: requieren núcleo CONGELADO (OUT divulgado slice 2-3).
+            Err(IntakeError {
+                code: format!("{}-canonicalization-requires-core", verdict.class.as_str()),
+                message: format!("canonicalización de {} requiere el núcleo CONGELADO", verdict.class.as_str()),
+                repair: format!("usar la implementación Python (aionzero.intake.canonicalize) para clases {}", verdict.class.as_str()),
+            })
+        }
+        Class::None | Class::FencedMixed => {
+            // No debería llegar aquí (fenced ya se manejó arriba, None ya se rechazó).
+            Err(IntakeError {
+                code: "unexpected-class".to_string(),
+                message: format!("clase inesperada en canonicalize: {:?}", verdict.class),
+                repair: "reportar como bug".to_string(),
+            })
+        }
+    }
+}
+
+/// Resultado de canonicalización (estructura fiel a `canonicalize()` de Python).
+#[derive(Debug, Clone)]
+pub struct CanonicalResult {
+    pub class: Class,
+    pub canonical: Option<String>,
+    pub hash: Option<String>,
+    pub blocks: Option<Vec<CanonicalResult>>,
+    pub note: Option<String>,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -452,5 +570,71 @@ mod tests {
         // Golden desde Python: verify('{"unicode": "áéíóúñ"}')["hash"]
         let expected = "c61120aff29d9d51e2a9aa11a4f89d9ab90c69e70aa2159d95b9509f66119299";
         assert_eq!(v.hash.as_ref().unwrap(), expected);
+    }
+
+    /// AL6: canonicalize JSON (diferencial vs `canonicalize()` de Python).
+    #[test]
+    fn test_canonicalize_json() {
+        let text = r#"{"b": 1, "a": 2}"#;
+        let result = canonicalize(text).unwrap();
+        
+        assert_eq!(result.class, Class::Json);
+        assert!(result.canonical.is_some());
+        assert!(result.hash.is_some());
+        
+        // Golden desde Python: canonicalize('{"b": 1, "a": 2}')["canonical"]
+        let expected_canonical = r#"{"a":2,"b":1}"#;
+        assert_eq!(result.canonical.as_ref().unwrap(), expected_canonical);
+    }
+
+    /// AL6: canonicalize prose (veredicto honesto: None).
+    #[test]
+    fn test_canonicalize_prose() {
+        let text = "esto es texto libre sin estructura";
+        let result = canonicalize(text).unwrap();
+        
+        assert_eq!(result.class, Class::Prose);
+        assert!(result.canonical.is_none());
+        assert!(result.note.is_some());
+        assert!(result.note.unwrap().contains("prosa no tiene forma canónica"));
+    }
+
+    /// AL6: canonicalize fenced (canonicalización por bloque).
+    #[test]
+    fn test_canonicalize_fenced() {
+        let text = "```json\n{\"b\": 1, \"a\": 2}\n```";
+        let result = canonicalize(text).unwrap();
+        
+        assert_eq!(result.class, Class::FencedMixed);
+        assert!(result.blocks.is_some());
+        
+        let blocks = result.blocks.unwrap();
+        assert_eq!(blocks.len(), 1);
+        assert_eq!(blocks[0].class, Class::Json);
+        assert_eq!(blocks[0].canonical.as_ref().unwrap(), r#"{"a":2,"b":1}"#);
+    }
+
+    /// AL6: canonicalize python (error: requiere AST de Python).
+    #[test]
+    fn test_canonicalize_python_requires_core() {
+        let text = "def foo():\n    return 42";
+        let result = canonicalize(text);
+        
+        assert!(result.is_err());
+        let error = result.unwrap_err();
+        // El error viene de verify() que ya detecta que python requiere ast.parse
+        assert_eq!(error.code, "python-ast-required");
+        assert!(error.message.contains("requiere ast.parse"));
+    }
+
+    /// AL6: canonicalize vacío (error: empty).
+    #[test]
+    fn test_canonicalize_empty() {
+        let text = "";
+        let result = canonicalize(text);
+        
+        assert!(result.is_err());
+        let error = result.unwrap_err();
+        assert_eq!(error.code, "empty");
     }
 }
