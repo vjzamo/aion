@@ -9,21 +9,21 @@ can gate on. The same text gives the same hash on every run, in the Python
 library, over MCP and in the Rust port. No API, no model, and it never repairs
 what it rejects.
 
-## The problem, in 30 seconds
+**The problem.** An AI hands you a file. Later:
 
-An AI hands you a file. Later:
+- **Is this the version that was reviewed?** A filename and a timestamp cannot tell you; a content hash can.
+- **Is it structurally valid before anything runs it?** Does it parse, and is it the format it claims to be?
+- **What changed between the two versions?** Not "a diff", but "a different identity".
 
-- **Is this the version that was reviewed?** A filename and a timestamp cannot
-  tell you. A content hash can.
-- **Is it structurally valid before anything runs it?** Does it parse, and is
-  it the format it claims to be?
-- **What changed between the two versions?** Not "a diff", but "a different
-  identity".
+AION answers those three. It does **not** tell you which model produced a text: nothing can, from the text alone.
 
-AION answers those three. It does **not** tell you which model produced a
-text: nothing can, from the text alone, and AION does not pretend to.
+**How it works.** AION classifies the artifact (`python`, `json`, `ops-json`, `aion`, `prose`), canonicalizes
+it, and returns a SHA-256 identity over the canonical form plus a structured verdict.
 
-## Try it in 2 minutes (0 API calls)
+**Why trust it.** `python3 tools/check_claims.py` exercises every public claim in this README against the real
+artifacts, in CI. A check that cannot run is reported as SKIP and never counts as a pass.
+
+**Try it in 2 minutes** (0 API calls, no install):
 
 ```bash
 git clone https://github.com/vjzamo/aion && cd aion
@@ -206,6 +206,7 @@ Optional suites skip honestly when their tools are absent: the WASM sandbox
 - [MCP quickstart](docs/AION_F7_MCP.en.md) ([ES](docs/AION_F7_MCP.md))
 - [Decisions](docs/AION_DECISIONS.md) — ADR 001–017 · [Current state](docs/AION_CURRENT_STATE.md)
 - [Changelog](CHANGELOG.md) · [full history](docs/AION_CHANGELOG.md)
+- [Citation](CITATION.cff) — Citation File Format metadata for citing this repository
 
 Most documents under `docs/` are written in Spanish. English versions exist for
 this README, the MCP quickstart, the integration guide and the parity document.

@@ -1,0 +1,46 @@
+# CITATION.cff — metadatos de citación de este repositorio.
+#
+# Formato: Citation File Format 1.2.0. Esquema verificado contra el oficial
+# (citation-file-format/cff-converter-python, src/cffconvert/schemas/1.2.0/schema.json),
+# consultado el 2026-12-11. Campos obligatorios de la raíz: authors, cff-version,
+# message, title. `authors[].anyOf` admite `person` (sin campos obligatorios;
+# `alias` es una cadena libre) o `entity` (requiere `name`).
+#
+# `version` y `date-released` se refieren a la versión del paquete publicada en
+# la release `v0.4.1`. La primera release pública del repositorio fue `v0.4.0`
+# (2026-12-10). El autor se identifica por el alias de la cuenta de GitHub: no
+# se añade un nombre personal que el promotor no haya confirmado.
+
+cff-version: 1.2.0
+
+message: >-
+  If you use AION in your work, please cite it using the metadata from this file.
+
+title: >-
+  AION — identity and structural verification for AI-generated artifacts
+
+abstract: >-
+  AION gives every artifact an AI hands you a deterministic identity and a
+  structural verdict you can gate on. It classifies the artifact (python, json,
+  ops-json, aion, prose), canonicalizes it, and computes a SHA-256 identity over
+  the canonical form. It never repairs what it rejects, and a rejected artifact
+  never gets a hash. Zero dependencies, a frozen research core with mechanized
+  Lean 4 proofs, and a second implementation in Rust.
+
+authors:
+  - alias: vjzamo
+
+license: MIT
+
+repository-code: "https://github.com/vjzamo/aion"
+
+date-released: "2026-12-11"
+
+version: "0.1.1"
+
+keywords:
+  - artifact-identity
+  - ai-code-verification
+  - sha-256
+  - model-context-protocol
+  - software-provenance

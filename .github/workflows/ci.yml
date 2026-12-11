@@ -33,22 +33,35 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Job python — AN4 (XLV): 3.12 es la versión bloqueante y la declarada en
+  # `pyproject.toml` (requires-python >=3.12). 3.13 y 3.14 TAMBIÉN se ejecutan y
+  # se reportan, pero no bloquean: ninguna afirmación de compatibilidad puede
+  # exceder lo medido, y hasta que CI lo mida no se afirma nada. El resultado de
+  # cada versión se registra en el RESULTADO de XLV con su fecha. Las métricas
+  # commiteadas solo se comprueban en 3.12 (son independientes de la versión).
   python:
-    name: Núcleo congelado + capa ZERO (Python)
+    name: Núcleo congelado + capa ZERO (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - name: Instalar pytest + cryptography (paridad baseline 144+2skip)
         run: python -m pip install --upgrade pip pytest cryptography
       - name: Suite de conformidad CONGELADA (núcleo v0.4)
         working-directory: prototype
         run: python -m pytest tests/ -q
+        continue-on-error: ${{ matrix.python-version != '3.12' }}
       - name: Suite aionzero (store cumulativo + ops + snapshots + shim + intake + MCP)
         run: python -m pytest aionzero/ -q
+        continue-on-error: ${{ matrix.python-version != '3.12' }}
       - name: Métricas commiteadas = ejecución fresca (sin deriva)
+        if: matrix.python-version == '3.12'
         run: python3 tools/generate_metrics.py --check python
 
   # Job examples (changelog XXXVIII, R4 — superficie de adopción): los 4
@@ -112,6 +125,23 @@ jobs:
       - name: Las 10 promesas, contra los artefactos reales
         run: python3 tools/check_claims.py --strict
 
+  # Job discoverability (AN1/AN3 de XLV): la prueba de los 15 segundos del
+  # README, los enlaces relativos y CITATION.cff se comprueban en cada push.
+  # NO comprueba enlaces externos: necesitan red y son flaky en CI; eso lo hace
+  # `tools/check_links.py`, a mano y fechado (AN2).
+  discoverability:
+    name: Descubribilidad (README 15 s · CITATION.cff · enlaces relativos)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: PyYAML solo para la herramienta (el paquete sigue siendo 0 deps)
+        run: python -m pip install --upgrade pip pyyaml
+      - name: AN1 + AN3 contra los ficheros reales
+        run: python3 tools/check_discoverability.py
+
   # Job wheel (follow-up post-push de XXVII, changelog XXXI): el artefacto de
   # publicación (pyproject.toml — deps CERO) construye en CI y se verifica que
   # sigue sin dependencias. Revisión XLIII: se construye DOS VECES con
@@ -157,3 +187,8 @@ jobs:
           print("wheel job PASS — deps CERO + módulos clave presentes")
           sys.exit(0)
           PY
+      # AN5 (XLV): evidencia reproducible de que un tercero puede instalar la
+      # wheel y consumirla sin el repositorio. NO es adopción externa (F8
+      # sigue abierta), pero es el mecanismo verificado.
+      - name: Consumidor externo — instala la wheel y la consume offline (AN5/F8)
+        run: python3 examples/05_external_consumer/consume.py --wheel dist/a/aion_interop-0.1.1-py3-none-any.whl

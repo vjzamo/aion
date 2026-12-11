@@ -9,20 +9,21 @@ veredicto sobre el que poner una puerta. El mismo texto da el mismo hash en
 todas las ejecuciones, en la biblioteca Python, por MCP y en el puerto Rust.
 Sin API, sin modelo, y nunca repara lo que rechaza.
 
-## El problema, en 30 segundos
+**El problema.** Una IA te entrega un fichero. Más tarde:
 
-Una IA te entrega un fichero. Más tarde:
-
-- **¿Es esta la versión que se revisó?** Un nombre de fichero y una marca de
-  tiempo no lo dicen. Un hash de contenido, sí.
-- **¿Es estructuralmente válido antes de que nada lo ejecute?** ¿Se parsea, y es
-  el formato que dice ser?
+- **¿Es esta la versión que se revisó?** Un nombre de fichero y una marca de tiempo no lo dicen; un hash de contenido, sí.
+- **¿Es estructuralmente válido antes de que nada lo ejecute?** ¿Se parsea, y es el formato que dice ser?
 - **¿Qué cambió entre las dos versiones?** No «un diff», sino «otra identidad».
 
-AION responde a esas tres preguntas. **No** dice qué modelo produjo un texto:
-nadie puede saberlo a partir del texto sola, y AION no lo finge.
+AION responde a esas tres. **No** dice qué modelo produjo un texto: nadie puede saberlo a partir del texto solo.
 
-## Pruébalo en 2 minutos (0 llamadas API)
+**Cómo funciona.** AION clasifica el artefacto (`python`, `json`, `ops-json`, `aion`, `prose`), lo canoniza
+y devuelve una identidad SHA-256 sobre la forma canónica más un veredicto estructurado.
+
+**Por qué fiarse.** `python3 tools/check_claims.py` ejercita cada afirmación pública de este README contra los
+artefactos reales, en CI. Una comprobación que no puede ejecutarse se reporta como SKIP y nunca cuenta como aprobada.
+
+**Pruébalo en 2 minutos** (0 llamadas API, sin instalar nada):
 
 ```bash
 git clone https://github.com/vjzamo/aion && cd aion
@@ -206,6 +207,7 @@ real (necesita el SDK `mcp`); comandos en [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Quickstart MCP](docs/AION_F7_MCP.md) ([EN](docs/AION_F7_MCP.en.md))
 - [Decisiones](docs/AION_DECISIONS.md) — ADR 001–017 · [Estado actual](docs/AION_CURRENT_STATE.md)
 - [Changelog](CHANGELOG.md) · [historial completo](docs/AION_CHANGELOG.md)
+- [Cómo citar](CITATION.cff) — metadatos en Citation File Format para citar este repositorio
 
 La mayoría de los documentos de `docs/` están escritos en español. Hay versiones
 en inglés de este README, el quickstart de MCP, la guía de integración y el

@@ -201,6 +201,6 @@ make wheel  # El Makefile crea el venv automáticamente
 
 ## Referencias
 
-- [PyPA Build](https://pypa.github.io/build/)
+- [PyPA Build](https://pypa-build.readthedocs.io/en/stable/)
 - [PEP 517](https://peps.python.org/pep-0517/)
-- [SHA256SUMS format](https://help.ubuntu.com/community/VerifyIsoHowto)
+- [SHA256SUMS format](https://man7.org/linux/man-pages/man1/sha256sum.1.html)
