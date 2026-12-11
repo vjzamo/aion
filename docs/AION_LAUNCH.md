@@ -78,7 +78,7 @@ Most LLM-tooling claims are anecdotes. This project pre-registers every gate bef
 ### Comunidad MCP (Discord / directories / awesome lists) (EN)
 
 ```
-AION INTEROP ships a real MCP stdio server (zero dependencies, JSON-RPC) with two tools: verify_artifact (classification + cross-impl verified hash + deterministic verdict or exact structured rejection) and canonicalize_artifact. Measured: p50 0.324 ms per call over 39 real MCP calls, 0 crashes; compatible with the official MCP SDK 2.3.0 and MCP Inspector 2.18.0. Install: pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop-0.1.0-py3-none-any.whl · entry point: aion-interop-mcp · repo: https://github.com/vjzamo/aion
+AION INTEROP ships a real MCP stdio server (zero dependencies, JSON-RPC) with two tools: verify_artifact (classification + cross-impl verified hash + deterministic verdict or exact structured rejection) and canonicalize_artifact. Measured: p50 0.324 ms per call over 39 real MCP calls, 0 crashes; compatible with the official MCP SDK 2.3.0 and MCP Inspector 2.18.0. Install: pip install https://github.com/vjzamo/aion/releases/download/v0.4.1/aion_interop-0.1.1-py3-none-any.whl · entry point: aion-interop-mcp · repo: https://github.com/vjzamo/aion
 ```
 
 > Nota (precedente divulgado XXXIII): directorios con requisitos externos propios (p. ej. backlink obligatorio a su servicio) = NO enviar; revisar guidelines de cada directorio antes de enviar.
@@ -124,15 +124,15 @@ python3 -m pytest aionzero/ -q             # conteos esperados: docs/METRICS.md 
 cd prototype && python3 -m pytest tests/ -q && cd ..   # congelada: 144 passed, 2 skipped
 ```
 
-Instalación sin clonar (wheel de la [Release v0.4.0](https://github.com/vjzamo/aion/releases/tag/v0.4.0), sha256 en las notas):
+Instalación sin clonar (wheel de la [Release v0.4.1](https://github.com/vjzamo/aion/releases/tag/v0.4.1), sha256 en las notas y en el `SHA256SUMS` adjunto):
 
 ```bash
-pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop-0.1.0-py3-none-any.whl
+pip install https://github.com/vjzamo/aion/releases/download/v0.4.1/aion_interop-0.1.1-py3-none-any.whl
 aion-interop-mcp
 ```
 
 ## Estado honesto al publicar
 
 - **TRL≈4–5**: ingeniería verificada + medición honesta bidireccional; la adopción real es el gate **F8** (falsable: ≥1 integración externa documentada, o FAIL honesto divulgado).
-- Secuencia de lanzamiento: push ✓ (2026-12-10) · CI pública ✓ (3 jobs verdes) · Release `v0.4.0` con wheel ✓ → **announcement (usuario, este kit)** → F8 medido.
-- Pendientes del promotor: rotar clave nodeclub (expuesta en chat) · identidad pública `raul@larula` en los commits (mantener o noreply de GitHub) · announcement (este kit) · PyPI (nombre/versión `aion-interop 0.1.0` provisionales) si se desea distribución adicional.
+- Secuencia de lanzamiento: push ✓ (2026-12-10) · CI pública ✓ (5 jobs verdes) · Release `v0.4.0` con wheel ✓ · **release corregida `v0.4.1` ✓ (2026-12-11, wheel `0.1.1`)** → **announcement (usuario, este kit)** → F8 medido.
+- Pendientes del promotor: rotar clave nodeclub (expuesta en chat) · identidad pública `raul@larula` en los commits (mantener o noreply de GitHub) · announcement (este kit) · PyPI (nombre/versión `aion-interop 0.1.1` provisionales) si se desea distribución adicional.

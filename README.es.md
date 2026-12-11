@@ -89,17 +89,20 @@ assert v["hash"] == reviewed_hash       # y es la versión que se revisó
 Python ≥ 3.12. Cero dependencias. MIT.
 
 ```bash
-pip install .                # desde un clon; o pip install <wheel>
+pip install https://github.com/vjzamo/aion/releases/download/v0.4.1/aion_interop-0.1.1-py3-none-any.whl
 aion-interop-mcp             # servidor MCP por stdio — o: python3 -m aionzero.mcp_server
 ```
 
-Verificado en un venv recién creado: la instalación trae `aionzero` y `aioncore`
-y nada más, y el paquete instalado devuelve los mismos hashes que el repositorio.
+O desde un clon: `pip install .`. El sha256 de la wheel está en las
+[notas de la release](https://github.com/vjzamo/aion/releases/tag/v0.4.1) y en el
+fichero `SHA256SUMS` que lleva adjunto.
 
-> La wheel adjunta a la [release v0.4.0](https://github.com/vjzamo/aion/releases/tag/v0.4.0)
-> se construyó antes de los arreglos listados en *Unreleased* en [CHANGELOG.md](CHANGELOG.md),
-> incluida la protección del shim HTTP local frente a peticiones que vienen de un
-> navegador. Usa una release posterior o instala desde el código fuente.
+Verificado el 2026-12-11 en un venv recién creado, instalando desde esa URL: trae
+`aionzero` y `aioncore` y nada más, y el paquete instalado devuelve los mismos
+veredictos que el repositorio.
+
+> La wheel de la [release v0.4.0](https://github.com/vjzamo/aion/releases/tag/v0.4.0)
+> es anterior a los arreglos de seguridad; v0.4.1 es la corregida.
 
 ### Úsalo desde un cliente MCP
 

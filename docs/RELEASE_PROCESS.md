@@ -163,8 +163,8 @@ Los usuarios pueden verificar la integridad del download:
 
 ```bash
 # Descargar wheel y SHA256SUMS
-wget https://github.com/vjzamo/aion/releases/download/v0.1.0/aion_interop-0.1.1-py3-none-any.whl
-wget https://github.com/vjzamo/aion/releases/download/v0.1.0/SHA256SUMS
+wget https://github.com/vjzamo/aion/releases/download/v0.4.1/aion_interop-0.1.1-py3-none-any.whl
+wget https://github.com/vjzamo/aion/releases/download/v0.4.1/SHA256SUMS
 
 # Verificar
 sha256sum -c SHA256SUMS

@@ -10,10 +10,10 @@ Honest reading (ADR-015): verified semantic substrate with a **measured** cost m
 
 ## 1. Installation (measured)
 
-Requirements: Python ≥3.12 · **zero dependencies** · MIT. Wheel with published sha256 in the [v0.4.0 Release](https://github.com/vjzamo/aion/releases/tag/v0.4.0) (installation from that URL verified in a throwaway venv, XXII/XXXII):
+Requirements: Python ≥3.12 · **zero dependencies** · MIT. Wheel with published sha256 in the [v0.4.1 Release](https://github.com/vjzamo/aion/releases/tag/v0.4.1) (installation from that URL verified in a throwaway venv on 2026-12-11, changelog XLIV; the v0.4.0 wheel predates the security fixes):
 
 ```bash
-pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop-0.1.0-py3-none-any.whl
+pip install https://github.com/vjzamo/aion/releases/download/v0.4.1/aion_interop-0.1.1-py3-none-any.whl
 aion-interop-mcp        # MCP stdio server — or from the repo: python3 -m aionzero.mcp_server
 ```
 

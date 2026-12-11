@@ -90,18 +90,20 @@ Use it next to `mypy`, `ruff` and tests, not instead of them.
 Python ≥ 3.12. Zero dependencies. MIT.
 
 ```bash
-pip install .                # from a clone; or pip install <wheel>
+pip install https://github.com/vjzamo/aion/releases/download/v0.4.1/aion_interop-0.1.1-py3-none-any.whl
 aion-interop-mcp             # MCP server over stdio — or: python3 -m aionzero.mcp_server
 ```
 
-Verified in a fresh venv: the install brings in `aionzero` and `aioncore` and
-nothing else, and the installed package returns the same hashes as the
-repository.
+Or from a clone: `pip install .`. The sha256 of the wheel is in the
+[release notes](https://github.com/vjzamo/aion/releases/tag/v0.4.1) and in the
+`SHA256SUMS` file attached to it.
 
-> The wheel attached to the [v0.4.0 release](https://github.com/vjzamo/aion/releases/tag/v0.4.0)
-> was built before the fixes listed under *Unreleased* in [CHANGELOG.md](CHANGELOG.md),
-> including the protection of the local HTTP shim against requests coming from a
-> browser. Use a later release or install from source.
+Verified in a fresh venv on 2026-12-11, installing from that URL: it brings in
+`aionzero` and `aioncore` and nothing else, and the installed package returns the
+same verdicts as the repository.
+
+> The wheel of the earlier [v0.4.0 release](https://github.com/vjzamo/aion/releases/tag/v0.4.0)
+> predates the security fixes; v0.4.1 is the corrected one.
 
 ### Use it from an MCP client
 

@@ -10,10 +10,10 @@ Lectura honesta (ADR-015): sustrato semántico verificado con modelo de coste **
 
 ## 1. Instalación (medida)
 
-Requisitos: Python ≥3.12 · **cero dependencias** · MIT. Wheel con sha256 publicado en la [Release v0.4.0](https://github.com/vjzamo/aion/releases/tag/v0.4.0) (instalación desde la URL verificada en venv desechable, XXII/XXXII):
+Requisitos: Python ≥3.12 · **cero dependencias** · MIT. Wheel con sha256 publicado en la [Release v0.4.1](https://github.com/vjzamo/aion/releases/tag/v0.4.1) (instalación desde esa URL verificada en un venv desechable el 2026-12-11, changelog XLIV; la wheel de v0.4.0 es anterior a los arreglos de seguridad):
 
 ```bash
-pip install https://github.com/vjzamo/aion/releases/download/v0.4.0/aion_interop-0.1.0-py3-none-any.whl
+pip install https://github.com/vjzamo/aion/releases/download/v0.4.1/aion_interop-0.1.1-py3-none-any.whl
 aion-interop-mcp        # servidor MCP stdio — o desde el repo: python3 -m aionzero.mcp_server
 ```
 
