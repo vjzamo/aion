@@ -246,6 +246,59 @@ def test_i1_deep_json_nesting_is_structured_rejection():
     assert v["error"]["code"] == "input-too-complex"
 
 
+def test_i1_deep_nesting_verdict_does_not_depend_on_the_parser_error(monkeypatch):
+    """XLV/AN4: el veredicto de la anidación patológica NO depende de qué error
+    lance el intérprete.
+
+    Medido en CI el 2026-12-11: CPython 3.14.10 elevaba un error de parseo
+    normal donde CPython 3.14.4 y 3.12 elevan RecursionError, y el veredicto
+    variaba entre versiones — `input-too-complex` frente a `prose` con
+    `ok=True`. Este test simula el parser de 3.14.10 y exige el mismo veredicto
+    que el real: la guarda `MAX_NESTING_DEPTH` es la responsable.
+    """
+    import json as _json
+
+    from aionzero import intake as _intake
+
+    texto = "[" * 100_000
+    original = _json.loads
+
+    def _faux(text, *a, **k):
+        if text == texto:
+            raise _json.JSONDecodeError("simulado: sin RecursionError", doc=text, pos=0)
+        return original(text, *a, **k)
+
+    monkeypatch.setattr(_json, "loads", _faux)
+    v = _intake.verify(texto)
+    assert v["ok"] is False and "hash" not in v
+    assert v["error"]["code"] == "input-too-complex"
+
+
+def test_i1_rejected_fenced_document_has_no_hash_key():
+    """XLV (regresión C1): un documento fenced con un bloque rechazado no lleva
+    la clave "hash" — ni siquiera con valor None, ni siquiera cuando otro
+    bloque es válido (el documento es ok sólo si TODOS los bloques lo son).
+
+    La rama fenced de `verify()` emitía `"hash": None` en los documentos
+    rechazados; C1 comprueba la PRESENCIA de la clave, así que la promesa
+    «nunca fabricar una identidad para un artefacto rechazado» exigía omitirla.
+    """
+    # Anidación patológica en un bloque json (la entrada de C1, en escala menor).
+    v = verify("```json\n" + '{"a": 1, ' * 5_000 + "}\n```")
+    assert v["ok"] is False and "hash" not in v
+    assert v["blocks"][0]["error"]["code"] == "input-too-complex"
+
+    # Documento mixto: un bloque válido + uno rechazado → sin identidad global.
+    m = verify("```python\nx = 1\n```\n```python\ndef (\n```\n")
+    assert m["ok"] is False and "hash" not in m
+    assert m["blocks"][0]["ok"] is True and "hash" in m["blocks"][0]
+    assert m["blocks"][1]["error"]["code"] == "python-syntax"
+
+    # El camino positivo no se toca: documento ok → hash de 64 caracteres.
+    ok_doc = verify("```python\nx = 1\n```")
+    assert ok_doc["ok"] is True and len(ok_doc["hash"]) == 64
+
+
 def test_i1_pathological_python_source_is_structured_rejection():
     v = verify("x = 1" + "+1" * 200_000)
     assert v["class"] == "python" and v["ok"] is False and "hash" not in v

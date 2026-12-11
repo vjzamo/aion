@@ -540,7 +540,8 @@ pub fn verify(text: &str) -> Verdict {
 /// Puerto del bloque de vallas de `verify()`: cada bloque se verifica por su
 /// clase (`py`/`python` explícito → clase python), la clase del documento es
 /// `python` si todos los bloques lo son y si no `fenced-mixed`, y el hash es
-/// `_domain("fenced", "\x00".join(hashes_de_bloques))`.
+/// `_domain("fenced", "\x00".join(hashes_de_bloques))` — sólo si todos los
+/// bloques están verificados; un documento rechazado no lleva identidad (C1).
 fn verify_fenced(blocks: &[(String, String)]) -> Verdict {
     let mut out = Vec::with_capacity(blocks.len());
     let (mut all_python, mut hashes) = (true, Vec::new());
@@ -570,8 +571,9 @@ fn verify_fenced(blocks: &[(String, String)]) -> Verdict {
     }
     let class = if all_python { Class::Python } else { Class::FencedMixed };
     // Con bloques sin certificar, el hash de Python incluiría hashes que aquí
-    // no existen: no se emite ninguno.
-    let hash = if any_unsupported || hashes.is_empty() {
+    // no existen: no se emite ninguno. Con bloques rechazados el documento
+    // queda Rejected y Python omite la clave `hash` (C1, XLV): tampoco se emite.
+    let hash = if any_unsupported || any_rejected || hashes.is_empty() {
         None
     } else {
         Some(domain_joined("fenced", &hashes))
@@ -959,7 +961,9 @@ mod tests {
     fn test_fenced_rejected_block() {
         let v = verify("```json\n{\"ops\": 5}\n```\n```text\nhola\n```");
         assert_eq!(v.status, Status::Rejected);
-        assert!(v.hash.is_some()); // Python también da hash con los bloques válidos
+        // XLV (C1): documento Rejected → sin identidad de documento, igual que
+        // Python (antes este test exigía hash porque Python lo daba; se alinea).
+        assert!(v.hash.is_none());
         assert_eq!(
             v.blocks[0].verdict.error.as_ref().unwrap().code.as_str(),
             "ops-envelope"

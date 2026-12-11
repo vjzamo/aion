@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:30:09+00:00",
+  "generated_at": "2026-12-11T08:26:25+00:00",
   "parity": {
     "cases": 571,
     "class_only": 291,
@@ -13,9 +13,9 @@
     "error": 0,
     "failed": 0,
     "ok": true,
-    "passed": 176,
+    "passed": 178,
     "skipped": 1,
-    "total": 177
+    "total": 179
   },
   "rust": {
     "failed": 0,

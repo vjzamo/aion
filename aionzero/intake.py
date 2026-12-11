@@ -43,6 +43,21 @@ INTAKE_VERSION = "aion-intake/v1"
 # divulgado en el changelog. Comportamiento ≤ límite: INVARIANTE.
 MAX_INPUT_CHARS = 8_000_000
 
+# XLV (AN4) — umbral de anidación PRE-REGISTRADO, elegido ANTES de la medición
+# y no tunable después: los 50 ficheros de artefactos reales del repositorio
+# (`experiments/`, `benchmarks/`) alcanzan una profundidad máxima de 14; 1_000
+# queda ~70× por encima de lo observado y por debajo de cualquier límite de
+# recursión razonable.
+#
+# Por qué existe: el veredicto de un artefacto con anidación patológica
+# dependía del intérprete. Medido en CI el 2026-12-11, CPython 3.14.10 eleva un
+# error de parseo normal donde CPython 3.14.4 y 3.12 elevan RecursionError; con
+# lo primero el artefacto caía a `prose` (ok=True) y con lo segundo salía
+# `input-too-complex`. Mismo texto, veredicto distinto según la versión: eso
+# contradice la promesa central del proyecto. La guarda fija el veredicto sin
+# depender de qué error lance el intérprete.
+MAX_NESTING_DEPTH = 1_000
+
 # Clases de artefacto reconocidas por la capa.
 AION = "aion"
 PYTHON = "python"
@@ -135,6 +150,26 @@ def _guard_utf8(text: str):
     except UnicodeEncodeError:
         return _non_utf8_rejection()
     return None
+
+
+def _nesting_depth(text: str) -> int:
+    """Profundidad máxima de corchetes/llaves. O(n), un solo pase, sin estado.
+
+    Cuenta también los corchetes que van dentro de cadenas. Es deliberado: la
+    guarda solo se aplica a artefactos que YA fallaron el parseo y cuyo objetivo
+    es detectar anidación patológica, no medir JSON válido. Un artefacto válido
+    nunca llega aquí.
+    """
+    depth = 0
+    deepest = 0
+    for ch in text:
+        if ch == "[" or ch == "{":
+            depth += 1
+            if depth > deepest:
+                deepest = depth
+        elif ch == "]" or ch == "}":
+            depth -= 1
+    return deepest
 
 
 def _too_complex(cls=None) -> dict:
@@ -271,6 +306,14 @@ def _classify_raw(text: str) -> dict:
         obj = json.loads(text)
     except (ValueError, TypeError):
         obj = None
+        # XLV (AN4): el veredicto de la anidación patológica no debe depender de
+        # qué error lance el intérprete. Si el texto empieza como estructura y
+        # su anidación supera el umbral pre-registrado, el rechazo es el mismo en
+        # todas las versiones. Medido: CPython 3.14.10 elevaba un error de
+        # parseo normal (→ prose, ok=True) donde 3.14.4 y 3.12 elevan
+        # RecursionError (→ input-too-complex).
+        if text.lstrip()[:1] in ("[", "{") and _nesting_depth(text) > MAX_NESTING_DEPTH:
+            return _too_complex(None)
     except RecursionError:               # XLIII: anidación extrema — I1
         return _too_complex(None)
     if isinstance(obj, dict) and "ops" in obj:
@@ -318,10 +361,18 @@ def verify(text) -> dict:
                 hashes.append(v["hash"])
             all_ok = all_ok and bool(v.get("ok"))
             all_python = all_python and v.get("class") == PYTHON
-        return {"class": PYTHON if all_python else "fenced-mixed",
-                "ok": all_ok, "blocks": blocks,
-                "hash": _domain("fenced", "\x00".join(hashes).encode()) if hashes else None,
-                "metadata": {"blocks": len(blocks)}}
+        # XLV (C1): un documento rechazado NO lleva la clave "hash" — ni siquiera
+        # con valor None. La promesa pública es «nunca fabricar una identidad
+        # para un artefacto rechazado» y C1 comprueba la PRESENCIA de la clave.
+        # El documento es ok sólo si todos los bloques lo son; en ese caso
+        # `hashes` es no vacío y la clave existe con el hash del documento
+        # (orden de claves idéntico al histórico para los documentos ok).
+        verdict = {"class": PYTHON if all_python else "fenced-mixed",
+                   "ok": all_ok, "blocks": blocks}
+        if all_ok and hashes:
+            verdict["hash"] = _domain("fenced", "\x00".join(hashes).encode())
+        verdict["metadata"] = {"blocks": len(blocks)}
+        return verdict
     return _classify_raw(text)
 
 
