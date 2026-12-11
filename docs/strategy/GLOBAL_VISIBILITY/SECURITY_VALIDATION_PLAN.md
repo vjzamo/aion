@@ -15,6 +15,8 @@ falsos positivos o alterar comportamientos*.
 | Shim HTTP: cliente normal | 200 | ídem |
 | Shim: timeout 60 s | configurado | código + tests |
 | Intake: anidación extrema | rechazo estructurado `input-too-complex` | 4 tests (XLIII, hallazgo 1) |
+| Intake: veredicto de anidación independiente del intérprete | umbral pre-registrado `MAX_NESTING_DEPTH` (misma respuesta en 3.12/3.13/3.14) | tests + medición CI 2026-12-11 (XLV, `cdea8ff`) |
+| Intake: documento fenced rechazado | omite la clave `hash` (nunca identidad fabricada; C1) | test de regresión + corpus 571 + Rust alineado (XLV) |
 | Intake: determinismo entre procesos | semillas fijas 0/7/13/99, comparación exacta | mutación 5/5 (XLIII, hallazgo 5) |
 | Puerto Rust: fail-closed | `Unsupported`, nunca hash sin verificar | corpus 571 (XLIII, hallazgo 4) |
 | Build reproducible | dos builds → mismo sha256 | job `wheel` de CI |
@@ -55,14 +57,24 @@ Superficie: único componente que escucha en un puerto. Casos:
 - Cuerpos malformados, `Transfer-Encoding: chunked`, `Expect: 100-continue`.
 - Comportamiento al Bind en interfaces no loopback (el aviso ya existe).
 
-## 3. Versiones de Python: medir, no afirmar
+## 3. Versiones de Python: medir, no afirmar — HECHO (2026-12-11)
 
-AN4 añadió la matriz 3.12 / 3.13 / 3.14 al job `python` de CI. **El resultado
-de 3.13 y 3.14 todavía no se conoce**: se medirá en el primer push y se
-registra en el RESULTADO de XLV con su fecha.
+AN4 añadió la matriz 3.12 / 3.13 / 3.14 al job `python` de CI. **Medido
+2026-12-11 (run 48745199154, commit `cdea8ff`)**: núcleo congelado
+144 passed + 2 skipped y aionzero 178 passed + 1 skipped **en las tres
+versiones**, con los pasos de suite en `success` verificado **a nivel de paso**
+(el `success` del job no prueba nada por sí solo con `continue-on-error`: el
+run previo 48743080796 dio `success` global con un test fallido anotado).
+Registrado con fecha en el RESULTADO de XLV.
 
-Regla: mientras no se mida, la documentación dice «probado en 3.12 y 3.14
-(local)» y nada más. No se afirma compatibilidad con 3.13.
+La primera medición destapó una divergencia real: con CPython 3.14.10 el
+veredicto de anidación patológica dependía de qué error elevaba `json.loads`.
+Corregida con umbral pre-registrado (`MAX_NESTING_DEPTH`, `cdea8ff`) — ver el
+incidente divulgado en el RESULTADO de XLV.
+
+Regla cumplida: la documentación afirma compatibilidad solo hasta lo medido
+aquí (3.12, 3.13 y 3.14 en Linux). Sin probar: Windows, macOS y otros
+intérpretes.
 
 ## 4. Detección de secretos
 
@@ -89,7 +101,7 @@ Ya existe: `SECURITY.md` + *private vulnerability reporting* activado el
 
 ## 7. Orden sugerido
 
-1. Medir 3.13/3.14 en CI (gratis, ya está preparado).
+1. ~~Medir 3.13/3.14 en CI~~ **hecho 2026-12-11** (run 48745199154; verde en las tres versiones).
 2. Navegadores reales con Chrome DevTools MCP (cierra la brecha más visible).
 3. Pen-test del shim (más costoso; requiere ventana de tiempo).
 4. Secretos no-provider (paso manual del promotor).

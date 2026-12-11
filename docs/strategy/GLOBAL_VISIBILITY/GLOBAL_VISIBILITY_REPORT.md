@@ -110,9 +110,11 @@ Lecturas honestas:
 | 3 | `CITATION.cff` (CFF 1.2.0, esquema verificado contra el oficial) + enlace desde ambos README | AN3 | parsea; campos obligatorios presentes |
 | 4 | 2 enlaces muertos corregidos en `docs/RELEASE_PROCESS.md` | AN2 | sustitutos verificados 200 antes de escribir |
 | 5 | `tools/check_links.py` reproducible con exclusiones declaradas | AN2 | 0 muertos en los 8 documentos de primer contacto; mutación confirma que la exclusión es estrecha |
-| 6 | Matriz Python 3.12 / 3.13 / 3.14 en el job `python` de CI (3.12 bloqueante) | AN4 | YAML válido; **el resultado de 3.13/3.14 se mide en el push** |
+| 6 | Matriz Python 3.12 / 3.13 / 3.14 en el job `python` de CI (3.12 bloqueante) | AN4 | **Medido 2026-12-11 (run 48745199154)**: 144+2skip (núcleo) y 178+1skip (aionzero) en las tres versiones; pasos de suite en `success` verificado a nivel de paso |
 | 7 | `examples/05_external_consumer/consume.py` + paso en el job `wheel` | AN5 | PASS en local; mutación con identidad falsa → exit 1 |
 | 8 | `research/00_baseline_facts.md` corregido (contribuidores: causa confirmada) | — | — |
+| 9 | `MAX_NESTING_DEPTH` + `_nesting_depth()` en `aionzero/intake.py`: el veredicto de anidación patológica deja de depender de qué error lanza el intérprete (CI 3.14.10 lo destapó; run 48743080796) | AN4 | Suite 178+1skip; test que simula el parser de 3.14.10; mutación del umbral revierte a `prose/ok=True` |
+| 10 | Rama `fenced` de `verify()`: un documento rechazado omite la clave `hash` (regresión C1 propia sobre una violación latente) + puerto Rust alineado + golden `fence_rejected_block` regenerado | C1 | `check_claims --strict` 10/10; corpus 571 intacto (276 full / 291 class / 4 gaps); Rust 68 |
 
 Ficheros nuevos bajo `docs/strategy/GLOBAL_VISIBILITY/`: hechos de base,
 posicionamiento, candidatos F8, procedimiento PyPI, plan de seguridad, plan
@@ -169,10 +171,11 @@ Plan completo en `SECURITY_VALIDATION_PLAN.md`. Lo relevante:
 
 - **Ya verificado**: 403 por `Origin`, 403 por `Host` ajeno, 413 por tamaño,
   200 para cliente normal; fail-closed en Rust; determinismo entre procesos;
-  build reproducible; 0 patrones de credencial.
+  build reproducible; 0 patrones de credencial; **Python 3.12/3.13/3.14 con la
+  suite verde en las tres versiones (medido 2026-12-11, run 48745199154)**.
 - **Pendiente**: pen-test del shim y navegadores reales (Chrome DevTools MCP
-  disponible); medición de Python 3.13/3.14 en CI; patrones de secreto
-  no-provider (paso manual de UI — la API los acepta pero no tiene efecto).
+  disponible); patrones de secreto no-provider (paso manual de UI — la API los
+  acepta pero no tiene efecto).
 - **No se activó ninguna función de seguridad automáticamente.**
 
 ## 10. Materiales de lanzamiento
@@ -287,5 +290,5 @@ gh api repos/vjzamo/aion/traffic/views --jq '{count:.count, uniques:.uniques}'
 | Camino verificable hacia la adopción independiente | **Parcial**: plan 30/60/90 con umbrales; la adopción en sí no existe |
 
 **PHASE II no termina aquí**: lo que queda son decisiones del promotor y
-mediciones que dependen de un push (Python 3.13/3.14) y de ventanas de tiempo
-(pen-test, navegadores reales).
+mediciones que dependen de ventanas de tiempo (pen-test, navegadores reales).
+La medición de Python 3.13/3.14 ya está hecha (run 48745199154, 2026-12-11).

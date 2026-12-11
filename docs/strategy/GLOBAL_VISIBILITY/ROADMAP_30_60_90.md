@@ -29,7 +29,7 @@ se se separan en dos columnas y **nunca se mezclan**.
 | 1 | Decidir publicación en PyPI (procedimiento ya preparado) | promotor | nada | installs vía PyPI (hoy 0) |
 | 2 | Activar *secret scanning* de patrones no-provider (paso manual de UI) | promotor | nada | cobertura de detección |
 | 3 | Activar GitHub Discussions y publicar el material E | promotor | decisión 3 | visitantes únicos |
-| 4 | Medir Python 3.13/3.14 en CI (matriz ya añadida) | automático | push | compatibilidad declarada |
+| 4 | ~~Medir Python 3.13/3.14 en CI~~ **hecho 2026-12-11** (run 48745199154: verde en las tres versiones) | automático | — | compatibilidad declarada |
 | 5 | Publicar el material C (Dev.to) | promotor | autorización | visitantes únicos, refs |
 | 6 | Publicar el material A (Show HN) | promotor | autorización | vistas, clones |
 | 7 | Outreach F a `snyk-agent-scan`, `outlines`, `pre-commit` | promotor | destinatarios reales | respuestas |
